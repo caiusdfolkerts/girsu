@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import unittest
 
-from girsu import Graph
-from maintenance.defaults import materialize
+from girsu import Graph, walk
+from maintenance.defaults import _diagnostics, materialize
 
 
 class DefaultTests(unittest.TestCase):
@@ -16,6 +16,18 @@ class DefaultTests(unittest.TestCase):
     def inputs(self, source):
         row = self.graph.record_envelope(source, current_only=False)
         return row, self.graph._source_original(json.loads(row["record_json"]))
+
+    def rebuild(self, envelope, original, record):
+        raw = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        version = hashlib.sha256(raw.encode()).hexdigest()
+        return materialize(dict(envelope, record_json=raw, version_hash=version), original)
+
+    def hold(self, record, owner, field, value):
+        target = dict(record_id=owner, field=field)
+        option = dict(id="new_option", assignments=[dict(target=target, value=value)])
+        record["qualifications"].append(dict(
+            id="new_qualification", support="ambiguous", reasoning_ref="reason1",
+            targets=[target], alternatives=dict(exhaustive=False, options=[option])))
 
     def test_examples(self):
         for sid in ("P100144", "P100150", "P102673", "P105740", "P108499",
@@ -39,23 +51,72 @@ class DefaultTests(unittest.TestCase):
         self.assertIsNone(term["number"])
         first = record["qualifications"][13]["alternatives"]["options"][0]
         first["assignments"][0]["value"] = "9"
-        raw = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        version = hashlib.sha256(raw.encode()).hexdigest()
-        result = materialize(dict(envelope, record_json=raw, version_hash=version), original)
+        result = self.rebuild(envelope, original, record)
         self.assertIsNone(result["record"]["entries"][21]["measurements"][0]["adopted"])
         self.assertIsNone(result["record"]["entries"][44]["measurements"][0]["adopted"])
-        self.assertEqual(result["record"]["qualifications"][13]["branch_evidence"]["version_hash"], version)
+        self.assertEqual(result["record"]["qualifications"][13]["branch_evidence"]["version_hash"],
+                         result["version_hash"])
         self.assertEqual(result["coverage"]["selected"], 0)
 
     def test_matching_name_without_positive_clause_is_held(self):
         envelope, original = self.inputs("P108499")
         record = json.loads(envelope["record_json"])
         record["reasoning"][9]["text"] = "This proposed restoration cannot be established."
-        raw = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        version = hashlib.sha256(raw.encode()).hexdigest()
-        result = materialize(dict(envelope, record_json=raw, version_hash=version), original)
+        result = self.rebuild(envelope, original, record)
         self.assertIsNone(result["record"]["mentions"][6]["search_form"])
         self.assertEqual(result["branches"][0]["status"], "held")
+
+    def test_reversed_recipes_and_withheld_membership(self):
+        envelope, original = self.inputs("P102673")
+        for owner, field, value in (("term1", "/number", "1"),
+                                    ("membership1", "/state", "partial"),
+                                    ("membership1", "/member_measurement_ids", ["measure1"])):
+            with self.subTest(field=field):
+                record = json.loads(envelope["record_json"])
+                record["entries"].reverse()
+                self.hold(record, owner, field, value)
+                result = self.rebuild(envelope, original, record)
+                values = {m["id"]: m["adopted"] for e in result["record"]["entries"]
+                          for m in e.get("measurements") or ()}
+                self.assertIsNone(values["measure44"])
+                self.assertIsNone(values["measure47"])
+                self.assertEqual(values["measure5"]["components"]["count"], "217")
+                self.assertEqual(values["measure45"]["components"]["count"], "177")
+                diagnostics = {d["measurement_id"]: d for d in result["diagnostics"]}
+                self.assertEqual(diagnostics["measure44"]["premise_measurement_ids"],
+                                 ["measure1", "measure2", "measure3", "measure4"])
+                self.assertIn(diagnostics["measure44"]["pointer"],
+                              diagnostics["measure47"]["changed_dependencies"])
+
+    def test_withheld_joint_authority(self):
+        envelope, original = self.inputs("P102673")
+        record = json.loads(envelope["record_json"])
+        self.hold(record, "membership2", "/member_measurement_ids", ["measure10"])
+        result = self.rebuild(envelope, original, record)
+        branch = next(b for b in result["branches"] if b["qualification_id"] == "q84")
+        self.assertEqual(branch["status"], "held")
+        self.assertIsNone(result["record"]["entries"][44]["measurements"][0]["adopted"])
+
+    def test_linked_inputs(self):
+        # A rate depends on a group and a duration even when the recipe
+        # names only the two numerical operands.
+        for field in ("entries/0/group_members", "document/dates/0/measurement_ref",
+                      "entries/1/measurements/0/adopted", "relations/0/members"):
+            with self.subTest(field=field):
+                rate = dict(id="rate", adopted=dict(population_ref="group", time_basis_ref="period"))
+                duration = dict(id="duration", adopted={"components": {"u4": "2"}})
+                result = dict(id="result", adopted={"components": {"sila3": "8"}},
+                              derivation=dict(operation="multiply", input_measurement_ids=["rate", "n"]))
+                record = dict(document=dict(dates=[dict(id="period", measurement_ref="duration")]),
+                              entries=[dict(id="group", kind="group", group_members=None),
+                                       dict(measurements=[duration, rate, dict(id="n", adopted={}), result])],
+                              relations=[dict(id="repeat", type="repeated_representation",
+                                              members=["result", "copy"])])
+                ids = {v["id"]: p for p, v in walk(record) if isinstance(v, dict) and "id" in v}
+                changed = "/" + field
+                diagnostics = _diagnostics(record, ids, {changed}, {})
+                self.assertIsNone(result["adopted"])
+                self.assertEqual(diagnostics[0]["changed_dependencies"], [changed])
 
 
 if __name__ == "__main__":

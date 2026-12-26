@@ -6,6 +6,7 @@ observed grammar, compatibility bindings and limits of this reconstruction.
 import argparse
 from copy import deepcopy
 from fractions import Fraction
+from graphlib import TopologicalSorter
 from hashlib import sha256
 from itertools import combinations
 import json
@@ -227,8 +228,12 @@ def _joint(record, original, ids, assignments, option_hash, premises):
     membership_pointer = ids[derivation["membership_id"]]
     membership = resolve_pointer(record, membership_pointer)
     members = membership["member_measurement_ids"]
-    if membership["state"] != "complete" or len(set(members)) != len(members):
+    if membership["state"] != "complete" or not members or len(set(members)) != len(members):
         return []
+    for relation in record["relations"]:
+        if (relation["type"] == "repeated_representation"
+                and len(set(members).intersection(relation["members"] or ())) > 1):
+            return []
     dependencies = []
     total = Fraction()
     leaves = set()
@@ -396,7 +401,7 @@ def _overlap(first, second):
     return first == second or first.startswith(second + "/") or second.startswith(first + "/")
 
 
-def _withhold(branches):
+def _withhold(branches, ids, recipes):
     """Hold intersecting sets unless a verified joint proof links them."""
     diagnostics = []
     conflicts = set()
@@ -419,12 +424,79 @@ def _withhold(branches):
                 branch.update(choice=None, choice_sha256=None, status="held",
                               null_cause="overlapping_preferences_withheld")
                 diagnostics.append(dict(pointer=parent, status=branch["null_cause"]))
+    # A joint proof was checked against the canonical membership. A separate
+    # branch can still withhold that authority or one of its prerequisite choices.
+    held = {p for b in branches if b["status"] == "held" for p in b["targets"]}
+    selected = {b["qualification_id"]: b["choice_sha256"] for b in branches
+                if b["status"] == "selected"}
+    for branch in branches:
+        if branch["status"] != "selected" or not branch["dependencies"]:
+            continue
+        premises = branch["dependencies"]
+        pointers = {p for mid, (_, inputs) in recipes.items()
+                    if ids[mid] + "/adopted" in branch["targets"] for p in inputs}
+        if (any(selected.get(d["qualification"]) != d["choice_sha256"] for d in premises)
+                or any(_overlap(p, h) for p in pointers for h in held)):
+            branch.update(choice=None, choice_sha256=None, status="held",
+                          null_cause="overlapping_bundles_require_joint_proof")
     return diagnostics
 
 
-def _diagnostics(record, ids, changed, selections):
+def _recipe_dependencies(record, ids):
+    """Capture canonical authorities before a branch can null a reference or list."""
+    measurements = {m["id"]: m for e in record["entries"] for m in e.get("measurements") or ()}
+    memberships = {e["membership"]["id"]: e["membership"] for e in record["entries"]
+                   if e.get("membership")}
+    dates = {d["id"]: d for d in record.get("document", {}).get("dates", ())}
+    groups = {e["id"]: e for e in record["entries"] if e.get("kind") == "group"}
+    repeats = [r for r in record.get("relations", ()) if r["type"] == "repeated_representation"]
+    recipes = {}
+    for mid, measurement in measurements.items():
+        recipe = measurement.get("derivation")
+        if not recipe:
+            continue
+        inputs = {ids[mid] + "/derivation"}
+        if recipe["operation"] == "sum_members":
+            membership_id = recipe["membership_id"]
+            if membership_id in ids:
+                inputs.add(ids[membership_id])
+            members = memberships.get(membership_id, {}).get("member_measurement_ids") or ()
+        else:
+            members = recipe["input_measurement_ids"] or ()
+        for relation in repeats:
+            if set(relation.get("members") or ()).intersection([mid, *members]):
+                inputs.add(ids[relation["id"]])
+        pending = list(members)
+        seen = set()
+        while pending:
+            ref = pending.pop()
+            if ref in seen:
+                continue
+            seen.add(ref)
+            if ref in groups:
+                inputs.update(ids[ref] + "/" + field for field in ("kind", "group_members"))
+                pending.extend(groups[ref].get("group_members") or ())
+                continue
+            inputs.add(ids[ref])
+            if ref in measurements:
+                value = measurements[ref].get("adopted") or {}
+                pending.extend(value[key] for key in ("population_ref", "time_basis_ref")
+                               if value.get(key))
+            elif ref in dates:
+                date = dates[ref]
+                pending.extend(date[key] for key in ("measurement_ref", "start_ref", "end_ref", "base_ref")
+                               if date.get(key) in dates or date.get(key) in measurements)
+        recipes[mid] = (members, inputs)
+    return recipes
+
+
+def _diagnostics(record, ids, changed, selections, recipes=None):
     """Report changed expression inputs and invalidate affected recipe results."""
     diagnostics = []
+    if not changed:
+        return diagnostics
+    if recipes is None:
+        recipes = _recipe_dependencies(record, ids)
     for entry in record["entries"]:
         for measurement in entry.get("measurements") or ():
             mid = measurement["id"]
@@ -443,26 +515,28 @@ def _diagnostics(record, ids, changed, selections):
                 diagnostics.append(dict(data, changed_dependencies=fields,
                                         status="null_due_to_unresolved_expression_premises",
                                         value_layer="default_expression_dependency"))
-            derivation = measurement.get("derivation")
-            if not derivation:
-                continue
-            if derivation["operation"] == "sum_members":
-                membership = resolve_pointer(record, ids[derivation["membership_id"]])
-                members = membership["member_measurement_ids"]
-            else:
-                members = derivation["input_measurement_ids"]
-            affected = sorted(p for p in changed if p == pointer or
-                              any(p.startswith(ids[m] + "/") for m in members))
-            if not affected:
-                continue
-            data.update(changed_dependencies=affected, premise_measurement_ids=sorted(members),
-                        value_layer="default_explicit_recipe")
-            if pointer in selections:
-                data.update(status="explicit_branch_value_preserved")
-            else:
-                measurement["adopted"] = None
-                data.update(status="null_due_to_unresolved_recipe_premises", reason="adopted_value_unresolved")
-            diagnostics.append(data)
+    # The source order is independent of the order of the calculation. Process
+    # all expression changes first, then each recipe after its dependencies.
+    owners = {ids[mid]: mid for mid in recipes}
+    order = TopologicalSorter({mid: [owners[p] for p in inputs if p in owners]
+                               for mid, (_, inputs) in recipes.items()})
+    for mid in order.static_order():
+        members, inputs = recipes[mid]
+        pointer = ids[mid] + "/adopted"
+        affected = sorted(p for p in changed if _overlap(p, pointer) or
+                          any(_overlap(p, field) for field in inputs))
+        if not affected:
+            continue
+        data = dict(measurement_id=mid, pointer=pointer, written_values_replaced=False,
+                    changed_dependencies=affected, premise_measurement_ids=sorted(members),
+                    value_layer="default_explicit_recipe")
+        if pointer in selections:
+            data.update(status="explicit_branch_value_preserved")
+        else:
+            resolve_pointer(record, ids[mid])["adopted"] = None
+            changed.add(pointer)
+            data.update(status="null_due_to_unresolved_recipe_premises", reason="adopted_value_unresolved")
+        diagnostics.append(data)
     return sorted(diagnostics, key=lambda row: row["measurement_id"])
 
 
@@ -501,7 +575,8 @@ def materialize(envelope: dict, original: bytes) -> dict:
         else:
             annotations.append(annotation)
     decisions = list(branches.values())
-    diagnostics = _withhold(decisions)
+    recipes = _recipe_dependencies(record, ids) if decisions else {}
+    diagnostics = _withhold(decisions, ids, recipes)
     selections = {}
     held = set()
     for branch in decisions:
@@ -525,7 +600,7 @@ def materialize(envelope: dict, original: bytes) -> dict:
         if resolve_pointer(record, pointer) != value:
             changed.add(pointer)
             Graph._set_pointer(record, pointer, value)
-    diagnostics.extend(_diagnostics(record, ids, changed, selections))
+    diagnostics.extend(_diagnostics(record, ids, changed, selections, recipes))
     selected = sum(b["status"] == "selected" and
                    "branch_evidence" in resolve_pointer(record, b["evidence_pointer"])
                    for b in decisions)

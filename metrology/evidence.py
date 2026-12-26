@@ -61,14 +61,20 @@ class Evidence:
 class Context:
     def __init__(self, row, original, messenger_oil=False):
         record = row["record"]
+        self.source = row["source_id"]
+        self.local = f"{self.source}:{row['default_record_sha256']}"
+        self.witness = row["original_hash"]
         # The default may have selected an anchored restoration despite a
         # preserved qualification. Honor only the exact selected targets.
         self.selected = set()
         choices = [b for b in row.get("branches", ()) if b["status"] == "selected"]
         if choices:
-            paths = {v["id"]: p for p, v in walk(record) if isinstance(v, dict) and "id" in v}
+            paths = {v["id"]: p for p, v in walk(record) if isinstance(v, dict)
+                     and isinstance(v.get("id"), str) and "/alternatives/" not in p}
             targets = {(b["qualification_id"], p) for b in choices for p in b["targets"]}
             for q in record.get("qualifications") or []:
+                if not q:
+                    continue
                 for t in q["targets"]:
                     key, field = t["record_id"], t.get("field", "")
                     if key in paths and (q["id"], paths[key] + field) in targets:
@@ -76,6 +82,9 @@ class Context:
         self.messenger_oil = messenger_oil
         self._texts = {}
         self.dates = {d["id"]: d for d in record["document"].get("dates") or [] if d}
+        self.populations = {item["id"] for e in record["entries"] if e
+                            for item in e.get("items") or [] if item}
+        self.populations.update(e["id"] for e in record["entries"] if e and e.get("kind") == "group")
         self.lines = original.decode("utf-8").split("\n")
         self.spans = {x["id"]: x["spans"] for x in record["document"]["evidence"]}
         self.targets = defaultdict(list)
@@ -111,9 +120,34 @@ class Context:
         self._texts[key] = "\n".join(selected)
         return self._texts[key]
 
-    def uncertain(self, *ids):
+    def uncertain(self, *ids, target=None):
         return any(q["support"] != "well_supported" and (key, field, q["id"]) not in self.selected
-                   for key in ids for field, q in self.targets.get(key, ()))
+                   for key in ids for field, q in self.targets.get(key, ())
+                   if target is None or field == target)
+
+    def supported(self, key, field, *, missing=False):
+        return any(f == field and q["support"] == "well_supported"
+                   and (not missing or q.get("null_reason") == "not_written")
+                   for f, q in self.targets.get(key, ()))
+
+    def reconstruction(self, m):
+        """A missing written number can coexist with a separately supported recipe."""
+        return ((m.get("derivation") or {}).get("mode") == "reconstruct"
+                and self.supported(m["id"], "/adopted")
+                and any(t and not t.get("deleted") and t.get("number") is None
+                        for t in (m.get("expression") or {}).get("terms") or []))
+
+    def workday(self, m, role):
+        # A clipped unit anchor can stop at the worker title. Require
+        # the day expression immediately after that same occurrence.
+        for key in m.get("evidence") or []:
+            for span in self.spans[key]:
+                line = self.lines[span["line"] - 1]
+                tokens = re.findall(r"[^ \t]+", _PREFIX.sub("", line.rstrip("\r")))
+                for i in range(span["token_start"], span["token_end"]):
+                    if tokens[i:i+3] == [role, "u4", "1(disz)-sze3"]:
+                        return True
+        return False
 
     def resolve(self, entry, m, a, path):
         d = a.get("dimension")
@@ -139,6 +173,16 @@ class Context:
                 problem = "unrecognized standard"
                 if d == "capacity" and name in {"atf:sze%20lugal", "atf:sze%20lugal-ta"}:
                     problem = "royal grain designation"
+        if royal and code == "gur_lugal":
+            # The runtime contract requires the owning evidence to include
+            # the phrase. A royal caption elsewhere is insufficient.
+            phrases = [self.literal(k).translate(_MARKS) for k in anchors
+                       if "<<" not in self.literal(k) and ">>" not in self.literal(k)]
+            if not any(re.search(r"(?<!\S)gur[ -]lugal(?:-ta|-am3)?(?!\S)", t) for t in phrases):
+                royal = False
+                problem = ("contextual royal code" if any(
+                    re.search(r"(?<!\S)lugal(?:-ta)?(?!\S)", t) for t in phrases)
+                           else "unverified royal code")
         for field, q in self.targets.get(m["id"], ()):
             if field.startswith("/adopted" + path + "/") and (
                     "standard_ref" in field or "native_standard" in field):
@@ -146,7 +190,11 @@ class Context:
                     problem = "withheld standard"
         # A missing commodity is not a missing magnitude. It does, however,
         # preclude a commodity aggregate. Keep the qualification on the reading.
-        if (self.uncertain(*keys[1:]) or any(
+        reconstruct = self.reconstruction(m)
+        if (any(q["support"] != "well_supported" and (key, field, q["id"]) not in self.selected
+                and not (reconstruct and field == "/number" and any(
+                    t and t["id"] == key and t.get("number") is None for t in exp.get("terms") or ()))
+                for key in keys[1:] for field, q in self.targets.get(key, ())) or any(
                 q["support"] != "well_supported" and field != "/subject_ref"
                 and (m["id"], field, q["id"]) not in self.selected
                 for field, q in self.targets.get(m["id"], ()))):
@@ -181,9 +229,12 @@ class Context:
                         anchors.append(key)
         if d in ("capacity", "mass"):
             cited = list(m.get("evidence") or []) + anchors
+            for ids in (a.get("unit_evidence") or {}).values():
+                cited.extend(ids)
             for t in exp.get("terms") or []:
                 if t and not t.get("deleted"):
                     cited.extend(t.get("evidence") or [])
+                    cited.extend(t.get("unit_evidence") or [])
             for key in dict.fromkeys(cited):
                 hit = exceptional(self.literal(key), d)
                 if hit:

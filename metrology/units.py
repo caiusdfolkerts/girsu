@@ -56,6 +56,10 @@ def _rules():
           (1, "atf:kusz3 atf:kusz3-ta atf:kusz3%23 atf:%5Bkusz3%5D atf:kusz3%5D atf:%5Bkusz3 atf:kusz3-am3"),
           (12, "atf:ninda atf:ninda-na atf:ninda-a atf:%5Bninda-ta%5D atf:ninda-ta atf:ninda%23 atf:%3Cninda%3E atf:%5Bninda atf:%5Bninda%5D"),
           ("1/30", "atf:szu-si atf:szu-si-ta atf:szu%20si"))
+    # These abbreviations are licensed by editions of individual plans.
+    for unit in ("atf:szu", "atf:szu%23"):
+        rules["length", unit] = Rule("atf:kusz3", Fraction(1, 30), "Friberg §2.6.2", "YOS 1, 24")
+    rules["length", "atf:n"] = Rule("atf:kusz3", Fraction(12), "Brunke 2012", "Fs Attinger 39–63")
     table("volume", "Powell III, ORACC Volume",
           (1, "sar atf:sar atf:sar-ta"),
           ("1/60", "atf:gin2 atf:gin2-ta atf:gin2%23-ta atf:%5Bgin2-ta"),
@@ -63,12 +67,17 @@ def _rules():
     table("relative_work", "Englund pp. 124–127",
           (1, "worker-day atf:gurusz%20u4%201%28disz%29-sze3 atf:geme2%20u4%201%28disz%29-sze3 "
            "atf:geme2%20gurusz%20u4%201%28disz%29-sze3 atf:u4%201%28disz%29-sze3"),
-          ("1/60", "atf:gin2", "workday component"))
+          (1, "atf:gurusz%20u4 atf:geme2%20u4 atf:gurusz atf:geme2", "explicit day"),
+          ("1/60", "atf:gin2 atf:gin2%5D", "workday component"))
     # Period names are separate scales. No implied month or year length.
     for names in ("u4 atf:u4 atf:u4%23 atf:u4%5D atf:%5Bu4%5D atf:%5Bu4", "month atf:iti atf:iti%23 atf:%5Biti atf:%5Biti%5D atf:iti-bi", "year atf:mu atf:mu%23"):
         table("time", "Englund pp. 124–127", (1, names))
     for name in ("count", "ratio"):
         table(name, "Girsu V1", (1, name))
+    # Exact same-unit arithmetic only. A counted package has no fixed contents.
+    for unit in ("atf:dug", "atf:sa", "atf:gurdub", "atf:id-gur2", "atf:nigin2"):
+        rules["count", unit] = Rule(unit, Fraction(1), "Girsu V1 §3", "local")
+    rules["relative_work", "atf:erin2"] = Rule("atf:erin2", Fraction(1), "P203111 q1", "local")
     return MappingProxyType(rules)
 
 

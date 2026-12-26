@@ -81,7 +81,9 @@ class Corpus(unittest.TestCase):
         row = self.graph.research("P100163")
         b = Account(row, self.graph._source_original(row["record"]))
         self.assertEqual([r.value.number for r in b], [689, 262, 282, 50])
-        self.assertEqual(b.aggregate(b.readings, reviewed={"q4", "q6"}), amount(1283))
+        total = b.aggregate(b.readings, reviewed={"q4", "q6"})
+        self.assertEqual(total.number, 1283)
+        self.assertEqual(total.scale, Scale("capacity", "sila3", "royal:atf:lugal"))
         self.assertEqual(row["default_record_sha256"], digest(row["record"]))
         for r in b:
             self.assertEqual(resolve_pointer(row["record"], r.pointer), r.measurement)
@@ -93,6 +95,11 @@ class Corpus(unittest.TestCase):
 
     def test_hss_4_24(self):
         b = self.book("P110297", "strict")
+        # A coded phrase and an open, literal designation stay distinct
+        # until the comparison convention is explicitly selected.
+        with self.assertRaises(Incompatible):
+            b["measure3"].value - b["measure13"].value
+        b = self.book("P110297")
         self.assertEqual(b["measure3"].value - b["measure12"].value, b["measure13"].value)
         self.assertEqual(b["measure13"].value, amount(Fraction(19771, 6)))
         self.assertEqual([c.status for c in b.checks()], ["equal", "unresolved"])
@@ -113,7 +120,7 @@ class Corpus(unittest.TestCase):
         self.assertIsNone(b["measure35"].value)
         self.assertEqual(b["measure1"].value.times(Fraction(2, 60)), b["measure2"].value)
         b = self.book("P205735", "strict")
-        self.assertEqual(b["measure1"].value, amount(500))
+        self.assertEqual(b["measure1"].value.number, 500)
         self.assertIsNone(b["measure2"].value)
 
     def test_elective_ladle_does_not_change_counts(self):
@@ -123,7 +130,10 @@ class Corpus(unittest.TestCase):
         self.assertIsNone(self.book("P136050", messenger_oil=True)["measure1"].value)
         count = self.book("P141935", messenger_oil=True)["measure30"]
         self.assertEqual(count.native["components"], {"atf:id-gur2": "87"})
-        self.assertIsNone(count.value)
+        self.assertEqual(count.value.number, 87)
+        self.assertEqual(count.value.scale.dimension, "count")
+        with self.assertRaises(Incompatible):
+            count.value.to("sila3")
 
     def test_exact_allocation_classes_do_not_imply_identical_populations(self):
         b = self.book("P100862", "strict")
@@ -147,7 +157,55 @@ class Corpus(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.book("P100163", "strict", messenger_oil=True)
         b = self.book("P101940", "strict")
-        self.assertEqual(b["measure1"].value, amount(32400))
+        self.assertEqual(b["measure1"].value.to("sila3").number, 32400)
         self.assertIsNone(b["measure3"].value)
         with self.assertRaises(Incompatible):
             b["measure4"].value.to("sila3")
+
+    def test_scoped_abbreviations_and_workdays(self):
+        examples = [("P107220", 11, 1592), ("P110668", 35, Fraction(1583, 30)),
+                    ("P110207", 1, 16), ("P142063", 15, Fraction(514, 15)),
+                    ("P432384", 1, 738)]
+        for source, mid, expected in examples:
+            with self.subTest(source=source):
+                self.assertEqual(self.book(source)[f"measure{mid}"].value.number, expected)
+        self.assertIsNone(self.book("P102514")["measure4"].value)
+        self.assertIsNone(self.book("P132664")["measure3"].value)
+
+    def test_local_units_and_linked_time(self):
+        b = self.book("P205142")
+        recap = next(c for c in b.checks() if c.target == "measure34")
+        self.assertEqual((recap.expected.number, recap.status), (64, "equal"))
+        with self.assertRaises(Incompatible):
+            recap.expected.to("count")
+        b = self.book("P203111")
+        self.assertEqual(b["measure4"].value, amount(1650))
+        with self.assertRaises(Incompatible):
+            b["measure1"].value.to("worker-day")
+        b = self.book("P202241")
+        self.assertEqual(b["measure59"].value, amount(74690))
+        b = self.book("P108953")
+        self.assertEqual(b["measure7"].value, amount(510))
+        c = next(c for c in b.checks() if c.target == "measure7")
+        self.assertEqual(c.assumptions, b["measure7"].assumptions)
+        self.assertIn("duration date1 from measure2", c.assumptions)
+        row = b.row
+        b.context.dates["date1"]["measurement_ref"] = "measure5"
+        changed = Account(row, self.graph._source_original(row["record"]), "conventional")
+        self.assertIsNone(changed["measure7"].value)
+
+    def test_reconstruction_keeps_unreadable_term(self):
+        b = self.book("P133011")
+        r = b["measure1"]
+        self.assertEqual(r.value.number, 1380)
+        self.assertIsNone(r.measurement["expression"]["terms"][0]["number"])
+        self.assertIn("q2", r.evidence[0].qualifications)
+        self.assertIn("reconstructed amount, written coefficient unknown", r.assumptions)
+        self.assertIn("dependent membership", {c.status for c in b.checks()})
+
+    def test_royal_caption_is_not_a_literal_standard(self):
+        self.assertIsNone(self.book("P114361", "strict")["measure2"].value)
+        r = self.book("P114361")["measure2"]
+        self.assertFalse(r.evidence[0].royal)
+        self.assertIn("contextual royal code, literal gur lugal unverified", r.assumptions)
+        self.assertEqual(r.value.number, 50)

@@ -66,6 +66,30 @@ class Accounting(unittest.TestCase):
         self.assertTrue(all(r.value is None for r in a))
         self.assertTrue(all(c.status != "equal" for c in a.checks()))
 
+    def test_withheld_recipe_has_no_native_arithmetic_escape(self):
+        z = posting("z", 4, "copy", "x")
+        z["measurements"][0]["adopted"]["components"]["ban2"] = "1"
+        row = ledger(posting("x", 3), z).row
+        for mode in ("native", "strict", "conventional"):
+            r = Account(row, b"", mode)["z"]
+            self.assertIsNotNone(r.native)
+            self.assertIsNone(r.value)
+            with self.assertRaises(Incompatible):
+                r.native_vector()
+
+    def test_derivation_cannot_drop_a_standard(self):
+        x = posting("x", 3, unit="gur")
+        x["measurements"][0]["adopted"]["native_standard"] = {
+            "native_term_id": "atf:gur%20lugal", "evidence": ["ev1"]}
+        row = dict(source_id="test", version_hash="v", default_record_sha256="d",
+                   original_hash="o", record=dict(document=dict(evidence=[
+                       dict(id="ev1", spans=[dict(line=1, token_start=0, token_end=2)])]),
+                       entries=[x, posting("z", 3, "copy", "x", unit="gur")]))
+        b = Account(row, b"gur lugal", "conventional")
+        self.assertEqual(b["x"].value.number, 900)
+        self.assertEqual(next(b.checks()).status, "changed recipe standard")
+        self.assertIsNone(b["z"].value)
+
     def test_copied_target_is_not_independent_confirmation(self):
         target = posting("x", 2)
         target["membership"] = dict(id="g", state="complete", target_measurement_ref="x",

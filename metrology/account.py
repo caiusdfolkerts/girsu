@@ -34,7 +34,7 @@ def _sum(values):
     return sum(rest, first)
 
 
-def _product(a, b):
+def _product(a, b, context, notes):
     if b.value.per is None and a.value.per is not None:
         a, b = b, a
     x, y = a.value, b.value
@@ -47,6 +47,19 @@ def _product(a, b):
             raise Incompatible("population mismatch")
         if not population and x.scale.dimension == "count":
             raise Incompatible("missing population")
+        if context.uncertain(a.id, target="/subject_ref"):
+            raise Incompatible("uncertain population")
+        time = rate.get("time_basis_ref")
+        if y.per.dimension == "time":
+            if a.function != "duration":
+                raise Incompatible("requires a duration")
+            date = context.dates.get(time, {})
+            if date.get("kind") == "duration" and date.get("measurement_ref") != a.id:
+                raise Incompatible("duration mismatch")
+            if time:
+                notes.append(f"duration {time} from {a.id}")
+        elif time:
+            notes.append(f"one stated period {time}")
         return Value(x.number * y.number, y.scale)
     for factor, base in ((x, y), (y, x)):
         if factor.scale.dimension == "ratio":
@@ -54,7 +67,7 @@ def _product(a, b):
     raise Incompatible("unsupported product")
 
 
-def _calculate(operation, operands):
+def _calculate(operation, operands, context, notes):
     values = [r.value for r in operands]
     if operation == "sum_members" and values:
         return _sum(values)
@@ -68,7 +81,7 @@ def _calculate(operation, operands):
     if operation == "subtract":
         return x - y
     if operation == "multiply":
-        return _product(*operands)
+        return _product(*operands, context, notes)
     if operation == "divide":
         if x.per or y.per:
             raise Incompatible("expected scalar quotient")
@@ -79,6 +92,11 @@ def _calculate(operation, operands):
 def _subject(item):
     return (item.get("type_id"), item.get("native_term_id"),
             tuple(sorted((k, v.get("value")) for k, v in (item.get("attributes") or {}).items() if v)))
+
+
+def _designation(reading):
+    a = reading.native.get("numerator", reading.native)
+    return a.get("standard_ref"), (a.get("native_standard") or {}).get("native_term_id")
 
 
 class Account:
@@ -179,6 +197,8 @@ class Account:
             if len(copies) > 1 or mid in self._unsafe:
                 if copies & self._unsafe or any(
                         self[k].function != r.function or self[k].value != r.value
+                        or self.context.uncertain(k, target="/subject_ref")
+                        or self.context.uncertain(self[k].item.get("id"))
                         or self[k].measurement.get("geometric_axis") != r.measurement.get("geometric_axis")
                         or not r.item or _subject(self[k].item) != _subject(r.item) for k in copies):
                     raise Incompatible("unresolved repetition")
@@ -203,6 +223,7 @@ class Account:
 
     def _compare(self, pointer, target, ids, operation, rule, group=None):
         expected = residual = reason = None
+        notes = [note for k in (target, *ids) if k in self.readings for note in self[k].assumptions]
         try:
             if group is not None:
                 if group.get("state") != "complete":
@@ -223,10 +244,16 @@ class Account:
                 inputs = [self.readings.get(k) for k in ids]
                 if not all(r and r.value for r in inputs):
                     raise Incompatible("unavailable operand")
-            expected = _calculate(operation, inputs)
+            expected = _calculate(operation, inputs, self.context, notes)
             if target not in self.readings or not self[target].value:
                 raise Incompatible("unavailable target")
             result = self[target].value
+            # The convention can compare independent witnesses with different
+            # labels. A recipe still cannot silently change its input standard.
+            if rule is not group and any(
+                    r.value.scale.dimension == result.scale.dimension
+                    and _designation(r) != _designation(self[target]) for r in inputs):
+                raise Incompatible("changed recipe standard")
             if operation == "copy" and result.per and not expected.per:
                 # A copy can supply the numerator only. The adopted rate owns
                 # its own independently supported one-period denominator.
@@ -236,10 +263,9 @@ class Account:
             residual = result - expected
         except (Incompatible, ZeroDivisionError) as error:
             reason = str(error) or "division by zero"
-        notes = tuple(dict.fromkeys(note for k in (target, *ids) if k in self.readings
-                                    for note in self[k].assumptions))
         return Check(self.row["source_id"], pointer, target, ids, operation, expected, residual,
-                     reason, self.row["version_hash"], self.row["default_record_sha256"], self.mode, notes)
+                     reason, self.row["version_hash"], self.row["default_record_sha256"], self.mode,
+                     tuple(dict.fromkeys(notes)))
 
     def _derive(self, mid):
         if mid in self._checks or mid not in self.recipes:
@@ -261,13 +287,7 @@ class Account:
         if check.status != "equal":
             self.readings[mid] = replace(r, value=None, reason=r.reason or f"recipe: {check.status}")
         else:
-            notes = [a for k in r.dependencies for a in self[k].assumptions]
-            if op == "multiply":
-                for k in r.dependencies:
-                    time = self[k].native.get("time_basis_ref")
-                    if time:
-                        notes.append(f"one stated period {time}")
-            self.readings[mid] = replace(r, assumptions=tuple(dict.fromkeys((*r.assumptions, *notes))))
+            self.readings[mid] = replace(r, assumptions=check.assumptions)
 
     def checks(self):
         """Membership is tested additively. A separate recipe owns its own sign/order."""
@@ -280,7 +300,8 @@ class Account:
     def class_rate(self, mid):
         """Compare allocations by exact descriptions, not by population identity."""
         r = self[mid]
-        if not r.value or not r.value.per or r.action.get("type") != "allocation":
+        if (not r.value or not r.value.per or r.action.get("type") != "allocation"
+                or self.context.uncertain(mid, target="/subject_ref")):
             raise Incompatible("requires a supported allocation rate")
         pop = self.items.get(r.native.get("population_ref"))
         for item in (pop, r.item):
@@ -316,6 +337,7 @@ class Account:
                     or r.kind != first.kind or r.action.get("type") != first.action.get("type")
                     or r.action.get("native_label") != first.action.get("native_label")
                     or r.action.get("state") != first.action.get("state")
+                    or self.context.uncertain(r.id, target="/subject_ref")
                     or self.context.uncertain(r.item["id"], r.action.get("id"))):
                 raise Incompatible("different or uncertain posting cohorts")
         if restrictions.difference(reviewed):

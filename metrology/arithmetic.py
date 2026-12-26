@@ -47,7 +47,9 @@ class Value:
         dim = self.scale.dimension
         src = RULES.get((dim, self.scale.unit))
         dst = RULES.get((dim, unit))
-        if (self.scale.standard != "ur-iii" or not src or not dst
+        licensed = self.scale.standard == "ur-iii" or (
+            dim == "capacity" and self.scale.standard.startswith("royal:"))
+        if (not licensed or not src or not dst
                 or src.base != dst.base or src.condition != "ordinary"
                 or dst.condition != "ordinary"):
             raise Incompatible(f"cannot convert {self.scale} to {unit}")

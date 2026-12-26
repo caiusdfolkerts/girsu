@@ -45,7 +45,7 @@ def census(graph):
                 label = "coded" if a.get("standard_ref") else "native" if a.get("native_standard") else "absent"
                 result["capacity labels"][label] += 1
                 v = strict[r.id].value
-                status = ("unresolved" if not v else "royal" if v.scale.standard == "ur-iii"
+                status = ("unresolved" if not v else "royal" if v.scale.standard.startswith("royal:")
                           else "unchanged " + v.scale.unit)
                 result["strict capacity/" + label][status] += 1
                 if r.value:

@@ -43,7 +43,8 @@ class Reading:
         return self.measurement.get("adopted")
 
     def native_vector(self):
-        if self.function == "rate" or self.reason not in (None, "native vector", "no attested standard"):
+        if (self.function == "rate" or (self.measurement.get("derivation") and not self.value)
+                or self.reason not in (None, "native vector", "no attested standard")):
             raise Incompatible("no supported native amount")
         a = self.native
         ev = self.evidence[0]
@@ -77,7 +78,7 @@ def _oil(context, entry, item):
                 re.search(r"\b(?:sukkal|kas4|kaskal-sze3|sza3-iri)\b", text))
 
 
-def _scalar(a, ev, mode, source, context, entry, item, assumptions):
+def _scalar(a, ev, mode, context, entry, item, m, assumptions):
     dim = a.get("dimension")
     components = vector(a.get("components"))
     if not dim:
@@ -85,19 +86,24 @@ def _scalar(a, ev, mode, source, context, entry, item, assumptions):
     if (ev.problem == "royal grain designation" and mode == "conventional"
             and item.get("type_id") == "barley"):
         assumptions.append("royal grain wording, standard not identified")
+    elif ev.problem == "contextual royal code" and mode == "conventional":
+        assumptions.append("contextual royal code, literal gur lugal unverified")
     elif ev.problem:
         raise ValueError(ev.problem)
     # No standard is needed to retain a single native coefficient. Keeping
     # its scale local prevents back-door conversion or cross-source pooling.
+    tag = a.get("standard_ref") or (a.get("native_standard") or {}).get("native_term_id")
+    unit = next(iter(components))
+    first = RULES.get((dim, unit))
+    if first and first.condition == "local" and len(components) == 1:
+        return Value(components[unit], Scale(dim, unit, f"local:{context.local}"))
     if dim not in ("count", "ratio") and (mode == "native" or (mode == "strict" and not ev.royal)):
         if len(components) != 1:
             raise ValueError("native vector" if mode == "native" else "no attested standard")
-        unit, number = next(iter(components.items()))
-        rule = RULES.get((dim, unit))
-        if not rule or rule.condition != "ordinary":
+        if not first or first.condition != "ordinary":
             raise ValueError("unsupported unit")
-        tag = a.get("standard_ref") or (a.get("native_standard") or {}).get("native_term_id")
-        return Value(number, Scale(dim, unit, f"local:{source}:{tag or ('royal' if ev.royal else '-')}"))
+        identity = tag or ("royal" if ev.royal else "-")
+        return Value(components[unit], Scale(dim, unit, f"local:{context.local}:{identity}"))
     total, base = Fraction(0), None
     for unit, number in components.items():
         rule = RULES.get((dim, unit))
@@ -109,17 +115,39 @@ def _scalar(a, ev, mode, source, context, entry, item, assumptions):
             if mode != "conventional" or not _oil(context, entry, item):
                 raise ValueError("unestablished ladle")
             assumptions.append("ordinary messenger oil ladle")
-        if rule.condition == "workday component" and not any(
-                RULES.get((dim, u)) and RULES[dim, u].condition == "ordinary" for u in components):
-            raise ValueError("no accompanying workday")
-        if rule.condition == "encoded two-thirds" and (
-                abs(number) != Fraction(2, 3) or "gin2" not in components):
-            raise ValueError("unconfirmed fraction sign")
+        elif rule.condition == "explicit day":
+            role = unit[4:].split("%")[0]
+            if not context.workday(m, role):
+                raise ValueError("no explicit workday")
+        elif rule.condition == "workday component":
+            if not any(RULES.get((dim, u)) and RULES[dim, u].condition in ("ordinary", "explicit day")
+                       for u in components):
+                raise ValueError("no accompanying workday")
+        elif rule.condition == "encoded two-thirds":
+            if abs(number) != Fraction(2, 3) or "gin2" not in components:
+                raise ValueError("unconfirmed fraction sign")
+        elif rule.condition == "YOS 1, 24":
+            if context.source != "P142063" or not {"atf:ninda", "atf:kusz3"} <= components.keys():
+                raise ValueError("unidentified hand unit")
+            assumptions.append("Friberg's reading of šu as šu-si")
+        elif rule.condition == "Fs Attinger 39–63":
+            if context.source != "P432384":
+                raise ValueError("unidentified length abbreviation")
+            assumptions.append("Brunke's field plan, editorial n in ninda")
+        elif rule.condition != "ordinary":
+            raise ValueError("incommensurable units")
         base = rule.base
         total += number * rule.factor
-    if dim not in ("count", "ratio") and not ev.royal:
+    standard = "ur-iii"
+    if ev.royal:
+        designation = tag or "scoped " + " / ".join(ev.labels)
+        if mode == "strict":
+            standard = "royal:" + designation
+        else:
+            assumptions.append(f"royal capacity from {designation}")
+    elif dim not in ("count", "ratio"):
         assumptions.append(f"ordinary Ur III {dim}")
-    return Value(total, Scale(dim, base, "ur-iii"))
+    return Value(total, Scale(dim, base, standard))
 
 
 def normalize(row, context, entry, item, m, pointer, mode):
@@ -145,14 +173,16 @@ def normalize(row, context, entry, item, m, pointer, mode):
                 and "gur" in (quantities[1].get("components") or {})
                 and "sila3" in (quantities[0].get("components") or {})):
             raise ValueError("native sila-per-gur clause")
-        if m.get("expression"):
+        if context.reconstruction(m):
+            assumptions.append("reconstructed amount, written coefficient unknown")
+        elif m.get("expression"):
             written = replay(m["expression"])
             adopted = vector(quantities[0].get("components"))
             if any(written.get(u, 0) != adopted.get(u, 0) for u in written.keys() | adopted.keys()):
                 raise ValueError("expression mismatch")
         elif not m.get("derivation"):
             raise ValueError("missing expression")
-        values = [_scalar(q, ev, mode, source + ":" + row["version_hash"], context, entry, item, assumptions)
+        values = [_scalar(q, ev, mode, context, entry, item, m, assumptions)
                   for q, ev in zip(quantities, evidence)]
         if function == "rate":
             num, den = values
@@ -160,12 +190,16 @@ def normalize(row, context, entry, item, m, pointer, mode):
                 raise ValueError("nonpositive denominator")
             pop, time = a.get("population_ref"), a.get("time_basis_ref")
             geometric = den.scale.dimension in ("area", "length", "volume")
-            if ("time_basis_ref" in a and time not in context.dates) or (not pop and not geometric):
+            temporal = den.scale.dimension == "time" and context.supported(
+                m["id"], "/adopted/population_ref", missing=True)
+            if (("time_basis_ref" in a and time not in context.dates)
+                    or (pop and pop not in context.populations)
+                    or (not pop and not (geometric or temporal))):
                 raise ValueError("unresolved rate basis")
             if context.uncertain(pop, time):
                 raise ValueError("qualified rate basis")
             # Scope local IDs, including the absence of an asserted population.
-            basis = (source, row["version_hash"], pop, time)
+            basis = (context.local, pop, time)
             value = Value(num.number / den.number, num.scale, den.scale, basis)
         else:
             value = values[0]

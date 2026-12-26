@@ -42,6 +42,8 @@ def _rules():
           ("1/180", "atf:sze atf:sze%23 atf:%5Bsze%5D atf:%5Bsze atf:%3Csze%3E"),
           (60, "ma-na atf:ma-na atf:ma-na%23 atf:ma-%5Bna%5D atf:ma-%3Cna%3E atf:%3Cma%3E-na"),
           (3600, "gu2 atf:gu2 atf:gu2-na"))
+    rules["mass", "atf:%7CNINDA2x%28SZE.2%28ASZ%29%29%7C"] = Rule(
+        "gin2", Fraction(1), "ORACC Weight", "encoded two-thirds")
     table("area", "Powell II, ORACC Surface",
           (1, "iku atf:iku"), ("1/100", "sar atf:sar atf:sar%23-ta"),
           ("1/6000", "atf:gin2 atf:gin2-ta atf:gin2%23 atf:%5Bgin2%5D"),
@@ -59,10 +61,11 @@ def _rules():
           ("1/60", "atf:gin2 atf:gin2-ta atf:gin2%23-ta atf:%5Bgin2-ta"),
           ("1/10800", "atf:sze-ta"))
     table("relative_work", "Englund pp. 124–127",
-          (1, "worker-day atf:gurusz%20u4%201%28disz%29-sze3 atf:geme2%20u4%201%28disz%29-sze3"),
+          (1, "worker-day atf:gurusz%20u4%201%28disz%29-sze3 atf:geme2%20u4%201%28disz%29-sze3 "
+           "atf:geme2%20gurusz%20u4%201%28disz%29-sze3 atf:u4%201%28disz%29-sze3"),
           ("1/60", "atf:gin2", "workday component"))
     # Period names are separate scales. No implied month or year length.
-    for names in ("u4 atf:u4 atf:u4%23", "month atf:iti atf:iti%23", "year atf:mu atf:mu%23"):
+    for names in ("u4 atf:u4 atf:u4%23 atf:u4%5D atf:%5Bu4%5D atf:%5Bu4", "month atf:iti atf:iti%23 atf:%5Biti atf:%5Biti%5D atf:iti-bi", "year atf:mu atf:mu%23"):
         table("time", "Englund pp. 124–127", (1, names))
     for name in ("count", "ratio"):
         table(name, "Girsu V1", (1, name))

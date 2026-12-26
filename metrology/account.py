@@ -1,0 +1,298 @@
+"""One default account at a time. Written results and checks remain separate."""
+from collections import defaultdict
+from dataclasses import dataclass, replace
+
+from .arithmetic import Incompatible, Scale, Value
+from .evidence import Context
+from .normalize import MODES, normalize
+
+
+@dataclass(frozen=True)
+class Check:
+    source: str
+    pointer: str
+    target: str
+    operands: tuple
+    operation: str
+    expected: Value | None
+    residual: Value | None
+    reason: str | None
+
+    @property
+    def status(self):
+        if self.reason:
+            return self.reason
+        return "equal" if self.residual.number == 0 else "different"
+
+
+def _sum(values):
+    first, *rest = values
+    return sum(rest, first)
+
+
+def _product(a, b):
+    if b.value.per is None and a.value.per is not None:
+        a, b = b, a
+    x, y = a.value, b.value
+    if y.per:
+        if x.per or x.scale != y.per:
+            raise Incompatible("rate denominator mismatch")
+        rate = b.native
+        population = rate.get("population_ref")
+        if population and population != a.measurement.get("subject_ref"):
+            raise Incompatible("population mismatch")
+        if not population and x.scale.dimension == "count":
+            raise Incompatible("missing population")
+        return Value(x.number * y.number, y.scale)
+    for factor, base in ((x, y), (y, x)):
+        if factor.scale.dimension == "ratio":
+            return base.times(factor.number)
+    raise Incompatible("unsupported product")
+
+
+def _calculate(operation, operands):
+    values = [r.value for r in operands]
+    if operation == "sum_members" and values:
+        return _sum(values)
+    if operation == "copy" and len(values) == 1:
+        return values[0]
+    if len(values) != 2:
+        raise Incompatible("invalid arity")
+    x, y = values
+    if operation == "add":
+        return x + y
+    if operation == "subtract":
+        return x - y
+    if operation == "multiply":
+        return _product(*operands)
+    if operation == "divide":
+        if x.per or y.per:
+            raise Incompatible("expected scalar quotient")
+        return Value(x.ratio(y), Scale("ratio", "ratio", "ur-iii"))
+    raise Incompatible("unsupported operation")
+
+
+def _subject(item):
+    return (item.get("type_id"), item.get("native_term_id"),
+            tuple(sorted((k, v.get("value")) for k, v in (item.get("attributes") or {}).items() if v)))
+
+
+class Account:
+    """A detached default envelope and its exact, query-only readings."""
+
+    def __init__(self, row, original, mode="strict", *, messenger_oil=False):
+        if mode not in MODES or (messenger_oil and mode != "conventional"):
+            raise ValueError("choose native, strict or conventional (optionally with messenger_oil)")
+        self.row = row
+        record = row["record"]
+        self.context = Context(record, original, messenger_oil)
+        entries = [(i, e) for i, e in enumerate(record["entries"]) if e]
+        items = {x["id"]: x for _, e in entries for x in e.get("items") or [] if x}
+        self.readings = {}
+        self.memberships = {}
+        self.recipes = {}
+        self._entry_copies = defaultdict(set)
+        self._repeat = {}
+        self._unsafe = set()
+        self._checks = {}
+        self._active = set()
+        self._edges = defaultdict(set)
+        for i, e in entries:
+            group = e.get("membership")
+            if group:
+                self.memberships[group["id"]] = (f"/entries/{i}/membership", group)
+                target = group.get("target_measurement_ref")
+                self._edges[target].update(group.get("member_measurement_ids") or ())
+            for j, m in enumerate(e.get("measurements") or []):
+                if not m:
+                    continue
+                mid = m["id"]
+                if mid in self.readings:
+                    raise ValueError(f"duplicate measurement {mid}")
+                item = items.get(m.get("subject_ref"), {})
+                pointer = f"/entries/{i}/measurements/{j}"
+                self.readings[mid] = normalize(row, self.context, e, item, m, pointer, mode)
+                if m.get("derivation"):
+                    self.recipes[mid] = m["derivation"]
+        for mid, recipe in self.recipes.items():
+            group = self.memberships.get(recipe.get("membership_id"), (None, {}))[1]
+            deps = tuple((group.get("member_measurement_ids") if group else
+                          recipe.get("input_measurement_ids")) or ())
+            self._edges[mid].update(deps)
+            self.readings[mid] = replace(self[mid], dependencies=deps)
+        self._representations(record.get("relations") or [])
+        for mid in self.recipes:
+            self._derive(mid)
+
+    def __getitem__(self, mid):
+        return self.readings[mid]
+
+    def __iter__(self):
+        return iter(self.readings.values())
+
+    def _representations(self, relations):
+        for rel in relations:
+            if not rel or rel.get("type") != "repeated_representation":
+                continue
+            ids = set(rel.get("members") or ())
+            if ids and not ids.intersection(self.readings):
+                for key in ids:
+                    self._entry_copies[key].update(ids - {key})
+                continue
+            for key in list(ids):
+                ids.update(self._repeat.get(key, ()))
+            if not ids <= self.readings.keys() or self.context.uncertain(rel["id"]):
+                self._unsafe.update(ids)
+            for key in ids:
+                self._repeat[key] = ids
+
+    def _scope(self, mid, *, contributions=False):
+        """Expand transitive dependencies for overlap detection, never to fill a gap."""
+        pending, seen = [mid], set()
+        while pending:
+            key = pending.pop()
+            if key not in seen:
+                seen.add(key)
+                # A workforce or period used to scale two different portions
+                # is a shared premise, not the same commodity contribution.
+                operation = self.recipes.get(key, {}).get("operation")
+                if not contributions or operation not in {"multiply", "divide"}:
+                    pending.extend(self._edges.get(key, ()))
+                pending.extend(self._repeat.get(key, ()))
+        return seen
+
+    def independent(self, ids):
+        """Collapse supported copies and reject dependent or conflicting contributions."""
+        used, chosen, excluded, premises = set(), set(), set(), set()
+        for mid in ids:
+            r = self.readings.get(mid)
+            if not r or not r.value:
+                raise Incompatible("unavailable operand")
+            copies = self._repeat.get(mid, {mid})
+            if len(copies) > 1 or mid in self._unsafe:
+                if copies & self._unsafe or any(
+                        self[k].function != r.function or self[k].value != r.value
+                        or self[k].measurement.get("geometric_axis") != r.measurement.get("geometric_axis")
+                        or not r.item or _subject(self[k].item) != _subject(r.item) for k in copies):
+                    raise Incompatible("unresolved repetition")
+            if chosen & copies:
+                if mid in chosen:
+                    raise Incompatible("duplicate operand")
+                chosen.add(mid)
+                continue
+            scope = self._scope(mid, contributions=True)
+            entries = {self[k].entry_id for k in scope if k in self.readings}
+            if entries & excluded:
+                raise Incompatible("unpaired repeated entries")
+            for key in entries:
+                excluded.update(self._entry_copies.get(key, ()))
+            dependencies = self._scope(mid)
+            if used & scope or premises & copies or chosen & dependencies:
+                raise Incompatible("overlapping operands")
+            used.update(scope)
+            premises.update(dependencies)
+            chosen.add(mid)
+            yield r
+
+    def _compare(self, pointer, target, ids, operation, rule, group=None):
+        expected = residual = reason = None
+        try:
+            if group is not None:
+                if group.get("state") != "complete":
+                    raise Incompatible(group.get("state") or "unresolved membership")
+                if self.context.uncertain(group["id"]):
+                    raise Incompatible("qualified membership")
+            if self.context.uncertain(rule["id"]):
+                raise Incompatible("qualified rule")
+            if rule.get("standard_ref"):
+                raise Incompatible("unverified recipe standard")
+            if not ids or len(ids) != len(set(ids)) or target in ids:
+                raise Incompatible("invalid operand list")
+            if any(target in self._scope(key) for key in ids) and operation == "sum_members":
+                raise Incompatible("dependent membership")
+            if operation in ("sum_members", "add"):
+                inputs = list(self.independent(ids))
+            else:
+                inputs = [self.readings.get(k) for k in ids]
+                if not all(r and r.value for r in inputs):
+                    raise Incompatible("unavailable operand")
+            expected = _calculate(operation, inputs)
+            if target not in self.readings or not self[target].value:
+                raise Incompatible("unavailable target")
+            result = self[target].value
+            if operation == "copy" and result.per and not expected.per:
+                # A copy can supply the numerator only. The adopted rate owns
+                # its own independently supported one-period denominator.
+                den = self[target].native["denominator"]["components"]
+                if den == {result.per.unit: "1"} or (
+                        len(den) == 1 and next(iter(den.values())) == "1"
+                        and result.per.dimension == "time"):
+                    expected = replace(expected, per=result.per, basis=result.basis)
+            residual = result - expected
+        except (Incompatible, ZeroDivisionError) as error:
+            reason = str(error) or "division by zero"
+        return Check(self.row["source_id"], pointer, target, ids, operation, expected, residual, reason)
+
+    def _derive(self, mid):
+        if mid in self._checks or mid not in self.recipes:
+            return
+        if mid in self._active:
+            self.readings[mid] = replace(self[mid], value=None, reason="cyclic recipe")
+            return
+        self._active.add(mid)
+        for key in self[mid].dependencies:
+            self._derive(key)
+        self._active.remove(mid)
+        r, recipe = self[mid], self.recipes[mid]
+        op = recipe.get("operation")
+        group = None
+        if op == "sum_members":
+            group = self.memberships.get(recipe.get("membership_id"), (None, {}))[1]
+        check = self._compare(r.pointer + "/derivation", mid, r.dependencies, op, recipe, group)
+        self._checks[mid] = check
+        if check.status != "equal":
+            self.readings[mid] = replace(r, value=None, reason=r.reason or f"recipe: {check.status}")
+        else:
+            notes = [a for k in r.dependencies for a in self[k].assumptions]
+            if op == "multiply":
+                for k in r.dependencies:
+                    time = self[k].native.get("time_basis_ref")
+                    if time:
+                        notes.append(f"one stated period {time}")
+            self.readings[mid] = replace(r, assumptions=tuple(dict.fromkeys((*r.assumptions, *notes))))
+
+    def checks(self):
+        """Membership is tested additively. A separate recipe owns its own sign/order."""
+        for pointer, group in self.memberships.values():
+            yield self._compare(pointer, group.get("target_measurement_ref"),
+                                tuple(group.get("member_measurement_ids") or ()),
+                                "sum_members", group, group)
+        yield from self._checks.values()
+
+    def aggregate(self, ids, *, reviewed=()):
+        """One posting cohort, one contribution per supported representation group."""
+        ids = tuple(ids)
+        if not ids:
+            raise Incompatible("empty selection")
+        rows = list(self.independent(ids))
+        first = rows[0]
+        if not first.item or not first.item.get("type_id") or not first.item.get("native_term_id"):
+            raise Incompatible("unclassified subject")
+        restrictions = set()
+        for r in rows:
+            if len(rows) > 1:
+                if r.kind != "detail" or r.measurement.get("geometric_axis"):
+                    raise Incompatible("requires explicit additive scope")
+                for key in (r.id, r.entry_id, r.item.get("id"), r.action.get("id")):
+                    for field, q in self.context.targets.get(key, ()):
+                        if "permitted_use" in q["impact"] and not field.endswith(("standard_ref", "native_standard")):
+                            restrictions.add(q["id"])
+            if (r.function != "amount" or _subject(r.item) != _subject(first.item)
+                    or r.kind != first.kind or r.action.get("type") != first.action.get("type")
+                    or r.action.get("native_label") != first.action.get("native_label")
+                    or r.action.get("state") != first.action.get("state")
+                    or self.context.uncertain(r.item["id"], r.action.get("id"))):
+                raise Incompatible("different or uncertain posting cohorts")
+        if restrictions.difference(reviewed):
+            raise Incompatible(f"review permitted use: {sorted(restrictions.difference(reviewed))}")
+        return _sum([r.value for r in rows])

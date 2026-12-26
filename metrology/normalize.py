@@ -1,0 +1,154 @@
+"""A reading always carries the source vector, even when no scalar is licensed."""
+from dataclasses import dataclass
+from fractions import Fraction
+import re
+
+from .arithmetic import Scale, Value, replay, vector
+from .evidence import Evidence, parts
+from .units import RULES, VERSION
+
+MODES = ("native", "strict", "conventional")
+
+
+@dataclass(frozen=True)
+class Reading:
+    source: str
+    version: str
+    default_hash: str
+    witness: str
+    pointer: str
+    mode: str
+    entry_id: str
+    kind: str | None
+    action: dict
+    item: dict
+    measurement: dict
+    evidence: tuple[Evidence, ...]
+    value: Value | None
+    reason: str | None
+    assumptions: tuple = ()
+    dependencies: tuple = ()
+    rule_version: str = VERSION
+
+    @property
+    def id(self):
+        return self.measurement["id"]
+
+    @property
+    def function(self):
+        return self.measurement.get("function")
+
+    @property
+    def native(self):
+        return self.measurement.get("adopted")
+
+    @property
+    def rules(self):
+        return tuple((a.get("dimension"), u, RULES.get((a.get("dimension"), u)))
+                     for a in parts(self.native) for u in a.get("components") or {})
+
+
+def _oil(context, entry, item):
+    """The ordinary messenger ladle only, never a count of vessels."""
+    if not context.messenger_oil or entry.get("kind") != "detail":
+        return False
+    if item.get("native_term_id") not in {"atf:i3", "atf:i3-gesz"}:
+        return False
+    if item.get("type_id") not in {"oil", "unclassified"} or context.uncertain(item["id"]):
+        return False
+    text = " ".join(context.literal(k) for k in entry.get("evidence") or [])
+    if re.search(r"gin2-ta|sila3-ta|\{uruda\}", text):
+        return False
+    foods = {i.get("type_id") for i in entry.get("items") or [] if i}
+    return bool("Messenger" in context.lines[0] or
+                ("beer" in foods and foods & {"bread", "flour"} and entry.get("participants")) or
+                re.search(r"\b(?:sukkal|kas4|kaskal-sze3|sza3-iri)\b", text))
+
+
+def _scalar(a, ev, mode, source, context, entry, item, assumptions):
+    dim = a.get("dimension")
+    components = vector(a.get("components"))
+    if not dim:
+        raise ValueError("unresolved dimension")
+    if ev.problem:
+        raise ValueError(ev.problem)
+    # No standard is needed to retain a single native coefficient. Keeping
+    # its scale local prevents back-door conversion or cross-source pooling.
+    if dim not in ("count", "ratio") and (mode == "native" or (mode == "strict" and not ev.royal)):
+        if len(components) != 1:
+            raise ValueError("native vector" if mode == "native" else "no attested standard")
+        unit, number = next(iter(components.items()))
+        rule = RULES.get((dim, unit))
+        if not rule or rule.condition != "ordinary":
+            raise ValueError("unsupported unit")
+        tag = a.get("standard_ref") or (a.get("native_standard") or {}).get("native_term_id")
+        return Value(number, Scale(dim, unit, f"local:{source}:{tag or ('royal' if ev.royal else '-')}"))
+    total, base = Fraction(0), None
+    for unit, number in components.items():
+        rule = RULES.get((dim, unit))
+        if rule is None:
+            raise ValueError("unsupported unit")
+        if base and base != rule.base:
+            raise ValueError("incommensurable units")
+        if rule.condition == "messenger oil":
+            if mode != "conventional" or not _oil(context, entry, item):
+                raise ValueError("unestablished ladle")
+            assumptions.append("ordinary messenger oil ladle")
+        if rule.condition == "workday component" and not any(
+                RULES.get((dim, u)) and RULES[dim, u].condition == "ordinary" for u in components):
+            raise ValueError("no accompanying workday")
+        if rule.condition == "encoded two-thirds" and (
+                abs(number) != Fraction(2, 3) or "gin2" not in components):
+            raise ValueError("unconfirmed fraction sign")
+        base = rule.base
+        total += number * rule.factor
+    if dim not in ("count", "ratio") and not ev.royal:
+        assumptions.append(f"ordinary Ur III {dim}")
+    return Value(total, Scale(dim, base, "ur-iii"))
+
+
+def normalize(row, context, entry, item, m, pointer, mode):
+    if mode not in MODES:
+        raise ValueError(mode)
+    source = row["source_id"]
+    a = m.get("adopted") or {}
+    quantities = parts(a)
+    paths = ("",) if len(quantities) == 1 else ("/numerator", "/denominator")
+    evidence = tuple(context.resolve(entry, m, q, p) for q, p in zip(quantities, paths))
+    assumptions = []
+    value = reason = None
+    try:
+        if not a:
+            raise ValueError("no adopted value")
+        function = m.get("function")
+        if not function or (function == "rate") != (len(quantities) == 2):
+            raise ValueError("unresolved function")
+        if m.get("expression"):
+            written = replay(m["expression"])
+            adopted = vector(quantities[0].get("components"))
+            if any(written.get(u, 0) != adopted.get(u, 0) for u in written.keys() | adopted.keys()):
+                raise ValueError("expression mismatch")
+        elif not m.get("derivation"):
+            raise ValueError("missing expression")
+        values = [_scalar(q, ev, mode, source, context, entry, item, assumptions)
+                  for q, ev in zip(quantities, evidence)]
+        if function == "rate":
+            num, den = values
+            if den.number <= 0:
+                raise ValueError("nonpositive denominator")
+            pop, time = a.get("population_ref"), a.get("time_basis_ref")
+            geometric = den.scale.dimension in ("area", "length", "volume")
+            if ("time_basis_ref" in a and time not in context.dates) or (not pop and not geometric):
+                raise ValueError("unresolved rate basis")
+            if context.uncertain(pop, time):
+                raise ValueError("qualified rate basis")
+            # Scope local IDs, including the absence of an asserted population.
+            basis = (source, row["version_hash"], pop, time)
+            value = Value(num.number / den.number, num.scale, den.scale, basis)
+        else:
+            value = values[0]
+    except (ValueError, ZeroDivisionError) as error:
+        reason = str(error)
+    return Reading(source, row["version_hash"], row["default_record_sha256"], row["original_hash"],
+                   pointer, mode, entry["id"], entry.get("kind"), entry.get("action") or {},
+                   item, m, evidence, value, reason, tuple(dict.fromkeys(assumptions)))

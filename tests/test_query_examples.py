@@ -1,4 +1,4 @@
-import csv, importlib.util, io, json, os, sys, unittest
+import csv, hashlib, importlib.util, io, json, os, sys, unittest
 from pathlib import Path
 HERE=Path(__file__).parent
 sys.path.insert(0,str(HERE.parent));from query_examples import query,write_rows
@@ -9,6 +9,26 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Queries(unittest.TestCase):
  def setUp(self): self.g=m.Graph(ROOT)
  def rows(self,mode,text,sid='P100144'): return list(query(self.g,mode,text,[sid]))
+ def test_exact_native_term(self):
+  self.assertEqual(self.rows('commodity','atf:sze')[0]['local_id'],'item1')
+  self.assertEqual(self.rows('commodity','atf:sz'),[])
+  self.assertEqual(self.rows('commodity','BARL')[0]['local_id'],'item1')
+ def test_empty_and_repeated_source_filters(self):
+  self.assertEqual(list(query(self.g,'genre','null',[])),[])
+  rows=list(query(self.g,'genre','null',['P100144','P100144']))
+  self.assertEqual(len(rows),1)
+  with self.assertRaises(ValueError):list(query(self.g,'genre','null','P100144'))
+ def test_export_hashes(self):
+  result=self.rows('genre','null')[0]
+  self.assertEqual(result['manifest_sha256'],hashlib.sha256((ROOT/'MANIFEST.json').read_bytes()).hexdigest())
+  self.assertEqual(result['default_record_sha256'],hashlib.sha256(self.g.record_bytes('P100144')).hexdigest())
+  self.assertEqual(result['original_hash'],self.g.record_envelope('P100144')['original_hash'])
+  self.assertEqual(result['research_population'],'current')
+ def test_rows_are_detached(self):
+  rows=self.rows('person','ur-{d}nin-a-zu')
+  rows[0]['value']['id']='mutated'
+  self.assertEqual(rows[1]['value']['id'],'m7')
+  self.assertEqual(self.rows('person','ur-{d}nin-a-zu')[0]['value']['id'],'m5')
  def test_null_genre(self):
   r=self.rows('genre','null')[0];self.assertIsNone(r['value']);self.assertEqual([q['id'] for q in r['qualifications']],['q5']);self.assertEqual(r['qualifications'][0]['null_reason'],'unresolved');self.assertFalse(r['has_branches']);self.assertTrue(r['has_ambiguity']);self.assertEqual(r['qualifications'][0]['reasoning_pointer'],'/reasoning/4')
  def test_date_applicability(self):

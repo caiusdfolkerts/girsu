@@ -5,12 +5,14 @@ After installation beside girsu.py (or under examples/), see --help.
 CSV cells contain JSON values: decode with json.loads, not spreadsheet inference.
 """
 import argparse
+import copy
 import csv
 import json
 from pathlib import Path
 import sys
 
-FIELDS = ('source_id', 'version_hash', 'current', 'layer', 'pointer', 'local_id',
+FIELDS = ('source_id', 'version_hash', 'original_hash', 'default_record_sha256',
+          'manifest_sha256', 'current', 'research_population', 'layer', 'pointer', 'local_id',
           'value', 'has_branches', 'has_ambiguity', 'qualifications', 'branches', 'evidence', 'context')
 MODES = ('genre', 'date', 'institution', 'commodity', 'relation', 'person')
 
@@ -36,13 +38,20 @@ def contains(value, text):
 def query(graph, mode, text, source_ids=None, include_archival=False):
     """Yield occurrence rows, preserving one default reading and field context.
 
-    genre and relation are exact labels; all other modes use literal substring
-    matching (case-insensitive, no transliteration/synonym normalization).
+    Genre, relation and native-term IDs use exact matching. Other text uses
+    case-insensitive substrings without transliteration or synonym normalization.
     'genre null' explicitly selects null genres. Default population is current.
     """
     if mode not in MODES:
         raise ValueError('Unknown query mode')
-    sources = (graph.record_envelope(s, not include_archival) for s in source_ids) if source_ids else graph.rows('records')
+    if not isinstance(text, str) or type(include_archival) is not bool:
+        raise ValueError('Expected query text and boolean include_archival')
+    if isinstance(source_ids, str):
+        raise ValueError('Pass source IDs as a sequence, even for one source')
+    if source_ids is None:
+        sources = graph.rows('records')
+    else:
+        sources = (graph.record_envelope(s, not include_archival) for s in dict.fromkeys(source_ids))
     for envelope in sources:
         if not include_archival and not envelope['current']:
             continue
@@ -72,7 +81,7 @@ def query(graph, mode, text, source_ids=None, include_archival=False):
         elif mode == 'commodity':
             for ei, entry in enumerate(record['entries']):
                 for ii, value in enumerate(entry.get('items') or []):
-                    if any(contains(value.get(k), text) for k in ('type_id', 'native_term_id')):
+                    if contains(value.get('type_id'), text) or value.get('native_term_id') == text:
                         measurements = [{'pointer': f'/entries/{ei}/measurements/{mi}', 'value': m}
                                         for mi, m in enumerate(entry.get('measurements') or []) if m.get('subject_ref') == value['id']]
                         candidates.append((f'/entries/{ei}/items/{ii}', value, value, {'entry_id': entry['id'], 'measurements': measurements}))
@@ -80,14 +89,20 @@ def query(graph, mode, text, source_ids=None, include_archival=False):
             for i, value in enumerate(record['relations']):
                 if value.get('type') == 'unclassified' and value.get('native_label') == text:
                     endpoints = []
-                    for key in ('subject_id', 'object_id', 'members'):
+                    scope = []
+                    unresolved = []
+                    for key in ('subject_id', 'object_id', 'members', 'scope_refs'):
                         refs = value.get(key)
                         refs = refs if isinstance(refs, list) else [refs]
                         for ref in refs:
                             if ref in id_map:
                                 p, obj = id_map[ref]
-                                endpoints.append({'role': key, 'local_id': ref, 'pointer': p, 'value': obj})
-                    candidates.append((f'/relations/{i}', value, value, {'endpoints': endpoints}))
+                                target = scope if key == 'scope_refs' else endpoints
+                                target.append({'role': key, 'local_id': ref, 'pointer': p, 'value': obj})
+                            elif ref is not None:
+                                unresolved.append({'role': key, 'local_id': ref})
+                    candidates.append((f'/relations/{i}', value, value, {'endpoints': endpoints, 'scope': scope,
+                                                                             'unresolved_references': unresolved}))
         if not candidates:
             continue
         anchors = {v['id']: (i, v) for i, v in enumerate(record['document']['evidence'])}
@@ -95,7 +110,7 @@ def query(graph, mode, text, source_ids=None, include_archival=False):
         for pointer, obj, value, context in candidates:
             # Include separately scoped context qualification rows; never assert
             # that a participant or quantity qualification belongs to the item.
-            context_pointers = [v['pointer'] for key in ('endpoints', 'measurements', 'date_applicability') for v in context.get(key, [])]
+            context_pointers = [v['pointer'] for key in ('endpoints', 'scope', 'measurements', 'date_applicability') for v in context.get(key, [])]
             def qs(p):
                 selected = []
                 for q in result['qualifications']:
@@ -119,11 +134,14 @@ def query(graph, mode, text, source_ids=None, include_archival=False):
             evidence = [{'original_sha256': record['document']['source_version']['sha256'],
                          'pointer': f'/document/evidence/{anchors[ref][0]}', 'anchor': anchors[ref][1]}
                         for ref in refs if ref in anchors]
-            yield dict(source_id=sid, version_hash=result['version_hash'], current=envelope['current'],
-                       layer=result['layer'], pointer=pointer, local_id=obj.get('id'), value=value,
+            yield copy.deepcopy(dict(source_id=sid, version_hash=result['version_hash'],
+                       original_hash=result['original_hash'], default_record_sha256=result['default_record_sha256'],
+                       manifest_sha256=graph.manifest_digest, current=result['current'],
+                       research_population=result['research_population'], layer=result['layer'],
+                       pointer=pointer, local_id=obj.get('id'), value=value,
                        has_branches=any(b.get('is_identified_branch', b.get('annotation_kind') == 'branch') for b in branches),
                        has_ambiguity=bool(branches) or any(q.get('support') in ('ambiguous', 'unresolved') for q in quals),
-                       qualifications=quals, branches=branches, evidence=evidence, context=context)
+                       qualifications=quals, branches=branches, evidence=evidence, context=context))
 
 
 def write_rows(rows, stream, format='jsonl'):
@@ -153,7 +171,8 @@ def main():
     args = parser.parse_args()
     if args.limit is not None and args.limit < 0:
         parser.error('--limit must be nonnegative')
-    sys.path.insert(0, str(args.root.resolve()))
+    folder = Path(__file__).resolve().parent
+    sys.path.insert(0, str(folder if (folder / 'girsu.py').is_file() else folder.parent))
     from girsu import Graph
     rows = query(Graph(args.root), args.mode, args.text, args.source, args.archival)
     if args.limit is not None:
@@ -163,4 +182,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (ValueError, KeyError, IndexError, OSError, EOFError) as error:
+        raise SystemExit(f'query_examples: {error}') from None

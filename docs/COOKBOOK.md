@@ -15,7 +15,7 @@ python query_examples.py relation metrological_standard --root . --source P10014
 python query_examples.py person 'ur-{d}nin-a-zu' --root . --source P100144
 ```
 
-Repeat `--source` to inspect several exact IDs, or omit it for a streaming corpus scan. `--limit 10` returns a prefix, not a corpus count. Queries use current sources by default. Adding `--archival` explicitly includes selected archival sources and retains their `current:false` status.
+Repeat `--source` to inspect several exact IDs, or omit it for a streaming corpus scan. Repeated IDs are visited once. In Python, `source_ids=[]` selects no sources and `source_ids=None` scans the population. `--limit 10` returns a prefix, not a corpus count. Queries use current sources by default. Adding `--archival` explicitly includes selected archival sources and retains their `current:false` status.
 
 ## What a match represents
 
@@ -25,15 +25,17 @@ The `date mu` recipe matches a literal substring in a calendar year formula or m
 
 The institution and person recipes match literal substrings in a mention's literal or search form. Each row represents a mention occurrence, not a uniquely identified historical institution or person. Matching both forms of the same mention still produces one row. A literal can match even when its interpreted search form is null; the output retains that null and its explanation. Personal occurrences must not be read as a count of people.
 
-The `commodity barley` recipe matches a literal substring of an item type ID or an exact native-term ID. Each row represents one item, accompanied by directly linked measurements from the same entry.
+The `commodity barley` recipe matches a literal substring of an item type ID. Use `commodity atf:sze` to match the exact native-term ID. Native-term IDs are case-sensitive and retain their encoded spelling, including `%20` for a space. Each row represents one item, accompanied by directly linked measurements from the same entry. A measurement attached to a group or a different entry needs a separate lookup.
 
-The `relation metrological_standard` recipe matches the exact `native_label` on an unclassified relation. Each row represents one source-local relation with endpoint pointers. The query uses the preserved label, including explanatory English labels where present, without reclassifying the relation.
+The `relation metrological_standard` recipe matches the exact `native_label` on an unclassified relation. Each row represents one source-local relation. Its context distinguishes endpoint pointers, scope references and any unresolved local references. The query uses the preserved label, including explanatory English labels where present, without reclassifying the relation.
 
 Substring matching is case-insensitive. It does not normalize spelling or transliteration, equate synonyms, or merge identities.
 
 ## Reading the evidence in a result
 
-Each result carries the source ID, original source-record `version_hash`, current status, layer, exact pointer or local ID, and one default `value`. It also includes separate `has_branches` and `has_ambiguity` flags, applicable qualifications, labelled branch and qualification annotations, evidence pointers, and context. The original source-record hash identifies the preserved source record; it does not hash the default result row.
+Each result carries the source ID, current status, research population, layer, pointer, local ID where available and one default `value`. It also includes separate `has_branches` and `has_ambiguity` flags, applicable qualifications, labelled branch and qualification annotations, evidence pointers, and context.
+
+Four SHA-256 digests identify the release and evidence. `manifest_sha256` hashes the exact root manifest, `version_hash` hashes the preserved canonical record bytes, `original_hash` hashes the cited original text, and `default_record_sha256` hashes the compact, sorted UTF-8 default record. Save the command and source filters with your results to reproduce the selection.
 
 Direct source anchors give the exact original SHA and coordinates. Some fields, including genre, instead have indirect evidence through qualifications or reasons. Follow those pointers rather than assuming that an absent direct evidence list means there is no support.
 
@@ -67,4 +69,22 @@ with open('barley.csv', newline='', encoding='utf-8') as stream:
 exact_half = Fraction('1/2')  # exact arithmetic; no missing unit conversion is supplied
 ```
 
-For general scalar search rather than these typed recipes, use `Graph.search_page`. An empty page need not mean that the search is exhausted. Pass its exact `next_cursor`, check `exhausted`, and do not use a limited page as a corpus denominator. The [README](../README.md) and [semantics](SEMANTICS.md) explain the broader interface.
+## Checking the release and following a predecessor
+
+Run `python3 girsu.py verify` from the release root to check the file inventory, hashes and index bindings. Ordinary reads check the files they use. A reader pins the first manifest it opens. Start a new `Graph` after installing a different release.
+
+```python
+from girsu import Graph
+
+g = Graph()
+link = g.predecessor_link('P100144')
+if link['resolution'] == 'exact_historical_version':
+    target = link['target']
+    revision = g.resolve_record_pointer(target['version_hash'], '/document/revision',
+                                        target['source_id'], include_history=True)
+    print(revision['value'])
+```
+
+By default, `resolve_record_pointer` searches only selected payloads. `include_history=True` allows an exact recovered revision. A predecessor may still be unavailable. The historical lookup preserves the revision's status and leaves the ordinary default reading untouched.
+
+For general scalar search use `Graph.search_page`. An empty page can precede later matches. Pass its exact `next_cursor` and check `exhausted`. A limited page gives a prefix of matching scalar locations. The [README](../README.md) and [semantics](SEMANTICS.md) explain the broader interface.

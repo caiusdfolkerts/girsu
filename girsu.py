@@ -12,14 +12,57 @@ from collections import OrderedDict
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
 
-SOURCE_DATASETS = frozenset(('records', 'sources', 'originals', 'catalogue', 'availability', 'aliases', 'admission', 'default_records'))
+SOURCE_DATASETS = frozenset(('records', 'sources', 'originals', 'catalogue', 'availability', 'aliases', 'admission', 'default_records', 'history', 'reviews'))
 GRAPH_DATASETS = frozenset(('connected', 'shared_hubs', 'shared_incidences', 'accounting_accounts',
     'accounting_linear_systems', 'accounting_conclusions', 'temporal', 'alternatives',
     'alternative_connections', 'count_bounds', 'documentary_bridges', 'cross_record_citations', 'unresolved_documentary_citations'))
+
+
+def manifest_paths(root: Path) -> list[str]:
+    """Return the release inventory, independent of Git and local cache files."""
+    root = Path(root)
+    paths = []
+
+    def collect(path):
+        if path.name in ('__pycache__', '.DS_Store') or path.suffix in ('.pyc', '.pyo', '.pyd'):
+            return
+        if path.is_symlink():
+            raise ValueError(f'Symlink in release inventory: {path}')
+        if path.is_dir():
+            for child in path.iterdir():
+                collect(child)
+        elif path.is_file():
+            paths.append(path.relative_to(root).as_posix())
+        else:
+            raise ValueError(f'Unsupported release entry: {path}')
+
+    for path in root.iterdir():
+        if (path.name in ('data', 'docs', 'prompts', 'tests', 'maintenance', '.gitignore', 'requirements.txt')
+                or path.suffix in ('.py', '.md')):
+            collect(path)
+    return sorted(paths)
+
+
+def _is_sha256(value):
+    return isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value) is not None
+
+
+def _json(raw):
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f'Duplicate JSON key: {key}')
+            obj[key] = value
+        return obj
+
+    return json.loads(raw.decode('utf-8'), object_pairs_hook=unique)
+
 
 def resolve_pointer(value, pointer):
     """Resolve an RFC6901 JSON pointer; do not evaluate code or a filesystem path."""
@@ -45,34 +88,125 @@ class Graph:
     def __init__(self, root=None):
         self.root = Path(root or Path(__file__).parent).resolve()
         self._indexes = {}
+        self._index_paths = {}
+        self._positions = {}
+        self._stamps = {}
+        self._validated_parts = set()
         self._parts = OrderedDict()
         self._file_manifest = None
-        self._defaults = OrderedDict()
+
+    @property
+    def manifest_digest(self):
+        """SHA-256 of the exact root manifest pinned by this reader."""
+        self._manifest()
+        return self._release
 
     def _path(self, relative):
-        p = (self.root / relative).resolve()
-        if not p.is_relative_to(self.root):
-            raise ValueError('Path escapes repository')
-        return p
+        if (not isinstance(relative, str) or not relative or '\\' in relative or '\0' in relative
+                or any(piece in ('', '.', '..') for piece in relative.split('/'))):
+            raise ValueError(f'Invalid release path: {relative!r}')
+        path = self.root
+        for piece in relative.split('/'):
+            path = path / piece
+            if path.is_symlink():
+                raise ValueError(f'Symlink in release path: {relative}')
+        return path
 
-    def _json(self, relative):
-        p = self._path(relative)
-        with (gzip.open(p, 'rt', encoding='utf-8') if p.suffix == '.gz' else p.open(encoding='utf-8')) as f:
-            return json.load(f)
+    def _stamp(self, relative):
+        path = self._path(relative)
+        if not path.is_file():
+            raise ValueError(f'Missing release file: {relative}')
+        state = path.stat()
+        return state.st_dev, state.st_ino, state.st_size, state.st_mtime_ns, state.st_ctime_ns
 
-    def _verify_manifest_file(self, relative):
-        # The published manifest protects source indexes as well as payloads.
-        if self._file_manifest is None:
-            manifest = self._path('MANIFEST.json')
-            if not manifest.exists():
-                raise ValueError('Published MANIFEST.json is required')
-            self._file_manifest = {v['path']: v for v in self._json('MANIFEST.json')['files']}
-        info = self._file_manifest.get(relative)
+    def _manifest(self):
+        relative = 'MANIFEST.json'
+        stamp = self._stamp(relative)
+        if self._file_manifest is not None:
+            if stamp != self._stamps[relative]:
+                raise ValueError('Manifest changed during use. Open a new Graph.')
+            return self._file_manifest
+        raw = self._path(relative).read_bytes()
+        manifest = _json(raw)
+        if not isinstance(manifest, dict) or manifest.get('format') != 'girsu-repository-manifest.v2':
+            raise ValueError('Unsupported repository manifest')
+        if manifest.get('default_policy_fingerprint') != RESEARCH_POLICY_FINGERPRINT:
+            raise ValueError('Manifest belongs to another release policy build')
+        if not _is_sha256(manifest.get('source_database_sha256')) or not re.fullmatch(
+                r'[0-9a-f]{40}', str(manifest.get('source_release_commit'))):
+            raise ValueError('Invalid source provenance in manifest')
+        entries = manifest.get('files')
+        if not isinstance(entries, list) or not entries:
+            raise ValueError('Empty or invalid release inventory')
+        files = {}
+        for entry in entries:
+            if not isinstance(entry, dict) or not isinstance(entry.get('path'), str):
+                raise ValueError('Invalid manifest entry')
+            name = entry['path']
+            if (name in files or name == relative or not _is_sha256(entry.get('sha256'))
+                    or type(entry.get('bytes')) is not int or entry['bytes'] < 0):
+                raise ValueError(f'Invalid or duplicate manifest entry: {name}')
+            self._path(name)
+            files[name] = entry
+        sizes = [item['bytes'] for item in entries]
+        if (manifest.get('total_bytes_excluding_manifest') != sum(sizes)
+                or manifest.get('max_file_bytes') != max(sizes)):
+            raise ValueError('Manifest size summary mismatch')
+        self._provenance = {key: manifest[key] for key in ('source_database_sha256', 'source_release_commit')}
+        self._release = hashlib.sha256(raw).hexdigest()
+        self._stamps[relative] = stamp
+        self._file_manifest = files
+        return files
+
+    def _file(self, relative, nested=None):
+        info = self._manifest().get(relative)
         if info is None:
             raise ValueError('File absent from published manifest: ' + relative)
+        if nested is not None and (nested.get('sha256') != info['sha256']
+                                   or nested.get('bytes') != info['bytes']):
+            raise ValueError('Nested manifest mismatch: ' + relative)
+        return info
+
+    def _read(self, relative, nested=None):
+        """Hash the same bytes that will be parsed, without reopening the file."""
+        info = self._file(relative, nested)
+        stamp = self._stamp(relative)
         raw = self._path(relative).read_bytes()
         if len(raw) != info['bytes'] or hashlib.sha256(raw).hexdigest() != info['sha256']:
             raise ValueError('Manifest mismatch: ' + relative)
+        self._stamps[relative] = stamp
+        return raw
+
+    def _check_cached(self, relative):
+        if self._stamp(relative) != self._stamps[relative]:
+            raise ValueError('Release file changed during use: ' + relative)
+
+    def verify(self):
+        """Check release inventory and every file against the pinned manifest."""
+        files = self._manifest()
+        paths = set(manifest_paths(self.root))
+        if paths != files.keys():
+            raise ValueError(f'Manifest inventory mismatch: {sorted(paths.symmetric_difference(files))}')
+        for name, item in files.items():
+            path = self._path(name)
+            with path.open('rb') as stream:
+                size = os.fstat(stream.fileno()).st_size
+                checksum = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if size != item['bytes'] or checksum != item['sha256']:
+                raise ValueError('Manifest mismatch: ' + name)
+        for name in ('data/SOURCE_CERTIFICATE.json', 'data/graph/certificate.json'):
+            if name in files:
+                certificate = _json(self._read(name))
+                keys = self._provenance.keys() if name.startswith('data/SOURCE') else ('source_database_sha256',)
+                if any(certificate.get(key) != self._provenance[key] for key in keys):
+                    raise ValueError('Certificate provenance mismatch: ' + name)
+        for dataset in sorted(SOURCE_DATASETS):
+            if f'data/{dataset}/index.json' in files:
+                self._index(dataset)
+        for dataset in sorted(GRAPH_DATASETS):
+            if f'data/graph/{dataset}/manifest.json' in files:
+                self._index(dataset)
+        return {'files_verified': len(files), 'status': 'passed'}
 
     @staticmethod
     def _binding(row):
@@ -83,123 +217,236 @@ class Graph:
                     binding.get('version_hash', binding.get('record_hash', target.get('version_hash')))))))
 
     def _index(self, dataset):
-        if dataset not in SOURCE_DATASETS and dataset not in GRAPH_DATASETS:
+        if not isinstance(dataset, str) or dataset not in SOURCE_DATASETS | GRAPH_DATASETS:
             raise ValueError('Dataset is not allowlisted')
-        if dataset not in self._indexes:
-            if dataset in SOURCE_DATASETS:
-                relative = 'data/' + dataset + '/index.json'
-                self._verify_manifest_file(relative)
-                idx = self._json(relative)
-            else:
-                prefix = 'data/graph/' + dataset + '/'
-                self._verify_manifest_file(prefix + 'manifest.json')
-                manifest = self._json(prefix + 'manifest.json')
-                index_info = manifest['index']
-                raw = self._path(prefix + index_info['path']).read_bytes()
-                if hashlib.sha256(raw).hexdigest() != index_info['sha256']:
-                    raise ValueError('Graph index hash mismatch')
-                idx = {'rows': self._json(prefix + index_info['path']), 'manifest': manifest}
-            self._indexes[dataset] = idx
-        return self._indexes[dataset]
+        self._manifest()
+        if dataset in self._indexes:
+            for name in self._index_paths[dataset]:
+                self._check_cached(name)
+            return self._indexes[dataset]
+        if dataset in SOURCE_DATASETS:
+            name = f'data/{dataset}/index.json'
+            idx = _json(self._read(name))
+            self._source_index(dataset, idx)
+            paths = [name]
+        else:
+            prefix = f'data/graph/{dataset}/'
+            name = prefix + 'manifest.json'
+            manifest = _json(self._read(name))
+            if (manifest.get('format') != 'girsu-jsonl-partitions-v1'
+                    or manifest.get('dataset') != dataset):
+                raise ValueError('Graph manifest dataset mismatch: ' + dataset)
+            info = manifest['index']
+            if info['path'] != 'index.json.gz':
+                raise ValueError('Unexpected graph index path: ' + dataset)
+            path = prefix + info['path']
+            rows = _json(gzip.decompress(self._read(path, info)))
+            parts = self._partitions(prefix, manifest['parts'], manifest['rows'], graph=True)
+            if not isinstance(rows, list) or len(rows) != manifest['rows']:
+                raise ValueError('Graph index row count mismatch: ' + dataset)
+            offset = 0
+            for part in manifest['parts']:
+                for line in range(part['rows']):
+                    entry = rows[offset]
+                    if (entry.get('part') != part['path'] or type(entry.get('line')) is not int
+                            or entry['line'] != line or type(entry.get('original_line')) is not int
+                            or entry['original_line'] != offset):
+                        raise ValueError('Graph index position mismatch: ' + dataset)
+                    offset += 1
+            idx = {'rows': rows, 'manifest': manifest, 'parts': parts}
+            paths = [name, path]
+        self._index_paths[dataset] = paths
+        self._indexes[dataset] = idx
+        return idx
+
+    def _partitions(self, prefix, parts, count, graph=False):
+        if not isinstance(parts, list) or type(count) is not int or count < 0:
+            raise ValueError('Invalid partition list: ' + prefix)
+        sizes = []
+        by_name = {}
+        for number, part in enumerate(parts):
+            name = f'part-{number:05}.jsonl.gz'
+            path = prefix + name
+            if (part.get('path') != (name if graph else path)
+                    or type(part.get('rows')) is not int or part['rows'] < 1):
+                raise ValueError('Invalid partition binding: ' + path)
+            self._file(path, part)
+            sizes.append(part['rows'])
+            by_name[name] = part
+        if sum(sizes) != count:
+            raise ValueError('Partition row count mismatch: ' + prefix)
+        return by_name
+
+    def _source_index(self, dataset, idx):
+        if dataset == 'default_records':
+            if idx.get('policy_fingerprint') != RESEARCH_POLICY_FINGERPRINT:
+                raise ValueError('Default records belong to another release policy build')
+            if idx.get('schema') != 'ur.default_record_index.v1':
+                raise ValueError('Unsupported default index')
+            if (any(type(idx.get(key)) is not int or idx[key] < 0 for key in ('current_rows', 'archival_rows'))
+                    or idx['current_rows'] + idx['archival_rows'] != idx['rows']):
+                raise ValueError('Invalid default population counts')
+        elif idx.get('format') != 'girsu.partition-index.v1':
+            raise ValueError('Unsupported source index: ' + dataset)
+        files = idx['files']
+        self._partitions(f'data/{dataset}/', files, idx['rows'])
+        positions = [dict() for _ in files]
+        for sid, locations in idx['sources'].items():
+            if not sid or not isinstance(locations, list) or not locations:
+                raise ValueError('Invalid source index binding: ' + dataset)
+            if dataset in ('records', 'default_records') and len(locations) != 1:
+                raise ValueError('Nonunique selected source: ' + sid)
+            for part, line in locations:
+                if (type(part) is not int or type(line) is not int or not 0 <= part < len(files)
+                        or not 0 <= line < files[part]['rows'] or line in positions[part]):
+                    raise ValueError('Invalid source index position: ' + sid)
+                positions[part][line] = sid
+        if sum(map(len, positions)) != idx['rows']:
+            raise ValueError('Incomplete source index: ' + dataset)
+        self._positions[dataset] = positions
 
     def _part(self, path, expected_hash):
+        """Keep a small cache of verified partitions. Never expose these rows directly."""
         key = (path, expected_hash)
-        if key not in self._parts:
-            raw = self._path(path).read_bytes()
-            if hashlib.sha256(raw).hexdigest() != expected_hash:
-                raise ValueError('Partition hash mismatch: ' + path)
-            self._parts[key] = [json.loads(line) for line in gzip.decompress(raw).splitlines()]
-            while len(self._parts) > 2:
-                self._parts.popitem(last=False)
-        else:
+        if key in self._parts:
+            self._check_cached(path)
             self._parts.move_to_end(key)
-        return self._parts[key]
+            return self._parts[key]
+        if self._file(path)['sha256'] != expected_hash:
+            raise ValueError('Partition hash mismatch: ' + path)
+        raw = self._read(path)
+        rows = [_json(line) for line in gzip.decompress(raw).splitlines()]
+        if any(not isinstance(row, dict) for row in rows):
+            raise ValueError('Invalid partition row: ' + path)
+        self._parts[key] = rows
+        while len(self._parts) > 3:
+            self._parts.popitem(last=False)
+        return rows
+
+    def _source_part(self, dataset, idx, number):
+        part = idx['files'][number]
+        rows = self._part(part['path'], part['sha256'])
+        positions = self._positions[dataset][number]
+        if part['path'] not in self._validated_parts:
+            if len(rows) != len(positions) or any(row.get('source_id') != positions[i]
+                                                 for i, row in enumerate(rows)):
+                raise ValueError('Source index binding mismatch: ' + part['path'])
+            self._validated_parts.add(part['path'])
+        return rows
+
+    def _source_rows(self, dataset, idx, source_id):
+        if source_id is None:
+            for number in range(len(idx['files'])):
+                yield from self._source_part(dataset, idx, number)
+        else:
+            for number, line in idx['sources'].get(source_id, []):
+                row = self._source_part(dataset, idx, number)[line]
+                if row.get('source_id') != source_id:
+                    raise ValueError('Source index binding mismatch')
+                yield row
+
+    def _graph_row(self, dataset, idx, entry):
+        part = idx['parts'][entry['part']]
+        rows = self._part(f"data/graph/{dataset}/{part['path']}", part['sha256'])
+        if len(rows) != part['rows']:
+            raise ValueError('Graph partition row count mismatch: ' + dataset)
+        row = rows[entry['line']]
+        source, version = self._binding(row)
+        if entry.get('source_id') != source or entry.get('version_hash') != version:
+            raise ValueError('Graph index binding mismatch: ' + dataset)
+        return row
 
     def rows(self, dataset, source_id=None, version_hash=None):
-        """Low-level dataset stream; default_records carry explicit population flags; other datasets preserve evidence."""
+        """Stream detached dataset rows. Graph filters address the owner, not a cited target."""
+        if source_id is not None and (not isinstance(source_id, str) or not source_id):
+            raise ValueError('Expected source ID')
         idx = self._index(dataset)
         if dataset in SOURCE_DATASETS:
-            if source_id is None:
-                for part in idx['files']:
-                    for row in self._part(part['path'], part['sha256']):
-                        if version_hash is None or row.get('version_hash') == version_hash:
-                            yield copy.deepcopy(row)
-            else:
-                for part_no, line in idx['sources'].get(source_id, []):
-                    part = idx['files'][part_no]
-                    row = self._part(part['path'], part['sha256'])[line]
-                    if row.get('source_id') != source_id:
-                        raise ValueError('Source index binding mismatch')
-                    if version_hash is None or row.get('version_hash') == version_hash:
-                        yield copy.deepcopy(row)
-        else:
-            parts = {p['path']: p for p in idx['manifest']['parts']}
-            for entry in idx['rows']:
-                if source_id is not None and entry.get('source_id') != source_id:
-                    continue
-                if version_hash is not None and entry.get('version_hash') != version_hash:
-                    continue
-                part = parts[entry['part']]
-                row = self._part('data/graph/' + dataset + '/' + entry['part'], part['sha256'])[entry['line']]
-                actual_source, actual_version = self._binding(row)
-                if entry.get('source_id') is not None and entry['source_id'] != actual_source:
-                    raise ValueError('Graph source index binding mismatch')
-                if entry.get('version_hash') is not None and entry['version_hash'] != actual_version:
-                    raise ValueError('Graph version index binding mismatch')
-                yield copy.deepcopy(row)
+            for row in self._source_rows(dataset, idx, source_id):
+                if version_hash is None or row.get('version_hash') == version_hash:
+                    yield copy.deepcopy(row)
+            return
+        owner_version = None
+        if source_id is not None and dataset in ('accounting_conclusions', 'unresolved_documentary_citations',
+                                                  'cross_record_citations', 'documentary_bridges'):
+            owner = next(self.rows('records', source_id), None)
+            if owner is None:
+                return
+            owner_version = owner['version_hash']
+        for entry in idx['rows']:
+            if source_id is not None and owner_version is None and entry.get('source_id') != source_id:
+                continue
+            if 'version_hash' in entry and (version_hash is not None and entry['version_hash'] != version_hash
+                                            or owner_version is not None and entry['version_hash'] != owner_version):
+                continue
+            row = self._graph_row(dataset, idx, entry)
+            version = entry.get('version_hash')
+            if dataset == 'cross_record_citations':
+                version = row['from'][0]
+            elif dataset == 'documentary_bridges':
+                version = row['from']['version_hash']
+            if ((version_hash is not None and version != version_hash)
+                    or (owner_version is not None and version != owner_version)):
+                continue
+            yield copy.deepcopy(row)
 
     def resolve_proof(self, proof):
         """Resolve an accounting proof's upstream artifact/hash/one-based line/pointer."""
-        mapping = {'accounts.jsonl.gz': 'accounting_accounts', 'linear_systems.jsonl.gz': 'accounting_linear_systems'}
+        mapping = {'accounts.jsonl.gz': 'accounting_accounts', 'accounts.jsonl': 'accounting_accounts',
+                   'linear_systems.jsonl.gz': 'accounting_linear_systems',
+                   'linear_systems.jsonl': 'accounting_linear_systems'}
         dataset = mapping.get(proof.get('artifact'))
         if dataset is None:
             raise ValueError('Proof artifact is not allowlisted')
         idx = self._index(dataset)
-        if not any(s['sha256'] == proof['artifact_sha256'] for s in idx['manifest']['sources']):
+        if not any(s['name'] == 'accounting/' + proof['artifact']
+                   and s['sha256'] == proof['artifact_sha256'] for s in idx['manifest']['sources']):
             raise ValueError('Upstream proof artifact hash mismatch')
-        original_line = proof['jsonl_line'] - 1
-        entry = next((e for e in idx['rows'] if e['original_line'] == original_line), None)
-        if entry is None:
-            raise KeyError(original_line)
-        part = next(p for p in idx['manifest']['parts'] if p['path'] == entry['part'])
-        value = self._part('data/graph/' + dataset + '/' + entry['part'], part['sha256'])[entry['line']]
-        return resolve_pointer(value, proof.get('json_pointer', ''))
-
-    def verify(self):
-        """Verify the entire published file manifest, without writing anything."""
-        manifest = self._json('MANIFEST.json')
-        for item in manifest['files']:
-            p = self._path(item['path'])
-            with p.open('rb') as f:
-                digest = hashlib.file_digest(f, 'sha256').hexdigest()
-            if p.stat().st_size != item['bytes'] or digest != item['sha256']:
-                raise ValueError('Manifest mismatch: ' + item['path'])
-        return {'files_verified': len(manifest['files']), 'status': 'passed'}
+        line = proof['jsonl_line']
+        if type(line) is not int or line < 1:
+            raise ValueError('Proof locator requires a positive one-based line')
+        if line > len(idx['rows']):
+            raise KeyError(line)
+        value = self._graph_row(dataset, idx, idx['rows'][line - 1])
+        return copy.deepcopy(resolve_pointer(value, proof.get('json_pointer', '')))
 
     def source(self, source_id):
         """Registry/ledger metadata, not a research reading or acceptance grant."""
         for dataset in ('sources', 'catalogue'):
             row = next(self.rows(dataset, source_id), None)
             if row is not None:
-                return copy.deepcopy(row)
+                return row
         raise KeyError(source_id)
 
-    def record_envelope(self, source_id, current_only=True):
-        row = next(self.rows('records', source_id), None)
+    def _selected(self, source_id, current_only=True):
+        if not isinstance(source_id, str) or not source_id or type(current_only) is not bool:
+            raise ValueError('Expected source ID and boolean current_only')
+        idx = self._index('records')
+        row = next(self._source_rows('records', idx, source_id), None)
+        if row is not None and type(row['current']) is not bool:
+            raise ValueError('Invalid selected population flag')
         if row is None or (current_only and not row['current']):
             raise KeyError('No selected current record' if current_only else 'No selected record')
         return row
 
+    def record_envelope(self, source_id, current_only=True):
+        return copy.deepcopy(self._selected(source_id, current_only))
+
     def evidence_record_bytes(self, source_id, current_only=True):
         """Advanced evidence: byte-exact stored record, never preferences."""
-        row = self.record_envelope(source_id, current_only)
+        row = self._selected(source_id, current_only)
         raw = row['record_json'].encode('utf-8')
         if hashlib.sha256(raw).hexdigest() != row['version_hash']:
             raise ValueError('Evidence record hash mismatch')
         return raw
 
     def evidence_record(self, source_id, current_only=True):
-        return json.loads(self.evidence_record_bytes(source_id, current_only))
+        record = _json(self.evidence_record_bytes(source_id, current_only))
+        document = record['document']
+        if (document['source_id'] != source_id
+                or document['source_version']['sha256'] != self._selected(source_id, current_only)['original_hash']):
+            raise ValueError('Evidence record source binding mismatch')
+        return record
 
     def original(self, source_id, kind='registered'):
         """Advanced evidence: original source bytes; not a research default."""
@@ -217,8 +464,11 @@ class Graph:
         """Resolve the exact witness cited by this record, not a newer registration."""
         document = record.get('document', {})
         binding = document.get('source_version', {})
-        for row in self.rows('originals', document.get('source_id')):
-            if row.get('sha256') == binding.get('sha256'):
+        source_id = document['source_id']
+        if not isinstance(source_id, str) or not source_id or binding.get('encoding') != 'utf-8':
+            raise ValueError('Invalid source witness binding')
+        for row in self.rows('originals', source_id):
+            if row.get('sha256') == binding['sha256']:
                 raw = base64.b64decode(row['original_bytes_b64'], validate=True)
                 if hashlib.sha256(raw).hexdigest() != binding['sha256'] or len(raw) != binding['bytes']:
                     raise ValueError('Record source witness hash/length mismatch')
@@ -260,46 +510,82 @@ class Graph:
         context['has_ambiguity'] = bool(annotations) or any(q.get('support') in ('ambiguous', 'unresolved') for q in record.get('qualifications', []))
         return context
 
-    def _default(self, source_id, current_only=True):
-        envelope = self.record_envelope(source_id, current_only)
-        cache_key = (source_id, envelope['version_hash'])
-        if cache_key in self._defaults:
-            self._defaults.move_to_end(cache_key)
-            return copy.deepcopy(self._defaults[cache_key])
-        index = self._index('default_records')
-        if index.get('policy_fingerprint') != RESEARCH_POLICY_FINGERPRINT:
+    def _default_row(self, source_id, current_only=True):
+        """Apply the same immutable and population bindings to point and stream reads."""
+        envelope = self._selected(source_id, current_only)
+        idx = self._index('default_records')
+        if idx.get('policy_fingerprint') != RESEARCH_POLICY_FINGERPRINT:
             raise ValueError('Default records belong to another release policy build')
-        row = next(self.rows('default_records', source_id, envelope['version_hash']), None)
-        if row is None or row.get('original_hash') != envelope.get('original_hash'):
+        row = next(self._source_rows('default_records', idx, source_id), None)
+        if (row is None or any(row.get(k) != envelope[k] for k in ('version_hash', 'original_hash'))
+                or not _is_sha256(row.get('original_hash'))):
             raise ValueError('Default record missing or immutable witness binding mismatch')
-        record = row.pop('record')
-        row.pop('schema', None)
-        self._ambiguity_metadata(row, record)
+        if (type(row.get('current')) is not bool or row['current'] != envelope['current']
+                or row.get('research_population') != ('current' if row['current'] else 'explicit_archival')):
+            raise ValueError('Default population binding mismatch')
+        raw = envelope['record_json'].encode('utf-8')
+        if (hashlib.sha256(raw).hexdigest() != envelope['version_hash']
+                or not raw.endswith(b'\n')
+                or hashlib.sha256(raw[:-1]).hexdigest() != row.get('record_canonical_json_sha256')):
+            raise ValueError('Canonical payload hash mismatch')
+        record = row['record']
+        document = record['document']
+        if (row.get('schema') != 'ur.default_record.v1'
+                or row.get('layer') != 'source_preferred_research_default'
+                or document['source_id'] != source_id
+                or document['source_version']['sha256'] != envelope['original_hash']):
+            raise ValueError('Default record source binding mismatch')
         if digest(record) != row.get('default_record_sha256'):
             raise ValueError('Default record content hash mismatch')
-        result = record, row
-        self._defaults[cache_key] = copy.deepcopy(result)
-        while len(self._defaults) > 2:
-            self._defaults.popitem(last=False)
-        return result
+        return row
+
+    def _default(self, source_id, current_only=True):
+        row = copy.deepcopy(self._default_row(source_id, current_only))
+        record = row.pop('record')
+        row.pop('schema')
+        return record, self._ambiguity_metadata(row, record)
 
     def record(self, source_id, current_only=True):
         """One source-preferred research record; held choices are null."""
-        return self._default(source_id, current_only)[0]
+        return copy.deepcopy(self._default_row(source_id, current_only)['record'])
 
     def record_bytes(self, source_id, current_only=True):
         """Serialized research record; original hashes apply only to evidence bytes."""
         return json.dumps(self.record(source_id, current_only), ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
 
-    def research_value(self, source_id, pointer='', current_only=True):
+    def _research_context(self, source_id, current_only):
         working, context = self._default(source_id, current_only)
         evidence = self.evidence_record(source_id, current_only)
+        ids = {}
+        for path, obj in walk(evidence):
+            if isinstance(obj, dict) and isinstance(obj.get('id'), str) and '/alternatives/' not in path:
+                if obj['id'] in ids:
+                    raise ValueError('Duplicate local ID: ' + obj['id'])
+                ids[obj['id']] = path
+        context['qualifications'] = [
+            dict(q, evidence_pointer=f'/qualifications/{i}',
+                 resolved_targets=[ids[t['record_id']] + t['field'] for t in q['targets']])
+            for i, q in enumerate(working.get('qualifications', []))]
+        return working, context, evidence
+
+    def _scope(self, context, pointer, *, evidence_only=False):
+        def applies(annotations, field):
+            return [item for item in annotations
+                    if any(self._overlaps(pointer, path) for path in item[field])
+                    or (evidence_only and self._overlaps(pointer, item['evidence_pointer']))]
+
+        scoped = dict(context)
+        scoped['branches'] = applies(context['branches'], 'targets')
+        scoped['qualifications'] = applies(context['qualifications'], 'resolved_targets')
+        return self._ambiguity_metadata(scoped, scoped)
+
+    def research_value(self, source_id, pointer='', current_only=True):
+        working, context, evidence = self._research_context(source_id, current_only)
         ancestor_pointer = None
         try:
             value = resolve_pointer(working, pointer)
-        except (KeyError, IndexError, TypeError):
-            # Only an actual evidence field can inherit a chosen-null ancestor.
-            # This check preserves strict errors for typos and invalid pointers.
+        except (KeyError, IndexError):
+            # Only a field that exists in the source can inherit a held-null ancestor.
             resolve_pointer(evidence, pointer)
             pieces = pointer.split('/')[1:]
             for end in range(1, len(pieces)):
@@ -310,42 +596,34 @@ class Graph:
                     break
             if ancestor_pointer is None:
                 raise
-        branches = [b for b in context['branches'] if any(self._overlaps(pointer, p) for p in b['targets'])]
-        qualifications = []
-        ids = {v['id']: p for p, v in walk(evidence) if isinstance(v, dict) and isinstance(v.get('id'), str) and '/alternatives/' not in p}
-        for i, q in enumerate(working.get('qualifications', [])):
-            targets = [ids[t['record_id']] + t.get('field', '') for t in q.get('targets', []) if t.get('record_id') in ids]
-            if any(self._overlaps(pointer, p) for p in targets):
-                qualifications.append(dict(q, evidence_pointer='/qualifications/' + str(i), resolved_targets=targets))
-        return dict(context, value=value, json_pointer=pointer, branches=branches,
-                    value_status='null_due_to_unresolved_ancestor' if ancestor_pointer is not None else ('null' if value is None else 'present'),
-                    ancestor_pointer=ancestor_pointer,
-                    has_branches=any(b.get('is_identified_branch', b.get('status') != 'source_qualified_not_machine_resolved') for b in branches),
-                    has_ambiguity=bool(branches) or any(q.get('support') in ('ambiguous', 'unresolved') for q in qualifications),
-                    identified_branch_count=sum(b.get('is_identified_branch', b.get('status') != 'source_qualified_not_machine_resolved') for b in branches),
-                    qualification_annotation_count=sum(not b.get('is_identified_branch', b.get('status') != 'source_qualified_not_machine_resolved') for b in branches),
-                    qualifications=qualifications)
+        return dict(self._scope(context, pointer), value=value, json_pointer=pointer,
+                    value_status='null_due_to_unresolved_ancestor' if ancestor_pointer is not None
+                    else ('null' if value is None else 'present'),
+                    ancestor_pointer=ancestor_pointer)
 
     def research(self, source_id, current_only=True):
-        result = self.research_value(source_id, '', current_only)
-        result['record'] = result.pop('value')
-        return result
+        working, context, _ = self._research_context(source_id, current_only)
+        return dict(context, record=working, json_pointer='', value_status='present', ancestor_pointer=None)
 
     def pointer(self, source_id, pointer, current_only=True):
         return resolve_pointer(self.record(source_id, current_only), pointer)
 
     def inspect(self, source_id, pointer='', current_only=True):
-        """Explicit advanced comparison; never called by default queries."""
+        """Compare evidence with the default, distinguishing absence from explicit null."""
         try:
             result = self.research_value(source_id, pointer, current_only)
-            result['default_pointer_exists'] = result.get('value_status') != 'null_due_to_unresolved_ancestor'
-        except (KeyError, IndexError, TypeError):
-            _, context = self._default(source_id, current_only)
-            result = dict(context, value=None, json_pointer=pointer, default_pointer_exists=False)
+            result['default_pointer_exists'] = result['ancestor_pointer'] is None
+        except (KeyError, IndexError):
+            _, context, evidence = self._research_context(source_id, current_only)
+            value = resolve_pointer(evidence, pointer)
+            return dict(self._scope(context, pointer, evidence_only=True),
+                        value=None, json_pointer=pointer, default_pointer_exists=False,
+                        evidence_value=value, evidence_pointer_exists=True,
+                        value_status='absent', ancestor_pointer=None)
         try:
             result['evidence_value'] = resolve_pointer(self.evidence_record(source_id, current_only), pointer)
             result['evidence_pointer_exists'] = True
-        except (KeyError, IndexError, TypeError):
+        except (KeyError, IndexError):
             if not result['default_pointer_exists']:
                 raise
             result['evidence_value'] = None
@@ -369,40 +647,25 @@ class Graph:
         return visit(record, '')
 
     def _iter_default_rows(self, source_offset=0, source_limit=None):
-        """Private verified rows. Never expose cached dicts to public callers."""
-        index = self._index('default_records')
-        if index.get('policy_fingerprint') != RESEARCH_POLICY_FINGERPRINT:
-            raise ValueError('Default records belong to another release policy build')
+        """Private verified rows in canonical order. Never expose cached dicts."""
+        selected = self._index('records')
+        defaults = self._index('default_records')
+        if selected['sources'].keys() != defaults['sources'].keys():
+            raise ValueError('Default and selected source populations differ')
         if not hasattr(self, '_default_source_order'):
-            self._default_source_order = [sid for _, _, sid in sorted(
-                (part, line, sid) for sid, positions in self._index('records')['sources'].items()
-                for part, line in positions)]
-            self._verified_default_hashes = set()
+            self._default_source_order = [
+                group[line] for group in self._positions['records'] for line in range(len(group))]
         order = self._default_source_order
-        if source_offset > len(order):
+        if not 0 <= source_offset <= len(order):
             raise ValueError('Search cursor source offset out of range')
         end = len(order) if source_limit is None else min(len(order), source_offset + source_limit)
         for offset in range(source_offset, end):
-            sid = order[offset]
-            positions = index['sources'].get(sid, [])
-            if len(positions) != 1:
-                raise ValueError('Default source index missing or nonunique')
-            part_number, line = positions[0]
-            part = index['files'][part_number]
-            row = self._part(part['path'], part['sha256'])[line]
-            if row.get('source_id') != sid:
-                raise ValueError('Default source index binding mismatch')
-            key = (part['sha256'], line)
-            if key not in self._verified_default_hashes:
-                if digest(row['record']) != row.get('default_record_sha256'):
-                    raise ValueError('Default record content hash mismatch')
-                if not isinstance(row.get('current'), bool) or row.get('research_population') != ('current' if row['current'] else 'explicit_archival'):
-                    raise ValueError('Default population binding mismatch')
-                self._verified_default_hashes.add(key)
-            yield offset, row
+            yield offset, self._default_row(order[offset], current_only=False)
 
     def iter_records(self, current_only=True):
         """Stream detached materialized default envelopes; no raw or second reading."""
+        if type(current_only) is not bool:
+            raise ValueError('Expected boolean current_only')
         for _, row in self._iter_default_rows():
             if not current_only or row['current']:
                 detached = copy.deepcopy(row)
@@ -414,62 +677,80 @@ class Graph:
 
     def search_all(self, text, current_only=True, offset=0, limit=None):
         """Stable source-order stream of detached default scalar matches."""
-        if offset < 0 or (limit is not None and limit < 0):
-            raise ValueError('offset and limit must be nonnegative')
-        seen = emitted = 0
+        if (type(offset) is not int or offset < 0
+                or limit is not None and (type(limit) is not int or limit < 0)):
+            raise ValueError('offset and limit must be nonnegative integers')
+        if not isinstance(text, str) or type(current_only) is not bool:
+            raise ValueError('Expected search text and boolean current_only')
+        if limit == 0:
+            return
+        emitted = 0
         for _, row in self._iter_default_rows():
             if current_only and not row['current']:
                 continue
             for match in self._search_scalars(row['record'], text):
-                if seen < offset:
-                    seen += 1
+                if offset:
+                    offset -= 1
                     continue
-                if limit is not None and emitted >= limit:
-                    return
                 emitted += 1
                 yield dict(match, source_id=row['source_id'], version_hash=row['version_hash'],
-                    layer='source_preferred_research_default')
+                           layer=row['layer'])
+                if emitted == limit:
+                    return
 
     def search_page(self, text, current_only=True, cursor=None, source_limit=25, limit=100):
         """Bound work by sources and matches; empty pages can have continuation."""
-        if not isinstance(source_limit, int) or source_limit < 1 or not isinstance(limit, int) or limit < 1:
+        if type(source_limit) is not int or source_limit < 1 or type(limit) is not int or limit < 1:
             raise ValueError('source_limit and limit must be positive integers')
-        binding = hashlib.sha256(self._path('MANIFEST.json').read_bytes()).hexdigest()
+        if not isinstance(text, str) or type(current_only) is not bool:
+            raise ValueError('Expected search text and boolean current_only')
+        binding = self.manifest_digest
         query = hashlib.sha256(json.dumps([text, current_only], ensure_ascii=False).encode()).hexdigest()
-        if cursor is not None and (cursor.get('release') != binding or cursor.get('query') != query):
-            raise ValueError('Search cursor belongs to another release/query/population')
-        offset = (cursor or {}).get('source_offset', 0)
-        within = (cursor or {}).get('match_offset', 0)
-        if not isinstance(offset, int) or not isinstance(within, int) or offset < 0 or within < 0:
-            raise ValueError('Invalid cursor offsets')
+        offset = within = 0
+        if cursor is not None:
+            if not isinstance(cursor, dict) or set(cursor) != {'release', 'query', 'source_offset', 'match_offset'}:
+                raise ValueError('Malformed search cursor')
+            if cursor['release'] != binding or cursor['query'] != query:
+                raise ValueError('Search cursor belongs to another release/query/population')
+            offset, within = cursor['source_offset'], cursor['match_offset']
+            if type(offset) is not int or type(within) is not int or offset < 0 or within < 0:
+                raise ValueError('Invalid cursor offsets')
         results, scanned = [], 0
         for logical_offset, row in self._iter_default_rows(offset, source_limit):
-            offset = logical_offset
             scanned += 1
-            matches = list(self._search_scalars(row['record'], text)) if not current_only or row['current'] else []
-            if within > len(matches):
-                raise ValueError('Search cursor match offset out of range')
-            while within < len(matches) and len(results) < limit:
-                results.append(dict(matches[within], source_id=row['source_id'], version_hash=row['version_hash'],
-                    layer='source_preferred_research_default'))
+            matches = (self._search_scalars(row['record'], text)
+                       if not current_only or row['current'] else iter(()))
+            for _ in range(within):
+                if next(matches, None) is None:
+                    raise ValueError('Search cursor match offset out of range')
+            while len(results) < limit:
+                match = next(matches, None)
+                if match is None:
+                    break
+                results.append(dict(match, source_id=row['source_id'], version_hash=row['version_hash'],
+                                    layer=row['layer']))
                 within += 1
-            if within == len(matches):
-                offset += 1
-                within = 0
+            if len(results) == limit and next(matches, None) is not None:
+                break
+            offset = logical_offset + 1
+            within = 0
             if len(results) == limit:
                 break
         exhausted = offset == len(self._default_source_order)
-        continuation = None if exhausted else {'release': binding, 'query': query, 'source_offset': offset, 'match_offset': within}
+        if exhausted and within:
+            raise ValueError('Search cursor match offset out of range')
+        continuation = None if exhausted else {'release': binding, 'query': query,
+                                               'source_offset': offset, 'match_offset': within}
         return {'matches': results, 'next_cursor': continuation, 'exhausted': exhausted,
-            'sources_scanned_this_page': scanned, 'total_matches': None,
-            'note': 'No total or completeness claim until next_cursor is null.'}
+                'sources_scanned_this_page': scanned, 'total_matches': None,
+                'note': 'No total or completeness claim until next_cursor is null.'}
 
     def evidence_connected(self, source_id, current_only=True):
         envelope = self.record_envelope(source_id, current_only)
         row = next(self.rows('connected', source_id, envelope['version_hash']), None)
         if row is None:
             raise KeyError('No connected evidence for exact selected version')
-        return copy.deepcopy(row)
+        return row
 
     def connected(self, source_id, current_only=True):
         """Rebuild source-local connectivity from the same default as record/search.
@@ -478,21 +759,28 @@ class Graph:
         Node indices are presentation-local; stable keys are source/version/pointer.
         """
         record, context = self._default(source_id, current_only)
-        baseline = self.evidence_connected(source_id, current_only)
+        return self._connected(record, context, self.evidence_connected(source_id, current_only))
+
+    def _connected(self, record, context, baseline):
         metadata = {n[0]: n for n in baseline['nodes'] if n[3] == 'encoded'}
-        nodes, values, incidences, by_pointer, by_id = [], {}, [], {}, {}
+        nodes, values, incidences, by_id = [], {}, [], {}
         def walk(value, pointer='', parent=None):
             if isinstance(value, dict):
                 here = parent
                 if pointer and 'branch_evidence' not in pointer:
                     key = pointer.rsplit('/', 1)[-1]
-                    inferred = {'adopted': 'quantity', 'numerator': 'quantity', 'denominator': 'quantity',
-                        'components': 'components', 'expression': 'expression', 'derivation': 'derivation'}.get(key, 'component')
+                    inferred = {'adopted': 'rate' if 'numerator' in value else 'quantity',
+                                'numerator': 'quantity', 'denominator': 'quantity',
+                                'components': 'components', 'unit_evidence': 'unit_evidence',
+                                'native_standard': 'native_standard', 'expression': 'expression',
+                                'derivation': 'recipe'}.get(key, 'component')
+                    if key == 'value' and parent is not None and nodes[parent][2] == 'relation':
+                        inferred = {'title': 'title_value', 'person_status': 'status_value'}.get(
+                            values[parent].get('type'), 'unclassified_relation_value')
                     meta = metadata.get(pointer, [pointer, value.get('id'), inferred, 'encoded', 'typed_component'])
                     here = len(nodes)
                     nodes.append([pointer, value.get('id'), meta[2], 'research_default', meta[4]])
                     values[here] = value
-                    by_pointer[pointer] = here
                     if isinstance(value.get('id'), str):
                         by_id.setdefault(value['id'], []).append(here)
                     if parent is not None:
@@ -530,7 +818,7 @@ class Graph:
                 for index, ref in refs:
                     if not isinstance(ref, str):
                         continue
-                    rp = p + '/' + key + (('/' + str(index)) if index is not None else '')
+                    rp = p + '/' + key.replace('~', '~0').replace('/', '~1') + (('/' + str(index)) if index is not None else '')
                     candidates = by_id.get(ref, [])
                     if len(candidates) == 1:
                         target = candidates[0]
@@ -574,44 +862,46 @@ class Graph:
             'unresolved_references': graph['unresolved_references']}
 
     def typed_nodes(self, kind=None, layer=None, source_id=None, current_only=True):
-        for envelope in self.rows('records', source_id):
-            if current_only and not envelope['current']:
-                continue
-            record = self.record(envelope['source_id'], current_only)
-            for node in self.connected(envelope['source_id'], current_only)['nodes']:
-                if (kind is None or node[2] == kind) and (layer is None or node[3] == layer):
-                    yield {'source_id': envelope['source_id'], 'version_hash': envelope['version_hash'],
-                        'pointer': node[0], 'local_id': node[1], 'kind': node[2], 'layer': node[3],
-                        'category': node[4], 'value': resolve_pointer(record, node[0])}
-
-    def typed_relations(self, relation_type=None, source_id=None, current_only=True):
-        """Default relation values with source-local endpoint bindings, never identity closure."""
+        if type(current_only) is not bool:
+            raise ValueError('Expected boolean current_only')
         for envelope in self.rows('records', source_id):
             if current_only and not envelope['current']:
                 continue
             source = envelope['source_id']
-            record = self.record(source, current_only)
+            record, context = self._default(source, current_only)
+            graph = self._connected(record, context, self.evidence_connected(source, current_only))
+            for node in graph['nodes']:
+                if (kind is None or node[2] == kind) and (layer is None or node[3] == layer):
+                    yield {'source_id': envelope['source_id'], 'version_hash': envelope['version_hash'],
+                        'pointer': node[0], 'local_id': node[1], 'kind': node[2], 'layer': node[3],
+                        'category': node[4], 'value': copy.deepcopy(resolve_pointer(record, node[0]))}
+
+    def typed_relations(self, relation_type=None, source_id=None, current_only=True):
+        """Default relation values with source-local endpoint bindings, never identity closure."""
+        if type(current_only) is not bool:
+            raise ValueError('Expected boolean current_only')
+        for envelope in self.rows('records', source_id):
+            if current_only and not envelope['current']:
+                continue
+            source = envelope['source_id']
+            record, context, _ = self._research_context(source, current_only)
             for i, relation in enumerate(record.get('relations', []) or []):
                 if not isinstance(relation, dict) or (relation_type is not None and relation.get('type') != relation_type):
                     continue
-                yield dict(self.research_value(source, '/relations/' + str(i), current_only),
-                    relation_type=relation.get('type'), identity_scope='source_local_no_global_identity')
+                pointer = f'/relations/{i}'
+                yield copy.deepcopy(dict(self._scope(context, pointer), value=relation, json_pointer=pointer,
+                    value_status='present', ancestor_pointer=None, relation_type=relation.get('type'),
+                    identity_scope='source_local_no_global_identity'))
 
     def evidence_proofs(self, source_id, current_only=True):
         """Historical cached proof artifacts. Not recomputed default consequences."""
         envelope = self.record_envelope(source_id, current_only)
         return {'value_layer': 'stored_evidence_not_recomputed_research_default',
-            'datasets': {dataset: list(self.rows(dataset, version_hash=envelope['version_hash'])) for dataset in (
-            'accounting_accounts', 'accounting_linear_systems', 'accounting_conclusions',
-            'temporal', 'alternatives', 'alternative_connections', 'count_bounds')}}
+                'datasets': {dataset: list(self.rows(dataset, source_id, envelope['version_hash'])) for dataset in (
+                    'accounting_accounts', 'accounting_linear_systems', 'accounting_conclusions',
+                    'temporal', 'alternatives', 'alternative_connections', 'count_bounds')}}
 
 
-
-    def _portable_evidence_bytes(self, source_id):
-        accessor = getattr(self, 'evidence_record_bytes', None)
-        if accessor is None:  # compatibility with the audited pre-default reader
-            accessor = self.record_bytes
-        return accessor(source_id, current_only=False)
 
     def _portable_versions(self):
         if not hasattr(self, '_portable_version_index'):
@@ -625,28 +915,59 @@ class Graph:
             self._portable_version_index = by_hash
         return self._portable_version_index
 
-    def resolve_record_pointer(self, version_hash, pointer='', source_id=None):
-        """Resolve only the exact selected immutable payload; never fall back to a head."""
-        binding = self._portable_versions().get(version_hash)
-        if binding is None:
-            return {'resolution': 'version_not_in_selected_export', 'target': None,
-                    'requested': {'source_id': source_id, 'version_hash': version_hash,
-                                  'pointer': pointer}}
-        if source_id is not None and binding['source_id'] != source_id:
-            raise ValueError('Source/version binding mismatch')
-        raw = self._portable_evidence_bytes(binding['source_id'])
+    def _history(self, version_hash, source_id):
+        if 'data/history/index.json' not in self._manifest():
+            if self._path('data/history').exists():
+                raise ValueError('History index absent from release manifest')
+            return None
+        row = None
+        for match in self.rows('history', source_id, version_hash):
+            if row is not None or match['current'] is not False:
+                raise ValueError('Invalid historical version binding')
+            row = match
+        if row is None:
+            return None
+        raw = row['record_json'].encode('utf-8')
         if hashlib.sha256(raw).hexdigest() != version_hash:
-            raise ValueError('Exact version binding mismatch')
-        value = resolve_pointer(json.loads(raw), pointer)
-        return {'resolution': 'exact_selected_version',
-                'target': dict(binding, pointer=pointer), 'value': value,
-                'scientific_authority_upgrade': False}
+            raise ValueError('Historical payload hash mismatch')
+        doc = _json(raw)['document']
+        if (doc['source_id'] != row['source_id']
+                or doc['source_version']['sha256'] != row['original_hash']):
+            raise ValueError('Historical record source binding mismatch')
+        return row
+
+    def resolve_record_pointer(self, version_hash, pointer='', source_id=None, *, include_history=False):
+        """Resolve exact selected payloads, with recovered revisions available by opt-in."""
+        if not _is_sha256(version_hash) or type(include_history) is not bool:
+            raise ValueError('Expected SHA-256 version and boolean include_history')
+        if source_id is not None and (not isinstance(source_id, str) or not source_id):
+            raise ValueError('Expected source ID')
+        binding = self._portable_versions().get(version_hash)
+        if binding is not None:
+            if source_id is not None and binding['source_id'] != source_id:
+                raise ValueError('Source/version binding mismatch')
+            record = self.evidence_record(binding['source_id'], current_only=False)
+            resolution = 'exact_selected_version'
+        else:
+            row = self._history(version_hash, source_id) if include_history else None
+            if row is None:
+                return {'resolution': 'version_not_in_selected_export', 'target': None,
+                        'requested': {'source_id': source_id, 'version_hash': version_hash,
+                                      'pointer': pointer}}
+            binding = {'dataset': 'history', 'source_id': row['source_id'],
+                       'version_hash': version_hash, 'current': False}
+            record = _json(row['record_json'].encode('utf-8'))
+            resolution = 'exact_historical_version'
+        return {'resolution': resolution, 'target': dict(binding, pointer=pointer),
+                'value': resolve_pointer(record, pointer), 'scientific_authority_upgrade': False}
 
     def original_witness_links(self, source_id, source_version):
         """Bind source + SHA + byte length independently of canonical availability."""
         matches = []
-        if source_version.get('encoding') != 'utf-8':
-            raise ValueError('Unsupported original encoding')
+        if (source_version.get('encoding') != 'utf-8' or not _is_sha256(source_version.get('sha256'))
+                or type(source_version.get('bytes')) is not int or source_version['bytes'] < 0
+                or not isinstance(source_id, str) or not source_id):
+            raise ValueError('Invalid original witness binding')
         for row in self.rows('originals', source_id):
             if row['sha256'] != source_version['sha256']:
                 continue
@@ -663,7 +984,7 @@ class Graph:
     def citation_links(self, source_id=None):
         """Each stored citation once; null canonical target does not mean absent evidence."""
         versions = self._portable_versions()
-        for row in self.rows('cross_record_citations'):
+        for row in self.rows('cross_record_citations', source_id):
             owner_hash, pointer = row['from']
             owner = versions.get(owner_hash)
             if owner is None:
@@ -672,14 +993,16 @@ class Graph:
                 continue
             cited = row['citation']
             canonical_citation = self.resolve_record_pointer(owner_hash, pointer)['value']
-            if (canonical_citation['source_id'] != cited['source_id'] or
+            if (cited['pointer'] != pointer or cited['owner_id'] != canonical_citation['id']
+                    or canonical_citation['source_id'] != cited['source_id'] or
                     canonical_citation['source_version'] != cited['source_version']):
                 raise ValueError('Citation canonical evidence mismatch')
             target_hash = row['to_record_version']
             target = None
             if target_hash is not None:
                 resolved = self.resolve_record_pointer(target_hash, '/document', cited['source_id'])
-                if resolved['target'] is None or resolved['value']['source_version'] != cited['source_version']:
+                if (row['resolution'] != 'exact_original_version' or resolved['target'] is None
+                        or resolved['value']['source_version'] != cited['source_version']):
                     raise ValueError('Invalid non-null citation target')
                 target = dict(versions[target_hash], pointer='/document')
                 disposition = 'exact_selected_version'
@@ -697,7 +1020,7 @@ class Graph:
                 else:
                     if selected is None:
                         raise ValueError('Version-mismatch citation lacks selected target')
-                    selected_doc = json.loads(self._portable_evidence_bytes(cited['source_id']))['document']
+                    selected_doc = self.evidence_record(cited['source_id'], current_only=False)['document']
                     if selected_doc['source_version'] == cited['source_version']:
                         raise ValueError('Version-mismatch citation actually matches target')
             yield {'owner': dict(owner, pointer=pointer),
@@ -726,11 +1049,11 @@ class Graph:
                 'scientific_authority_upgrade': False}
 
     def predecessor_link(self, source_id):
-        """Historical canonical predecessor, not the original witness or recovery history."""
-        e = self.record_envelope(source_id, current_only=False)
-        doc = json.loads(self._portable_evidence_bytes(source_id))['document']
+        """Resolve a declared revision against selected and recovered exact bytes."""
+        envelope = self._selected(source_id, current_only=False)
+        doc = self.evidence_record(source_id, current_only=False)['document']
         predecessor = doc['supersedes']
-        out = {'owner': {'source_id': source_id, 'version_hash': e['version_hash'],
+        out = {'owner': {'source_id': source_id, 'version_hash': envelope['version_hash'],
                          'pointer': '/document/supersedes'},
                'requested_predecessor': predecessor, 'target': None,
                'relation': 'canonical_revision_predecessor',
@@ -739,18 +1062,22 @@ class Graph:
         if predecessor is None:
             out['resolution'] = 'no_predecessor_declared'
             return out
-        binding = self._portable_versions().get(predecessor['sha256'])
-        if binding is None:
+        if predecessor['source_id'] != source_id:
+            raise ValueError('Historical predecessor source mismatch')
+        version = predecessor['sha256']
+        if not _is_sha256(version) or version == envelope['version_hash']:
+            raise ValueError('Invalid predecessor version')
+        row = self._history(version, source_id)
+        if row is None:
             out['resolution'] = 'historical_payload_not_exported'
             return out
-        raw = self._portable_evidence_bytes(binding['source_id'])
-        target_doc = json.loads(raw)['document']
-        if (binding['source_id'] != predecessor['source_id'] or
-                target_doc['revision'] != predecessor['revision'] or
-                len(raw) != predecessor['bytes'] or
-                hashlib.sha256(raw).hexdigest() != predecessor['sha256']):
+        raw = row['record_json'].encode('utf-8')
+        if (len(raw) != predecessor['bytes']
+                or _json(raw)['document']['revision'] != predecessor['revision']):
             raise ValueError('Historical predecessor binding mismatch')
-        out.update(resolution='exact_selected_version', target=dict(binding, pointer=''))
+        out.update(resolution='exact_historical_version',
+                   target={'dataset': 'history', 'source_id': source_id, 'version_hash': version,
+                           'current': False, 'pointer': ''})
         return out
 
 def main():
@@ -761,25 +1088,34 @@ def main():
     parser.add_argument('source_id', nargs='?')
     parser.add_argument('value', nargs='?')
     parser.add_argument('--archival', action='store_true')
+    parser.add_argument('--include-history', action='store_true',
+                        help='Allow recovered historical payloads for resolve-record-pointer')
     parser.add_argument('--kind', default='registered')
     parser.add_argument('--offset', type=int, default=0)
     parser.add_argument('--limit', type=int, default=100)
     parser.add_argument('--source-limit', type=int, default=25)
     parser.add_argument('--cursor', help='Exact next_cursor JSON from search-page')
     args = parser.parse_args()
+    if args.value is not None and args.command not in ('pointer', 'neighbours', 'search', 'research',
+                                                       'inspect', 'resolve-record-pointer'):
+        parser.error(f'{args.command} takes no second argument')
+    if args.include_history and args.command != 'resolve-record-pointer':
+        parser.error('--include-history requires resolve-record-pointer')
     g = Graph(args.root)
     if args.command == 'verify':
+        if args.source_id is not None:
+            parser.error('verify takes no source ID')
         result = g.verify()
     elif args.command == 'citation-links':
         result = list(g.citation_links(args.source_id))
-    elif not args.source_id:
-        parser.error('source_id (or search-all text) required')
+    elif args.source_id is None:
+        parser.error('source_id (or search text) required')
     elif args.command == 'search-page':
         result = g.search_page(args.source_id, not args.archival, json.loads(args.cursor) if args.cursor else None, args.source_limit, args.limit)
     elif args.command == 'search-all':
         result = list(g.search_all(args.source_id, not args.archival, args.offset, args.limit))
     elif args.command == 'resolve-record-pointer':
-        result = g.resolve_record_pointer(args.source_id, args.value or '')
+        result = g.resolve_record_pointer(args.source_id, args.value or '', include_history=args.include_history)
     elif args.command in ('ledger-handle', 'predecessor-link'):
         result = getattr(g, args.command.replace('-', '_'))(args.source_id)
     elif args.command == 'source':
@@ -815,4 +1151,7 @@ def walk(value, pointer=''):
 RESEARCH_POLICY_FINGERPRINT = 'a20b3fc7a61fb297004d7bc8c2281e5bc25f0bf75c581e1da1ceb543e2efd02f'
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except (ValueError, KeyError, IndexError, OSError, EOFError) as error:
+        raise SystemExit(f'girsu: {error}') from None

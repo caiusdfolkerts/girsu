@@ -1,5 +1,6 @@
 """Small real-release slice, including exact sorting and rollback on failure."""
 from pathlib import Path
+import json
 import sqlite3
 import tempfile
 import unittest
@@ -7,6 +8,7 @@ import unittest
 from girsu import Graph
 from metrology import exact
 from metrology.index import build, Index
+from verify_metrology import verify
 
 
 class Sample(Graph):
@@ -33,6 +35,8 @@ class QuantitativeIndex(unittest.TestCase):
                                      dimension="capacity", unit="sila3", above=500))
             self.assertEqual(len(hits), 1)
             self.assertEqual(index.trace(hits[0]).value.number, 689)
+            reordered = json.loads(json.dumps(dict(hits[0]), sort_keys=True))
+            self.assertEqual(index.trace(reordered).value.number, 689)
             wool = list(index.search(**common, term="atf:siki", dimension="mass",
                                      unit="gin2", above=180))
             self.assertEqual(index.trace(wool[0]).value.to("ma-na").number, 7365)
@@ -46,6 +50,36 @@ class QuantitativeIndex(unittest.TestCase):
             rates = list(index.search(source="P100862", function="rate", per_unit="count"))
             self.assertEqual(rates[0]["time_basis_ref"], "date2")
             self.assertTrue(any(c["residual"] == "-20" for c in index.checks()))
+
+    def test_denominator_evidence_and_uncertain_action(self):
+        self.graph.sources = ("P101954", "P114606", "P101923")
+        build(self.graph, self.path, "conventional")
+        with Index(self.graph, self.path) as index:
+            for sid, mid in (("P101954", "measure2"), ("P114606", "measure2")):
+                hit = next(index.search(source=sid, id=mid, function="rate", per_dimension="capacity"))
+                self.assertIsNone(hit["number"])
+                self.assertTrue(hit["reason"])
+            self.assertTrue(hit["royal"])
+            self.assertTrue(index.trace(hit).evidence[1].royal)
+            self.assertTrue(next(index.search(source="P101923", id="measure2"))["posting_uncertain"])
+            with self.assertRaises(ValueError):
+                index.search(population_ref="item1")
+
+    def test_verifier_rejects_damaged_index(self):
+        self.graph.sources = ("P100166",)
+        build(self.graph, self.path, "conventional")
+        with Index(self.graph, self.path) as index:
+            counts = verify(self.graph, index)
+            self.assertGreater(min(counts[k] for k in ("reading", "term", "equation")), 0)
+        for damage in ("DELETE FROM term", "DELETE FROM equation", "UPDATE reading SET item='wrong'",
+                       "INSERT INTO term SELECT * FROM term LIMIT 1"):
+            with self.subTest(damage=damage):
+                with sqlite3.connect(self.path) as db:
+                    db.execute(damage)
+                db.close()
+                with Index(self.graph, self.path) as index, self.assertRaises(AssertionError):
+                    verify(self.graph, index)
+                build(self.graph, self.path, "conventional")
 
     def test_snapshot_and_ownership(self):
         with Index(self.graph, self.path) as index:

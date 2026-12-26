@@ -44,10 +44,27 @@ def _projection(r):
         r.action.get("type"), r.action.get("state"), r.item.get("type_id"),
         r.item.get("native_term_id"), dim, v.scale.unit if v else None,
         v.scale.standard if v else None, str(v.number) if v else None, r.reason,
-        per.dimension if per else None, per.unit if per else None, per.standard if per else None,
+        (a.get("denominator") or {}).get("dimension"), per.unit if per else None, per.standard if per else None,
         a.get("population_ref"), a.get("time_basis_ref"), bool(r.measurement.get("derivation")),
-        r.evidence[0].royal, json.dumps(r.assumptions), r.action.get("native_label"),
-        r.measurement.get("geometric_axis"))
+        any(ev.royal for ev in r.evidence), json.dumps(r.assumptions), r.action.get("native_label"),
+        r.measurement.get("geometric_axis"), r.posting_uncertain)
+
+
+def _terms(r):
+    labels = {s for ev in r.evidence for s in ev.labels}
+    units = {unit for _, unit, _ in r.rules}
+    for field, names in (("label", labels), ("native_unit", units)):
+        for name in sorted(names):
+            yield field, name, r.source, r.id
+
+
+def _equation(c):
+    residual = unit = None
+    if isinstance(c.residual, NativeVector):
+        residual = json.dumps({u: str(n) for u, n in c.residual.components})
+    elif c.residual is not None:
+        residual, unit = str(c.residual.number), c.residual.scale.unit
+    return c.source, c.pointer, c.target, c.operation, c.status, residual, unit
 
 
 def _insert(db, book):
@@ -55,19 +72,8 @@ def _insert(db, book):
         values = _projection(r)
         placeholders = ",".join("?" for _ in values)
         db.execute(f"INSERT INTO reading VALUES ({placeholders})", values)
-        labels = {s for ev in r.evidence for s in ev.labels}
-        units = {unit for _, unit, _ in r.rules}
-        for field, names in (("label", labels), ("native_unit", units)):
-            db.executemany("INSERT INTO term VALUES (?,?,?,?)",
-                           ((field, name, r.source, r.id) for name in sorted(names)))
-    for c in book.checks():
-        residual = unit = None
-        if isinstance(c.residual, NativeVector):
-            residual = json.dumps({u: str(n) for u, n in c.residual.components})
-        elif c.residual is not None:
-            residual, unit = str(c.residual.number), c.residual.scale.unit
-        db.execute("INSERT INTO equation VALUES (?,?,?,?,?,?,?)", (
-            c.source, c.pointer, c.target, c.operation, c.status, residual, unit))
+        db.executemany("INSERT INTO term VALUES (?,?,?,?)", _terms(r))
+    db.executemany("INSERT INTO equation VALUES (?,?,?,?,?,?,?)", map(_equation, book.checks()))
 
 
 def build(graph, path, mode="strict", *, messenger_oil=False):
@@ -92,7 +98,7 @@ def build(graph, path, mode="strict", *, messenger_oil=False):
                 source, pointer, id, kind, function, action, state, item, term, dimension,
                 unit, standard, number TEXT COLLATE rational, reason,
                 per_dimension, per_unit, per_standard, population_ref, time_basis_ref,
-                derived, royal, assumptions, predicate, axis, PRIMARY KEY(source,id))""")
+                derived, royal, assumptions, predicate, axis, posting_uncertain, PRIMARY KEY(source,id))""")
             db.execute("CREATE TABLE term(field, name, source, id)")
             db.execute("CREATE TABLE equation(source, pointer, target, operation, status, residual TEXT, unit)")
             for book in accounts(graph, mode, messenger_oil=messenger_oil):
@@ -124,11 +130,18 @@ class Index:
             # Metadata and all hits must belong to the same snapshot, even
             # while another process refreshes the database.
             self.db.execute("BEGIN")
-            version, fingerprint, self.mode, oil = self.db.execute("SELECT * FROM metrology").fetchone()
+            if self.db.execute("PRAGMA application_id").fetchone()[0] != _APPLICATION:
+                raise ValueError("not a metrology database")
+            metadata, = self.db.execute("SELECT * FROM metrology")
+            version, fingerprint, self.mode, oil = metadata
+            if self.mode not in MODES or oil not in (0, 1) or (oil and self.mode != "conventional"):
+                raise ValueError("invalid index settings")
             if (version, fingerprint) != (VERSION, _fingerprint(graph)):
                 raise ValueError("corpus or rules changed; rebuild the index")
             self.messenger_oil = bool(oil)
-            self._metadata = (version, fingerprint, self.mode, oil)
+            self._metadata = tuple(metadata)
+            fields = self.db.execute("SELECT * FROM reading CROSS JOIN metrology LIMIT 0")
+            self._fields = tuple(c[0] for c in fields.description)
         except Exception:
             self.db.close()
             raise
@@ -147,7 +160,7 @@ class Index:
 
     def trace(self, hit):
         r = self.account(hit["source"])[hit["id"]]
-        if tuple(hit[k] for k in hit.keys()) != _projection(r) + self._metadata:
+        if dict(hit) != dict(zip(self._fields, _projection(r) + self._metadata, strict=True)):
             raise ValueError("hit does not match the live reading")
         return r
 
@@ -156,9 +169,11 @@ class Index:
         columns = {"source", "id", "kind", "function", "action", "state", "item",
                    "term", "dimension", "unit", "standard", "reason", "per_dimension", "per_unit",
                    "per_standard", "population_ref", "time_basis_ref", "derived", "royal",
-                   "predicate", "axis"}
+                   "predicate", "axis", "posting_uncertain"}
         if not filters.keys() <= columns:
             raise ValueError("unknown filter")
+        if not filters.get("source") and (filters.get("population_ref") or filters.get("time_basis_ref")):
+            raise ValueError("population and time references require a source")
         if above is not None or ordered:
             if not (filters.get("dimension") and filters.get("unit")
                     and filters.get("function") in {"amount", "relative_work", "duration"}):

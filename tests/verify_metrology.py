@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from girsu import Graph, digest, resolve_pointer
 from metrology import Account, RULES, replay
-from metrology.index import Index
+from metrology.index import Index, _equation, _projection, _terms
 
 
 def verify_release(graph):
@@ -76,31 +76,44 @@ def verify_reading(r):
 def verify(graph, index):
     checked = Counter()
     assert index.mode == "conventional" and not index.messenger_oil
+    assert [row[0] for row in index.db.execute("PRAGMA integrity_check")] == ["ok"]
+    # Compare deterministic insertion order in a single pass. No random
+    # lookups, second index or population-sized dictionary is needed.
+    rows = {name: index.db.execute(f"SELECT * FROM {name} ORDER BY rowid")
+            for name in ("reading", "term", "equation")}
+
+    def expect(name, expected):
+        actual = next(rows[name], None)
+        assert actual is not None and tuple(actual) == expected, (name, expected)
+        checked[name] += 1
+
     for row in graph.iter_records(current_only=False):
         original = graph._source_original(row["record"])
         sid = row["source_id"]
-        hits = {hit["id"]: hit for hit in index.search(source=sid)}
         for mode in ("native", "strict", "conventional"):
             b = Account(row, original, mode)
+            indexed = mode == index.mode and row["current"]
             for r in b:
                 try:
                     assert resolve_pointer(row["record"], r.pointer) is r.measurement
                     verify_reading(r)
-                    if mode == "conventional" and row["current"]:
-                        hit = hits.pop(r.id)
-                        assert hit["pointer"] == r.pointer and hit["reason"] == r.reason
-                        assert hit["number"] == (str(r.value.number) if r.value else None)
-                        checked["indexed"] += 1
+                    if indexed:
+                        expect("reading", _projection(r))
+                        for term in _terms(r):
+                            expect("term", term)
                     checked[mode] += 1
                 except AssertionError as error:
                     raise AssertionError((sid, r.pointer, mode)) from error
             for check in b.checks():
+                if indexed:
+                    expect("equation", _equation(check))
                 if check.residual is not None:
                     assert check.expected is not None and not check.reason
                 if check.pointer.endswith("/derivation") and check.status not in {"equal", "same vector"}:
                     assert not b[check.target].value and not b[check.target].verified_vector
-        assert not hits and digest(row["record"]) == row["default_record_sha256"], sid
-    assert checked["indexed"] == index.db.execute("SELECT COUNT(*) FROM reading").fetchone()[0]
+        assert digest(row["record"]) == row["default_record_sha256"], sid
+    for name in rows:
+        assert next(rows[name], None) is None, f"extra rows in {name}"
     return dict(checked)
 
 

@@ -37,6 +37,7 @@ class Reading:
     dependencies: tuple = ()
     rule_version: str = VERSION
     verified_vector: bool = False
+    posting_uncertain: bool = False
 
     @property
     def id(self):
@@ -258,6 +259,9 @@ def normalize(row, context, entry, item, m, pointer, mode):
             value = values[0]
     except (ValueError, ZeroDivisionError) as error:
         reason = str(error)
+    action = entry.get("action") or {}
+    uncertain = (context.uncertain(m["id"], target="/subject_ref")
+                 or context.uncertain(item.get("id"), action.get("id")))
     return Reading(source, row["version_hash"], row["default_record_sha256"], row["original_hash"],
-                   pointer, mode, entry["id"], entry.get("kind"), entry.get("action") or {},
-                   item, m, evidence, value, reason, tuple(dict.fromkeys(assumptions)))
+                   pointer, mode, entry["id"], entry.get("kind"), action, item, m, evidence, value,
+                   reason, tuple(dict.fromkeys(assumptions)), posting_uncertain=uncertain)

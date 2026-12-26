@@ -124,6 +124,58 @@ class Occurrence(unittest.TestCase):
                        ('4','ezem'),('5','en'),('6','ur'))
         self.assertNotIn((1,0), [(l.line,l.external) for l in align(src,text)])
 
+    def test_two_faces_require_independent_evidence_both_ways(self):
+        src = '@obverse\n1. udu\n2. kasz\n3. sze\n@reverse\n1. udu\n2. ninda\n3. zi3'
+        text = edition(('o 1','udu'),('o 2','ninda'),('o 3','zi₃'),
+                       ('r 1','udu'),('r 2','kaš'),('r 3','še'))
+        self.assertEqual([(a.line,a.external) for a in align(src,text)],
+                         [(2,3),(3,4),(4,5),(6,0),(7,1),(8,2)])
+        self.assertNotIn('swapped', {a.basis for a in align(src.replace('zi3','siki'),text)})
+        copies = src.replace('ninda','kasz').replace('zi3','sze')
+        same = edition(('o 1','udu'),('o 2','kaš'),('o 3','še'),
+                       ('r 1','udu'),('r 2','kaš'),('r 3','še'))
+        self.assertEqual([a.external for a in align(copies,same)], list(range(6)))
+
+    def test_numbered_blank_preserves_original_ordinals_and_conflicts(self):
+        src = '1. gu4\n2. szunigin 5(u) udu\n3. siki'
+        text = edition(('1','gu₄'),('2',''),('3','šu-nigin₂ 5(u) udu'),('4','siki'))
+        self.assertEqual([(a.external,a.first,a.match) for a in align(src,text) if a.line==2],
+                         [(2,0,'conflict'),(2,1,'exact'),(2,2,'exact')])
+
+    def test_reflow_requires_a_complete_block_between_unique_readable_lines(self):
+        src = '1. ninda\n2. gu4 apin\n3. [6(disz) kasz]\n4. siki'
+        text = edition(('1','ninda'),('2','gu₄-apin 6(diš) kaš'),('3','siki'))
+        parts = [(a.line,a.start,a.end,a.external,a.first,a.match,a.marked)
+                 for a in align(src,text) if a.basis=='reflow']
+        self.assertEqual(parts,[(2,0,2,1,0,'segmented',False),
+                                (3,0,1,1,1,'exact',True),(3,1,2,1,2,'exact',True)])
+        for bad in (src.replace('kasz]', 'kasz kasz]'),
+                    src.replace('ninda','[...]'),src.split('\n',1)[1]):
+            self.assertNotIn('reflow', {a.basis for a in align(bad,text)})
+        for first in ('[x]', 'siki'):
+            other = edition(('1',first),('2','gu₄-apin 6(diš) kaš'),('3','siki'))
+            self.assertNotIn('reflow', {a.basis for a in align(src.replace('ninda',first),other)})
+
+    def test_reflow_does_not_move_deletions_or_form_words_across_lines(self):
+        src = '1. ninda\n2. <<udu>>\n3. udu\n4. siki'
+        text = edition(('1','ninda'),('2','udu <<udu>>'),('3','siki'))
+        self.assertFalse(any(a.line in (2,3) for a in align(src,text)))
+        joined = edition(('1','ninda'),('2','gu₄-apin'),('3','siki'))
+        src = '1. ninda\n2. gu4\n3. apin\n4. siki'
+        self.assertFalse(any(a.line in (2,3) for a in align(src,joined)))
+
+    @unittest.skipUnless(os.getenv('GIRSU_ORACC_ZIP'), 'real export required')
+    def test_edited_layouts(self):
+        g = Graph()
+        with OraccArchive(os.environ['GIRSU_ORACC_ZIP']) as src:
+            for sid, basis, point in [('P317482','blank',(19,13,2)),
+                                      ('P110001','swapped',(19,0,5)),
+                                      ('P128257','reflow',(16,7,2))]:
+                witness = g._source_original(g.record(sid)).decode()
+                links = align(witness,src.text(sid))
+                self.assertIn(point, [(l.line,l.external,l.first) for l in links
+                                      if l.basis==basis and l.match=='exact'])
+
     @unittest.skipUnless(os.getenv('GIRSU_ORACC_ZIP'), 'real export required')
     def test_envelope_only_and_physical_order(self):
         g = Graph()

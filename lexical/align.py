@@ -58,8 +58,32 @@ def _signature(words):
     return '-'.join(key(w).replace('...', 'x') for w in words)
 
 
-def _line_pairs(local, external):
-    """Match intact runs first. Fill only equal-length gaps in supported order."""
+def _face_order(local, external, sections, a, b, unique):
+    """Test just one alternative layout, with the two tablet faces reversed."""
+    faces = [surface for env, seal, surface in sections if not env and not seal]
+    o, r = faces.count('@obverse'), faces.count('@reverse')
+    n = o + r
+    if (len(faces) != len(external) or min(o, r) < 2 or
+            faces[:n] != ['@obverse']*o + ['@reverse']*r):
+        return
+    if [l.label.split(' ')[0] for l in external[:n]] != ['o']*r + ['r']*o:
+        return
+    order = [*range(r, n), *range(r), *range(n, len(faces))]
+
+    def supported(face):
+        return (sum(i in unique for i in face) >= 2 and
+                sum(a[i] == b[order[i]] for i in face) * 2 > len(face))
+
+    # Require two independent anchors in each direction and no contrary
+    # anchor. Keep edge material in place. Identical lists do not qualify.
+    if (all(order[i] == j for i, j in unique.items()) and
+            all(local[i].label == external[j].n for i, j in enumerate(order)) and
+            a[n:] == b[n:] and supported(range(o)) and supported(range(o, n))):
+        return order
+
+
+def _blocks(local, external, sections):
+    """Yield paired line ordinals, usually a single line on each side."""
     # In this export the explicit inline blank often has three "o"
     # placeholders (POS u). Compare these as layout in the line signature
     # only. The token comparison still sees all four original pieces.
@@ -71,22 +95,27 @@ def _line_pairs(local, external):
 
     def support_count(i):
         words = local[i].tokens
-        excluded = editorial(words)[1] if '($' in words else ()
+        excluded = editorial(words)[1] if any('($' in w or '<<' in w for w in words) else ()
         return sum(readable(t) for j, t in enumerate(words) if j not in excluded)
 
     # In most texts even printed line numbers agree, but a completely
     # different edition can start at the same printed coordinate.
     same = len(a) == len(b)
     right_at = {sig: j for j, sig in enumerate(b) if cb[sig] == 1}
-    displaced = any(ca[sig] == 1 and right_at.get(sig, i) != i and support_count(i)
-                    for i, sig in enumerate(a))
+    unique = {i: right_at[sig] for i, sig in enumerate(a)
+              if ca[sig] == 1 and sig in right_at and support_count(i)}
+    displaced = any(i != j for i, j in unique.items())
+    if same and displaced and (order := _face_order(local, external, sections, a, b, unique)):
+        for i, j in enumerate(order):
+            yield (i,), (j,), 'swapped' if i != j else 'run'
+        return
     labels = same and all(l.label == r.n for l, r in zip(local, external))
     if same and not displaced and (a == b or labels):
         support = [i for i in range(len(a)) if a[i] == b[i] and support_count(i)]
         if (len(support) >= 2 and len(support) * 2 >= len(a)) or (
                 a == b and len(a) == 1 and support_count(0) > 1):
             for i in range(len(a)):
-                yield i, i, 'parallel' if labels else 'renumbered'
+                yield (i,), (i,), 'parallel' if labels else 'renumbered'
             return
 
     # Restrict matching blocks to runs containing a unique anchor, or
@@ -96,12 +125,12 @@ def _line_pairs(local, external):
         if not n:
             continue
         good = [k for k in range(i, i+n) if support_count(k)]
-        unique = any(ca[a[k]] == cb[a[k]] == 1 for k in good)
-        if not unique and len(good) >= 2:
+        distinct = any(k in unique for k in good)
+        if not distinct and len(good) >= 2:
             seq = a[i:i+n]
-            unique = all(sum(s[p:p+n] == seq for p in range(len(s)-n+1)) == 1
-                         for s in (a, b))
-        if unique:
+            distinct = all(sum(s[p:p+n] == seq for p in range(len(s)-n+1)) == 1
+                           for s in (a, b))
+        if distinct:
             anchors.extend((i+k, j+k) for k in range(n))
     if not anchors:
         return
@@ -118,13 +147,24 @@ def _line_pairs(local, external):
             x, y = anchors[k-1]
             if i-x == j-y:
                 for offset in range(1, i-x):
-                    yield x+offset, y+offset, 'bracketed'
+                    yield (x+offset,), (y+offset,), 'bracketed'
+            elif unique.get(x) == y and unique.get(i) == j:
+                # Between two independent anchors some editions number a
+                # blank or distribute the same passage over different lines.
+                left = range(x+1, i)
+                right = [p for p in range(y+1, j) if external[p].words]
+                if left and right and len(left) == len(right):
+                    if all(unique.get(u, v) == v for u, v in zip(left, right)):
+                        for u, v in zip(left, right):
+                            yield (u,), (v,), 'blank'
+                elif left and right:
+                    yield left, right, 'reflow'
         repeated = ca[a[i]] > 1 or cb[a[i]] > 1
         before = k > 0 and anchors[k-1] == (i-1, j-1)
         after = k+1 < len(anchors) and anchors[k+1] == (i+1, j+1)
         if not repeated or (before and after) or (
                 (before or after) and local[i].label == external[j].n and ca[a[i]] == cb[a[i]]):
-            yield i, j, 'run'
+            yield (i,), (j,), 'run'
     # Leading/trailing partial lines require matching lengths, labels and
     # independent support from several intact lines.
     if len(anchors) >= 2:
@@ -133,11 +173,11 @@ def _line_pairs(local, external):
         if i == j:
             for p in range(i):
                 if local[p].label == external[p].n:
-                    yield p, p, 'edge'
+                    yield (p,), (p,), 'edge'
         if len(a)-x == len(b)-y:
             for t in range(1, len(a)-x):
                 if local[x+t].label == external[y+t].n:
-                    yield x+t, y+t, 'edge'
+                    yield (x+t,), (y+t,), 'edge'
 
 
 def _groups(left, right):
@@ -218,42 +258,79 @@ def editorial(words):
     return marked, deleted
 
 
-def _sections(witness):
+def _layout(witness):
     envelope = False
-    seal = None
+    seal = surface = None
+    local, sections = [], []
     for l in fields.lines(witness):
+        if l.raw.startswith('@'):
+            surface = l.raw.strip()
         if l.raw.strip() in ('@tablet', '@envelope'):
             envelope = l.raw.strip() == '@envelope'
             seal = None
         if l.tokens and l.tokens[0] == '@seal':
             seal = l.tokens[1] if len(l.tokens) > 1 else '?'
-        if l.label:
-            yield l.number, (envelope, seal)
+        if l.label and l.tokens:
+            local.append(l)
+            sections.append((envelope, seal, surface))
+    return local, sections
+
+
+def _word_pairs(local, external, left, right):
+    """Compare whole groups. Keep each side addressable within its original line."""
+    if len(left) == len(right) == 1:
+        i, j = left[0], right[0]
+        forms = tuple(w.form for w in external[j].words)
+        for group in _groups(local[i].tokens, forms):
+            yield i, j, group
+        return
+
+    # Changed line breaks require equality of the entire intervening text.
+    lp = [(i, k, w) for i in left for k, w in enumerate(local[i].tokens)]
+    rp = [(j, k, w) for j in right for k, w in enumerate(external[j].words)]
+    a = [w for _, _, w in lp]
+    b = [w.form for _, _, w in rp]
+    if _signature(a) != _signature(b):
+        return
+    if editorial(a)[1] or editorial(w.frag or w.form for _, _, w in rp)[1]:
+        return
+    for u, v, x, y, match in _groups(a, b):
+        i, start, _ = lp[u]
+        j, first, _ = rp[x]
+        if lp[v-1][0] == i and rp[y-1][0] == j:
+            yield i, j, (start, start+v-u, first, first+y-x, match)
 
 
 def align(witness: str, text: oracc.Text) -> list[Link]:
-    local = [l for l in fields.lines(witness) if l.label and l.tokens]
+    local, sections = _layout(witness)
     external = text.lines
-    sections = dict(_sections(witness))
     has_envelope = any(l.label.startswith('env ') for l in external)
+    local_flags = [editorial(l.tokens) for l in local]
+    external_flags = [editorial(w.frag or w.form for w in r.words) for r in external]
     links = []
-    for i, j, basis in _line_pairs(local, external):
-        l, r = local[i], external[j]
-        env, seal = sections[l.number]
+
+    def compatible(section, r):
+        env, seal, _ = section
         ext_seal = re.search(r'\bseal (\d+)', r.label)
         if (seal or None) != (ext_seal[1] if ext_seal else None):
+            return False
+        return not has_envelope or env == r.label.startswith('env ')
+
+    for left, right, basis in _blocks(local, external, sections):
+        section = sections[left[0]]
+        if (any(sections[i][:2] != section[:2] for i in left)
+                or not all(compatible(section, external[j]) for j in right)):
             continue
-        if has_envelope and env != r.label.startswith('env '):
-            continue
-        local_marks, local_deleted = editorial(l.tokens)
-        ext_marks, ext_deleted = editorial(w.frag or w.form for w in r.words)
-        forms = tuple(w.form for w in r.words)
-        for start, end, first, stop, match in _groups(l.tokens, forms):
+        for i, j, group in _word_pairs(local, external, left, right):
+            start, end, first, stop, match = group
+            l, r = local[i], external[j]
+            local_marks, local_deleted = local_flags[i]
+            ext_marks, ext_deleted = external_flags[j]
             raw = l.tokens[start:end] + tuple(w.frag or w.form for w in r.words[first:stop])
-            left, right = range(start, end), range(first, stop)
-            if (not all(map(readable, raw)) or local_deleted.intersection(left)
-                    or ext_deleted.intersection(right)):
+            lp, rp = range(start, end), range(first, stop)
+            if (not all(map(readable, raw)) or local_deleted.intersection(lp)
+                    or ext_deleted.intersection(rp)):
                 match = 'lost'
-            marked = bool(local_marks.intersection(left) or ext_marks.intersection(right))
+            marked = bool(local_marks.intersection(lp) or ext_marks.intersection(rp))
             links.append(Link(l.number, start, end, j, first, stop, basis, match, marked))
     return sorted(links, key=lambda a: (a.line, a.start))

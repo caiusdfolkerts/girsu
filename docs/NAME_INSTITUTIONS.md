@@ -16,19 +16,19 @@ the canonical and default readings. Inspecting the result retains the
 separate mentions and their accounting paths.
 
 [Notizia (2019), JCS 71, 11–34](https://doi.org/10.1086/703851) supplies
-the English search label. The check used the [author’s
-abstract](https://cris.unibo.it/handle/11585/796143), both CDLI texts
-and BDTNS. The complete [article](https://www.jstor.org/stable/48569340)
-was unavailable. [BDTNS 038828](https://bdtns.cesga.es/038828) credits Notizia's
-edition on p. 27 no. 3. [BDTNS 054648](https://bdtns.cesga.es/054648)
-credits his collation on p. 28 and numbers the expression line 5,
-where CDLI has line 4. The index leaves the identity of the estate
-and its owner open.
+the English search label. [BDTNS 038828](https://bdtns.cesga.es/038828)
+credits his edition of P204404 on p. 27, no. 3. For P205975,
+[BDTNS 054648](https://bdtns.cesga.es/054648) credits his collation on
+p. 28 and numbers the expression line 5, where CDLI has line 4.
+The note on no. 6, obverse 4–5, cites PPAC 5, 578 as a parallel.
+The index marks this as a comparison. It leaves the identity of the
+estate and its owner open.
 
 ```sh
 python3 -m names search --category institution --name 'House of Ur-DUN'
 python3 -m names search --category institution --component Ur.DUN --status all
 python3 -m names search --category institution --pos TN
+python3 -m names search --source P204468 --category institution --component Ur.DUN --status candidate
 ```
 
 The second query also finds longer expressions such as
@@ -115,6 +115,26 @@ stays local to the annotated word. Elsewhere TN reports the ePSD2
 classification alone.
 
 ## Release checks
+
+The [author's copy](https://www.academia.edu/39755720/How_to_Institutionalize_a_Household_in_Ur_III_%C4%9Cirsu_Laga%C5%A1_The_Case_of_the_House_of_Ur_DUN)
+gives 20 numbered editions in the appendix, pp. 26–34. The extracted
+text has character encoding errors. The comparison uses the museum
+numbers and the legible house and personal name sequences. It makes
+no corrections to the local witnesses. The [appendix test](../tests/test_institutions.py)
+matches all 18 BM numbers and both 1909.05 museum numbers to
+the Ur III catalogue and checks the edition numbers independently.
+In `inspect`, `edition_reference` with scope `document` cites the
+tablet edition regardless of the status of the selected word.
+
+Nineteen editions contain 20 instances of the house expression.
+No. 1 has two. All 20 appear with both constituent annotations.
+Sixteen have supported sequences. In nos. 11, 12, 15 and 20
+(P204468, P203324, P205960 and P406355) Girsu gives the whole
+expression as a place. Those four institutional candidates remain open.
+No. 8 (P318609.28.2) has a PN after `nu-banda3` without the house noun.
+It yields no institutional match for the expression. This checks an
+edited selection of tablets, distinct from the corpus-wide spelling
+count below.
 
 The [dedicated temple glossary](https://oracc.museum.upenn.edu/epsd2/admin/ur3/cbd/qpn-x-temple/onebigfile.html)
 has 97 distinct headwords. All occur among the 98 TN headwords in the

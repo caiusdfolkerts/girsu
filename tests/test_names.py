@@ -441,6 +441,7 @@ class Corpus(unittest.TestCase):
         )
         details = self.index.inspect(row['id'])
         self.assertEqual(details['edition_reference']['url'], 'https://doi.org/10.1086/703851')
+        self.assertEqual(details['edition_reference']['scope'], 'comparison')
         self.assertEqual({a['owner'] for a in details['anchors']}, {'m4', 'm5'})
         self.assertEqual({link['owner'] for link in details['context']['links']}, {'m4'})
 

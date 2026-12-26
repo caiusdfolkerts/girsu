@@ -325,6 +325,53 @@ class InstitutionCorpus(unittest.TestCase):
             supported,
         )
 
+    def test_notizia_appendix(self):
+        # JCS 71, pp. 26–34. Locate the twenty editions by museum number
+        # before comparing any readings. No. 8 mentions a PN without e2.
+        bm = (
+            '14737 14939 15234 16269 16270 16274 16280 19126 21544 '
+            '23944 24410 25792 25796 25861 26947 27983 85546 95785'
+        )
+        museums = ['BM 0' + n for n in bm.split()] + ['SM 1909.05.151', 'SM 1909.05.178']
+        sources = dict(
+            self.index.db.execute("""
+            SELECT json_extract(catalogue,'$.museum_no'),source FROM document
+            WHERE json_extract(catalogue,'$.primary_publication') LIKE 'JCS 71, p. %'""")
+        )
+        for number, museum in enumerate(museums, 1):
+            with self.subTest(number=number, museum=museum):
+                sid = sources[museum]
+                houses = list(
+                    self.index.search(
+                        source=sid, category='institution', component='Ur.DUN', status='all'
+                    )
+                )
+                if number == 8:
+                    self.assertFalse(houses)
+                    (example,) = self.index.search(source=sid, category='person', normalized='Ur.DUN')
+                    self.assertEqual(example['readings'][0]['ref'], 'P318609.28.2')
+                else:
+                    self.assertEqual(len(houses), 2 if number == 1 else 1)
+                    example = houses[0]
+                    suffix = '-sze3' if number == 1 else '-ta' if number in (3, 7, 11) else ''
+                    held = number in (11, 12, 15, 20)
+                    for row in houses:
+                        self.assertEqual(row['raw'], 'e2 ur-dun' + suffix)
+                        self.assertEqual([a['cf'] for a in row['readings']], ['e', 'Ur.DUN'])
+                        self.assertEqual(row['status'], 'candidate' if held else 'supported')
+                        self.assertEqual(row['normalized'], None if held else 'e Ur.DUN')
+                        if held:
+                            self.assertEqual(
+                                self.index.count(
+                                    source=sid, category='place', raw=row['raw'], status='all'
+                                ),
+                                1,
+                            )
+                citation = self.index.inspect(example['id'])['edition_reference']
+                self.assertEqual(citation['scope'], 'document')
+                self.assertTrue(citation['reference'].endswith(f', no. {number}'))
+                self.assertEqual(citation['url'], 'https://doi.org/10.1086/703851')
+
     def test_house_search_distinguishes_a_shared_glossary_spelling(self):
         # The Ur III glossary lists ur-dun under both Ur.DUN and Urduna.
         query = dict(source='P205852', owner='m5')

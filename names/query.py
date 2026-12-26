@@ -34,10 +34,23 @@ TEMPLE_REFERENCES = {
     'Karzida[1]TN': ('pp. 108–109, s.v. (é.)kar.zi.da', None),
     'Tiraš[1]TN': ('no. 1097', None),
 }
-NOTIZIA = {'P204404.5.2': '27 no. 3', 'P205975.6.3': '28'}
+NOTIZIA = 'https://doi.org/10.1086/703851'
 
 
 def bibliography(result):
+    # A tablet edition is relevant even when the reading is held back.
+    # The appendix also includes a text without the house expression.
+    catalogue = result['catalogue'] or {}
+    publication = catalogue.get('primary_publication') or ''
+    history = catalogue.get('publication_history')
+    if publication.startswith('JCS 71, p. ') and history == 'Notizia, P. (2019) ' + publication:
+        result['edition_reference'] = dict(scope='document', reference=history, url=NOTIZIA)
+    elif result['source'] == 'P205975' and publication == 'PPAC 5 0578':
+        result['edition_reference'] = dict(
+            scope='comparison',
+            reference='Notizia, JCS 71 (2019), p. 28, no. 6, note on obv. 4–5',
+            url=NOTIZIA,
+        )
     for reading in result['readings']:
         cited = TEMPLE_REFERENCES.get(reading['headword'])
         if cited and (reading['entry_id'] or '').startswith('qpn:'):
@@ -49,11 +62,6 @@ def bibliography(result):
             if term:
                 comparison.update(btto=ORACC + 'btto/cbd/qpn/onebigfile.html', headword=term)
             reading['compare_name'] = comparison
-        if result['normalized'] == 'e Ur.DUN' and reading['ref'] in NOTIZIA:
-            result['edition_reference'] = {
-                'reference': 'Notizia, JCS 71 (2019), ' + NOTIZIA[reading['ref']],
-                'url': 'https://doi.org/10.1086/703851',
-            }
 
 
 def sources(source, catalogue, project):

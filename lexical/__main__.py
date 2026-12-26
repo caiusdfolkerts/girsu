@@ -38,7 +38,7 @@ def arguments():
     p = commands.add_parser('search')
     for name in ('source','pointer','owner','kind','code','value','expression','technical','key',
                  'resolution','location','lemma','meaning','identifier','sense','pos','epos',
-                 'norm','base','morph','cont','lang','node','form','aform','exoprj',
+                 'norm','base','morph','cont','lang','node','ref','form','aform','exoprj',
                  'search_form','value_code','state','segm','xpos'):
         p.add_argument('--'+name.replace('_','-'), default=argparse.SUPPRESS)
     p.add_argument('--analysis', choices=('word','psu','cof','form','mtaac'), default=argparse.SUPPRESS)

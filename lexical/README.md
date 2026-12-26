@@ -6,7 +6,7 @@ This is a read-only companion to the [Girsu graph](../docs/SEMANTICS.md). Python
 
 ```sh
 db=../girsu-lexical.sqlite3
-python3 -m lexical --db "$db" search --kind item --lemma udu --code sheep_skin
+python3 -m lexical --db "$db" search --kind item --expression udu --lemma udu --code sheep_skin
 python3 -m lexical --db "$db" inspect P114836 /entries/2/items/0/native_term_id
 python3 -m lexical --db "$db" search --kind item --expression 'siki mug' --accounting --limit 1
 ```
@@ -17,6 +17,7 @@ python3 -m lexical --db "$db" search --kind item --expression 'siki mug' --accou
 
 ```sh
 python3 -m lexical --db "$db" search --kind item --technical 'še-bi' --morph '~,bi' --sense barley --count field
+python3 -m lexical --db "$db" search --kind item --ref P100166.82.1 --lemma 'še' --count span
 python3 -m lexical --db "$db" search --kind item --value 'atf:siki%23-bi' --lemma siki --marked --count span
 python3 -m lexical --db "$db" search --kind item --expression 'siki mug' --lemma siki --also-lemma mug --count field
 python3 -m lexical --db "$db" search --kind item --identifier o0037915 --scope whole --route dictionary --limit 2
@@ -33,6 +34,8 @@ python3 -m lexical --db "$db" entry o0037915
 * **Identifiers** accept a bare entry or sense OID such as `o0038944` or `o0012073`, or a qualified entry, sense or form such as `sux:o0038944.3`. The Ur III glossaries use `sux` and `qpn`, the master glossary `epsd2`, and supplemental glossaries their project and language, e.g. `epsd2/admin/lagash2/sux`. Local IDs can collide. `entry` returns the complete downloaded glossary entry and credits. `forms` searches all glossaries independently of account use, flagging spellings with a disambiguator.
 * **Scope** defaults to either a constituent or the whole expression. `--scope whole` requires one analysis covering the entire field. `--scope part` isolates members. `--passage` instead asks which words the field's evidence cites. This includes role and action codes without attributing a lemma to the code. A phrase requires all members in the citation. Passage searches use aligned words and compounds only. Inspect the separate `cited_words` and `cited_compounds` for alternatives and disagreements.
 * **Counting** uses `--count field` for field pointers, `object` for nearest source-local ID-bearing owners, `accounting` for enclosing entries, mentions, relations, dates or purposes, and `source` for distinct documents. `span` counts distinct nonempty ordered selections of physical slices per source, excluding fields with no direct selection. It measures the field selection even in passage searches. `--accounting` returns each enclosing record once with all matching fields. A limit then applies to those records. None of these units measures economic transactions, quantities or historical individuals.
+
+For reverse lookup use `--ref` for an ORACC written word or `--node` for an individual lemma or compound node. Many barley fields in P100166 refer to the same written word `P100166.82.1`. The occurrence has lemma node `P100166.l02192` and a single physical selection.
 
 Open the index once for a batch. All CLI reading and field filters have Python equivalents, with underscores in place of hyphens. `None` filters a field for null. A second reading can have its own set of filters.
 
@@ -64,7 +67,7 @@ A query with reading filters defaults to unmarked contextual evidence. Field-onl
 | `tag` | A source POS tag without a citation form, often numeric |
 | `mtaac_manual`, `mtaac_projected` | Separate MTAAC columns filtered with `--segm` and `--xpos` |
 
-Cumulative `--level context`, `dictionary`, `candidates` and `all` successively add dictionary matches, ambiguous and variant candidates, then conflicts. Tags and MTAAC require their own explicit route. These controls affect lexical hits. `inspect` always exposes the full evidence.
+Cumulative `--level context`, `dictionary`, `candidates` and `all` successively add dictionary matches, ambiguous and variant candidates, then conflicts. Direct searches for tags and MTAAC require their own explicit route. Passage searches can find a cited ORACC word by POS even if it lacks a citation form. The result is labelled `passage`. `inspect` always exposes the full evidence.
 
 The default layer follows Girsu's current research records. `--layer canonical` selects the stored canonical view for those same current sources. See [provenance](../docs/PROVENANCE.md). The two views overlap. Never add their counts. Targets cover items, `attribute.<key>`, mentions, actions, participants, place/date/purpose links, relation labels and values, code-only relations, purposes, months, year formulae, ordinals, units, native standards and components. For `native_component` the indexed value is the unit key, while its pointer addresses the coefficient.
 

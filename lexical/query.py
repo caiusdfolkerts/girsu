@@ -37,6 +37,11 @@ def _oid(ident):
 def _reading(filters, passage):
     """Return a parameterized set of field IDs, with one route per evidence class."""
     criteria, args = [], []
+    if 'ref' in filters:
+        # A written word can have more than one lemma node (a COF).
+        ref = filters.pop('ref')
+        criteria.append('a.word IN (SELECT id FROM word WHERE source=? AND ref=?)')
+        args.extend([ref.partition('.')[0], ref])
     for name in ('segm', 'xpos'):
         if name in filters:
             criteria.append(f'a.id IN (SELECT analysis FROM mtaac WHERE {name}=?)')

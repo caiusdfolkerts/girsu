@@ -68,6 +68,17 @@ class Release(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.index.count(identifier='o0038944.3')
 
+    def test_reverse_lookup_and_pos_only_citation(self):
+        q = dict(kind='item',ref='P100166.82.1',lemma='še')
+        self.assertGreater(self.index.count(**q),1)
+        self.assertEqual(self.index.count(**q,by='span'),1)
+        self.assertEqual(self.index.count(**q,source='P100165'),0)
+        self.assertEqual(self.index.count(**q,node='P100166.l02192'),self.index.count(**q))
+        q = dict(source='P100891',pointer='/entries/0/items/0/native_term_id',ref='P100891.3.3',pos='n')
+        self.assertEqual(self.index.count(**q),0)
+        self.assertEqual(self.index.count(**q,route='tag'),1)
+        self.assertEqual(self.index.count(**q,passage=True),1)
+
     def test_manual_and_projected_morphology_keep_their_own_ids(self):
         examples = [
             ('manual','P100149','/entries/0/items/0/native_term_id','o.1.4','zid[flour]','N'),

@@ -1,4 +1,5 @@
 """Read-only, field-grained search. All filters on a reading apply to the same analysis."""
+from itertools import groupby
 import json
 from pathlib import Path
 
@@ -17,12 +18,20 @@ ROUTES = {
     'all': ('context', 'dictionary', 'ambiguous', 'variant', 'conflict'),
 }
 
+# A field can cite several separated spans. Source plus the complete ordered
+# sequence of code-point slices is the physical counting unit.
+SPAN_SQL = """(SELECT group_concat(coord,';') FROM (
+    SELECT printf('%d:%d:%d:%d',line,token,start,end) AS coord
+    FROM piece WHERE target=t.id ORDER BY position))"""
+
 
 def _reading(filters, passage):
     """Return a parameterized set of field IDs, with one route per evidence class."""
     criteria, args = [], []
-    for name in ('pos', 'epos', 'norm', 'base', 'morph', 'lang', 'sense', 'node'):
+    for name in ('pos', 'epos', 'norm', 'base', 'morph', 'cont', 'lang', 'sense', 'node', 'aform', 'exoprj'):
         if name in filters:
+            if name in ('norm', 'morph', 'sense') and filters[name]:
+                criteria.append(f"a.{name}!=''")
             criteria.append(f'a.{name}=?')
             args.append(filters.pop(name))
     if 'lemma' in filters:
@@ -80,44 +89,88 @@ def _passages(where):
     """
 
 
-def _selection(*, layer='default', level=None, marked=False, passage=False,
-               also=(), **filters):
-    restrict = level is not None
-    level = 'context' if level is None else level
-    if layer not in LAYERS or level not in ROUTES:
+def _selection(*, layer='default', level=None, route=None, marked=False,
+               passage=False, also=(), **filters):
+    """Compile one semi-join per required reading, preserving matching evidence classes."""
+    restrict = level is not None or route is not None
+    if layer not in LAYERS or level is not None and level not in ROUTES:
         raise ValueError('Unknown layer or evidence level')
-    if also and level in ('all','candidates'):
+    if route is not None and (level is not None or route not in (*ROUTES['all'], 'tag')):
+        raise ValueError('Choose an evidence level or a single route')
+    routes = (route,) if route else ROUTES[level or 'context']
+    if also and set(routes).intersection(('ambiguous', 'variant', 'conflict')):
         raise ValueError('Competing analyses cannot establish co-occurrence')
-    if passage and level != 'context':
+    if passage and routes != ROUTES['context']:
         raise ValueError('Passage searches use aligned contextual annotations only')
+
     terms, args = [], []
-    for name in ('source','pointer','owner','kind','code','value','expression',
-                 'technical','key','resolution','location'):
+    for name in ('source', 'pointer', 'owner', 'kind', 'code', 'value', 'expression',
+                 'technical', 'key', 'resolution', 'location', 'search_form', 'state', 'value_code'):
         if name in filters:
             value = filters.pop(name)
+            if value is None:
+                terms.append(f't.{name} IS NULL')
+                continue
             if name == 'technical':
                 value = technical(value)
             if name == 'key':
                 value = key(value)
-            terms.append(f't.{name} IS ?')
+            # Equality permits the partial indexes on non-null expression keys.
+            terms.append(f't.{name}=?')
             args.append(value)
-    if filters or passage or restrict or also:
-        groups = (filters, *also) if filters or not also else also
-        for group in groups:
-            criteria, params = _reading(dict(group), passage)
-            if passage:
-                query = _passages(' AND '.join(criteria) or '1')
-                params.append(marked)
+
+    table = LAYERS[layer] + ' t'
+    via, join_args = [], []
+    groups = []
+    if filters or (passage or restrict) and not also:
+        groups.append(filters)
+    for i, group in enumerate([*groups, *also]):
+        criteria, params = _reading(dict(group), passage)
+        if passage:
+            terms.append(f"t.id IN ({_passages(' AND '.join(criteria) or '1')})")
+            args.extend([*params, marked])
+            via.append("'passage'")
+            continue
+
+        # No analysis join is needed for an evidence or scope filter alone.
+        table_hit = 'hit h'
+        if set(group) - {'scope'}:
+            table_hit += ' JOIN analysis a ON a.id=h.analysis'
+        criteria.append('h.route IN (' + ','.join('?' for _ in routes) + ')')
+        params.extend(routes)
+        if not marked:
+            criteria.append('h.marked=0')
+        where = ' FROM ' + table_hit + ' WHERE ' + ' AND '.join(criteria)
+        if len(routes) > 1:
+            # One row per field, even when several senses and components match.
+            table += (f' JOIN (SELECT h.target,group_concat(DISTINCT h.route) AS routes'
+                      f'{where} GROUP BY h.target) m{i} ON m{i}.target=t.id')
+            join_args.extend(params)
+            via.append(f'm{i}.routes')
+        else:
+            if table_hit == 'hit h':
+                terms.append(f'EXISTS (SELECT 1{where} AND h.target=t.id)')
             else:
-                criteria.append('h.route IN (' + ','.join('?' for _ in ROUTES[level]) + ')')
-                params.extend(ROUTES[level])
-                if not marked:
-                    criteria.append('h.marked=0')
-                query = ('SELECT h.target FROM analysis a JOIN hit h ON h.analysis=a.id WHERE '
-                         + ' AND '.join(criteria))
-            terms.append(f't.id IN ({query})')
+                terms.append(f't.id IN (SELECT h.target{where})')
             args.extend(params)
-    return LAYERS[layer], ' AND '.join(terms) or '1', args
+            via.append(f"'{routes[0]}'")
+    return table, ' AND '.join(terms) or '1', join_args + args, via
+
+
+def _context(pointer):
+    parts = pointer.split('/')
+    return '/'.join(parts[:4] if parts[1] == 'document' else parts[:3])
+
+
+def _record(graph, doc, layer):
+    source = doc['source']
+    default, envelope = graph._default(source)
+    if envelope['version_hash'] != doc['version'] or envelope['default_record_sha256'] != doc['default_hash']:
+        raise ValueError('Record binding changed')
+    record = default if layer == 'default' else graph.evidence_record(source)
+    if record['document']['source_version']['sha256'] != doc['original']:
+        raise ValueError('Witness binding changed')
+    return record
 
 
 def rows(db, sql, args=()):
@@ -148,9 +201,10 @@ class Index:
 
     def search(self, *, limit=None, **filters):
         """One result per source and field pointer, regardless of competing analyses."""
-        table, where, args = _selection(**filters)
-        query = f"""SELECT t.*, d.version, d.original, d.default_hash
-                    FROM {table} t JOIN document d ON t.source=d.source
+        table, where, args, via = _selection(**filters)
+        evidence = ''.join(f', {v} AS via{i}' for i, v in enumerate(via))
+        query = f"""SELECT t.*, d.version, d.original, d.default_hash{evidence}
+                    FROM {table} JOIN document d ON t.source=d.source
                     WHERE {where} ORDER BY t.id"""
         if limit is not None:
             if not isinstance(limit, int) or limit < 0:
@@ -160,26 +214,51 @@ class Index:
         for row in rows(self.db, query, args):
             row['view'] = filters.get('layer', 'default')
             row['refs'] = json.loads(row['refs'])
+            row['matched_by'] = [sorted(row.pop(f'via{i}').split(',')) for i in range(len(via))]
             yield row
 
     def count(self, *, by='field', **filters):
         """Count fields, local objects, sources or distinct exact evidence selections."""
-        table, where, args = _selection(**filters)
-        sql = f' FROM {table} t WHERE {where}'
+        table, where, args, _ = _selection(**filters)
+        sql = f' FROM {table} WHERE {where}'
         if by == 'field':
             query = 'SELECT count(*)' + sql
         elif by in ('object', 'source'):
             grouping = 't.source,t.owner' if by == 'object' else 't.source'
             query = f'SELECT count(*) FROM (SELECT DISTINCT {grouping}' + sql + ')'
         elif by == 'span':
-            query = """SELECT count(*) FROM (SELECT DISTINCT t.source, (
-                SELECT group_concat(coord,';') FROM (
-                    SELECT printf('%d:%d:%d:%d',line,token,start,end) AS coord
-                    FROM piece WHERE target=t.id ORDER BY position
-                )) AS coords""" + sql + " AND t.location IN ('exact','localized'))"
+            query = (f"SELECT count(*) FROM (SELECT DISTINCT t.source, {SPAN_SQL} AS coords"
+                     + sql + " AND t.location IN ('exact','localized'))")
         else:
             raise ValueError('Unknown counting unit')
         return self.db.execute(query, args).fetchone()[0]
+
+    def accounting(self, *, limit=None, **filters):
+        """Return each enclosing entry, relation, mention, date or purpose once.
+
+        A limit applies to enclosing objects. Keep all their matching fields
+        together, including canonical-only fields at the end of a source.
+        """
+        if limit is not None and (not isinstance(limit, int) or limit < 0):
+            raise ValueError('limit must be a nonnegative integer')
+        check_binding(self.db, self.graph.root)
+        graph = Graph(self.graph.root)
+        layer = filters.get('layer', 'default')
+        for source, fields in groupby(self.search(**filters), key=lambda r: r['source']):
+            if limit == 0:
+                return
+            groups = {}
+            for field in fields:
+                groups.setdefault(_context(field['pointer']), []).append(field)
+            binding = next(iter(groups.values()))[0]
+            record = _record(graph, binding, layer)
+            for pointer, matches in groups.items():
+                if limit == 0:
+                    return
+                yield dict(source=source, layer=layer, pointer=pointer, matches=matches,
+                           accounting=resolve_pointer(record, pointer))
+                if limit is not None:
+                    limit -= 1
 
     def forms(self, spelling, *, marked=False):
         """Independent form lookup, including homographs in the full dictionary.
@@ -212,18 +291,12 @@ class Index:
         doc = next(rows(self.db, 'SELECT * FROM document WHERE source=?', (source,)))
         check_binding(self.db, self.graph.root)
         graph = Graph(self.graph.root)
-        default, envelope = graph._default(source)
-        if envelope['version_hash'] != doc['version'] or envelope['default_record_sha256'] != doc['default_hash']:
-            raise ValueError('Record binding changed')
-        record = default if layer == 'default' else graph.evidence_record(source)
-        if record['document']['source_version']['sha256'] != doc['original']:
-            raise ValueError('Witness binding changed')
+        record = _record(graph, doc, layer)
         evidence = {e['id']: e['spans'] for e in record['document']['evidence']}
         anchors = {ref: evidence[ref] for ref in target['refs']}
         cited = {s['line'] for spans in anchors.values() for s in spans}
         passage = {l.number: l.raw for l in lines(doc['witness']) if l.number in cited}
-        top = pointer.split('/')
-        context = '/'.join(top[:4] if top[1] == 'document' else top[:3])
+        context = _context(pointer)
         args = (target['id'],)
         pieces = list(rows(self.db, 'SELECT * FROM piece WHERE target=? ORDER BY position', args))
         links = list(rows(self.db, """SELECT l.*, w.ref, w.line_ref, w.label, w.form, w.frag,
@@ -244,7 +317,7 @@ class Index:
             HAVING count(*)=(SELECT count(*) FROM constituent WHERE compound=a.id) ORDER BY a.id
         """, args))
         readings = list(rows(self.db, """SELECT h.route,h.scope,h.first,h.stop,h.marked,a.*,
-            e.oid,e.headword,s.oid AS sense_oid,f.form,v.basis AS variant_basis,v.signs,
+            e.oid,e.headword,s.oid AS sense_oid,f.form,v.basis AS variant_basis,v.signs,v.convention,
             w.ref,w.label,w.form AS written,w.frag
             FROM hit h JOIN analysis a ON h.analysis=a.id LEFT JOIN lex_entry e ON e.entry_id=a.entry_id
             LEFT JOIN lex_sense s ON s.sense_id=a.sense_id LEFT JOIN lex_form f ON f.form_id=a.form_id

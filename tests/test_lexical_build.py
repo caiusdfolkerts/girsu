@@ -14,7 +14,7 @@ from zipfile import ZipFile
 import girsu
 from lexical import build
 from lexical.query import Index
-from lexical.report import report
+from lexical.report import inventory, report
 from lexical.oracc import PROJECT
 from lexical.snapshot import checksum
 from test_lexical_oracc import entry, header, lemma, line
@@ -142,6 +142,40 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(list(db.forms('siki# mug')), [])
             self.assertEqual(next(db.forms('siki# mug', marked=True))['oid'], 'o5')
             self.assertEqual(list(db.forms('gan2')), [])
+            vocab = {row['expression']: row for row in inventory(db.db)}
+            self.assertEqual(vocab['udu']['spans'], 3)
+            self.assertEqual(vocab['udu']['fields'], 3)
+            self.assertEqual(vocab['GAN2']['ambiguous'], 1)
+            self.assertNotIn(None, vocab)
+
+    def test_routes_and_accounting_grouping(self):
+        with Index(self.path, root=self.root) as db:
+            target, = db.search(lemma='siki mug', level='dictionary', source='P1')
+            self.assertEqual(target['resolution'], 'context')
+            self.assertEqual(target['matched_by'], [['dictionary']])
+            self.assertEqual(db.count(identifier='o5', route='dictionary'), 1)
+            self.assertEqual(db.count(identifier='o5', route='context'), 0)
+            match, = db.search(kind='item', lemma='siki', level='dictionary',
+                               also=[dict(lemma='mug')])
+            self.assertEqual(match['matched_by'], [['context'], ['context']])
+            self.assertEqual(db.count(kind='item', source='P2', route='ambiguous'), 1)
+            with self.assertRaises(ValueError):
+                db.count(level='context', route='dictionary')
+            with self.assertRaises(ValueError):
+                db.count(route='conflict', also=[dict(lemma='udu')])
+            self.assertEqual(db.count(code=None), 0)
+            entry, = db.accounting(kind='item', limit=1)
+            self.assertEqual(entry['pointer'], '/entries/0')
+            self.assertEqual(len(entry['matches']), 2)
+            self.assertEqual(entry['accounting']['items'][1]['type_id'], 'sheep_skin')
+            self.assertEqual(len(list(db.accounting(kind='item'))), 3)
+            with patch.object(girsu.Graph, 'neighbours', side_effect=KeyError):
+                detail = db.inspect('P1', target['pointer'])
+            self.assertEqual(detail['research']['value'], 'atf:siki%20mug')
+            self.assertEqual(detail['passage'], {3:'1. siki mug'})
+            self.assertEqual([r['route'] for r in detail['readings']],
+                             ['context', 'dictionary', 'context'])
+            self.assertEqual(detail['accounting'], entry['accounting'])
 
     def test_scope_and_correction_replace_old_links(self):
         before = checksum(self.path)

@@ -7,7 +7,7 @@ import sys
 
 from . import build
 from .query import Index, LAYERS, ROUTES
-from .report import report
+from .report import inventory, report
 
 
 def emit(value):
@@ -23,6 +23,9 @@ def arguments():
         p.add_argument('--resources', type=Path, default=Path('oracc'))
     commands.add_parser('verify')
     commands.add_parser('report')
+    p = commands.add_parser('inventory')
+    p.add_argument('--kind', default='item')
+    p.add_argument('--layer', choices=LAYERS, default='default')
     p = commands.add_parser('forms')
     p.add_argument('spelling')
     p.add_argument('--marked', action='store_true')
@@ -33,18 +36,22 @@ def arguments():
     p = commands.add_parser('search')
     for name in ('source','pointer','owner','kind','code','value','expression','technical','key',
                  'resolution','location','lemma','meaning','identifier','sense','pos','epos',
-                 'norm','base','morph','lang','node'):
-        p.add_argument('--'+name, default=argparse.SUPPRESS)
+                 'norm','base','morph','cont','lang','node','aform','exoprj',
+                 'search_form','value_code','state'):
+        p.add_argument('--'+name.replace('_','-'), default=argparse.SUPPRESS)
     p.add_argument('--analysis', choices=('word','psu','cof','form'), default=argparse.SUPPRESS)
     p.add_argument('--scope', choices=('whole','part'), default=argparse.SUPPRESS)
     p.add_argument('--layer', choices=LAYERS, default='default')
-    p.add_argument('--level', choices=ROUTES)
+    evidence = p.add_mutually_exclusive_group()
+    evidence.add_argument('--level', choices=ROUTES, help='include this and stronger evidence classes')
+    evidence.add_argument('--route', choices=(*ROUTES['all'], 'tag'), help='require exactly this evidence class')
     p.add_argument('--marked', action='store_true', help='include damaged or qualified spellings')
     p.add_argument('--passage', action='store_true', help='search cited context, not designations')
     p.add_argument('--also-lemma', action='append', default=[])
     out = p.add_mutually_exclusive_group()
     out.add_argument('--count', choices=('field','object','source','span'))
-    out.add_argument('--limit', type=int)
+    out.add_argument('--accounting', action='store_true', help='group matching fields by enclosing object')
+    p.add_argument('--limit', type=int)
     return vars(parser.parse_args())
 
 
@@ -63,6 +70,9 @@ def main():
         with Index(path) as index:
             if command == 'report':
                 emit(report(index.db))
+            elif command == 'inventory':
+                for result in inventory(index.db, **args):
+                    emit(result)
             elif command == 'forms':
                 for result in index.forms(**args):
                     emit(result)
@@ -70,11 +80,14 @@ def main():
                 emit(index.inspect(**args))
             else:
                 count, limit = args.pop('count'), args.pop('limit')
+                search = index.accounting if args.pop('accounting') else index.search
                 args['also'] = [{'lemma': v} for v in args.pop('also_lemma')]
                 if count:
+                    if limit is not None:
+                        raise ValueError('--limit cannot be combined with --count')
                     emit({count: index.count(by=count, **args)})
                 else:
-                    for result in index.search(limit=limit, **args):
+                    for result in search(limit=limit, **args):
                         emit(result)
 
 

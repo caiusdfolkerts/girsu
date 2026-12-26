@@ -1,7 +1,29 @@
 """Reproducible coverage counts. The unit is a field unless otherwise indicated."""
-from .query import rows
+from .query import LAYERS, SPAN_SQL, rows
 
 EXAMPLES = ('sze-bi','siki#-bi','siki-gi','siki mug','udu','GAN2')
+
+
+def inventory(db, kind='item', layer='default'):
+    """One row per preserved expression, counting each physical selection once."""
+    table = LAYERS[layer]
+    return rows(db, f"""
+        WITH totals AS (
+            SELECT t.expression, count(*) AS fields, count(DISTINCT source) AS sources,
+                count(DISTINCT t.source || '/' || {SPAN_SQL}) AS spans,
+                sum(t.marked) AS marked,
+                sum(resolution='context' AND NOT t.marked) AS context_unmarked,
+                sum(resolution='context') AS context, sum(resolution='partial') AS partial,
+                sum(resolution='mixed') AS mixed, sum(resolution='dictionary') AS dictionary,
+                sum(resolution='ambiguous') AS ambiguous, sum(resolution='conflict') AS conflict,
+                sum(resolution='unresolved') AS unresolved, sum(resolution='nonliteral') AS nonliteral,
+                min(t.id) AS example
+            FROM {table} t WHERE kind=? AND t.expression IS NOT NULL GROUP BY t.expression
+        )
+        SELECT t.value, t.technical, t.key, totals.*, t.source, t.pointer
+        FROM totals JOIN target t ON t.id=totals.example
+        ORDER BY fields DESC, totals.expression
+    """, (kind,))
 
 
 def report(db):
@@ -25,6 +47,13 @@ def report(db):
         'examples': list(rows(db, """SELECT expression, resolution, count(*) AS fields, sum(marked) AS marked
             FROM current_target WHERE kind='item' AND expression IN (?,?,?,?,?,?)
             GROUP BY expression, resolution ORDER BY expression, resolution""", EXAMPLES)),
+        'sample_counts': list(rows(db, f"""SELECT expression, count(*) AS fields,
+            count(DISTINCT source) AS sources, count(DISTINCT source || '/' || {SPAN_SQL}) AS spans
+            FROM current_target t WHERE kind='item' AND expression IN (?,?,?,?,?,?)
+            GROUP BY expression ORDER BY expression""", EXAMPLES)),
+        'routes': list(rows(db, """SELECT route,scope,count(*) AS links,count(DISTINCT t.id) AS fields,
+            sum(h.marked) AS marked_links FROM current_target t JOIN hit h ON t.id=h.target
+            WHERE kind='item' GROUP BY route,scope ORDER BY route,scope""")),
         'gaps': list(rows(db, """SELECT expression, resolution, count(*) AS fields, min(source) AS example
             FROM current_target WHERE kind='item' AND expression IS NOT NULL AND resolution!='context'
             GROUP BY expression,resolution ORDER BY fields DESC, expression, resolution LIMIT 50""")),
@@ -36,13 +65,13 @@ def report(db):
             sum(resolution='context' AND NOT marked) AS all_context_unmarked,
             sum(has_context) AS any_context, sum(has_whole) AS whole_context,
             sum(has_dictionary) AS with_dictionary, sum(has_compound) AS with_compound,
-            sum(has_variant) AS with_sign_variant FROM (
+            sum(has_variant) AS with_sign_variant, sum(has_tag) AS with_pos_only_component FROM (
             SELECT t.id, t.expression, t.resolution,t.marked,
             max(h.route='context') AS has_context,
             max(h.route='context' AND h.scope='whole') AS has_whole,
             max(h.route='dictionary') AS has_dictionary,
             max(h.route='context' AND a.kind IN ('psu','cof')) AS has_compound,
-            max(h.route='variant') AS has_variant
+            max(h.route='variant') AS has_variant, max(h.route='tag') AS has_tag
             FROM {table} t LEFT JOIN hit h ON t.id=h.target LEFT JOIN analysis a ON a.id=h.analysis
             WHERE t.kind='item' AND t.expression IS NOT NULL GROUP BY t.id)""")
     return result

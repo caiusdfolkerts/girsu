@@ -145,6 +145,10 @@ def _key(raw: str) -> tuple[str | None, str, int]:
         s = s.replace("us2-sa-", "usz-", 1)
     if s == "us2-en-inanna-ba-hun-ga2":  # P120139, abbreviated following.
         s = "us2-sa-en-inanna-ba-hun-ga2"
+    # Aleppo 287. Patterson 2018 p. 69 n. 226 explicitly reads the final
+    # count as the second defeat. Do not shift counts for other formulas.
+    if s == "us2-sa-an-sza-an-ba-hul-a-ra2-2-kam":
+        s = "us2-sa-an-sza-an-a-ra2-2-kam-ba-hul"
     n = 0
     while m := _PREFIX.match(s):
         n += int(m[1] or "1")

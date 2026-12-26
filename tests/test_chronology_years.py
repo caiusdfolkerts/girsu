@@ -70,7 +70,10 @@ class YearNames(unittest.TestCase):
                           ("mu us2-sa a-ra2 2-kam an-sza-an{ki} ba-hul", 35)):
             hit, = match_year(raw)
             self.assertEqual((hit.ruler, hit.year, hit.quality), ("SH", year, "possible"))
-        self.assertFalse(match_year("mu us2-sa an-sza-an{ki} ba-hul a-ra2 2(disz)-kam"))
+        aleppo, = match_year("mu us2-sa an-sza-an{ki} ba-hul a-ra2 2(disz)-kam")
+        self.assertEqual((aleppo.ruler, aleppo.year, aleppo.quality), ("SH", 35, "possible"))
+        self.assertIn("Patterson", aleppo.source)
+        self.assertFalse(match_year("mu us2-sa an-sza-an{ki} a-ra2 3(disz)-kam"))
 
     def test_successions_are_listed(self):
         for event, expected in (

@@ -141,6 +141,10 @@ class Corpus(unittest.TestCase):
             self.assertEqual(row if group == "sources" else row["source_id"], filters[1])
         self.assertNotEqual(run("dates", "--start", "AS10").returncode, 0)
         self.assertNotEqual(run("entries", "--authority", "oracc").returncode, 0)
+        missing = run("dates", "--db", str(Path(self.temp.name) / "missing.sqlite"))
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("chronology build", missing.stderr)
+        self.assertNotIn("Traceback", missing.stderr)
 
     def test_closing_and_reference(self):
         sid = "P361899"
@@ -178,6 +182,16 @@ class Corpus(unittest.TestCase):
         group, = self.index.attributed(source_id=sid)
         self.assertEqual({r["authority"]: r["ruler"] for r in group["assignments"]},
                          {"bdtns": "IS", "oracc": "IS", "cdli": "AS"})
+        self.obj("P100619", "date1", ruler="SH", year=35, certainty="possible")
+        self.assertFalse(list(self.index.dates(source_id="P100619", year=36)))
+        self.assertTrue(list(self.index.attributed(source_id="P100619", authority="cdli", year=36)))
+
+    def test_catalogue_raw_token_and_origin(self):
+        filters = dict(source_id="P128430", authority="cdli", scope="referenced")
+        group, = self.index.attributed(**filters, date="Šulgi.07.10.00 ?", raw="Šulgi.04.00.00")
+        item, = group["assignments"]
+        self.assertEqual(item["year"], 4)
+        self.assertFalse(list(self.index.attributed(**filters, raw="Šulgi.04.00.00", year=7)))
 
     def test_discrete_and_paired(self):
         sid = "P128474"

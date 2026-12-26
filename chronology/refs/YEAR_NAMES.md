@@ -87,8 +87,11 @@ The Enunna wording of [T6K2 36Ur](https://cdli-gh.github.io/year-names/HTML/T6K2
 has a separate rule. The shorter Kar-zida expression retains its other
 assignments. Molina, p. 271 nn. 4–5, cites a count of two for Anšan under
 SH34 and its following under SH35, both tentatively. In [P100619](https://cdli.earth/artifacts/100619)
-the count follows the verb. I left that order unresolved. BDTNS has SH35?
-and CDLI has SH36.
+the count follows the verb. [Patterson 2018, p. 69 n. 226](https://fileserver-az.core.ac.uk/download/pdf/219381553.pdf#page=100)
+discusses this tablet, Aleppo 287, alongside YOS 4, 286. Patterson reads the
+numeral as the number of defeats. The single following marker gives
+possible SH35. BDTNS has SH35? and CDLI has SH36. The
+distinct count of three in P101738 remains unresolved.
 
 ## Comparisons with individual editions
 

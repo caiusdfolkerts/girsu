@@ -49,12 +49,12 @@ The only leap-year check applies to proposed named insertions at Drehem under Am
 
 ## Record-specific evidence
 
-Use `match_source_month(source_id, raw, year, version_hash=version_hash)` for a stored date object. The context must match the source ID, immutable version and reviewed spelling. A stale or absent hash, or an unexpected form on one of the listed sources, yields only possible lexical readings marked `unverified-context`. A caller can withhold the local preference by passing `calendar=None`. The table covers 92 reviewed contexts.
+Use `match_source_month(source_id, raw, year, version_hash=version_hash)` for a stored date object. The context must match the source ID, immutable version and reviewed spelling. A stale or absent hash, or an unexpected form on one of the listed sources, yields only possible lexical readings marked `unverified-context`. A caller can withhold the local preference by passing `calendar=None`. The table covers 91 reviewed contexts. The [witness check](../chronology/SOURCES.md#identity-warnings) excludes P320170's older catalogue numeral from calendar selection.
 
 | Context | Records | Treatment |
 |---|---:|---|
 | Reichskalender and Nippur | 53 + 2 | CDLI explicitly identifies the calendar. No year or individual month number is copied onto the date. |
-| Shared ordinal | 21 | A single distinct month name in the record disagrees with the catalogue number under the Girsu convention. Another calendar can explain that number. Keep the alternatives open. |
+| Shared ordinal | 20 | A single distinct month name in the record disagrees with the catalogue number under the Girsu convention. Another calendar can explain that number. Keep the alternatives open. |
 | UR conflict | 7 | Retain both documented positions despite the conflicting chronology. |
 | Possible Umma | 2 | Bare `{d}dumu-zi` may be Umma XII or short Girsu VI. Compare the sequence in [P114725](https://cdli.earth/artifacts/114725) and the two governors in [P134200](https://cdli.earth/artifacts/134200). |
 | Ordinal conflict | 2 | In [P114847](https://cdli.earth/artifacts/114847) and [P118413](https://cdli.earth/artifacts/118413), CDLI's Reichskalender number differs by one from the post-reform reading. The date remains open. |

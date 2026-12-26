@@ -406,6 +406,44 @@ class Corpus(unittest.TestCase):
         link, = self.index.attachments("P205624", entry_id="e1")
         self.assertIn("scope:q6/dates", link["issues"])
 
+    def test_notizia_table_11(self):
+        # Audit 07's 39 single-quantity loans, checked against Notizia 2022
+        # pp. 178–83. A source hit does not require joining two objects.
+        loans = {
+            7: "P380347",
+            9: "P381311 P381418 P500249 P116603 P116604 P374567 P122885 P131438",
+            10: ("P320122 P204225 P204233 P108457 P500250 P123020 P109942 P116149 P118327 "
+                 "P321137 P204217 P204219 P204228 P355936 P355947 P355957 P361886 P378524 "
+                 "P378937 P131127 P131432 P131434 P131436 P131437 P131439 P131440"),
+            11: "P204295 P321092 P204296 P204294",
+        }
+        split = {"P122885", "P355947", "P355957"}
+        bare = {"P131127"}  # Amar-Suen without lugal, also in BDTNS 035764.
+        role = dict(role="document_date")
+        year = dict(ruler="AS", year=1)
+        for month, codes in loans.items():
+            sample = set(codes.split())
+            expected = sample - split - bare
+            slot = dict(calendar="Girsu", month=month, intercalary=False)
+            self.assertEqual(sample & set(self.index.sources(**role, **year)), sample - bare)
+            self.assertTrue(sample <= set(self.index.sources(**role, **slot)))
+            self.assertEqual(sample & set(self.index.sources(**role, **year, **slot)), expected)
+            origins = self.index.attributed(**year, month=month, match_by="direct")
+            self.assertTrue(sample <= {r["source_id"] for r in origins})
+
+    def test_sel_tablet_identity(self):
+        # Same numbered lines, different P-numbers. The older CDLI VIII
+        # cannot establish the use of Ur's calendar in the bound text.
+        warning = "id_conflict:Notizia-2022-t10"
+        row = self.obj("P320170", "date1", certainty="possible")
+        self.assertIn(warning, row["issues"])
+        hit, = row["readings"]
+        self.assertEqual((hit["ruler"], hit["year"], hit["month"]), ("SH", 48, 7))
+        origin, = self.index.attributed(source_id="P320170", authority="cdli", month=8)
+        self.assertIn(warning, origin["assignments"][0]["flags"])
+        other = self.obj("P202272", "date1", certainty="definite", month=7)
+        self.assertNotIn(warning, other["issues"])
+
     def test_roles_and_relative(self):
         row = self.obj("P132285", "date2", kind="relative", role="service_period")
         self.assertIsNone(row["readings"][0]["year"])

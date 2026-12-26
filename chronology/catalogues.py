@@ -45,6 +45,12 @@ FIELDS = {
 }
 MATCHES = ("direct", "publication", "identifier", "equivalence")
 
+# An identity warning belongs to a particular witness. A replacement under
+# the same P-number may already have corrected the discrepancy.
+with (REFS / "identity.tsv").open(encoding="utf-8", newline="") as stream:
+    ID_FLAGS = {(r["source_id"], r["original_hash"]): ("id_conflict:" + r["conflict"],)
+                for r in csv.DictReader(stream, delimiter="\t")}
+
 
 RULERS = {name.casefold(): code for code, (name, _) in REIGNS.items()}
 RULERS.update({"shulgi": "SH", "shu-suen": "SS", "šū-sîn": "SS", "ur-nammu": "UN",

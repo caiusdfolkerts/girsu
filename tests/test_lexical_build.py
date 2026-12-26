@@ -143,6 +143,12 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(list(db.forms('<<siki>>', marked=True)), [])
             self.assertEqual(next(db.forms('siki# mug', marked=True))['oid'], 'o5')
             self.assertEqual(list(db.forms('gan2')), [])
+            self.assertEqual(next(db.entry('o5'))['entry']['cf'], 'siki mug')
+            self.assertEqual(next(db.entry('epsd2:o5.0'))['entry_id'], 'epsd2:o5')
+            self.assertEqual(next(db.entry('sux:o1.1'))['glossary']['project'], PROJECT)
+            self.assertEqual(db.count(form='siki', lemma='mug'), 0)
+            self.assertEqual(db.count(form='siki', lemma='siki'), 1)
+            self.assertEqual(db.count(kind='action', passage=True), 1)
             vocab = {row['expression']: row for row in inventory(db.db)}
             self.assertEqual(vocab['udu']['spans'], 3)
             self.assertEqual(vocab['udu']['fields'], 3)

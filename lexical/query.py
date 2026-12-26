@@ -25,6 +25,14 @@ SPAN_SQL = """(SELECT group_concat(coord,';') FROM (
     FROM piece WHERE target=t.id ORDER BY position))"""
 
 
+def _oid(ident):
+    if ':' in ident:
+        return False
+    if ident.startswith('o') and ident[1:].isdigit():
+        return True
+    raise ValueError('Use an OID or a namespaced entry, sense or form ID')
+
+
 def _reading(filters, passage):
     """Return a parameterized set of field IDs, with one route per evidence class."""
     criteria, args = [], []
@@ -39,6 +47,10 @@ def _reading(filters, passage):
         # only attested citation forms under ATF encoding conversion.
         criteria.append('a.cf IN (SELECT DISTINCT cf FROM lex_entry WHERE technical(cf)=?)')
         args.append(technical(filters.pop('lemma')))
+    if 'form' in filters:
+        spelling = filters.pop('form')
+        criteria.append('a.form_id IN (SELECT form_id FROM lex_form WHERE key=? AND technical(form)=?)')
+        args.extend([key(spelling), technical(spelling)])
     if 'meaning' in filters:
         term = filters.pop('meaning').casefold()
         if not term:
@@ -50,15 +62,13 @@ def _reading(filters, passage):
         ident = filters.pop('identifier')
         # ORACC local IDs (even e.g. o0023086.0) can name different
         # forms in the project and the master glossary. Only OIDs are global.
-        if ':' in ident:
-            criteria.append('(a.entry_id=? OR a.sense_id=? OR a.form_id=?)')
-            args.extend([ident]*3)
-        elif ident.startswith('o') and ident[1:].isdigit():
+        if _oid(ident):
             criteria.append("""(a.entry_id IN (SELECT entry_id FROM lex_entry WHERE oid=?)
                          OR a.sense_id IN (SELECT sense_id FROM lex_sense WHERE oid=?))""")
             args.extend([ident, ident])
         else:
-            raise ValueError('Use an OID or a namespaced entry, sense or form ID')
+            criteria.append('(a.entry_id=? OR a.sense_id=? OR a.form_id=?)')
+            args.extend([ident]*3)
     if 'analysis' in filters:
         criteria.append('a.kind=?')
         args.append(filters.pop('analysis'))
@@ -93,7 +103,7 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
                passage=False, also=(), **filters):
     """Compile one semi-join per required reading, preserving matching evidence classes."""
     restrict = level is not None or route is not None
-    if layer not in LAYERS or level is not None and level not in ROUTES:
+    if layer not in LAYERS or (level is not None and level not in ROUTES):
         raise ValueError('Unknown layer or evidence level')
     if route is not None and (level is not None or route not in (*ROUTES['all'], 'tag')):
         raise ValueError('Choose an evidence level or a single route')
@@ -122,12 +132,16 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
     table = LAYERS[layer] + ' t'
     via, join_args = [], []
     groups = []
-    if filters or (passage or restrict) and not also:
+    if filters or ((passage or restrict) and not also):
         groups.append(filters)
     for i, group in enumerate([*groups, *also]):
         criteria, params = _reading(dict(group), passage)
         if passage:
-            terms.append(f"t.id IN ({_passages(' AND '.join(criteria) or '1')})")
+            if criteria:
+                terms.append(f"t.id IN ({_passages(' AND '.join(criteria))})")
+            else:
+                terms.append("""EXISTS (SELECT 1 FROM passage p JOIN alignment l ON l.id=p.alignment
+                    WHERE p.target=t.id AND l.match IN ('exact','segmented') AND (? OR NOT l.marked))""")
             args.extend([*params, marked])
             via.append("'passage'")
             continue
@@ -285,6 +299,20 @@ class Index:
             row['disambiguated'] = key(row['form']) != k
             yield row
 
+    def entry(self, identifier):
+        """Return full source entries and credits, with glossary-local IDs intact."""
+        if _oid(identifier):
+            condition = 'e.oid=? OR e.entry_id IN (SELECT entry_id FROM lex_sense WHERE oid=?)'
+            args = (identifier, identifier)
+        else:
+            condition = """e.entry_id=? OR e.entry_id IN (SELECT entry_id FROM lex_sense WHERE sense_id=?)
+                        OR e.entry_id IN (SELECT entry_id FROM lex_form WHERE form_id=?)"""
+            args = (identifier,) * 3
+        for eid, header, entry in self.db.execute(f"""
+                SELECT e.entry_id,g.metadata_json,e.raw_json FROM lex_entry e
+                JOIN lex_glossary g USING(namespace) WHERE {condition} ORDER BY e.entry_id""", args):
+            yield dict(entry_id=eid, glossary=json.loads(header), entry=json.loads(entry))
+
     def inspect(self, source, pointer, *, layer='default'):
         """Return the accounting context and every lexical alternative with evidence."""
         target = next(self.search(source=source, pointer=pointer, layer=layer), None)
@@ -312,7 +340,8 @@ class Index:
             JOIN analysis a ON a.word=w.id WHERE p.target=? ORDER BY l.line,l.start,w.position,a.id
         """, args))
         context_compounds = list(rows(self.db, """
-            SELECT a.* FROM passage p JOIN word w ON w.alignment=p.alignment
+            SELECT a.*,max(l.marked) AS marked,min(l.match IN ('exact','segmented')) AS aligned
+            FROM passage p JOIN word w ON w.alignment=p.alignment JOIN alignment l ON l.id=p.alignment
             JOIN analysis m ON m.word=w.id JOIN constituent c ON c.member=m.id
             JOIN analysis a ON a.id=c.compound
             WHERE p.target=? GROUP BY a.id

@@ -29,6 +29,8 @@ def arguments():
     p = commands.add_parser('forms')
     p.add_argument('spelling')
     p.add_argument('--marked', action='store_true')
+    p = commands.add_parser('entry')
+    p.add_argument('identifier')
     p = commands.add_parser('inspect')
     p.add_argument('source')
     p.add_argument('pointer')
@@ -36,7 +38,7 @@ def arguments():
     p = commands.add_parser('search')
     for name in ('source','pointer','owner','kind','code','value','expression','technical','key',
                  'resolution','location','lemma','meaning','identifier','sense','pos','epos',
-                 'norm','base','morph','cont','lang','node','aform','exoprj',
+                 'norm','base','morph','cont','lang','node','form','aform','exoprj',
                  'search_form','value_code','state'):
         p.add_argument('--'+name.replace('_','-'), default=argparse.SUPPRESS)
     p.add_argument('--analysis', choices=('word','psu','cof','form'), default=argparse.SUPPRESS)
@@ -75,6 +77,9 @@ def main():
                     emit(result)
             elif command == 'forms':
                 for result in index.forms(**args):
+                    emit(result)
+            elif command == 'entry':
+                for result in index.entry(**args):
                     emit(result)
             elif command == 'inspect':
                 emit(index.inspect(**args))

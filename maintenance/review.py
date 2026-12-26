@@ -357,16 +357,37 @@ def fresh(reviewer, decision, raw_record_bytes, original_bytes):
     require(isinstance(findings, list) and bool(findings) == (verdict != "sound"),
             f"{sid} verdict disagrees with findings")
     nlines = len(original_bytes.decode("utf-8").splitlines())
+    held = set()
     for item in findings:
         require(set(item) == {"family", "path", "span", "issue", "impact", "repair"}
                 and all(isinstance(v, str) and v.strip() for v in item.values()),
                 f"{sid} incomplete finding")
-        for path in item["path"].split(","):
-            _check_path(record, path.strip())
+        paths = {path.strip() for path in item["path"].split(",")}
+        for path in paths:
+            _check_path(record, path)
+        lines = set()
         for part in item["span"].split(","):
             match = re.fullmatch(r"L?(\d+)(?:-L?(\d+))?", part.strip())
             require(match and 1 <= int(match[1]) <= int(match[2] or match[1]) <= nlines,
                     f"{sid} bad source span {part!r}")
+            lines.update(range(int(match[1]), int(match[2] or match[1]) + 1))
+        if item["family"] == "external_gap_only":
+            doc = record["document"]
+            require(verdict == "blocked" and set(checks) == allowed and
+                    doc["coverage"]["status"] == "partial", f"{sid} bad external gap review")
+            anchors = {ev["id"]: {s["line"] for s in ev["spans"]} for ev in doc["evidence"]}
+            matched = False
+            for i, gap in enumerate(doc["coverage"]["gaps"]):
+                if f"/document/coverage/gaps/{i}" in paths:
+                    require(gap["evidence"] and all(lines & anchors.get(ref, set())
+                            for ref in gap["evidence"]), f"{sid} gap span mismatch")
+                    held.add(i)
+                    matched = True
+            require(matched, f"{sid} missing explicit gap pointer")
+    if held:
+        require(len(held) == len(record["document"]["coverage"]["gaps"]) and
+                all(x["family"] == "external_gap_only" for x in findings),
+                f"{sid} additional gaps or findings")
     return {**bound, **decision, "reviewer": reviewer, "policy_sha256": digest(encode(policy()))}
 
 

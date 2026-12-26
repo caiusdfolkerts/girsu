@@ -62,6 +62,29 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.bind()
 
+    def test_external_gap_is_bound_to_the_actual_gap_and_stays_blocked(self):
+        gap = dict(id="gap1", reason="not_modeled", evidence=["ev1"])
+        self.record["document"].update(
+            coverage=dict(status="partial", gaps=[gap]),
+            evidence=[dict(id="ev1", spans=[dict(line=2, token_start=0, token_end=1)])])
+        self.raw = review.encode(self.record)
+        finding = dict(family="external_gap_only", path="/document/coverage/gaps/0",
+                       span="L2", issue="No interior text", impact="No comparison",
+                       repair="Preserve gap until the text can be collated.")
+        self.decision.update(verdict="blocked", version_hash=review.digest(self.raw),
+                             findings=[finding])
+        self.assertEqual(self.bind()["verdict"], "blocked")
+        for changed in [dict(span="L1"), dict(path="/document/coverage")]:
+            self.decision["findings"] = [dict(finding, **changed)]
+            with self.assertRaises(ValueError):
+                self.bind()
+        self.decision["findings"] = [finding, dict(finding, family="caption")]
+        with self.assertRaises(ValueError):
+            self.bind()
+        self.decision.update(verdict="correction", findings=[finding])
+        with self.assertRaises(ValueError):
+            self.bind()
+
     def test_statuses_are_not_interchangeable(self):
         ledger = dict(current_decision={"version_hash": "v", "reviewer": "x", "id": "d"},
                       current_delivery={"state": "revoked", "version_hash": "v"},

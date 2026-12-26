@@ -1,0 +1,22 @@
+id,group,source,line,start,end,witness,oracc_line,first,stop,form,basis,match,marked,judgment,note
+1,deletion,P102614,181,2,3,1/2(iku),P102614.176,2,3,1/2(iku),parallel,exact,0,supported,The surviving half precedes the quarter after 4(iku)# on reverse iii.
+2,deletion,P107116,5,3,4,udu,P107116.3,3,4,udu,parallel,exact,0,supported,Opening kusz line. The following line has ad6? before udu.
+3,deletion,P108625,47,1,2,us2-sa,P108625.45,1,2,us₂-sa,parallel,exact,0,supported,After mu before the deleted sa. Both lines close with the ruler name and lugal.
+4,deletion,P109983,43,2,3,u4,P109983.41,1,2,u₄,parallel,exact,0,supported,The live u4 follows the deleted copy between zi-ga and 4(disz)-kam.
+5,deletion,P110296,41,5,6,ba-gara2,P110296.39,4,5,ba-gara₂,parallel,exact,0,supported,After sza13-dub-ba. The following line begins with 8(asz).
+6,deletion,P110743,236,2,3,na-gada,P110743.234,1,2,na-gada,parallel,exact,0,supported,The complete na-gada follows the deleted na between two siki lines.
+7,deletion,P110980,8,4,5,gur,P110980.6,4,5,gur,parallel,exact,0,supported,After kasz du. The preceding kasz saga line distinguishes the two gur.
+8,deletion,P113518,12,1,2,kasz,P113518.10,1,2,kaš,parallel,exact,0,supported,Reverse opening with 3(ban2) before the parallel zi3 line.
+9,deletion,P116432,5,4,5,gur,P116432.3,3,4,gur,parallel,exact,0,supported,The second gur is the live copy before lugal on the first line.
+10,deletion,P116567,16,3,4,du,P116567.14,2,3,du,parallel,exact,0,supported,Between two kiszib3 lines. The second du survives after kasz.
+11,deletion,P129863,13,3,4,ba-hun,P129863.11,2,3,ba-hun,parallel,exact,0,supported,End of the en-unu6-gal line immediately before the seal.
+12,deletion,P130377,216,3,4,3(ban2),P130377.213,3,4,3(ban₂),parallel,exact,0,supported,The first 3(ban2) follows 8(asz). A second deleted GAG occurs before sila3.
+13,deletion,P132916,26,2,3,u4,P132916.24,2,3,u₄,parallel,exact,0,supported,After the month name at the start of the left edge and before 2(u).
+14,deletion,P132955,16,4,5,ba-du3,P132955.14,3,4,ba-du₃,parallel,exact,0,supported,Complete ba-du3 after the marked divine name on the final line.
+15,deletion,P205955,6,1,2,e2,P205955.4,1,2,e₂,parallel,exact,0,supported,First e2 in sza3 e2 ur-dun after the gi-zi line.
+16,deletion,P206561,11,2,3,es3-sa2,P206561.9,2,3,es₃-sa₂,parallel,exact,0,supported,First es3-sa2 after a-sza3. Both editions follow with iti ezem-{d}ba-ba6.
+17,deletion,P207569,15,6,7,zi3,P207569.13,6,7,zi₃,parallel,exact,0,supported,Second live zi3 on the line. It follows 5(disz) sila3 and precedes kaskal-sze3.
+18,deletion,P315832,21,4,5,sila3,P315832.19,4,5,sila₃,parallel,exact,0,supported,Second live sila3 on the line. It belongs to the sequence before ninda.
+19,deletion,P320412,6,2,3,udu,P320412.3,2,3,udu,parallel,exact,0,supported,The 5(disz) line distinguishes this udu from the one after 2(u).
+20,deletion,P340530,93,3,4,i3-nun,P340530.91,2,3,i₃-nun,parallel,exact,0,supported,Complete i3-nun in the line between two ku3-bi entries.
+21,deletion,P361738,895,0,1,1(disz),P361738.453,0,1,1(diš),parallel,exact,0,supported,First 1(disz) before the fraction. The following similar line has a different name.

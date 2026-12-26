@@ -70,6 +70,12 @@ The revised line matcher compares an inline ATF blank with three ORACC placehold
 
 Separately, blank-review.csv records all 22 supplied additions across three other sources. All 22 were supported, with 0 indeterminate and 0 incorrect. P109151 supplied 16 matches including four marked words. P109907 supplied five, with geme2-bara2-si-ga distinguishing two occurrences of geme2-sze-il2-la. The last match follows dumu-ni-me after an earlier line omitted by ORACC. In P110280 both editions place 2(barig) on line 21′ following SIG7-a lu2-{d}ba-ba6. The next three witness lines are absent from this ORACC sequence. Neither the placeholders nor the words inside the ATF blank were among the 22 links. This supplementary set is excluded from the sample counts.
 
+### Deleted copies
+
+Repeated words can flank a scribal deletion. In P107116 `kusz udu <<udu>>` ends the first numbered line. In P116432 `sze <<gur>> gur lugal` has the live copy second. A remaining word is recoverable under this rule only when removing entire, individually bracketed deletions makes all surviving words match the paired line in order. The original witness, coordinates and deleted text stay intact.
+
+Comparing the two alignment runs across all relevant witnesses found 21 new accepted positions in 21 documents, with no removal or reassignment. Both passages and their adjacent lines supported all 21 cases, recorded in deletion-review.csv. This targeted review and the blank review are separate from the sample. In particular P207569 cites the second live `zi3` on reverse 1, just before `kaskal-sze3`. For P320412 the second obverse line is distinguished by `5(disz)` instead of `2(u)`. A further guard requires the individual parts of each multi-token alignment group to remain consecutive and ordered even if an accounting field selects pieces out of physical order.
+
 ## Reproduction
 
 Run from the Girsu root. The first suite uses miniature offline fixtures. The second enables the real-archive and pinned-database regressions, including the original reader tests. When adopting a new Girsu snapshot, rerun the audits and review the checkpoint-specific expectations separately.
@@ -85,11 +91,11 @@ PYTHONPATH=. python3 lexical/validation/verify.py --archive "$zip"
 PYTHONPATH=. python3 lexical/validation/draw.py --archive "$zip" > ../passages.csv
 ```
 
-The passage verifier checks the 138 sampled proposals and all 22 supplementary links and prints the digest of the displayed passages. The last command redraws the sample from all eligible documents. Judgments are recorded separately and require reading the passages. The original draw used a compressed projection of the two sources. The earlier review reproduced the 137 retained passages from the original files. The replacement, the displaced proposal and the 22 supplementary links were checked against their original source records and archive members.
+The passage verifier checks the 138 sampled proposals and the 22 blank and 21 deletion cases and prints the digest of the displayed passages. The last command redraws the sample from all eligible documents. Judgments are recorded separately and require reading the passages. The original draw used a compressed projection of the two sources. The earlier review reproduced the 137 retained passages from the original files. The replacement, the displaced proposal and the 22 supplementary links were checked against their original source records and archive members.
 
 The upstream `python3 girsu.py verify` command reports a pre-existing checksum mismatch for `README.md` at f22104f. A separate comparison found no other mismatch in the 592 manifest entries. The lexical verifier checks all input partitions and their indices against the unchanged manifest. Neither the upstream README nor its manifest has been rewritten.
 
-* Reviewed alignment module SHA-256 `97aff09018d47b871e2fb31013b8afdd872fe778ff19730f8d3a141a3b786a19`
+* Reviewed alignment module SHA-256 `5d45b18144a2125dea83e8e624bb3934c7d24d0e6e2b4cb812036f61ef37f3dd`
 * Passage digest from verify.py `1648fbff6e071ed72f70d079331f7dd961fda9e3203c0b79ecffee6935e15f77`
 * Full UTF-8 passages.csv SHA-256 with LF endings `c01933f3e938366f9d49e6d5924b846b98334c360f723daa629e40db795017b9`
 * Full UTF-8 accounting.csv SHA-256 with LF endings `5a65b9966fe8b46130920cc51f00438a99b907130acd377b7340bb716fb8000c`

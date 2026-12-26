@@ -17,11 +17,13 @@ def load(name):
 
 
 def check(args):
-    sample, extra = load('review.csv'), load('blank-review.csv')
-    if len(sample) != 138 or len({r['source'] for r in sample}) != 138 or len(extra) != 22:
+    sample = load('review.csv')
+    blanks, deletions = load('blank-review.csv'), load('deletion-review.csv')
+    if (len(sample) != 138 or len({r['source'] for r in sample}) != 138
+            or len(blanks) != 22 or len(deletions) != 21):
         raise ValueError('Unexpected review size')
     by_id = defaultdict(list)
-    for row in sample + extra:
+    for row in sample + blanks + deletions:
         by_id[row['source']].append(row)
     checked = {}
     for sid, witness, text in source(args, by_id):
@@ -41,7 +43,7 @@ def check(args):
                 raise ValueError(f"{sid} line {a.line} changed")
             checked[sid, r['line'], r['start']] = (
                 window(lw, i, a.start, a.end), window(rw, a.external, a.first, a.stop))
-    if len(checked) != len(sample) + len(extra):
+    if len(checked) != len(sample) + len(blanks) + len(deletions):
         raise ValueError('Missing or duplicated review coordinates')
     digest = hashlib.sha256()
     for r in sample:
@@ -51,7 +53,8 @@ def check(args):
         raise ValueError('Passages changed since review')
     print('Passage digest', digest.hexdigest())
     print('Sample', Counter(r['judgment'] for r in sample))
-    print('Supplement', Counter(r['judgment'] for r in extra))
+    print('Blanks', Counter(r['judgment'] for r in blanks))
+    print('Deletions', Counter(r['judgment'] for r in deletions))
 
 
 if __name__ == '__main__':

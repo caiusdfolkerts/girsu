@@ -106,7 +106,7 @@ def compare_index(path, complete, discrepancies, export=None):
     for (test, status), count in sorted(counts.items()):
         print(f'  {test} -> {status}: {count}')
     # Pin every result and hold, including the individual identities of the
-    # seven trial equalities that are insufficient for a production check.
+    # four trial equalities that are insufficient for a production check.
     output = io.StringIO(newline='')
     writer = csv.writer(output)
     writer.writerow(('source_id', 'pointer', 'preserved_discrepancy', 'dimension',
@@ -114,7 +114,7 @@ def compare_index(path, complete, discrepancies, export=None):
     writer.writerows(details)
     data = output.getvalue().encode('utf-8')
     digest = hashlib.sha256(data).hexdigest()
-    if digest != '507e107d3d3b9534af498cc5e649423a4a93a648efe10b93eda43e777962e2e0':
+    if digest != '5963991e8c8c54cdace8bc9b8532fcaa87df8fe309e575e50c06099233116c34':
         raise SystemExit(f'Conventional results differ from the pinned reconciliation ({digest})')
     if export:
         export.write_bytes(data)

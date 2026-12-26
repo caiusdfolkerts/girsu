@@ -432,6 +432,29 @@ class Corpus(unittest.TestCase):
             with self.assertRaisesRegex(Incompatible, "unresolved repetition"):
                 b.aggregate(ids)
 
+    def test_conflicting_detail_does_not_replace_either_written_recap(self):
+        for mode in ("strict", "conventional"):
+            b = self.book("P113368", mode)
+            tablet, _, envelope = b.checks()
+            self.assertEqual((tablet.residual.number, envelope.residual.number), (0, -300))
+            self.assertIn("written membership on part1 only", tablet.assumptions)
+            self.assertIn("written membership on part2 only", envelope.assumptions)
+            with self.assertRaisesRegex(Incompatible, "unresolved repetition"):
+                b.aggregate(["measure12", "measure27"])
+        native = next(self.book("P113368", "native").checks())
+        self.assertEqual(dict(native.residual.components), {"gur": 1, "barig": -5})
+
+    def test_paired_wool_totals_leave_both_spellings_intact(self):
+        b = self.book("P133118")
+        for check in b.checks():
+            self.assertEqual(check.expected.number, 77910)
+            self.assertEqual(check.status, "equal")
+        self.assertEqual(b["measure3"].item["native_term_id"], "atf:%5Bsiki%5D")
+        self.assertEqual(b["measure10"].item["native_term_id"], "atf:siki")
+        with self.assertRaises(Incompatible):
+            b.aggregate(["measure3", "measure10"])
+        self.assertTrue(all(c.reason for c in self.book("P133118", "strict").checks()))
+
     def test_written_discrepancies(self):
         def residuals(source):
             return {c.pointer: c.residual.number for c in self.book(source).checks()

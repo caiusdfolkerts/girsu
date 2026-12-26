@@ -70,8 +70,8 @@ def _product(a, b, context, notes):
     raise Incompatible("unsupported product")
 
 
-def _calculate(operation, operands, context, notes):
-    values = [r.value for r in operands]
+def _calculate(operation, operands, context, notes, *, native=False):
+    values = [r.native_vector() if native else r.value for r in operands]
     if operation in ("sum_members", "add") and values:
         return _sum(values)
     if operation == "copy" and len(values) == 1:
@@ -214,13 +214,35 @@ class Account:
                 pending.extend(self._repeat.get(key, ()))
         return seen
 
-    def _copies(self, mid, native):
+    def _written_part(self, target, ids):
+        """A tablet can be checked against its own details despite a divergent envelope."""
+        others = {other for mid in ids for other in self._repeat.get(mid, ()) if other != mid}
+        if not others:
+            return None
+        record = self.row["record"]
+        kinds = {p["id"]: p["kind"] for p in record["document"].get("parts") or ()
+                 if p and p.get("kind") in ("tablet", "envelope") and not self.context.uncertain(p["id"])}
+        written = {}
+        for entry in record["entries"]:
+            if not entry or entry.get("part_id") not in kinds or self.context.uncertain(entry["id"], target="/part_id"):
+                continue
+            for m in entry.get("measurements") or ():
+                if m and m.get("function") == "amount" and m.get("expression") and not m.get("derivation"):
+                    written[m["id"]] = entry["part_id"]
+        part = written.get(target)
+        if (part and all(written.get(k) == part and self[k].kind == "detail" for k in ids)
+                and all(k in written and kinds[written[k]] != kinds[part] for k in others)):
+            return part
+
+    def _copies(self, mid, native, *, witness_only=False):
         def magnitude(r):
             return r.native_vector() if native else r.value
 
         r = self.readings.get(mid)
         if not r or magnitude(r) is None:
             raise Incompatible("unavailable operand")
+        if witness_only:
+            return {mid}
         copies = self._repeat.get(mid, {mid})
         if len(copies) > 1 or mid in self._unsafe:
             if copies & self._unsafe or any(
@@ -232,11 +254,11 @@ class Account:
                 raise Incompatible("unresolved repetition")
         return copies
 
-    def independent(self, ids, *, native=False):
+    def _independent(self, ids, *, native=False, witness_only=False):
         """Collapse supported copies and reject dependent or conflicting contributions."""
         used, chosen, excluded, premises = set(), set(), set(), set()
         for mid in ids:
-            copies = self._copies(mid, native)
+            copies = self._copies(mid, native, witness_only=witness_only)
             if chosen & copies:
                 if mid in chosen:
                     raise Incompatible("duplicate operand")
@@ -263,14 +285,6 @@ class Account:
         for mid in ids:
             keys.update(self._scope(mid))
         return tuple(r for r in self if r.id in keys)
-
-    def _native_result(self, ids, operation):
-        if operation in ("sum_members", "add"):
-            return _sum([r.native_vector() for r in self.independent(ids, native=True)])
-        if any(k not in self.readings for k in ids):
-            raise Incompatible("unavailable operand")
-        first = self[ids[0]].native_vector()
-        return first if operation == "copy" else first - self[ids[1]].native_vector()
 
     def _check_reconstruction(self, target, total, known):
         """The minuend's independent membership must justify exactly this subtraction."""
@@ -325,21 +339,24 @@ class Account:
                 self._check_reconstruction(target, *ids)
             if operation == "sum_members" and any(target in self._scope(key) for key in ids):
                 raise Incompatible("dependent membership")
-            if (self.mode == "native" and operation in {"copy", "add", "subtract", "sum_members"}
-                    and target in self.readings and self[target].function != "rate"):
+            native = (self.mode == "native" and operation in {"copy", "add", "subtract", "sum_members"}
+                      and target in self.readings and self[target].function != "rate")
+            if operation in ("sum_members", "add"):
+                part = self._written_part(target, ids) if rule is group else None
+                if part:
+                    notes.append(f"written membership on {part} only")
+                inputs = list(self._independent(ids, native=native, witness_only=bool(part)))
+            else:
+                inputs = [self.readings.get(k) for k in ids]
+                if not all(r and (native or r.value) for r in inputs):
+                    raise Incompatible("unavailable operand")
+            expected = _calculate(operation, inputs, self.context, notes, native=native)
+            if native:
                 # Formal disagreement may disappear on carrying. It is
                 # never reported as a scalar discrepancy.
-                expected = self._native_result(ids, operation)
                 observed = self[target].native_vector() if rule is group else self[target]._components()
                 residual = observed - expected
             else:
-                if operation in ("sum_members", "add"):
-                    inputs = list(self.independent(ids))
-                else:
-                    inputs = [self.readings.get(k) for k in ids]
-                    if not all(r and r.value for r in inputs):
-                        raise Incompatible("unavailable operand")
-                expected = _calculate(operation, inputs, self.context, notes)
                 if target not in self.readings or not self[target].value:
                     raise Incompatible("unavailable target")
                 result = self[target].value
@@ -424,7 +441,7 @@ class Account:
         ids = tuple(ids)
         if not ids:
             raise Incompatible("empty selection")
-        rows = list(self.independent(ids, native=self.mode == "native"))
+        rows = list(self._independent(ids, native=self.mode == "native"))
         first = rows[0]
         if not first.item or not first.item.get("type_id") or not first.item.get("native_term_id"):
             raise Incompatible("unclassified subject")

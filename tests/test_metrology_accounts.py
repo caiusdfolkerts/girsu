@@ -177,6 +177,26 @@ class Accounting(unittest.TestCase):
             self.assertIsNone(b["t"].value)
             self.assertIsNone(b["z"].value)
 
+    def test_only_a_written_membership_can_use_one_witness(self):
+        x, y, z, t = (posting(k, n) for k, n in zip("xyzt", (2, 3, 5, 6)))
+        x["part_id"] = y["part_id"] = z["part_id"] = "tablet"
+        t["part_id"] = "envelope"
+        z["kind"] = "total"
+        z["membership"] = dict(id="g", state="complete", target_measurement_ref="z",
+                               member_measurement_ids=["x", "y"])
+        row = ledger(x, y, z, t, posting("s", 5, "sum_members", "g"), repeats=[("x", "t")]).row
+        row["record"]["document"]["parts"] = [dict(id=k, kind=k) for k in ("tablet", "envelope")]
+        b = Account(row, b"", "conventional")
+        self.assertEqual(next(b.checks()).status, "equal")
+        self.assertIsNone(b["s"].value)
+        for part in (None, "tablet", "unknown"):
+            t["part_id"] = part
+            self.assertEqual(next(Account(row, b"", "conventional").checks()).status, "unresolved repetition")
+        t["part_id"] = "envelope"
+        for members in (["t", "y"], ["x", "t", "y"]):
+            z["membership"]["member_measurement_ids"] = members
+            self.assertEqual(next(Account(row, b"", "conventional").checks()).status, "unresolved repetition")
+
     def test_products_require_independent_contributions(self):
         x, y = posting("x", 2, unit="count"), posting("y", 3, unit="count")
         a = posting("a", 5, "add", "x", "y", unit="count")

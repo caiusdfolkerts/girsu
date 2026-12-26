@@ -87,23 +87,22 @@ The SHA-256 of their sorted source, tab, pointer, newline records is
 | Independent trial | Complete | Conventional equal | Different | Held |
 | --- | ---: | ---: | ---: | ---: |
 | Equal native vector | 1,347 | 1,303 | 0 | 44 |
-| Equal on trial conversion | 521 | 514 | 0 | 7 |
-| Different on trial conversion | 224 | 0 | 209 | 15 |
+| Equal on trial conversion | 521 | 517 | 0 | 4 |
+| Different on trial conversion | 224 | 0 | 210 | 14 |
 | Unequal outside trial units | 101 | 63 | 35 | 3 |
 | Different labels | 42 | 30 | 5 | 7 |
 | Quantity unavailable | 258 | 0 | 0 | 258 |
 | Mixed dimensions | 2 | 0 | 0 | 2 |
-| Total | 2,495 | 1,910 | 249 | 336 |
+| Total | 2,495 | 1,913 | 250 | 332 |
 
 Of the 848 preserved discrepancies, 521 and 224 are the two trial conversion rows, 101 are
-outside trial units, and two lack a usable quantity. The seven withheld identities have
+outside trial units, and two lack a usable quantity. The four withheld identities have
 specific causes. P102401 has an ambiguous restoration. P203449 has an unresolved rate basis.
-P203706 and P374782 have ambiguous memberships. P113368 has copies reading five and six gur.
-Two P133118 recaps involve different literal wool readings across copies. Their equivalence
-requires a vocabulary decision. The reconciliation CSV preserves each trial and production result.
+P203706 and P374782 have ambiguous memberships. The reconciliation CSV preserves each trial
+and production result.
 
 In 60 complete memberships the target itself is calculated by a `sum_members` recipe.
-Of these, 55 pass a consistency check and five are held. These 55 are included in the 1,910
+Of these, 55 pass a consistency check and five are held. These 55 are included in the 1,913
 equalities and supply no independent written confirmation. A further 576 partial memberships,
 1,323 unresolved memberships and 28 with no state stay open.
 
@@ -118,6 +117,11 @@ partial membership. A reconstructed operand cannot independently verify its prem
 * NYPL 346 (P122884) gives 53,290 sila₃ on the tablet and 53,295 on its envelope.
   Checking each against its own members gives −5 and zero respectively. Qualification q6
   precludes pooling the recaps or choosing either one as the value of the pair.
+* In MVN 02, 069 (P113368 q21, q26, q29) both witnesses total 24 gur. The tablet includes
+  five gur for the Dada group and balances. The envelope includes six and is short by
+  300 sila₃. In P133118 q39, q40 and q50 preserve two lists of six wool masses. Each sums
+  to 77,910 gin₂. Checking the lists separately requires no vocabulary changes. The two
+  witnesses of each account cannot be added as independent deliveries.
 * In BM 19027 (P108470), measures 9 and 10 give 535,595 − 2,936,555/6 = 277,015/6 sila₃.
   The two written balances (11 and 21) have no adopted value. The eight millers' entries
   sum to 492,949/12 sila₃ against 41,079 at reverse iv 10, a shortfall of **five gin₂**.

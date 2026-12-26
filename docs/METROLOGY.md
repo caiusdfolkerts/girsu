@@ -144,6 +144,9 @@ P321182 illustrate the risk of treating repeated text as independent deliveries.
 the signs and order for a balance, reconstruction or other calculation. A residual is always
 **target minus expected**. A complete list may still have dependent members. Copies with supported
 measurement-level correspondence contribute once. Entry-only links cannot pair individual numbers.
+A written recap can be checked against its own written details when all are on one identified tablet
+or envelope and every other copy of a member is on the other kind of witness. The check names the
+part in its assumptions. The comparison licenses no choice between copies for a recipe or aggregate.
 `support(ids)` follows the recorded links, including copies and premises, for inspection.
 Reconstructed differences require a supported membership for the total, exact coverage by the
 known operands and compatibility with all surviving written terms. A lost numeral remains null.

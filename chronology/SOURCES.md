@@ -34,3 +34,19 @@ For 842 registered P-numbers CDLI `date_of_origin` differs from `dates_reference
 * [P100882](https://cdli.earth/artifacts/100882) has separate tablet and envelope months. Its BDTNS 2021 month reads `09-11`, ePSD2 `09//11`, CDLI origin 11, references 09 and 11. Preserve the document parts. Neither notation licenses assigning an event to month 10.
 
 A catalogue date can be evidence for comparison even when an entry, seal, interval or formula in that document concerns another time.
+
+## Irregular separators and checked spellings
+
+The parser keeps the original code in `catalogue.date`. For five 2021 BDTNS strings the record number and original spelling together identify a later, more explicit spelling checked on 26 December 2026. A `BD26` flag records this comparison on the attribution. It affects no textual reading.
+
+| BDTNS | 2021 code | Checked spelling |
+| --- | --- | --- |
+| [054588](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=054588) | `IS02 - 07?] 19` | `IS02 - 07?] - 19` |
+| [188299](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=188299) | `SH23 08 - 00` | `SH23 - 08 - 00` |
+| [196882](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=196882) | `0000 . 08 - 28` | `0000 - 08 - 28` |
+| [066288](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=066288) | `SH48 - XIbis - 00` | `SH48 - 11d - 00` |
+| [036190](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=036190) | `SH46 - 11, - 00` | `SH46 - 11 - 00` |
+
+In the last case, P131553, the Girsu reading contains `diri`. Both versions of the catalogue string and the textual evidence are available for comparison. [BDTNS 063114](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=063114) gives an additional period in the 2021 export with the explicit separator `to`. P315645 lines on the obverse specify X.10 and XI.20. Both endpoints retain their separate scopes.
+
+CDLI values with an extra stop after `00.00` or a missing stop between the placeholder year and a two-digit month receive the flag `irregular_separator`. The two governors' expressions `Ur-Ninmar ensi2` and `Ur-Ninsun ensi2` remain intact and unplaced. Search the raw codes for other uninterpreted expressions.

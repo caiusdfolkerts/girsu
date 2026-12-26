@@ -40,6 +40,16 @@ SHORT = re.compile(r"(UN|SH|AS|SS|IS|XX|00)\s*([0-9]{1,2}|XX|0?[a-z])")
 SEPARATOR = re.compile(r"\s+-\s*|\s*-\s+")
 MARKS = "?!*+[]"
 
+# Exact 2021 BDTNS strings checked against the later edition of the same
+# record. Keep the 2021 value in both catalogue.date and attribution.raw.
+REVIEWED = {
+    ("054588", "IS02 - 07?] 19"): "IS02 - 07?] - 19",
+    ("188299", "SH23 08 - 00"): "SH23 - 08 - 00",
+    ("196882", "0000 . 08 - 28"): "0000 - 08 - 28",
+    ("066288", "SH48 - XIbis - 00"): "SH48 - 11d - 00",
+    ("036190", "SH46 - 11, - 00"): "SH46 - 11 - 00",
+}
+
 
 class Attribution(NamedTuple):
     scope: str
@@ -121,10 +131,15 @@ def parse(raw, scope="origin"):
     """Read one field. Keep full alternatives paired and local choices discrete."""
     if not raw:
         return
-    chunks = re.split(r"\s+(?://|and)\s+|\s+(?=[^ .]+\.[0-9]{2}\.[0-9]{2}\.[0-9]{2})",
+    chunks = re.split(r"\s+(?://|and)\s+|(?<=[0-9.])\s+(?=[^ .]+\.\d\d\.\d\d\.\d\d)",
                       raw.strip())
     for chunk in chunks:
         flags = ["multiple"] if len(chunks) > 1 else []
+        if scope == "origin" and chunk.count(" to ") == 1:
+            for endpoint, part in zip(("start", "end"), chunk.split(" to ")):
+                for item in parse(part, endpoint):
+                    yield item._replace(flags=(*flags, "explicit_period", *item.flags))
+            continue
         # us2 identifies the designation of an already numbered year.
         # An account marked intercalated need not end in a leap month.
         body, *notes = re.split(r"\s+(?=[(?])", chunk)
@@ -141,6 +156,12 @@ def parse(raw, scope="origin"):
                 yield Attribution(scope, chunk, flags=("unparsed",))
             continue
         dotted = body.removeprefix("Ur III.").removesuffix(".").split(".")
+        if re.fullmatch(r"00\.00\.\.\d\d\.\d\d", body):
+            del dotted[2]
+            flags.append("irregular_separator")
+        if re.fullmatch(r"00\.00\d\d\.\d\d|--\.--\d\d\.\d\d", body):
+            dotted[1:2] = [dotted[1][:2], dotted[1][2:]]
+            flags.append("irregular_separator")
         if len(dotted) == 3 and " " in dotted[0]:
             name, number = dotted[0].rsplit(" ", 1)
             if name.casefold() in RULERS and number.isdigit():
@@ -178,7 +199,12 @@ def parse(raw, scope="origin"):
 
 def attributions(row):
     """Separate catalogue origin, alternative years, mentions and accounting endpoints."""
-    yield from parse(row["date"])
+    raw = row["date"]
+    reviewed = REVIEWED.get((row.get("external_id"), raw))
+    for item in parse(reviewed or raw):
+        if reviewed:
+            item = item._replace(raw=raw, flags=(*item.flags, "BD26." + row["external_id"]))
+        yield item
     alternatives = row.get("alternative_years")
     if alternatives:
         for value in re.split(r",?\s+(?=(?:UN|SH|AS|SS|IS)\s*\d)", alternatives):

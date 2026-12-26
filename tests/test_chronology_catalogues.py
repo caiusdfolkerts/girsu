@@ -64,6 +64,35 @@ class CatalogueTests(unittest.TestCase):
             ("referenced", 1), ("start", 39), ("end", 1)])
         self.assertFalse(next(parse("IS.05", "alternative")).flags)
 
+    def test_irregular_boundaries(self):
+        unknown, = parse("Ur-Ninmar ensi2.00.00.00")
+        self.assertIn("ruler:unplaced", unknown.flags)
+        self.assertEqual(unknown.raw, "Ur-Ninmar ensi2.00.00.00")
+        for raw, month, day in (("00.00..03.12", 3, 12), ("--.--11.00", 11, None),
+                                ("00.0004.00", 4, None)):
+            item, = parse(raw)
+            self.assertEqual((item.month, item.day), (month, day))
+            self.assertEqual(item.raw, raw)
+            self.assertIn("irregular_separator", item.flags)
+        dates = list(parse("0000 - 00 - 00 // 0000 - 10 - 10 to 0000 - 11 - 20"))
+        self.assertEqual([(a.scope, a.month, a.day) for a in dates],
+                         [("origin", None, None), ("start", 10, 10), ("end", 11, 20)])
+        self.assertTrue(all("explicit_period" in a.flags for a in dates[1:]))
+
+    def test_checked_catalogue_spellings(self):
+        for eid, code, year, month, day in (
+            ("054588", "IS02 - 07?] 19", 2, 7, 19), ("188299", "SH23 08 - 00", 23, 8, None),
+            ("196882", "0000 . 08 - 28", None, 8, 28), ("066288", "SH48 - XIbis - 00", 48, 11, None),
+            ("036190", "SH46 - 11, - 00", 46, 11, None),
+        ):
+            item, = attributions(dict(external_id=eid, date=code))
+            self.assertEqual(item.raw, code)
+            self.assertIn("BD26." + eid, item.flags)
+            self.assertEqual((item.year, item.month, item.day), (year, month, day))
+            self.assertEqual(item.intercalary, eid == "066288")
+            other, = attributions(dict(external_id="other", date=code))
+            self.assertIsNone(other.month)
+
     def test_pinned_crosswalk(self):
         rows = load_catalogues()
         self.assertEqual([r["date"] for n, r in rows["P204239"]],

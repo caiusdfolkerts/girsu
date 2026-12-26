@@ -1,5 +1,6 @@
 """Small real-release slice, including exact sorting and rollback on failure."""
 from pathlib import Path
+import sqlite3
 import tempfile
 import unittest
 
@@ -37,9 +38,27 @@ class QuantitativeIndex(unittest.TestCase):
             self.assertEqual(index.trace(wool[0]).value.to("ma-na").number, 7365)
             self.assertTrue(list(index.search(label="gur_lugal", source="P110297")))
             self.assertTrue(list(index.search(label="atf:gur%20lugal", source="P110297")))
+            hit = next(index.search(native_unit="gur", source="P100163"))
+            self.assertEqual(hit["mode"], "conventional")
+            for name in ("unit", "standard", "action", "mode", "fingerprint"):
+                with self.assertRaises(ValueError):
+                    index.trace(dict(hit, **{name: "wrong"}))
             rates = list(index.search(source="P100862", function="rate", per_unit="count"))
             self.assertEqual(rates[0]["time_basis_ref"], "date2")
             self.assertTrue(any(c["residual"] == "-20" for c in index.checks()))
+
+    def test_snapshot_and_ownership(self):
+        with Index(self.graph, self.path) as index:
+            writer = sqlite3.connect(self.path, timeout=0)
+            self.addCleanup(writer.close)
+            with self.assertRaises(sqlite3.OperationalError), writer:
+                writer.execute("UPDATE metrology SET mode='native'")
+            self.assertEqual(next(index.search())["mode"], "conventional")
+        with writer:
+            writer.execute("PRAGMA application_id=0")
+        with self.assertRaisesRegex(ValueError, "not a metrology database"):
+            build(self.graph, self.path)
+        self.assertEqual(writer.execute("SELECT mode FROM metrology").fetchone()[0], "conventional")
 
     def test_exact_thresholds_and_stable_order(self):
         with Index(self.graph, self.path) as index:

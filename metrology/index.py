@@ -4,11 +4,15 @@ import json
 from pathlib import Path
 import sqlite3
 
+import girsu
 from . import accounts, exact, VERSION
+
+_APPLICATION = 0x4749524D  # GIRM
 
 
 def _fingerprint(graph):
     h = hashlib.sha256((graph.root / "MANIFEST.json").read_bytes())
+    h.update(Path(girsu.__file__).read_bytes())
     for module in sorted(Path(__file__).parent.glob("*.py")):
         h.update(module.read_bytes())
     return h.hexdigest()
@@ -26,25 +30,32 @@ def _connect(path):
     return db
 
 
+def _projection(r):
+    v = r.value
+    a = r.native or {}
+    dim = (a.get("numerator") or a).get("dimension")
+    per = v.per if v else None
+    return (
+        r.source, r.pointer, r.id, r.kind, r.function,
+        r.action.get("type"), r.action.get("state"), r.item.get("type_id"),
+        r.item.get("native_term_id"), dim, v.scale.unit if v else None,
+        v.scale.standard if v else None, str(v.number) if v else None, r.reason,
+        per.dimension if per else None, per.unit if per else None, per.standard if per else None,
+        a.get("population_ref"), a.get("time_basis_ref"), bool(r.measurement.get("derivation")),
+        r.evidence[0].royal, json.dumps(r.assumptions), r.action.get("native_label"),
+        r.measurement.get("geometric_axis"))
+
+
 def _insert(db, book):
     for r in book:
-        v = r.value
-        a = r.native or {}
-        dim = (a.get("numerator") or a).get("dimension")
-        per = v.per if v else None
-        values = (
-            r.source, r.pointer, r.id, r.kind, r.function,
-            r.action.get("type"), r.action.get("state"), r.item.get("type_id"),
-            r.item.get("native_term_id"), dim, v.scale.unit if v else None,
-            v.scale.standard if v else None, str(v.number) if v else None, r.reason,
-            per.dimension if per else None, per.unit if per else None, per.standard if per else None,
-            a.get("population_ref"), a.get("time_basis_ref"), bool(r.measurement.get("derivation")),
-            r.evidence[0].royal, json.dumps(r.assumptions), r.action.get("native_label"),
-            r.measurement.get("geometric_axis"))
+        values = _projection(r)
         placeholders = ",".join("?" for _ in values)
         db.execute(f"INSERT INTO reading VALUES ({placeholders})", values)
-        for label in sorted({s for ev in r.evidence for s in ev.labels}):
-            db.execute("INSERT INTO designation VALUES (?,?,?)", (r.source, r.id, label))
+        labels = {s for ev in r.evidence for s in ev.labels}
+        units = {unit for _, unit, _ in r.rules}
+        for field, names in (("label", labels), ("native_unit", units)):
+            db.executemany("INSERT INTO term VALUES (?,?,?,?)",
+                           ((field, name, r.source, r.id) for name in sorted(names)))
     for c in book.checks():
         db.execute("INSERT INTO equation VALUES (?,?,?,?,?,?,?)", (
             c.source, c.pointer, c.target, c.operation, c.status,
@@ -58,11 +69,13 @@ def build(graph, path, mode="strict", *, messenger_oil=False):
         with db:
             db.execute("BEGIN IMMEDIATE")
             existing = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            if existing:
-                if existing != {"metrology", "reading", "designation", "equation"}:
+            owner = db.execute("PRAGMA application_id").fetchone()[0]
+            if existing or owner:
+                if owner != _APPLICATION or existing != {"metrology", "reading", "term", "equation"}:
                     raise ValueError("not a metrology database")
                 for name in sorted(existing):
                     db.execute(f"DROP TABLE {name}")
+            db.execute(f"PRAGMA application_id={_APPLICATION}")
             db.execute("CREATE TABLE metrology(version, fingerprint, mode, messenger_oil)")
             db.execute("INSERT INTO metrology VALUES (?,?,?,?)", (VERSION, _fingerprint(graph), mode, messenger_oil))
             db.execute("""CREATE TABLE reading(
@@ -70,13 +83,13 @@ def build(graph, path, mode="strict", *, messenger_oil=False):
                 unit, standard, number TEXT COLLATE rational, reason,
                 per_dimension, per_unit, per_standard, population_ref, time_basis_ref,
                 derived, royal, assumptions, predicate, axis, PRIMARY KEY(source,id))""")
-            db.execute("CREATE TABLE designation(source, id, label)")
+            db.execute("CREATE TABLE term(field, name, source, id)")
             db.execute("CREATE TABLE equation(source, pointer, target, operation, status, residual TEXT, unit)")
             for book in accounts(graph, mode, messenger_oil=messenger_oil):
                 _insert(db, book)
             db.execute("CREATE INDEX item_lookup ON reading(item, action)")
             db.execute("CREATE INDEX term_lookup ON reading(term, action)")
-            db.execute("CREATE INDEX designations ON designation(label, source, id)")
+            db.execute("CREATE INDEX terms ON term(field, name, source, id)")
     finally:
         db.close()
 
@@ -89,10 +102,14 @@ class Index:
         self._book = None
         self.db = _connect(Path(path).resolve().as_uri() + "?mode=ro")
         try:
+            # Metadata and all hits must belong to the same snapshot, even
+            # while another process refreshes the database.
+            self.db.execute("BEGIN")
             version, fingerprint, self.mode, oil = self.db.execute("SELECT * FROM metrology").fetchone()
             if (version, fingerprint) != (VERSION, _fingerprint(graph)):
                 raise ValueError("corpus or rules changed; rebuild the index")
             self.messenger_oil = bool(oil)
+            self._metadata = (version, fingerprint, self.mode, oil)
         except Exception:
             self.db.close()
             raise
@@ -103,16 +120,19 @@ class Index:
     def __exit__(self, *exc):
         self.db.close()
 
-    def trace(self, hit):
-        if not self._book or self._book.row["source_id"] != hit["source"]:
-            self._book = next(accounts(self.graph, self.mode, sources=hit["source"],
+    def account(self, source):
+        if not self._book or self._book.row["source_id"] != source:
+            self._book = next(accounts(self.graph, self.mode, sources=source,
                                        messenger_oil=self.messenger_oil))
-        r = self._book[hit["id"]]
-        if r.pointer != hit["pointer"] or (str(r.value.number) if r.value else None) != hit["number"]:
+        return self._book
+
+    def trace(self, hit):
+        r = self.account(hit["source"])[hit["id"]]
+        if tuple(hit[k] for k in hit.keys()) != _projection(r) + self._metadata:
             raise ValueError("hit does not match the live reading")
         return r
 
-    def search(self, *, label=None, above=None, ordered=False, **filters):
+    def search(self, *, label=None, native_unit=None, above=None, ordered=False, **filters):
         """Conjoin exact fields. Compare amounts only within a specified scale."""
         columns = {"source", "id", "kind", "function", "action", "state", "item",
                    "term", "dimension", "unit", "standard", "reason", "per_dimension", "per_unit",
@@ -127,9 +147,10 @@ class Index:
             filters.setdefault("standard", "ur-iii")
         terms = [f"{k} IS ?" for k in filters]
         args = list(filters.values())
-        if label is not None:
-            terms.append("(source,id) IN (SELECT source,id FROM designation WHERE label=?)")
-            args.append(label)
+        for field, name in (("label", label), ("native_unit", native_unit)):
+            if name is not None:
+                terms.append("(source,id) IN (SELECT source,id FROM term WHERE field=? AND name=?)")
+                args.extend((field, name))
         if above is not None:
             terms.append("number > ?")
             args.append(str(exact(above)))
@@ -137,7 +158,7 @@ class Index:
             terms.append("number IS NOT NULL")
         order = "number,source,pointer" if ordered else "source,pointer"
         where = " AND ".join(terms) or "1"
-        return self.db.execute(f"SELECT * FROM reading WHERE {where} ORDER BY {order}", args)
+        return self.db.execute(f"SELECT * FROM reading CROSS JOIN metrology WHERE {where} ORDER BY {order}", args)
 
     def checks(self, status="different"):
         return self.db.execute("SELECT * FROM equation WHERE status=? ORDER BY source,pointer", (status,))

@@ -17,7 +17,7 @@ CREATE TABLE analysis(
     kind TEXT NOT NULL, node TEXT, inst TEXT, sig TEXT, lang TEXT,
     cf TEXT, gw TEXT, pos TEXT, sense TEXT, epos TEXT, norm TEXT, base TEXT, morph TEXT, cont TEXT,
     entry_id TEXT REFERENCES lex_entry, sense_id TEXT REFERENCES lex_sense,
-    form_id TEXT REFERENCES lex_form);
+    form_id TEXT REFERENCES lex_form, aform TEXT, ftype TEXT, exoprj TEXT, exolng TEXT);
 CREATE TABLE constituent(
     compound INTEGER REFERENCES analysis, position INTEGER, member INTEGER REFERENCES analysis,
     PRIMARY KEY(compound,position)) WITHOUT ROWID;
@@ -26,7 +26,7 @@ CREATE TABLE target(
     layer TEXT NOT NULL CHECK(layer IN ('both','default','canonical')),
     pointer TEXT NOT NULL, owner TEXT NOT NULL, kind TEXT NOT NULL, code TEXT,
     value TEXT, expression TEXT, technical TEXT, key TEXT, refs TEXT, location TEXT,
-    resolution TEXT, marked INTEGER NOT NULL);
+    resolution TEXT, marked INTEGER NOT NULL, search_form TEXT, state TEXT, value_code TEXT);
 CREATE TABLE piece(
     target INTEGER REFERENCES target, position INTEGER, line INTEGER, token INTEGER,
     start INTEGER, end INTEGER, spelling TEXT, alignment INTEGER REFERENCES alignment,
@@ -41,4 +41,5 @@ CREATE TABLE passage(
     target INTEGER REFERENCES target, alignment INTEGER REFERENCES alignment,
     PRIMARY KEY(target,alignment)) WITHOUT ROWID;
 CREATE TABLE variant(
-    analysis INTEGER PRIMARY KEY REFERENCES analysis, basis TEXT NOT NULL, signs TEXT NOT NULL);
+    analysis INTEGER PRIMARY KEY REFERENCES analysis, basis TEXT NOT NULL, signs TEXT NOT NULL,
+    convention TEXT);

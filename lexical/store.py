@@ -7,7 +7,7 @@ from pathlib import Path
 from . import fields, oracc
 from .align import align, editorial, key, technical
 from .resolve import Resolver, Reading, positions
-from .variants import correspondence
+from .variants import CDLI_UR3, correspondence
 
 HERE = Path(__file__).parent
 
@@ -83,24 +83,30 @@ def import_text(db, text, lexicon, links, resolver, signs):
             for a in word.analyses:
                 aid = insert(db, 'analysis', None, text.text_id, wid, 'word', a.id,
                              a.inst, a.sig, a.lang, a.cf, a.gw, a.pos, a.sense, a.epos,
-                             a.norm0, a.base, a.morph, a.cont, *definition(lexicon.for_analysis(a)))
+                             a.norm0 or a.raw['f'].get('norm', ''), a.base, a.morph, a.cont,
+                             *definition(lexicon.for_analysis(a)), a.raw['f'].get('aform'),
+                             a.raw.get('ftype'), a.raw.get('exoprj'), a.raw.get('exolng'))
                 ids[a.id] = aid
                 if link and link.match != 'lost':
                     aligned[a.id] = link
                     members[link].add(a.id)
                     if not a.cf:
                         resolver.incomplete.add(link)
-                    if a.cf:
-                        single = len(word.analyses) == 1 and link.stop == link.first + 1
-                        resolver.add(Reading(aid, (link,), 'word' if single else 'member'))
-                        if (single and link.match == 'conflict' and link.end-link.start == 1):
-                            raw = resolver.tokens[link.line, link.start]
-                            for basis, value in (('form', word.form), ('cf', a.cf)):
-                                proof = correspondence(signs, raw, value)
-                                if proof:
-                                    insert(db, 'variant', aid, basis, compact(proof))
-                                    resolver.variants.add(aid)
-                                    break
+                        if not a.pos or link.match == 'conflict':
+                            continue
+                        resolver.tags.add(aid)
+                    single = len(word.analyses) == 1 and link.stop == link.first + 1
+                    resolver.add(Reading(aid, (link,), 'word' if single else 'member'))
+                    if single and link.match == 'conflict' and link.end-link.start == 1:
+                        raw = resolver.tokens[link.line, link.start]
+                        for basis, value in (('form', word.form), ('cf', a.cf)):
+                            proof = correspondence(signs, raw, value)
+                            if proof:
+                                cdli = any(pair[:2] == ('saga', 'sag10') for pair in proof)
+                                insert(db, 'variant', aid, basis, compact(proof),
+                                       CDLI_UR3 if cdli else None)
+                                resolver.variants.add(aid)
+                                break
 
     for c in text.compounds:
         entry, sense, form = definition(lexicon.for_compound(c))
@@ -154,7 +160,8 @@ def store_document(db, doc, archive, lexicon, forms, signs):
         status, marked, hits = resolver.resolve(f)
         tid = insert(db, 'target', None, sid, layer, f.pointer, f.object_id, f.kind, f.code,
                      f.value, f.text, technical(f.text) if f.text else None,
-                     key(f.text) if f.text else None, compact(f.refs), f.status, status, marked)
+                     key(f.text) if f.text else None, compact(f.refs), f.status, status, marked,
+                     f.search_form, f.state, f.value_code)
         for i, (line, token, start, end) in enumerate(f.pieces):
             pos = line, token
             insert(db, 'piece', tid, i, line, token, start, end,

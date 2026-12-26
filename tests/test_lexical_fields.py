@@ -50,6 +50,8 @@ class Witness(unittest.TestCase):
         fields = list(extract(r, tokens))
         self.assertEqual(before, r)
         self.assertEqual({f.text for f in fields}, {'ša# BI', 'ša#\nBI'})
+        self.assertEqual(fields[0].search_form, 'deliberately different')
+        self.assertIsNone(fields[1].search_form)
         for f in fields:
             self.assertEqual(f.status, 'exact')
             self.assertEqual(f.pieces, ((1, 0, 0, 3), (2, 1, 0, 2)))
@@ -65,7 +67,7 @@ class Targets(unittest.TestCase):
         r['relations'] = [
             dict(id='r1', type='unclassified', evidence=['all'], native_label='editorial_label',
                  value={'native_term': 'siki'}),
-            dict(id='r2', type='title', evidence=['one'], value={'native_term': 'siki'}),
+            dict(id='r2', type='title', evidence=['one'], value={'native_term': 'siki', 'code':'other'}),
             dict(id='r3', type='unclassified', evidence=['all'], native_label='gi'),
             dict(id='r4', type='unclassified', evidence=['gap'], native_label='siki mug'),
             dict(id='r5', type='local_coreference', evidence=['all']),
@@ -75,6 +77,7 @@ class Targets(unittest.TestCase):
                                                   'nonliteral', 'nonliteral', 'code_only'])
         self.assertEqual(fs[2].pieces, ((1, 2, 0, 4),))
         self.assertEqual(fs[2].code, 'title')
+        self.assertEqual(fs[2].value_code, 'other')
         self.assertTrue(all(not f.pieces for f in fs if f.object_id != 'r2'))
 
     def test_anchors_and_classification_are_independent(self):
@@ -83,13 +86,14 @@ class Targets(unittest.TestCase):
             items=[dict(id='i', type_id=None, designation=None, native_term_id=None,
                         attributes=dict(quality=dict(evidence=['e'], value='atf:mug'),
                                         age_class=dict(evidence=['e'], value='2'), grade=None))],
-            action=dict(id='act', type='other', native_label='siki mug', evidence=['e']),
+            action=dict(id='act', type='other', state='owed', native_label='siki mug', evidence=['e']),
             participants=[dict(id='p', role='unclassified', native_label=None, evidence=['e'])])]
         r['document']['purposes'] = [dict(id='u', category=None, native_term='siki', evidence=['e'])]
         r['qualifications'] = [{'alternatives': {'options': [{'native_label': 'ignored'}]}}]
         fs = {f.kind: f for f in extract(r, tokenize('1. siki mug'))}
         self.assertEqual(len(fs), 7)
         self.assertEqual(fs['action'].pieces, ((1, 0, 0, 4), (1, 1, 0, 3)))
+        self.assertEqual(fs['action'].state, 'owed')
         self.assertEqual(fs['purpose'].pieces, ((1, 0, 0, 4),))
         self.assertEqual(fs['attribute.quality'].object_id, 'i')
         self.assertEqual(fs['attribute.quality'].pieces, ((1, 1, 0, 3),))

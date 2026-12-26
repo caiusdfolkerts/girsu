@@ -34,6 +34,12 @@ class Encoding(unittest.TestCase):
                          (('inanna', 'inana', 'MUŠ₃'),))
         self.assertFalse(correspondence(signs, '{d}inanna', 'inana'))
         self.assertFalse(correspondence(signs, 'saga', 'sag₁₀'))
+        signs.update(sig5='|IGI.ERIN₂|', sag10='|IGI.ERIN₂|')
+        self.assertEqual(correspondence(signs, 'saga#', 'sag₁₀'),
+                         (('saga', 'sag10', '|IGI.ERIN₂|'),))
+        self.assertFalse(correspondence(signs, 'sag10', 'saga'))
+        self.assertFalse(correspondence(signs, 'saga', 'SIG₅'))
+        self.assertFalse(correspondence(dict(signs, sig5='other'), 'saga', 'sag10'))
 
 
 class Occurrence(unittest.TestCase):

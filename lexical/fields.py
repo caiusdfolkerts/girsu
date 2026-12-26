@@ -2,7 +2,7 @@
 
 Supply either the inner default record or the canonical record and the tokens
 of its SHA-bound witness. Bind results to the source, version and view outside
-this module. Never mix views or walk alternatives, reasoning or search forms.
+this module. Never treat alternatives, reasoning or search forms as witnesses.
 """
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -63,6 +63,9 @@ class Field:
     refs: tuple[str, ...]
     pieces: tuple[Piece, ...]
     status: str
+    search_form: str | None = None
+    state: str | None = None
+    value_code: str | None = None
 
 
 def _span(span: dict, tokens: Tokens) -> tuple[Piece, ...]:
@@ -146,7 +149,11 @@ def extract(record: dict, tokens: Tokens) -> Iterator[Field]:
                 if 'atf:' + quote(text, safe='') != value:
                     raise ValueError(f'Invalid native term at {path}: {value!r}')
             status, pieces = _locate(text, spans, tokens, mode)
-        return Field(path, owner['id'], kind, code, value, text, refs, pieces, status)
+        # These Girsu facets qualify the field but supply no lexical evidence.
+        return Field(path, owner['id'], kind, code, value, text, refs, pieces, status,
+                     owner.get('search_form') if kind == 'mention' else None,
+                     owner.get('state') if kind == 'action' else None,
+                     (owner.get('value') or {}).get('code') if kind.startswith('relation_') else None)
 
     def ordinal(owner, path, kind, code, obj):
         if obj is None:

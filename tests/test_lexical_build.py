@@ -187,3 +187,15 @@ class Lifecycle(unittest.TestCase):
         (self.root/'data'/'records'/'part.jsonl.gz').write_bytes(b'changed')
         with self.assertRaisesRegex(ValueError,'partition'):
             Index(self.path,root=self.root)
+
+    def test_view_and_index_changes_are_detected(self):
+        with sqlite3.connect(self.path) as db:
+            db.execute("DROP VIEW current_target")
+            db.execute("CREATE VIEW current_target AS SELECT * FROM target")
+            db.execute("DROP INDEX target_key")
+        db.close()
+        with self.assertRaisesRegex(ValueError, 'schema'):
+            Index(self.path, root=self.root)
+        self.rebuild(update=True)
+        with Index(self.path, root=self.root) as db:
+            self.assertEqual(db.count(expression='siki mug'), 1)

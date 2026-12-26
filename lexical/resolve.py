@@ -37,6 +37,7 @@ class Resolver:
         self.deleted = deleted
         self.readings = defaultdict(list)
         self.incomplete = set()
+        self.tags = set()
         self.variants = set()
 
     def add(self, reading):
@@ -70,7 +71,11 @@ class Resolver:
                 first, stop = indices[0], indices[-1] + 1
                 whole = len(indices) == size and reading.kind != 'member'
                 marked = bool(marks.intersection(indices))
-                if link.match == 'conflict':
+                if reading.analysis in self.tags:
+                    # Preserve a contextual POS (usually n) even without a
+                    # citation form. It cannot complete lexical coverage.
+                    route = 'tag'
+                elif link.match == 'conflict':
                     conflicts.update(indices)
                     route = 'variant' if reading.analysis in self.variants else 'conflict'
                 else:
@@ -125,5 +130,5 @@ class Resolver:
         elif len(covered | candidates) == size:
             status = 'dictionary' if not covered else 'mixed'
         else:
-            status = 'partial' if hits else 'unresolved'
+            status = 'partial' if any(h.route != 'tag' for h in hits) else 'unresolved'
         return status, bool(marks), hits

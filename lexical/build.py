@@ -53,7 +53,9 @@ def binding(root):
 
 
 def read_only(path):
-    return sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
+    db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
+    db.execute('PRAGMA cache_size=-32768')
+    return db
 
 
 def metadata(db):
@@ -66,7 +68,15 @@ def check_binding(db, root):
     meta = metadata(db)
     if meta['binding'] != binding(root):
         raise ValueError('Stale lexical index. Run update with the matching release.')
+    if meta.get('schema') != schema_digest(db):
+        raise ValueError('Lexical schema or indexes changed. Run update.')
     return meta
+
+
+def schema_digest(db):
+    rows = db.execute("""SELECT type,name,sql FROM sqlite_master
+                         WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name""")
+    return hashlib.sha256(compact(list(rows)).encode()).hexdigest()
 
 
 def fingerprints(db):
@@ -102,6 +112,10 @@ def check_tables(db):
             LEFT JOIN word w ON a.word=w.id LEFT JOIN alignment l ON l.id=w.alignment
             WHERE h.route='context' AND (a.source IS NULL OR (a.kind='word'
             AND (l.id IS NULL OR l.match NOT IN ('exact','segmented') OR a.cf='')))''',
+        'bad POS-only link': '''SELECT 1 FROM hit h JOIN analysis a ON a.id=h.analysis
+            JOIN word w ON a.word=w.id LEFT JOIN alignment l ON l.id=w.alignment
+            WHERE h.route='tag' AND (a.cf!='' OR a.pos='' OR l.id IS NULL
+            OR l.match NOT IN ('exact','segmented'))''',
         'duplicate occurrence': '''SELECT 1 FROM alignment
             GROUP BY source,line,start HAVING count(*)>1''',
         'wrong form': '''SELECT 1 FROM analysis a JOIN lex_form f USING(form_id)
@@ -135,6 +149,7 @@ def populate(db, root, data, expected, progress):
     progress('Building indexes')
     db.executescript((HERE/'indexes.sql').read_text())
     db.execute('ANALYZE')
+    db.execute("INSERT INTO metadata VALUES ('schema',?)", (compact(schema_digest(db)),))
     progress('Fingerprinting logical rows')
     db.execute("INSERT INTO metadata VALUES ('tables',?)", (compact(fingerprints(db)),))
     db.commit()

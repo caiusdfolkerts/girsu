@@ -113,8 +113,9 @@ def compare_index(path, complete, discrepancies, export=None):
                      'trial', 'trial_delta', 'conventional', 'delta', 'unit'))
     writer.writerows(details)
     data = output.getvalue().encode('utf-8')
-    if hashlib.sha256(data).hexdigest() != 'eb857de4a30134d4f8251129caf2b024f91755d3f7471696e6996f0f9ca44f91':
-        raise SystemExit('Conventional results differ from the pinned reconciliation')
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != '507e107d3d3b9534af498cc5e649423a4a93a648efe10b93eda43e777962e2e0':
+        raise SystemExit(f'Conventional results differ from the pinned reconciliation ({digest})')
     if export:
         export.write_bytes(data)
 

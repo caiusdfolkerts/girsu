@@ -8,7 +8,11 @@ import unittest
 from girsu import Graph
 from metrology import exact
 from metrology.index import build, Index
-from verify_metrology import verify
+
+if __package__:
+    from .verify_metrology import verify
+else:  # unittest discover -s tests
+    from verify_metrology import verify
 
 
 class Sample(Graph):

@@ -47,6 +47,18 @@ class StandardScope(unittest.TestCase):
             self.assertIsNone(reading.value)
         self.assertIsNotNone(account["measure5"].value)
 
+    def test_absence_without_a_use_restriction_remains_unmarked(self):
+        for source in ("P115133", "P133759"):
+            b = self.account(source, "conventional")
+            check = next(b.checks())
+            self.assertEqual(check.status, "equal")
+            self.assertIn("ordinary Ur III capacity", check.assumptions)
+            self.assertFalse(any(ev.royal for r in b for ev in r.evidence))
+        strict = self.account("P115133")
+        with self.assertRaises(Incompatible):
+            strict["measure1"].value.to("sila3")
+        self.assertIsNone(self.account("P101980", "conventional")["measure5"].value)
+
     def test_competing_measures_override_ordinary_conversion(self):
         for source, mid, anchor in (("P114628", "measure1", "ev4"),
                                     ("P108424", "measure18", "ev15")):
@@ -55,6 +67,14 @@ class StandardScope(unittest.TestCase):
                 self.assertIn(anchor, reading.evidence[0].anchors)
                 self.assertTrue(reading.evidence[0].problem)
                 self.assertIsNone(reading.value)
+
+    def test_unassigned_subtraction_is_not_repaired(self):
+        b = self.account("P110112", "conventional")
+        r = b["measure522"]
+        self.assertEqual(r.reason, "unresolved subtraction")
+        self.assertEqual(r.measurement["expression"]["terms"][0]["op"], "add")
+        self.assertEqual(r.native["numerator"]["components"], {"ma-na": "1"})
+        self.assertIsNone(r.value)
 
     def test_unresolved_rate_does_not_withhold_royal_amount(self):
         account = self.account("P115278")

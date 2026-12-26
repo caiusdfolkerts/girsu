@@ -90,6 +90,7 @@ def _rules():
         rules["count", unit] = Rule(unit, Fraction(1), "Girsu V1 §3", "local")
     rules["relative_work", "atf:erin2"] = Rule("atf:erin2", Fraction(1), "P203111 q1", "local")
     rules["length", "atf:gin2"] = Rule("atf:gin2", Fraction(1), "P206139 q1–2", "local")
+    rules["time", "atf:iti%20diri"] = Rule("atf:iti%20diri", Fraction(1), "P110974 measure2", "local")
     return MappingProxyType(rules)
 
 

@@ -181,6 +181,18 @@ class Context:
                         return True
         return False
 
+    def _after_la2(self, term):
+        """Flag a positive numeral immediately following an unassigned la2."""
+        for key in term.get("evidence") or ():
+            span = self.spans[key][0]
+            i = span["token_start"]
+            line = self.lines[span["line"] - 1]
+            if i and "la2" in line:
+                tokens = re.findall(r"[^ \t]+", _PREFIX.sub("", line.rstrip("\r")))
+                if tokens[i-1] == "la2" and re.match(r"[0-9]", tokens[i]):
+                    return True
+        return False
+
     def resolve(self, entry, m, a, path):
         d = a.get("dimension")
         native = a.get("native_standard") or {}
@@ -210,10 +222,20 @@ class Context:
         for field, q in self.targets.get(m["id"], ()):
             if field.startswith("/adopted" + path + "/") and (
                     "standard_ref" in field or "native_standard" in field):
-                if not (code or name) or q["support"] != "well_supported":
+                # A supported explanation of why a designation is absent
+                # does not itself impose a use restriction. In particular
+                # royal gifts and rations need not use the king's measure.
+                absent = (field.endswith("/standard_ref") and not (code or name)
+                          and q.get("null_reason") in (None, "not_written")
+                          and "permitted_use" not in q.get("impact", ()))
+                if q["support"] != "well_supported" or (not (code or name) and not absent):
                     problem = "withheld standard"
         if self._qualified(m, keys):
             problem = "qualified measurement"
+        if path != "/denominator" and any(
+                t and not t.get("deleted") and t.get("op") == "add" and self._after_la2(t)
+                for t in exp.get("terms") or ()):
+            problem = "unresolved subtraction"
         rel_ids = []
         for rel in self.relations.get(entry["id"], []) + self.relations.get(m["id"], []):
             term = (rel.get("value") or {}).get("native_term") or ""

@@ -33,6 +33,15 @@ def ledger(*entries, repeats=()):
     return Account(row, b"", mode="conventional")
 
 
+def allowance(key, population, n=3, per=1):
+    r = posting(key, n)
+    m = r["measurements"][0]
+    den = dict(dimension="count", components={"count": str(per)}, standard_ref=None)
+    m.update(function="rate", adopted=dict(numerator=m["adopted"], denominator=den,
+                                          population_ref=population))
+    return r
+
+
 class Accounting(unittest.TestCase):
     def test_equal_subtotal_does_not_establish_complete_scope(self):
         target = posting("z", 5)
@@ -80,6 +89,18 @@ class Accounting(unittest.TestCase):
             support="ambiguous", targets=[dict(record_id="g", field="/member_measurement_ids")])]
         self.assertIsNone(Account(row, b"", "conventional")["z"].value)
 
+    def test_reconstruction_cannot_include_the_missing_quantity_in_a_subtotal(self):
+        x, y = posting("x", 5), posting("y", 3)
+        z = posting("z", 2, "subtract", "x", "y")
+        z["measurements"][0]["derivation"]["mode"] = "reconstruct"
+        x["membership"] = dict(id="g", state="complete", target_measurement_ref="x",
+                               member_measurement_ids=["z", "y"])
+        for pair in (("y", "z"), ("ey", "ez")):
+            self.assertIsNone(ledger(x, y, z, repeats=[pair])["z"].value)
+        y["membership"] = dict(id="h", state="complete", target_measurement_ref="y",
+                               member_measurement_ids=["z", "u"])
+        self.assertIsNone(ledger(x, y, z, posting("u", 1))["z"].value)
+
     def test_withheld_recipe_has_no_native_arithmetic_escape(self):
         z = posting("z", 4, "copy", "x")
         z["measurements"][0]["adopted"]["components"]["ban2"] = "1"
@@ -107,10 +128,7 @@ class Accounting(unittest.TestCase):
     def test_copy_does_not_create_new_product(self):
         x, y = posting("x", 6, unit="count"), posting("y", 6, "copy", "x", unit="count")
         y["measurements"][0]["subject_ref"] = "ix"
-        r = posting("r", 3)
-        m = r["measurements"][0]
-        den = dict(dimension="count", components={"count": "2"}, standard_ref=None)
-        m.update(function="rate", adopted=dict(numerator=m["adopted"], denominator=den, population_ref="ix"))
+        r = allowance("r", "ix", per=2)
         b = ledger(x, y, r, posting("z", 9, "multiply", "x", "r"), posting("w", 9, "multiply", "y", "r"))
         self.assertTrue(all(c.status == "equal" for c in b.checks()))
         with self.assertRaisesRegex(Incompatible, "overlapping"):
@@ -130,7 +148,7 @@ class Accounting(unittest.TestCase):
         row = ledger(x, y, z, repeats=[("x", "y")]).row
         row["record"]["qualifications"] = [dict(id="q1", impact=["permitted_use"],
             support="well_supported", targets=[dict(record_id="y", field="/adopted")])]
-        for ids in (["x", "y", "z"], ["y", "x", "z"]):
+        for ids in (["x", "y", "z"], ["y", "x", "z"], ["x", "z"]):
             y["action"]["state"] = "stated"
             b = Account(row, b"", "conventional")
             with self.assertRaisesRegex(Incompatible, "q1"):
@@ -139,6 +157,53 @@ class Accounting(unittest.TestCase):
             y["action"]["state"] = "owed"
             with self.assertRaises(Incompatible):
                 Account(row, b"", "conventional").aggregate(ids, reviewed={"q1"})
+
+    def test_nested_use_restrictions_follow_the_posting(self):
+        row = ledger(posting("x", 2), posting("y", 3), posting("z", 2, "copy", "x")).row
+        row["record"]["qualifications"] = [
+            dict(id="q" + k, impact=["permitted_use"], support="well_supported",
+                 targets=[dict(record_id=k, field=field)])
+            for k, field in (("ty", "/unit"), ("xy", "/rule"), ("rz", "/operation"))]
+        b = Account(row, b"", "conventional")
+        for key in ("qty", "qxy", "qrz"):
+            with self.assertRaisesRegex(Incompatible, key):
+                b.aggregate(["y", "z"], reviewed={"qty", "qxy", "qrz"} - {key})
+
+    def test_invalid_repeated_copy_cannot_certify_an_earlier_sum(self):
+        entries = [posting("x", 2), posting("y", 3), posting("z", 5, "add", "x", "y"),
+                   posting("t", 2, "copy", "y")]
+        for order in (entries, reversed(entries)):
+            b = ledger(*order, repeats=[("x", "t")])
+            self.assertIsNone(b["t"].value)
+            self.assertIsNone(b["z"].value)
+
+    def test_products_require_independent_contributions(self):
+        x, y = posting("x", 2, unit="count"), posting("y", 3, unit="count")
+        a = posting("a", 5, "add", "x", "y", unit="count")
+        b = posting("b", 5, "add", "y", "x", unit="count")
+        b["measurements"][0]["subject_ref"] = "ia"
+        totals = ledger(x, y, a, b, allowance("r", "ia"), allowance("s", "ia", 2),
+                        posting("z", 15, "multiply", "r", "a"),
+                        posting("w", 15, "multiply", "b", "r"),
+                        posting("v", 10, "multiply", "b", "s"))
+        with self.assertRaisesRegex(Incompatible, "overlapping"):
+            totals.aggregate(["z", "w"])
+        self.assertEqual(totals.aggregate(["z", "v"]).number, 25)
+        other = ledger(x, y, allowance("r", "ix"), allowance("s", "iy"),
+                       posting("z", 6, "multiply", "x", "r"),
+                       posting("w", 9, "multiply", "y", "s"), repeats=[("ex", "ey")])
+        with self.assertRaisesRegex(Incompatible, "unpaired repeated entries"):
+            other.aggregate(["z", "w"])
+
+    def test_shared_premise_with_paired_witnesses_is_still_one_premise(self):
+        b = ledger(posting("x", 2, unit="count"), posting("y", 2, unit="count"),
+                   allowance("r", "ix"), allowance("s", "ix", 2),
+                   posting("z", 6, "multiply", "x", "r"), posting("w", 4, "multiply", "x", "s"),
+                   posting("a", 2, "add", "x", "y", unit="count"),
+                   repeats=[("ex", "ey"), ("x", "y")])
+        self.assertEqual(b.aggregate(["z", "w"]).number, 10)
+        for mode in ("native", "strict", "conventional"):
+            self.assertEqual(Account(b.row, b"", mode)["a"].value.number, 2)
 
     def test_native_labels_are_distinct_even_if_both_royal(self):
         row = ledger(posting("x", 2), posting("y", 3)).row
@@ -203,11 +268,9 @@ class Accounting(unittest.TestCase):
 
     def test_rate_denominator_and_population(self):
         pop = posting("p", 6, unit="count")
-        rate = posting("r", 3)
+        rate = allowance("r", "ip", per=2)
         m = rate["measurements"][0]
-        den = dict(dimension="count", components={"count": "2"}, standard_ref=None)
-        m.update(function="rate", adopted=dict(numerator=m["adopted"], denominator=den,
-                                               population_ref="ip"))
+        den = m["adopted"]["denominator"]
         product = posting("z", 9, "multiply", "r", "p")
         a = ledger(pop, rate, product)
         self.assertEqual(a["r"].value.number, Fraction(3, 2))

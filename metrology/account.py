@@ -72,15 +72,13 @@ def _product(a, b, context, notes):
 
 def _calculate(operation, operands, context, notes):
     values = [r.value for r in operands]
-    if operation == "sum_members" and values:
+    if operation in ("sum_members", "add") and values:
         return _sum(values)
     if operation == "copy" and len(values) == 1:
         return values[0]
     if len(values) != 2:
         raise Incompatible("invalid arity")
     x, y = values
-    if operation == "add":
-        return x + y
     if operation == "subtract":
         return x - y
     if operation == "multiply":
@@ -205,49 +203,59 @@ class Account:
                     if operation == "multiply":
                         scalars = [self[x] for x in deps if x in self.readings and self[x].value
                                    and self[x].value.per is None]
-                        if any(r.value.scale.dimension == "ratio" for r in scalars):
+                        if len(scalars) == 1 and len(deps) == 2:
+                            # The same rate applied twice to overlapping parts
+                            # of a population, even through different subtotals.
+                            factor = scalars[0].id
+                            rate = self._original(deps[1] if deps[0] == factor else deps[0])
+                            seen.update(("portion", rate, k) for k in self._scope(factor))
+                        elif any(r.value.scale.dimension == "ratio" for r in scalars):
                             pending.extend(r.id for r in scalars if r.value.scale.dimension != "ratio")
                 pending.extend(self._repeat.get(key, ()))
         return seen
 
-    def independent(self, ids, *, native=False):
-        """Collapse supported copies and reject dependent or conflicting contributions."""
-        used, chosen, excluded, premises = set(), set(), set(), set()
-
+    def _copies(self, mid, native):
         def magnitude(r):
             return r.native_vector() if native else r.value
 
+        r = self.readings.get(mid)
+        if not r or magnitude(r) is None:
+            raise Incompatible("unavailable operand")
+        copies = self._repeat.get(mid, {mid})
+        if len(copies) > 1 or mid in self._unsafe:
+            if copies & self._unsafe or any(
+                    self[k].function != r.function or magnitude(self[k]) != magnitude(r)
+                    or self.context.uncertain(k, target="/subject_ref")
+                    or self.context.uncertain(self[k].item.get("id"))
+                    or self[k].measurement.get("geometric_axis") != r.measurement.get("geometric_axis")
+                    or not r.item or _subject(self[k].item) != _subject(r.item) for k in copies):
+                raise Incompatible("unresolved repetition")
+        return copies
+
+    def independent(self, ids, *, native=False):
+        """Collapse supported copies and reject dependent or conflicting contributions."""
+        used, chosen, excluded, premises = set(), set(), set(), set()
         for mid in ids:
-            r = self.readings.get(mid)
-            if not r or magnitude(r) is None:
-                raise Incompatible("unavailable operand")
-            copies = self._repeat.get(mid, {mid})
-            if len(copies) > 1 or mid in self._unsafe:
-                if copies & self._unsafe or any(
-                        self[k].function != r.function or magnitude(self[k]) != magnitude(r)
-                        or self.context.uncertain(k, target="/subject_ref")
-                        or self.context.uncertain(self[k].item.get("id"))
-                        or self[k].measurement.get("geometric_axis") != r.measurement.get("geometric_axis")
-                        or not r.item or _subject(self[k].item) != _subject(r.item) for k in copies):
-                    raise Incompatible("unresolved repetition")
+            copies = self._copies(mid, native)
             if chosen & copies:
                 if mid in chosen:
                     raise Incompatible("duplicate operand")
                 chosen.add(mid)
                 continue
             scope = self._scope(mid, contributions=True)
-            entries = {self[k].entry_id for k in scope if k in self.readings}
+            dependencies = self._scope(mid)
+            # A shared premise may itself have several paired witnesses.
+            entries = {self[k].entry_id for k in dependencies - premises if k in self.readings}
             if entries & excluded:
                 raise Incompatible("unpaired repeated entries")
             for key in entries:
                 excluded.update(self._entry_copies.get(key, ()))
-            dependencies = self._scope(mid)
             if used & scope or premises & copies or chosen & dependencies:
                 raise Incompatible("overlapping operands")
             used.update(scope)
             premises.update(dependencies)
             chosen.add(mid)
-            yield r
+            yield self[mid]
 
     def support(self, ids):
         """Return the full source-ordered record of copies and dependencies."""
@@ -275,13 +283,20 @@ class Account:
         if target not in remaining or len(remaining) != len(members):
             raise Incompatible("invalid reconstruction membership")
         remaining.remove(target)
+        premises = self._scope(known)
+        linked = self._entry_copies.get(self[target].entry_id, ())
+        totals = self._copies(total, self.mode == "native")
+        self._copies(known, self.mode == "native")
+        if target in totals or (totals | {target}) & premises or any(
+                self[k].entry_id in linked for k in premises if k in self.readings):
+            raise Incompatible("dependent reconstruction")
         # A known subtotal may collect members through several additions.
         pending, seen = [known], set()
         while pending:
             mid = pending.pop()
             if mid in remaining:
                 remaining.remove(mid)
-            elif mid not in seen and self.recipes.get(mid, {}).get("operation") in ("add", "sum_members"):
+            elif mid not in seen and self.recipes.get(mid, {}).get("operation") in ("add", "sum_members", "copy"):
                 pending.extend(self[mid].dependencies)
             else:
                 raise Incompatible("reconstruction operand mismatch")
@@ -354,11 +369,17 @@ class Account:
             self.readings[mid] = replace(self[mid], value=None, reason="cyclic recipe")
             return
         self._active.add(mid)
+        op = self.recipes[mid].get("operation")
         for key in self[mid].dependencies:
-            self._derive(key)
+            # Sums and reconstructions compare every representation. Verify the
+            # corresponding recipes before inspecting their adopted values.
+            if op in ("add", "sum_members") or self.recipes[mid].get("mode") == "reconstruct":
+                for alias in sorted(self._repeat.get(key, {key})):
+                    self._derive(alias)
+            else:
+                self._derive(key)
         self._active.remove(mid)
         r, recipe = self[mid], self.recipes[mid]
-        op = recipe.get("operation")
         group = None
         if op == "sum_members":
             group = self.memberships.get(recipe.get("membership_id"), (None, {}))[1]
@@ -409,13 +430,18 @@ class Account:
             raise Incompatible("unclassified subject")
         restrictions = set()
         # A collapsed copy still contributes its action and qualifications.
-        for mid in ids:
+        copies = {key for mid in ids for key in self._repeat.get(mid, (mid,))}
+        for mid in sorted(copies):
             r = self[mid]
             if len(rows) > 1:
                 if (r.kind != "detail" or r.measurement.get("geometric_axis")
                         or not r.action.get("type") or not r.action.get("state")):
                     raise Incompatible("requires explicit additive scope")
-                for key in (r.id, r.entry_id, r.item.get("id"), r.action.get("id")):
+                exp = r.measurement.get("expression") or {}
+                keys = [r.id, r.entry_id, r.item.get("id"), r.action.get("id"), exp.get("id"),
+                        self.recipes.get(mid, {}).get("id")]
+                keys.extend(t["id"] for t in exp.get("terms") or () if t and not t.get("deleted"))
+                for key in keys:
                     for field, q in self.context.targets.get(key, ()):
                         if "permitted_use" in q["impact"] and not field.endswith(("standard_ref", "native_standard")):
                             restrictions.add(q["id"])
@@ -423,8 +449,7 @@ class Account:
                     or r.kind != first.kind or r.action.get("type") != first.action.get("type")
                     or r.action.get("native_label") != first.action.get("native_label")
                     or r.action.get("state") != first.action.get("state")
-                    or self.context.uncertain(r.id, target="/subject_ref")
-                    or self.context.uncertain(r.item["id"], r.action.get("id"))):
+                    or r.posting_uncertain):
                 raise Incompatible("different or uncertain posting cohorts")
         if restrictions.difference(reviewed):
             raise Incompatible(f"review permitted use: {sorted(restrictions.difference(reviewed))}")

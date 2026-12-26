@@ -140,6 +140,7 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(data['current_target']['all_context'], 2)
             self.assertEqual({r['oid'] for r in db.forms('GAN2')}, {'o4', 'o6'})
             self.assertEqual(list(db.forms('siki# mug')), [])
+            self.assertEqual(list(db.forms('<<siki>>', marked=True)), [])
             self.assertEqual(next(db.forms('siki# mug', marked=True))['oid'], 'o5')
             self.assertEqual(list(db.forms('gan2')), [])
             vocab = {row['expression']: row for row in inventory(db.db)}
@@ -233,3 +234,23 @@ class Lifecycle(unittest.TestCase):
         self.rebuild(update=True)
         with Index(self.path, root=self.root) as db:
             self.assertEqual(db.count(expression='siki mug'), 1)
+
+    def test_no_dictionary_readings_from_directives(self):
+        doc = text('P2', 'siki')
+        w = b'&P2\n@tablet\n# calculation: siki\n2. udu\n'
+        source_hash = sha256(w).hexdigest()
+        doc['originals'].update(sha256=source_hash, original_bytes_b64=base64.b64encode(w).decode())
+        r = doc['default_records']['record']
+        r['document']['source_version'] = dict(bytes=len(w), sha256=source_hash)
+        r['document']['evidence'][0]['spans'][0].update(token_start=2, token_end=3)
+        payload = json.dumps(r)
+        for dataset in ('records', 'default_records'):
+            doc[dataset].update(original_hash=source_hash, version_hash=sha256(payload.encode()).hexdigest())
+        doc['records'].update(record_json=payload)
+        doc['default_records'].update(record_canonical_json_sha256=girsu.digest(r),
+                                      default_record_sha256=girsu.digest(r))
+        publish(self.root, doc)
+        self.rebuild()
+        with Index(self.path, root=self.root) as db:
+            self.assertEqual(db.count(expression='siki'), 1)
+            self.assertEqual(db.count(lemma='siki', level='all', marked=True), 0)

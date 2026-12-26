@@ -136,6 +136,11 @@ def store_document(db, doc, archive, lexicon, forms, signs):
     tokens = fields.tokenize(doc.witness)
     marks, deleted = set(), set()
     for line in fields.lines(doc.witness):
+        # A Girsu object may cite a directive, damage note or modern
+        # calculation. Retain the pieces but never look them up as words.
+        if line.raw.lstrip().startswith(('#', '$', '@', '&', '=', '>')):
+            deleted.update((line.number, i) for i in range(len(line.tokens)))
+            continue
         m, d = editorial(line.tokens)
         marks.update((line.number, i) for i in m)
         deleted.update((line.number, i) for i in d)

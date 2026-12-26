@@ -107,11 +107,16 @@ def check_tables(db):
         'cross-source hit': '''SELECT 1 FROM hit h JOIN analysis a ON a.id=h.analysis
             JOIN target t ON t.id=h.target WHERE a.source!=t.source''',
         'unsupported hit': '''SELECT 1 FROM hit h JOIN target t ON t.id=h.target
-            WHERE t.location NOT IN ('exact','localized') OR first<0 OR stop<=first''',
+            LEFT JOIN piece p ON p.target=t.id AND p.position=h.stop-1
+            WHERE t.location NOT IN ('exact','localized') OR first<0 OR stop<=first
+            OR p.target IS NULL''',
         'bad contextual link': '''SELECT 1 FROM hit h JOIN analysis a ON a.id=h.analysis
             LEFT JOIN word w ON a.word=w.id LEFT JOIN alignment l ON l.id=w.alignment
             WHERE h.route='context' AND (a.source IS NULL OR (a.kind='word'
-            AND (l.id IS NULL OR l.match NOT IN ('exact','segmented') OR a.cf='')))''',
+            AND (l.id IS NULL OR l.match NOT IN ('exact','segmented') OR a.cf=''
+            OR l.source!=a.source OR w.source!=a.source
+            OR l.end-l.start!=(SELECT count(*) FROM piece p WHERE p.target=h.target
+                AND p.position>=h.first AND p.position<h.stop AND p.alignment=l.id))))''',
         'bad POS-only link': '''SELECT 1 FROM hit h JOIN analysis a ON a.id=h.analysis
             JOIN word w ON a.word=w.id LEFT JOIN alignment l ON l.id=w.alignment
             WHERE h.route='tag' AND (a.cf!='' OR a.pos='' OR l.id IS NULL
@@ -122,6 +127,16 @@ def check_tables(db):
             WHERE f.entry_id!=a.entry_id''',
         'wrong sense': '''SELECT 1 FROM analysis a JOIN lex_sense s USING(sense_id)
             WHERE s.entry_id!=a.entry_id''',
+        'form outside sense': '''SELECT 1 FROM analysis a
+            WHERE a.form_id IS NOT NULL AND a.sense_id IS NOT NULL
+            AND NOT EXISTS (SELECT 1 FROM lex_sense_form f
+                WHERE f.form_id=a.form_id AND f.sense_id=a.sense_id)''',
+        'incomplete compound': '''SELECT 1 FROM hit h JOIN constituent c ON c.compound=h.analysis
+            JOIN analysis m ON m.id=c.member JOIN word w ON w.id=m.word
+            LEFT JOIN alignment l ON l.id=w.alignment
+            WHERE h.route='context' AND (l.id IS NULL OR l.match NOT IN ('exact','segmented')
+            OR l.end-l.start!=(SELECT count(*) FROM piece p WHERE p.target=h.target
+                AND p.position>=h.first AND p.position<h.stop AND p.alignment=l.id))''',
     }.items():
         if db.execute(sql+' LIMIT 1').fetchone():
             raise ValueError(label)

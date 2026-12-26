@@ -60,26 +60,31 @@ def _signature(words):
 
 def _line_pairs(local, external):
     """Match intact runs first. Fill only equal-length gaps in supported order."""
-    a = [_signature(l.tokens) for l in local]
+    # In this export the explicit inline blank often has three "o"
+    # placeholders (POS u). Compare these as layout in the line signature
+    # only. The token comparison still sees all four original pieces.
+    a = [_signature(l.tokens).replace('($-blank-space-$)', 'o-o-o') for l in local]
     b = [_signature(w.form for w in l.words) for l in external]
     if not a or not b:
         return
     ca, cb = Counter(a), Counter(b)
 
-    def substantial(i):
-        return any(readable(t) for t in local[i].tokens)
+    def support_count(i):
+        words = local[i].tokens
+        excluded = editorial(words)[1] if '($' in words else ()
+        return sum(readable(t) for j, t in enumerate(words) if j not in excluded)
 
     # In most texts even printed line numbers agree, but a completely
     # different edition can start at the same printed coordinate.
     same = len(a) == len(b)
     right_at = {sig: j for j, sig in enumerate(b) if cb[sig] == 1}
-    displaced = any(ca[sig] == 1 and right_at.get(sig, i) != i and substantial(i)
+    displaced = any(ca[sig] == 1 and right_at.get(sig, i) != i and support_count(i)
                     for i, sig in enumerate(a))
     labels = same and all(l.label == r.n for l, r in zip(local, external))
     if same and not displaced and (a == b or labels):
-        support = [i for i in range(len(a)) if a[i] == b[i] and substantial(i)]
+        support = [i for i in range(len(a)) if a[i] == b[i] and support_count(i)]
         if (len(support) >= 2 and len(support) * 2 >= len(a)) or (
-                a == b and len(a) == 1 and sum(map(readable, local[0].tokens)) > 1):
+                a == b and len(a) == 1 and support_count(0) > 1):
             for i in range(len(a)):
                 yield i, i, 'parallel' if labels else 'renumbered'
             return
@@ -90,7 +95,7 @@ def _line_pairs(local, external):
     for i, j, n in SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
         if not n:
             continue
-        good = [k for k in range(i, i+n) if substantial(k)]
+        good = [k for k in range(i, i+n) if support_count(k)]
         unique = any(ca[a[k]] == cb[a[k]] == 1 for k in good)
         if not unique and len(good) >= 2:
             seq = a[i:i+n]
@@ -102,7 +107,7 @@ def _line_pairs(local, external):
         return
     if len(anchors) == 1:
         i, j = anchors[0]
-        if (sum(map(readable, local[i].tokens)) < 2 or
+        if (support_count(i) < 2 or
                 (max(len(a), len(b)) > 1 and local[i].label != external[j].n)):
             return
 
@@ -184,14 +189,19 @@ def _groups(left, right):
 
 
 def editorial(words):
-    """Carry paired restorations and deletions across intervening tokens."""
+    """Carry restorations, deletions and inline dollar comments across tokens."""
     marked, deleted = set(), set()
     depth = removal = 0
+    note = False
     for i, w in enumerate(words):
         if depth or key(w) != technical(w):
             marked.add(i)
-        if removal or '<<' in w or '>>' in w:
+        if '($' in w:
+            note = True
+        if note or removal or '<<' in w or '>>' in w:
             deleted.add(i)
+        if '$)' in w:
+            note = False
         depth = max(0, depth + sum(w.count(c) for c in '[<⸢⸤') -
                     sum(w.count(c) for c in ']>⸣⸥'))
         removal = max(0, removal + w.count('<<') - w.count('>>'))

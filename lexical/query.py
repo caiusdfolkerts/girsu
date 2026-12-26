@@ -6,7 +6,7 @@ from pathlib import Path
 from girsu import Graph, resolve_pointer
 
 from . import snapshot
-from .align import key, technical
+from .align import key, readable, technical
 from .build import ROOT, check_binding, read_only
 from .fields import lines
 
@@ -266,6 +266,8 @@ class Index:
         A match need not occur in any Girsu source. Leave disambiguators
         visible and report them as a separate kind of candidate.
         """
+        if not all(map(readable, spelling.split())):
+            return
         if not marked and technical(spelling) != key(spelling):
             return
         k = key(spelling)

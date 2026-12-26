@@ -3,7 +3,7 @@ import os
 import unittest
 
 from girsu import Graph
-from lexical.align import align, technical, key, readable, _groups
+from lexical.align import align, editorial, technical, key, readable, _groups
 from lexical.oracc import Text, Word, Line, OraccArchive
 from lexical.variants import correspondence
 
@@ -69,6 +69,14 @@ class Occurrence(unittest.TestCase):
         for word,kind in [('[siki mug gu4]', 'exact'),('<<siki mug gu4>>', 'lost')]:
             links = align('1. '+word+'\n2. itI',edition(('1','siki mug gu₄'),('2','itI')))
             self.assertEqual((links[1].marked,links[1].match), (True,kind))
+
+    def test_inline_blanks_are_layout_not_lexical_support(self):
+        src = '1. ($ blank space $) sze'
+        self.assertFalse(align(src, edition(('1','o o o še'))))
+        links = align(src+'\n2. al-la', edition(('1','o o o še'), ('2','al-la')))
+        self.assertEqual([(l.line,l.start,l.first,l.match) for l in links],
+                         [(1,0,0,'lost'), (1,4,3,'exact'), (2,0,0,'exact')])
+        self.assertEqual(editorial('ki ($ erased $) udu'.split())[1], {1,2,3})
 
     def test_explicit_copies_and_seals(self):
         src = '@tablet\n1. udu\n2. gu4\n@envelope\n1. udu\n2. gu4'

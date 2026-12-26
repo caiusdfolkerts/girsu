@@ -11,8 +11,15 @@ from .evidence import parts
 def census(graph):
     result = defaultdict(Counter)
     digest = sha256()
-    for row in graph.iter_records():
+    for row in graph.iter_records(current_only=False):
         original = graph._source_original(row["record"])
+        if not row["current"]:
+            archival = Account(row, original, "conventional")
+            result["archival (excluded)"]["records"] += 1
+            result["archival (excluded)"]["measurements"] += len(archival.readings)
+            for r in archival:
+                result["archival (excluded)"][r.reason or "scalar"] += 1
+            continue
         digest.update((row["source_id"] + " " + row["version_hash"] + " " +
                        row["default_record_sha256"] + " " + row["original_hash"] + "\n").encode())
         result["population"]["records"] += 1
@@ -31,9 +38,17 @@ def census(graph):
                 if label:
                     result["standards/" + dim][label] += 1
             result["functions"][r.function or "(null)"] += 1
+            result["strict"][strict[r.id].reason or "scalar"] += 1
             result["conventional"][r.reason or "scalar"] += 1
+            for ev in r.evidence:
+                if ev.relations:
+                    result["scoped labels"].update(ev.labels)
+                if ev.problem:
+                    result["evidence cautions"][ev.problem] += 1
             if r.value:
                 result["scalars by function"][r.function] += 1
+                if r.value.scale.standard.startswith("local:"):
+                    result["local units"][r.value.scale.unit] += 1
             if r.function == "rate":
                 result["rates"][r.reason or "scalar"] += 1
             if r.function != "amount":
@@ -48,10 +63,16 @@ def census(graph):
                 status = ("unresolved" if not v else "royal" if v.scale.standard.startswith("royal:")
                           else "unchanged " + v.scale.unit)
                 result["strict capacity/" + label][status] += 1
+                if not r.value:
+                    result["capacity holds/" + label][r.reason] += 1
                 if r.value:
+                    origin = "derived" if r.measurement.get("derivation") else "written"
+                    result["capacity origin"][origin] += 1
                     result["capacity in sila3"][label] += 1
                     if set(a["components"]) == {"sila3"}:
                         result["unchanged sila3"][label] += 1
+            if r.reason and a.get("components"):
+                result["held amount units/" + dim].update(a["components"].keys())
         for c in book.checks():
             group = "memberships" if c.pointer.endswith("/membership") else "recipes"
             result[group][c.status] += 1

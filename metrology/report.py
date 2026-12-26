@@ -1,11 +1,32 @@
 """Regenerate the current release inventory and coverage, without altering Girsu."""
 from collections import Counter, defaultdict
+import csv
 from hashlib import sha256
 import json
 
 from girsu import Graph
-from . import Account, VERSION
+from . import accounts, Account, VERSION
 from .evidence import parts
+
+
+def review_standards(graph, stream):
+    """Route unsupported codes to a separate evidence list for corpus review."""
+    out = csv.writer(stream)
+    out.writerow(("source", "version_sha256", "default_sha256", "witness_sha256",
+                  "pointer", "measurement", "problem", "anchors", "physical_lines",
+                  "designation_evidence"))
+    for book in accounts(graph, "conventional"):
+        for r in book:
+            paths = ("/numerator", "/denominator") if len(r.evidence) == 2 else ("",)
+            for path, ev in zip(paths, r.evidence):
+                if ev.problem not in {"contextual royal code", "unverified royal code"}:
+                    continue
+                keys = r.measurement.get("evidence") or ()
+                lines = [str(span["line"]) for k in keys for span in book.context.spans[k]]
+                text = " / ".join(book.context.literal(k).strip().replace("\n", " ") for k in keys)
+                out.writerow((r.source, r.version, r.default_hash, r.witness,
+                              r.pointer + "/adopted" + path + "/standard_ref", r.id,
+                              ev.problem, ",".join(keys), ",".join(lines), text))
 
 
 def census(graph):
@@ -84,4 +105,12 @@ def census(graph):
 
 
 if __name__ == "__main__":
-    print(json.dumps(census(Graph()), sort_keys=True, indent=2))
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--review-standards", action="store_true", help=review_standards.__doc__)
+    if parser.parse_args().review_standards:
+        review_standards(Graph(), sys.stdout)
+    else:
+        print(json.dumps(census(Graph()), sort_keys=True, indent=2))

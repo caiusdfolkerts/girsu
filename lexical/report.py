@@ -97,13 +97,17 @@ def report(db):
             sum(resolution='context' AND NOT marked) AS all_context_unmarked,
             sum(has_context) AS any_context, sum(has_whole) AS whole_context,
             sum(has_dictionary) AS with_dictionary, sum(has_compound) AS with_compound,
-            sum(has_variant) AS with_sign_variant, sum(has_tag) AS with_pos_only_component FROM (
+            sum(has_sign) AS with_sign_variant, sum(has_det) AS with_determinative_variant,
+            sum(has_tag) AS with_pos_only_component FROM (
             SELECT t.id, t.expression, t.resolution,t.marked,
             max(h.route='context') AS has_context,
             max(h.route='context' AND h.scope='whole') AS has_whole,
             max(h.route='dictionary') AS has_dictionary,
             max(h.route='context' AND a.kind IN ('psu','cof')) AS has_compound,
-            max(h.route='variant') AS has_variant, max(h.route='tag') AS has_tag
+            max(h.route='variant' AND v.basis IN ('cf','form')) AS has_sign,
+            max(h.route='variant' AND v.basis='determinative') AS has_det,
+            max(h.route='tag') AS has_tag
             FROM {table} t LEFT JOIN hit h ON t.id=h.target LEFT JOIN analysis a ON a.id=h.analysis
+            LEFT JOIN variant v ON v.analysis=h.analysis
             WHERE t.kind='item' AND t.expression IS NOT NULL GROUP BY t.id)""")
     return result

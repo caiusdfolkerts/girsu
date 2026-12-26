@@ -7,7 +7,7 @@ from pathlib import Path
 from . import fields, mtaac, oracc
 from .align import align, editorial, key, technical
 from .resolve import Resolver, Reading, positions
-from .variants import CDLI_UR3, correspondence
+from .variants import candidate
 
 HERE = Path(__file__).parent
 
@@ -102,16 +102,13 @@ def import_text(db, text, lexicon, links, resolver, signs):
                         resolver.tags.add(aid)
                     single = len(word.analyses) == 1 and link.stop == link.first + 1
                     resolver.add(Reading(aid, (link,), 'word' if single else 'member'))
-                    if single and link.match == 'conflict' and link.end-link.start == 1:
-                        raw = resolver.tokens[link.line, link.start]
-                        for basis, value in (('form', word.form), ('cf', a.cf)):
-                            proof = correspondence(signs, raw, value)
-                            if proof:
-                                cdli = any(pair[:2] == ('saga', 'sag10') for pair in proof)
-                                insert(db, 'variant', aid, basis, compact(proof),
-                                       CDLI_UR3 if cdli else None)
-                                resolver.variants.add(aid)
-                                break
+                    if single and link.match == 'conflict':
+                        local = [resolver.tokens[p] for p in positions(link)]
+                        variant = candidate(signs, local, word.form, a.cf)
+                        if variant:
+                            basis, proof, convention = variant
+                            insert(db, 'variant', aid, basis, compact(proof), convention)
+                            resolver.variants.add(aid)
 
     for c in text.compounds:
         entry, sense, form = definition(lexicon.for_compound(c))

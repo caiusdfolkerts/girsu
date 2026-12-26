@@ -172,3 +172,14 @@ class Release(unittest.TestCase):
                                           marked=True,level='all'),0)
         self.assertEqual(self.index.count(source='P333949',level='context',marked=True),0)
         self.assertGreater(self.index.count(source='P109151',kind='item',lemma='še'),0)
+
+    def test_separately_written_determinative_requires_complete_group(self):
+        q = dict(source='P100888',pointer='/entries/27/items/0/native_term_id')
+        self.assertEqual(self.index.count(**q,lemma='ušbar'),0)
+        self.assertEqual(self.index.count(**q,lemma='ušbar',route='variant',scope='whole'),1)
+        detail = self.index.inspect(**q)
+        variant, = [r for r in detail['readings'] if r['route']=='variant']
+        self.assertEqual((variant['variant_basis'],variant['written']),
+                         ('determinative','{tug₂}uš-bar'))
+        self.assertEqual(self.index.count(source='P108486',pointer='/entries/7/items/1/native_term_id',
+                                          route='variant',marked=True),0)

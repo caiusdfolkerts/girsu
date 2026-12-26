@@ -5,7 +5,7 @@ import unittest
 from girsu import Graph
 from lexical.align import align, editorial, technical, key, readable, _groups
 from lexical.oracc import Text, Word, Line, OraccArchive
-from lexical.variants import correspondence
+from lexical.variants import attached_determinative, correspondence
 
 
 def edition(*rows):
@@ -40,6 +40,15 @@ class Encoding(unittest.TestCase):
         self.assertFalse(correspondence(signs, 'sag10', 'saga'))
         self.assertFalse(correspondence(signs, 'saga', 'SIG₅'))
         self.assertFalse(correspondence(dict(signs, sig5='other'), 'saga', 'sag10'))
+
+    def test_explicit_determinative_boundary(self):
+        self.assertTrue(attached_determinative(['tug2', 'usz-bar'], '{tug₂}uš-bar'))
+        self.assertTrue(attached_determinative(['tug2', 'mug', 'ba'], '{tug₂}mug-ba'))
+        self.assertTrue(attached_determinative(['bulug4', 'zabar'], 'bulug₄{zabar}'))
+        for words in (['tug2'], ['usz-bar'], ['tug2', 'mug'], ['TUG2', 'usz-bar']):
+            self.assertFalse(attached_determinative(words, '{tug₂}uš-bar'))
+        for form in ('uš-bar', '{+tug₂}uš-bar', '{{tug₂}}uš-bar', '{tug₂}uš'):
+            self.assertFalse(attached_determinative(['tug2','usz-bar'], form))
 
 
 class Occurrence(unittest.TestCase):

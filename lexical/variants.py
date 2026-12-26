@@ -8,6 +8,27 @@ from .align import key
 
 
 CDLI_UR3 = "https://cdli.earth/articles/cdln/2011-4"
+ATF_GLOSSES = "https://oracc.museum.upenn.edu/doc/help/editinginatf/primer/inlinetutorial/index.html"
+
+
+def attached_determinative(words, form):
+    """Two editions place the same printed sign inside and outside braces.
+
+    Compare exactly one complete external word with a complete local group.
+    Never strip braces globally, insert an unwritten sign or treat the marked
+    sign alone as an instance of the resulting word.
+    """
+    words = [key(w) for w in words]
+    if len(words) < 2:
+        return False
+    for sign, body, prefix in ((words[0], words[1:], True), (words[-1], words[:-1], False)):
+        if not sign.isalnum():
+            continue
+        det = '{' + sign + '}'
+        stem = '-'.join(body)
+        if key(form) == (det + stem if prefix else stem + det):
+            return True
+    return False
 
 
 def sign_index(path):
@@ -44,3 +65,17 @@ def correspondence(signs, local, other):
                 return ()
             result.append((x, y, signs[name]))
     return tuple(result)
+
+
+def candidate(signs, local, form, cf):
+    """Return a documented spelling comparison for a bounded disagreement."""
+    if len(local) > 1:
+        if attached_determinative(local, form):
+            return 'determinative', (), ATF_GLOSSES
+        return None
+    for basis, value in (('form', form), ('cf', cf)):
+        proof = correspondence(signs, local[0], value)
+        if proof:
+            cdli = any(pair[:2] == ('saga', 'sag10') for pair in proof)
+            return basis, proof, CDLI_UR3 if cdli else None
+    return None

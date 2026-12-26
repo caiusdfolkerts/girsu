@@ -86,7 +86,7 @@ def census(graph):
                 result["strict capacity/" + label][status] += 1
                 if not r.value:
                     result["capacity holds/" + label][r.reason] += 1
-                if r.value:
+                elif r.value.scale.unit == "sila3":
                     origin = "derived" if r.measurement.get("derivation") else "written"
                     result["capacity origin"][origin] += 1
                     result["capacity in sila3"][label] += 1

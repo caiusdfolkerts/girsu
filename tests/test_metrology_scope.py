@@ -31,12 +31,58 @@ class StandardScope(unittest.TestCase):
         self.assertIsNone(first.native["standard_ref"])
         self.assertIn("rel1", first.evidence[0].relations)
         self.assertEqual(first.value.number, 880)
+        with self.assertRaises(Incompatible):
+            first.value.to("atf:gin2")
         # Simulate a narrower future relation on a detached record.
         relation = next(r for r in row["record"]["relations"] if r["id"] == "rel1")
         relation["scope_refs"].remove(first.entry_id)
         narrowed = Account(row, original)
         self.assertIsNone(narrowed["measure2"].value)
         self.assertEqual(narrowed["measure1"].value.number, 420)
+
+    def test_scoped_standard_covers_only_the_gur_ladder(self):
+        for source, mid in (("P109969", "measure24"), ("P123187", "measure1")):
+            r = self.account(source)[mid]
+            self.assertEqual(r.reason, "partial standard scope")
+            self.assertGreater(len(r.native_vector().components), 1)
+            converted = self.account(source, "conventional")[mid]
+            self.assertIsNotNone(converted.value)
+            self.assertTrue(any("royal gur ladder" in a for a in converted.assumptions))
+        large = self.account("P108484")["measure13"]
+        self.assertEqual((large.value.number, large.value.scale.unit), (1, "atf:guru7"))
+        with self.assertRaises(Incompatible):
+            large.value.to("gur")
+
+    def test_null_scope_warns_without_licensing(self):
+        b = self.account("P379072", "conventional")
+        self.assertEqual(b["measure1"].value.number, 310)
+        bread = b["measure2"]
+        self.assertIn("q2", bread.evidence[0].qualifications)
+        self.assertEqual(bread.reason, "unresolved standard scope")
+        self.assertFalse(bread.evidence[0].royal)
+
+    def test_independent_rate_and_unresolved_instrument(self):
+        self.assertEqual(self.account("P114786")["measure3"].value.number, 220922)
+        apples = self.account("P204996")
+        self.assertEqual(apples["measure1"].value.number, 9060)
+        self.assertIsNone(apples["measure3"].value)
+        self.assertEqual(self.account("P499279", "conventional")["measure1"].reason, "competing measure")
+        self.assertEqual(self.account("P202615", "conventional")["measure1"].reason, "unresolved gur qualifier")
+        b = self.account("P107209", "conventional")
+        self.assertEqual(b["measure1"].value.number, 3000)
+        self.assertEqual(b["measure2"].reason, "competing measure")
+        b["measure1"].native["native_standard"]["native_term_id"] = "atf:lugal"
+        changed = Account(b.row, self.graph._source_original(b.row["record"]))
+        self.assertEqual(changed["measure1"].reason, "unverified native designation")
+
+    def test_native_barig_equivalence_requires_the_convention(self):
+        written = self.account("P378776")["measure17"]
+        self.assertEqual(written.value.number, 59)
+        with self.assertRaises(Incompatible):
+            written.value.to("sila3")
+        converted = self.account("P378776", "conventional")["measure17"]
+        self.assertEqual(converted.value.number, 3540)
+        self.assertIn("Powell IV B.1e", converted.rules[0][2].reference)
 
     def test_well_supported_hold_is_still_a_hold(self):
         account = self.account("P123177", "conventional")

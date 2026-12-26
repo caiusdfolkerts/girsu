@@ -116,11 +116,14 @@ class Corpus(unittest.TestCase):
                          {"gur": 2, "barig": -3, "ban2": 1, "sila3": -3})
 
     def test_hss_4_24(self):
-        b = self.book("P110297", "strict")
+        self.assertEqual(self.book("P110297", "strict")["measure13"].reason, "partial standard scope")
         # A coded phrase and an open, literal designation stay distinct
         # until the comparison convention is explicitly selected.
+        b = self.book("P102067", "strict")
         with self.assertRaises(Incompatible):
-            b["measure3"].value - b["measure13"].value
+            b["measure1"].value - b["measure3"].value
+        with self.assertRaises(Incompatible):
+            b["measure3"].value.to("atf:guru7")
         b = self.book("P110297")
         self.assertEqual(b["measure3"].value - b["measure12"].value, b["measure13"].value)
         self.assertEqual(b["measure13"].value, amount(Fraction(19771, 6)))
@@ -192,7 +195,6 @@ class Corpus(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertEqual(self.book(source)[f"measure{mid}"].value.number, expected)
         self.assertIsNone(self.book("P102514")["measure4"].value)
-        self.assertIsNone(self.book("P132664")["measure3"].value)
         worker = self.book("P123189")["measure17"].value
         self.assertEqual(worker.number, 64)
         with self.assertRaises(Incompatible):
@@ -211,7 +213,9 @@ class Corpus(unittest.TestCase):
         self.assertEqual(next(c for c in canal.checks() if c.target == "measure82").status, "equal")
         self.assertIn("ev16", canal["measure5"].evidence[0].anchors)
         survey = self.book("P102516")
-        self.assertEqual(survey["measure33"].value.number, Fraction(1, 6))
+        for mid in ("measure33", "measure43"):
+            self.assertIsNone(survey[mid].value)
+            self.assertEqual(survey[mid].native["components"], {"atf:gin2": "10"})
         self.assertEqual(survey["measure7"].value.number, Fraction(97, 3) + Fraction(59, 360))
         self.assertEqual(next(c for c in survey.checks() if c.target == "measure117").residual.number,
                          Fraction(1, 3))
@@ -237,6 +241,26 @@ class Corpus(unittest.TestCase):
         for mid, n in [(46, 15), (49, 5), (51, 15)]:
             self.assertEqual(ratios[f"measure{mid}"].value.number, Fraction(1, n))
         self.assertEqual(self.book("P500292")["measure5"].value.number, Fraction(301, 30))
+
+    def test_local_counts_and_work_coefficients(self):
+        packages = self.book("P204092")
+        self.assertEqual(next(packages.checks()).expected.number, 82)
+        self.assertIn("atf:%5Bgurdub", packages["measure1"].native["components"])
+        self.assertEqual(next(self.book("P112255").checks()).residual.number, 198)
+        bale = self.book("P108821")["measure1"].value
+        self.assertEqual((bale.number, bale.scale.unit), (Fraction(1909, 3), "atf:gu2"))
+        with self.assertRaises(Incompatible):
+            bale.to("gu2")
+        half = self.book("P132664")["measure3"].value
+        self.assertEqual((half.number, half.scale.unit), (Fraction(1, 2), "atf:a2"))
+        with self.assertRaises(Incompatible):
+            half.to("worker-day")
+        b = self.book("P131513")
+        third = b["measure36"].value
+        self.assertEqual(third.number, Fraction(1, 3))
+        self.assertEqual(third, b["measure34"].value - b["measure35"].value)
+        with self.assertRaises(Incompatible):
+            third + half
 
     def test_local_units_and_linked_time(self):
         b = self.book("P205142")
@@ -278,6 +302,18 @@ class Corpus(unittest.TestCase):
         # A deleted gur before the intact phrase is not its support.
         self.assertEqual(self.book("P116432", "strict")["measure1"].value.number, 420)
         self.assertIsNone(self.book("P116508")["measure3"].value)
+
+    def test_dated_wages_and_valuation_are_distinct(self):
+        wages = self.book("P114551")
+        self.assertEqual(wages["measure3"].value.number, 1)
+        self.assertEqual(wages["measure6"].value.number, Fraction(2, 3))
+        jars = self.book("P203032")
+        self.assertEqual(jars["measure30"].reason, "commodity or price basis")
+        self.assertIsNone(jars["measure43"].value)
+        self.assertEqual(jars["measure43"].native["components"], {"gin2": "42"})
+        for source, mid in (("P131532", "measure2"), ("P129896", "measure4"),
+                            ("P130377", "measure118"), ("P113326", "measure16")):
+            self.assertEqual(self.book(source)[mid].reason, "commodity or price basis")
 
     def test_population_and_period_are_references_not_coefficients(self):
         for source, mid, n in [("P102090", 1, 30), ("P141846", 2, 240),

@@ -3,7 +3,7 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import total_ordering
 
-from .units import RULES
+from .units import GUR_LADDER, RULES
 
 
 class Incompatible(ValueError):
@@ -48,7 +48,8 @@ class Value:
         src = RULES.get((dim, self.scale.unit))
         dst = RULES.get((dim, unit))
         licensed = self.scale.standard == "ur-iii" or (
-            dim == "capacity" and self.scale.standard.startswith("royal:"))
+            dim == "capacity" and self.scale.standard.startswith("royal:")
+            and {self.scale.unit, unit} <= GUR_LADDER)
         if (not licensed or not src or not dst
                 or src.base != dst.base or src.condition != "ordinary"
                 or dst.condition != "ordinary"):

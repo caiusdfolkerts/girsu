@@ -43,8 +43,11 @@ def amount(arm, scale):
         return sum(Fraction(n) / (60 if u == "atf:gin2" else 1)
                    for u, n in arm["components"].items())
     if scale.standard.startswith("local:"):
-        assert list(arm["components"]) == [scale.unit]
-        return Fraction(arm["components"][scale.unit])
+        (unit,) = arm["components"]
+        if unit != scale.unit:
+            assert dim == "count" and scale.unit == "atf:gurdub"
+            assert unit in ("atf:%5Bgurdub", "atf:gurdub%5D")
+        return Fraction(arm["components"][unit])
     result = Fraction()
     for unit, number in arm["components"].items():
         rule = RULES[dim, unit]

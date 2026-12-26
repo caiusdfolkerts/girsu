@@ -8,6 +8,7 @@ from fractions import Fraction
 from types import MappingProxyType
 
 VERSION = "ur-iii/1"
+GUR_LADDER = frozenset(("gur", "barig", "ban2", "sila3"))
 
 
 @dataclass(frozen=True)
@@ -34,8 +35,9 @@ def _rules():
           (1, "sila3 atf:sila3 atf:%5Bsila3%5D atf:sila3%23"),
           ("1/60", "atf:gin2 atf:gin2-ta atf:gin2%23 atf:gin2%21 atf:gin2%21%28KU%29 "
                    "atf:%5Bgin2%5D atf:%5Bgin2 atf:gin2%5D"),
-          (10, "ban2 atf:ban2"), (60, "barig atf:ba-ri2-ga"),
+          (10, "ban2 atf:ban2"), (60, "barig"),
           (300, "gur"), (1080000, "atf:guru7 atf:guru7%23"))
+    rules["capacity", "atf:ba-ri2-ga"] = Rule("sila3", Fraction(60), "Powell IV B.1e")
     for unit in ("atf:id-gur2", "atf:a2-GAM", "atf:i3-id-gur2", "atf:id-gur2%23",
                  "atf:id%23-gur2%23", "atf:id%23-gur2", "atf:id-%5Bgur2%5D",
                  "atf:id%23-%5Bgur2%5D", "atf:id%5D-gur2", "atf:id-%3Cgur2",
@@ -70,7 +72,7 @@ def _rules():
           (1, "sar atf:sar atf:sar-ta"),
           ("1/60", "atf:gin2 atf:gin2-ta atf:gin2%23-ta atf:%5Bgin2-ta"),
           ("1/10800", "atf:sze-ta"))
-    table("relative_work", "Englund pp. 124–127",
+    table("relative_work", "Englund pp. 124–127, 172–173",
           (1, "worker-day atf:gurusz%20u4%201%28disz%29-sze3 atf:geme2%20u4%201%28disz%29-sze3 "
            "atf:geme2%20gurusz%20u4%201%28disz%29-sze3 atf:u4%201%28disz%29-sze3"),
           (1, "atf:gurusz%20u4 atf:geme2%20u4 atf:gurusz atf:geme2", "explicit day"),
@@ -85,9 +87,9 @@ def _rules():
     for unit in ("atf:igi%201%28u%29%205%28disz%29-gal2-bi",
                  "atf:igi%201%28u%29%205%28disz%29-gal2", "atf:igi-5%28disz%29-gal2"):
         rules["ratio", unit] = Rule("ratio", Fraction(1), "P204523 q48–53", "written reciprocal")
-    # Exact same-unit arithmetic only. A counted package has no fixed contents.
-    for unit in ("atf:dug", "atf:sa", "atf:gurdub", "atf:id-gur2", "atf:nigin2"):
-        rules["count", unit] = Rule(unit, Fraction(1), "Girsu V1 §3", "local")
+    rules["relative_work", "atf:a2"] = Rule("atf:a2", Fraction(1), "Girsu V1 §3, P131513 q34", "local")
+    for unit in ("atf:%5Bgurdub", "atf:gurdub%5D"):
+        rules["count", unit] = Rule("atf:gurdub", Fraction(1), "P204092 q1, P340546", "local")
     rules["relative_work", "atf:erin2"] = Rule("atf:erin2", Fraction(1), "P203111 q1", "local")
     rules["length", "atf:gin2"] = Rule("atf:gin2", Fraction(1), "P206139 q1–2", "local")
     rules["time", "atf:iti%20diri"] = Rule("atf:iti%20diri", Fraction(1), "P110974 measure2", "local")

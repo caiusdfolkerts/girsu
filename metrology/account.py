@@ -113,7 +113,7 @@ class Account:
         record = row["record"]
         self.context = Context(row, original, messenger_oil)
         entries = [(i, e) for i, e in enumerate(record["entries"]) if e]
-        self.items = {x["id"]: x for _, e in entries for x in e.get("items") or [] if x}
+        self.items = self.context.items
         self.readings = {}
         self.memberships = {}
         self.recipes = {}

@@ -5,7 +5,7 @@ import re
 
 from .arithmetic import Incompatible, NativeVector, Scale, Value, replay, vector
 from .evidence import Evidence, parts
-from .units import RULES, VERSION
+from .units import GUR_LADDER, RULES, VERSION
 
 MODES = ("native", "strict", "conventional")
 
@@ -57,7 +57,8 @@ class Reading:
         return self._components()
 
     def _components(self):
-        if self.function == "rate" or self.reason not in (None, "native vector", "no attested standard"):
+        if self.function == "rate" or self.reason not in (
+                None, "native vector", "no attested standard", "partial standard scope"):
             raise Incompatible("no supported native amount")
         a = self.native
         ev = self.evidence[0]
@@ -108,12 +109,24 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
     # No standard is needed to retain a single native coefficient. Keeping
     # its scale local prevents back-door conversion or cross-source pooling.
     tag = _designation(a, ev)
+    # Even a direct royal label need not license a guru₇ or gin₂ factor
+    # (P110297 q17, P108484 q25). Retain an isolated coefficient as written.
+    partial = ev.royal and not components.keys() <= GUR_LADDER
+    if partial and mode == "conventional":
+        assumptions.append("ordinary Ur III units outside the royal gur ladder")
+    if mode == "conventional" and dim == "capacity" and "atf:ba-ri2-ga" in components:
+        assumptions.append("Ur III capacity ba-ri₂-ga as 60 sila₃ (Powell IV B.1e)")
     unit = next(iter(components))
     first = ev.rule(dim, unit)
     if first and first.condition == "local" and len(components) == 1:
-        return Value(components[unit], Scale(dim, unit, f"local:{context.local}"))
-    if dim not in ("count", "ratio") and (mode == "native" or (mode == "strict" and not ev.royal)):
+        local = first.base if mode == "conventional" else unit
+        if local != unit:
+            assumptions.append(f"restored {unit} as {first.base}")
+        return Value(components[unit], Scale(dim, local, f"local:{context.local}"))
+    if dim not in ("count", "ratio") and (mode == "native" or (mode == "strict" and (not ev.royal or partial))):
         if len(components) != 1:
+            if partial and mode == "strict":
+                raise ValueError("partial standard scope")
             raise ValueError("native vector" if mode == "native" else "no attested standard")
         if not first or first.condition not in ("ordinary", "irrigation work"):
             raise ValueError("unsupported unit")
@@ -124,7 +137,7 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
         return Value(n, Scale(dim, "sar", f"work-sar:{context.local}"))
     total, base = Fraction(0), None
     for unit, number in components.items():
-        rule = RULES.get((dim, unit))
+        rule = ev.rule(dim, unit)
         if rule is None:
             raise ValueError("unsupported unit")
         if base and base != rule.base:
@@ -190,11 +203,20 @@ def _rate(context, entry, item, m, num, den, assumptions):
         raise ValueError("nonpositive denominator")
     # Keep commodity-denominated clauses and price evidence native. This
     # layer supplies neither commodity equivalences nor a price series.
-    silver = item.get("type_id") == "silver" or (item.get("native_term_id") or "").startswith("atf:ku3")
-    predicate = (entry.get("action") or {}).get("native_label") or ""
-    if dim in ("capacity", "mass") or (silver and dim == "count") or "sa10" in predicate:
-        raise ValueError("commodity or price basis")
     pop, time = a.get("population_ref"), a.get("time_basis_ref")
+    term = item.get("native_term_id") or ""
+    silver = item.get("type_id") == "silver" or term.startswith("atf:ku3")
+    predicate = (entry.get("action") or {}).get("native_label") or ""
+    if dim in ("capacity", "mass") or "sa10" in predicate:
+        raise ValueError("commodity or price basis")
+    if dim == "count" and num.scale.dimension == "mass":
+        basis = context.items.get(pop, {})
+        labor = basis.get("type_id") == "personnel" and time in context.dates
+        # A valuation may name only the animal or jar, omitting the silver.
+        animal = basis.get("type_id") in {"donkey", "ox", "sheep", "goat"} or (
+            basis.get("native_term_id") in {"atf:gu4%20ansze-bi", "atf:amar"})
+        if (silver and not labor) or (animal and not term) or term == "atf:dug-kam":
+            raise ValueError("commodity or price basis")
     if not pop:
         temporal = dim == "time" and context.supported(m["id"], "/adopted/population_ref", missing=True)
         if dim not in ("area", "length", "volume") and not temporal:

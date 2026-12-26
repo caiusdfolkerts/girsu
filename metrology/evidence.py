@@ -1,12 +1,13 @@
 """Resolve evidence locally. A warning can veto a conversion, never supply a ratio."""
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from fractions import Fraction
 import re
 from urllib.parse import unquote
 
 from girsu import walk
 
-from .units import RULES, WORK_SAR
+from .units import RULES, WORK_SAR, Rule
 
 # Only these labels assert a metrological role. Other unclassified relations
 # can e.g. refer to a king, an official, or royal property.
@@ -27,7 +28,8 @@ _EXCEPTION = re.compile(
     r"|si-sa2(?:-ta)?|sag[ -]gal2(?:-la)?(?:-ta)?|si-ta|gibil|sal4-la-ta|mah"
     r"|na-ab-ha-tum-ta|lu2[ -]ma-ri2\{ki\}-ta|\{d\}szul-gi(?:-ra)?|gesz|i3-dub-ta|sze-ba-ta|sze gesz e3-a-ta|mu-kux\(DU\)-ta"
     r"|(?:sila3 )?\d+\((?:gesz2|barig|disz)\)(?: \d+\((?:disz|u)\))* (?:sila3|gin2)(?:-da)?-ta"
-    r"|2\(barig\)-ta)|lugal libir-ta|ba-an 5\(disz\) sila3-ta)(?!\S)")
+    r"|2\(barig\)-ta|\d+\(gesz2\)-ta|i3-pa3-da-ta|ba-ri2-ga(?:-ta)?)"
+    r"|gur-bi nu-zu|lugal libir-ta|ba-an 5\(disz\) sila3-ta)(?!\S)")
 _WEIGHT = re.compile(r"(?<!\S)(?:na4[ -]mah-ta|ma-na lugal)(?!\S)")
 _GUR_LUGAL = re.compile(r"(?<!\S)gur[ -]lugal(?:-ta|-am3|-sze3)?(?!\S)")
 
@@ -62,6 +64,9 @@ class Evidence:
     work_sar: bool = False
 
     def rule(self, dimension, unit):
+        # A counted package has an identity, regardless of its contents.
+        if dimension == "count" and unit.startswith("atf:"):
+            return RULES.get((dimension, unit)) or Rule(unit, Fraction(1), "Girsu V1 §3", "local")
         return WORK_SAR.get(unit) if self.work_sar else RULES.get((dimension, unit))
 
 
@@ -89,12 +94,15 @@ class Context:
         self.messenger_oil = messenger_oil
         self._texts = {}
         self.dates = {d["id"]: d for d in record["document"].get("dates") or [] if d}
-        self.populations = {item["id"] for e in record["entries"] if e
-                            for item in e.get("items") or [] if item}
+        self.items = {item["id"]: item for e in record["entries"] if e
+                      for item in e.get("items") or [] if item}
+        self.populations = set(self.items)
         self.populations.update(e["id"] for e in record["entries"] if e and e.get("kind") == "group")
         self.populations.update(p["id"] for p in record.get("mentions") or [] if p and p.get("kind") == "person")
         self.measures = {m["id"]: m for e in record["entries"] if e
                          for m in e.get("measurements") or [] if m}
+        self.rate_anchors = {k for m in self.measures.values() if m.get("function") == "rate"
+                             for k in m.get("evidence") or ()}
         self.lines = original.decode("utf-8").split("\n")
         self.spans = {x["id"]: x["spans"] for x in record["document"]["evidence"]}
         self.targets = defaultdict(list)
@@ -103,6 +111,7 @@ class Context:
                 for t in q["targets"]:
                     self.targets[t["record_id"]].append((t.get("field", ""), q))
         self.relations = defaultdict(list)
+        self.held_scopes = defaultdict(list)
         for rel in record.get("relations") or []:
             if not rel or rel.get("type") != "unclassified":
                 continue
@@ -111,7 +120,14 @@ class Context:
             if (label not in _STANDARD and not re.search("metrolog|standard", label or "", re.I)
                     and not exceptional(term, "capacity") and not exceptional(term, "mass")):
                 continue
-            # Explicit scope limits the relation. A null scope is unresolved.
+            # A held scope can warn on the exact evidence cited in its
+            # qualification. It cannot confer a standard on any entry.
+            if "scope_refs" in rel and rel["scope_refs"] is None:
+                reasons = {q["reasoning_ref"] for f, q in self.targets[rel["id"]] if f == "/scope_refs"}
+                for reason in record.get("reasoning") or ():
+                    if reason and reason["id"] in reasons:
+                        for k in reason.get("evidence_refs") or ():
+                            self.held_scopes[k].append(rel)
             for ref in rel.get("scope_refs", [rel.get("subject_id")]) or []:
                 self.relations[ref].append(rel)
         self.counts = {e["id"]: Counter(
@@ -199,6 +215,18 @@ class Context:
                     return True
         return False
 
+    def _rate_clause(self, key, phrase):
+        # A rate may cite the full amount line or just its final clause.
+        if key in self.rate_anchors:
+            return True
+        for rate in self.rate_anchors:
+            clause = self.literal(rate).translate(_MARKS)
+            if clause.startswith("gur ") and phrase.endswith(clause):
+                if any(s["line"] == t["line"] and s["token_end"] == t["token_end"]
+                       for s in self.spans[key] for t in self.spans[rate]):
+                    return True
+        return False
+
     def _irrigation(self, entry, m, a, anchors):
         """Distinguish a work sar schedule from a worker-day without solving the account."""
         if self.source not in {"P102516", "P102542"} or a.get("dimension") != "relative_work":
@@ -208,13 +236,11 @@ class Context:
             return False
         if units & {"sar", "atf:sar"}:
             return True
-        # A standalone gin needs an explicit sar counterpart in this entry.
-        # The two attested uses are an adjustment and a rate per ninda.
-        if self.source == "P102542":
-            den = (m.get("adopted") or {}).get("denominator") or {}
-            if den.get("dimension") != "length" or den.get("components") != {"atf:ninda": "1"}:
-                return False
-        elif m.get("function") != "amount":
+        # A lone gin needs an explicit rate per ninda and a sar counterpart.
+        # The two bare -ta adjustments in P102516 have no adopted denominator.
+        den = (m.get("adopted") or {}).get("denominator") or {}
+        if (self.source != "P102542" or den.get("dimension") != "length"
+                or den.get("components") != {"atf:ninda": "1"}):
             return False
         for other in entry.get("measurements") or ():
             amount = (other or {}).get("adopted") or {}
@@ -251,6 +277,8 @@ class Context:
                     problem = "royal grain designation"
         if royal and code == "gur_lugal":
             royal, problem = self._royal_code(anchors)
+        if royal and name and unquote(name[4:]) != " ".join(self.literal(k) for k in anchors):
+            royal, problem = False, "unverified native designation"
         for field, q in self.targets.get(m["id"], ()):
             if field.startswith("/adopted" + path + "/") and (
                     "standard_ref" in field or "native_standard" in field):
@@ -269,10 +297,18 @@ class Context:
                 for t in exp.get("terms") or ()):
             problem = "unresolved subtraction"
         rel_ids = []
+        if d in ("capacity", None):
+            for key in m.get("evidence") or ():
+                for rel in self.held_scopes.get(key, ()):
+                    rel_ids.append(rel["id"])
+                    keys.append(rel["id"])
+                    anchors.append(key)
+                    if not (code or name):
+                        problem = "unresolved standard scope"
         for rel in self.relations.get(entry["id"], []) + self.relations.get(m["id"], []):
             term = (rel.get("value") or {}).get("native_term") or ""
             label = rel.get("native_label")
-            if d != "capacity" and not exceptional(term, d):
+            if d not in ("capacity", None) and not exceptional(term, d):
                 continue
             if label == "royal_rate_standard" and m.get("function") != "rate":
                 continue
@@ -282,6 +318,8 @@ class Context:
             keys.append(rel["id"])
             anchors.extend(rel.get("evidence") or [])
             labels.append(term or label)
+            if not d:
+                continue
             if (label not in _STANDARD or self.uncertain(rel["id"])
                     or exceptional(term, d) or not royal_term(term)):
                 problem = "unresolved standard relation"
@@ -308,8 +346,7 @@ class Context:
                 hit = exceptional(self.literal(key), d)
                 if hit:
                     # An adjacent numeric rate can be independent of the amount.
-                    if "(" in hit[0] and any(x and x.get("function") == "rate"
-                                             for x in entry.get("measurements") or []):
+                    if hit[0].startswith("gur ") and "(" in hit[0] and self._rate_clause(key, hit[0]):
                         continue
                     labels.append(hit[0])
                     anchors.append(key)
@@ -318,5 +355,5 @@ class Context:
             keys.extend(m["adopted"].get(ref) for ref in ("population_ref", "time_basis_ref"))
         qids = [q["id"] for key in keys for _, q in self.targets.get(key, ())]
         work_sar = self._irrigation(entry, m, a, anchors)
-        return Evidence(tuple(dict.fromkeys(labels)), tuple(rel_ids), tuple(dict.fromkeys(qids)),
+        return Evidence(tuple(dict.fromkeys(labels)), tuple(dict.fromkeys(rel_ids)), tuple(dict.fromkeys(qids)),
                         tuple(dict.fromkeys(anchors)), bool(royal), problem, work_sar)

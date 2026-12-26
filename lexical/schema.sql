@@ -43,3 +43,8 @@ CREATE TABLE passage(
 CREATE TABLE variant(
     analysis INTEGER PRIMARY KEY REFERENCES analysis, basis TEXT NOT NULL, signs TEXT NOT NULL,
     convention TEXT);
+-- Source-native morphology is intentionally outside the ePSD2 dictionary.
+CREATE TABLE mtaac(
+    analysis INTEGER PRIMARY KEY REFERENCES analysis, path TEXT, header TEXT, row_text TEXT,
+    written TEXT, segm TEXT, xpos TEXT, basis TEXT, match TEXT, line INTEGER,
+    start INTEGER, end INTEGER, marked INTEGER);

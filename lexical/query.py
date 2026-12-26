@@ -5,7 +5,7 @@ from pathlib import Path
 
 from girsu import Graph, resolve_pointer
 
-from . import snapshot
+from . import mtaac, snapshot
 from .align import key, readable, technical
 from .build import ROOT, check_binding, read_only
 from .fields import lines
@@ -17,6 +17,7 @@ ROUTES = {
     'candidates': ('context', 'dictionary', 'ambiguous', 'variant'),
     'all': ('context', 'dictionary', 'ambiguous', 'variant', 'conflict'),
 }
+SINGLE_ROUTES = (*ROUTES['all'], 'tag', *mtaac.COLLECTIONS.values())
 
 # A field can cite several separated spans. Source plus the complete ordered
 # sequence of code-point slices is the physical counting unit.
@@ -36,6 +37,10 @@ def _oid(ident):
 def _reading(filters, passage):
     """Return a parameterized set of field IDs, with one route per evidence class."""
     criteria, args = [], []
+    for name in ('segm', 'xpos'):
+        if name in filters:
+            criteria.append(f'a.id IN (SELECT analysis FROM mtaac WHERE {name}=?)')
+            args.append(filters.pop(name))
     for name in ('pos', 'epos', 'norm', 'base', 'morph', 'cont', 'lang', 'sense', 'node', 'aform', 'exoprj'):
         if name in filters:
             if name in ('norm', 'morph', 'sense') and filters[name]:
@@ -105,7 +110,7 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
     restrict = level is not None or route is not None
     if layer not in LAYERS or (level is not None and level not in ROUTES):
         raise ValueError('Unknown layer or evidence level')
-    if route is not None and (level is not None or route not in (*ROUTES['all'], 'tag')):
+    if route is not None and (level is not None or route not in SINGLE_ROUTES):
         raise ValueError('Choose an evidence level or a single route')
     routes = (route,) if route else ROUTES[level or 'context']
     if also and set(routes).intersection(('ambiguous', 'variant', 'conflict')):
@@ -135,6 +140,8 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
     if filters or ((passage or restrict) and not also):
         groups.append(filters)
     for i, group in enumerate([*groups, *also]):
+        if set(group).intersection(('segm', 'xpos')) and route not in mtaac.COLLECTIONS.values():
+            raise ValueError('Choose mtaac_manual or mtaac_projected for MTAAC columns')
         criteria, params = _reading(dict(group), passage)
         if passage:
             if criteria:
@@ -354,6 +361,9 @@ class Index:
             LEFT JOIN lex_sense s ON s.sense_id=a.sense_id LEFT JOIN lex_form f ON f.form_id=a.form_id
             LEFT JOIN variant v ON v.analysis=a.id LEFT JOIN word w ON a.word=w.id WHERE h.target=? ORDER BY h.first,h.stop,a.id""", args))
         for analysis in readings + context_compounds:
+            if analysis['kind'] == 'mtaac':
+                analysis['mtaac'] = next(rows(self.db, 'SELECT * FROM mtaac WHERE analysis=?',
+                                              (analysis['id'],)))
             if analysis.get('signs'):
                 analysis['signs'] = json.loads(analysis['signs'])
             if analysis['kind'] in ('psu', 'cof'):
@@ -365,6 +375,8 @@ class Index:
                       cited_words=context_words, cited_compounds=context_compounds,
                       accounting=resolve_pointer(record, context), catalogue=json.loads(doc['catalogue'] or 'null'),
                       oracc=json.loads(doc['oracc'] or 'null'), archives=self.metadata['binding']['archives'])
+        if any(a['kind'] == 'mtaac' for a in readings):
+            result['mtaac'] = self.metadata['mtaac']
         if layer == 'default':
             result['research'] = graph.research_value(source, pointer)
             try:

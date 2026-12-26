@@ -4,7 +4,7 @@ from dataclasses import astuple
 import json
 from pathlib import Path
 
-from . import fields, oracc
+from . import fields, mtaac, oracc
 from .align import align, editorial, key, technical
 from .resolve import Resolver, Reading, positions
 from .variants import CDLI_UR3, correspondence
@@ -132,7 +132,7 @@ def import_text(db, text, lexicon, links, resolver, signs):
                 resolver.add(Reading(cid, group, c.kind if complete else 'member'))
 
 
-def store_document(db, doc, archive, lexicon, forms, signs):
+def store_document(db, doc, archive, lexicon, forms, signs, supplement=None):
     sid = doc.source
     text = archive.text(sid)
     catalogue = archive.catalogue.get(sid)
@@ -157,6 +157,7 @@ def store_document(db, doc, archive, lexicon, forms, signs):
     resolver = Resolver(tokens, links, forms, marks, deleted)
     if text:
         import_text(db, text, lexicon, links, resolver, signs)
+    supplemental = mtaac.attach(db, doc, supplement) if supplement else None
 
     # Cited context is independently retrievable even for a controlled role
     # or predicate. It never becomes an analysis of that field.
@@ -168,6 +169,8 @@ def store_document(db, doc, archive, lexicon, forms, signs):
     citations = {'canonical': passages(doc.canonical), 'default': passages(doc.default)}
     for layer, f in shared_fields(doc, tokens):
         status, marked, hits = resolver.resolve(f)
+        if supplemental:
+            hits.extend(mtaac.matches(supplemental, f, tokens))
         tid = insert(db, 'target', None, sid, layer, f.pointer, f.object_id, f.kind, f.code,
                      f.value, f.text, technical(f.text) if f.text else None,
                      key(f.text) if f.text else None, compact(f.refs), f.status, status, marked,

@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 import girsu
 from lexical import build
+from lexical.mtaac import edition
 from lexical.query import Index
 from lexical.report import inventory, report
 from lexical.oracc import PROJECT
@@ -260,3 +261,34 @@ class Lifecycle(unittest.TestCase):
         with Index(self.path, root=self.root) as db:
             self.assertEqual(db.count(expression='siki'), 1)
             self.assertEqual(db.count(lemma='siki', level='all', marked=True), 0)
+
+    def test_supplemental_morphology_is_independent_and_opt_in(self):
+        supplemental = self.root/'mtaac-gold.zip'
+        annotated = ('#new_text=P1\t\n# source\no.1.1\tsiki\tsiki[wool]\tN\t_\t_\n'
+                     'o.1.2\tmug\tmug[wool]\tN\t_\t_\t_\t_\t_\n'
+                     'o.2.1\tudu\tudu[sheep]\tN\t_\t_\t_\n')
+        with ZipFile(supplemental, 'w') as archive:
+            archive.writestr('morph/to_dict/P1.conll', annotated)
+            archive.writestr('morph/external/P3.conll', annotated.replace('P1','P3'))
+            archive.writestr('morph/to_annotate/P2.conll', 'unannotated')
+        with patch.dict(build.ARCHIVES, {supplemental.name: checksum(supplemental)}):
+            self.rebuild()
+            with Index(self.path, root=self.root) as db:
+                self.assertEqual(db.count(analysis='mtaac',level='all'), 0)
+                self.assertEqual(db.count(route='mtaac_manual',xpos='N'), 2)
+                self.assertEqual(db.count(route='mtaac_projected',xpos='N'), 1)
+                self.assertEqual(db.count(route='mtaac_projected',layer='canonical'), 2)
+                row, = db.search(segm='siki[wool]', route='mtaac_manual')
+                self.assertEqual(row['matched_by'], [['mtaac_manual']])
+                with patch.object(girsu.Graph, 'neighbours', side_effect=KeyError):
+                    data = db.inspect(row['source'],row['pointer'])
+                readings = [r for r in data['readings'] if r['kind']=='mtaac']
+                self.assertEqual(len(readings), 2)
+                self.assertEqual(readings[0]['mtaac']['row_text'], annotated.splitlines()[2])
+                self.assertIsNone(readings[0]['entry_id'])
+                with self.assertRaises(ValueError):
+                    db.count(segm='siki[wool]')
+        with self.assertRaises(ValueError):
+            edition('P2', annotated)
+        with self.assertRaises(ValueError):
+            edition('P1', annotated+annotated)

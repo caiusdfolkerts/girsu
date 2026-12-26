@@ -8,7 +8,7 @@ import sqlite3
 import tempfile
 import urllib.request
 
-from . import snapshot
+from . import mtaac, snapshot
 from .align import key
 from .oracc import OraccArchive, PROJECT
 from .store import compact, dictionary, store_document, HERE
@@ -21,6 +21,7 @@ ARCHIVES = {
     'epsd2-admin-oakk.zip': '4d4eaf78ba1fa6d91af070c3931154bcfe9f5a2f2af21c392ef8a38d12e99c63',
     'epsd2.zip': '0fe44861550a63029cb44d7081e5412b153bd57ef51497455f053a641eb5e90a',
     'ogsl.zip': '46d8a29c11c351baa922c912c4472d6fb7ec7f79e76d4d473f29d58d4caf860f',
+    'mtaac-gold.zip': 'c9ea007cdcc670d1501789d58d41ccb2f52d65b0b1df3da8796914b83d101e3e',
 }
 BASE_URL = 'https://oracc.museum.upenn.edu/json/'
 PROJECTS = {
@@ -38,12 +39,13 @@ def resources(directory, *, download=False):
             directory.mkdir(parents=True, exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=directory, delete=False) as tmp:
                 try:
-                    with urllib.request.urlopen(BASE_URL + name, timeout=120) as src:
+                    url = mtaac.URL if name == 'mtaac-gold.zip' else BASE_URL + name
+                    with urllib.request.urlopen(url, timeout=120) as src:
                         while block := src.read(1024 * 1024):
                             tmp.write(block)
                     tmp.close()
                     if snapshot.checksum(Path(tmp.name)) != sha:
-                        raise ValueError(f'ORACC release has changed: {name}')
+                        raise ValueError(f'Archive release has changed: {name}')
                     os.replace(tmp.name, path)
                 finally:
                     Path(tmp.name).unlink(missing_ok=True)
@@ -52,7 +54,7 @@ def resources(directory, *, download=False):
 
 
 def binding(root):
-    modules = ['align.py', 'build.py', 'fields.py', 'oracc.py', 'resolve.py', 'snapshot.py',
+    modules = ['align.py', 'build.py', 'fields.py', 'mtaac.py', 'oracc.py', 'resolve.py', 'snapshot.py',
                'store.py', 'variants.py', 'schema.sql', 'indexes.sql']
     return {'inputs': snapshot.inputs(root), 'archives': ARCHIVES, 'project': PROJECT,
             'builder': {k: snapshot.checksum(HERE/k) for k in modules},
@@ -128,6 +130,9 @@ def check_tables(db):
             JOIN word w ON a.word=w.id LEFT JOIN alignment l ON l.id=w.alignment
             WHERE h.route='tag' AND (a.cf!='' OR a.pos='' OR l.id IS NULL
             OR l.match NOT IN ('exact','segmented'))''',
+        'unsupported MTAAC link': '''SELECT 1 FROM hit h JOIN mtaac m ON h.analysis=m.analysis
+            WHERE h.route NOT IN ('mtaac_manual','mtaac_projected') OR m.match IS NULL
+            OR m.match NOT IN ('exact','segmented') OR m.end-m.start!=h.stop-h.first''',
         'duplicate occurrence': '''SELECT 1 FROM alignment
             GROUP BY source,line,start HAVING count(*)>1''',
         'wrong form': '''SELECT 1 FROM analysis a JOIN lex_form f USING(form_id)
@@ -157,6 +162,7 @@ def populate(db, root, data, expected, progress):
         PRAGMA cache_size=-160000;
     """ + (HERE/'schema.sql').read_text())
     signs, sign_meta = sign_index(data/'ogsl.zip')
+    supplements = mtaac.load(data/'mtaac-gold.zip') if 'mtaac-gold.zip' in ARCHIVES else {}
     with ExitStack() as stack:
         corpora = []
         for name, project in PROJECTS.items():
@@ -171,13 +177,15 @@ def populate(db, root, data, expected, progress):
         forms = dictionary(db)
         meta = {'binding': expected, 'ogsl': sign_meta,
                 'catalogues': {ar.project: ar.catalogue_metadata for ar, _ in corpora}}
+        if supplements:
+            meta['mtaac'] = {'revision': mtaac.REVISION, 'source': mtaac.URL, 'license': 'CC0-1.0'}
         db.executemany('INSERT INTO metadata VALUES (?,?)', [(k, compact(v)) for k,v in meta.items()])
         for n, doc in enumerate(snapshot.documents(root), 1):
             # One edition per source. Never combine competing text nodes
             # or dictionary IDs. The Ur III edition has first priority.
             archive, lexicon = next((pair for pair in corpora if doc.source in pair[0].text_ids),
                                     corpora[0])
-            store_document(db, doc, archive, lexicon, forms, signs)
+            store_document(db, doc, archive, lexicon, forms, signs, supplements.get(doc.source))
             if n % 1000 == 0:
                 progress(f'{n} documents')
     progress('Building indexes')

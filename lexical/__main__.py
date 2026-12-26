@@ -6,7 +6,7 @@ import sqlite3
 import sys
 
 from . import build
-from .query import Index, LAYERS, ROUTES
+from .query import Index, LAYERS, ROUTES, SINGLE_ROUTES
 from .report import inventory, report
 
 
@@ -20,7 +20,7 @@ def arguments():
     commands = parser.add_subparsers(dest='command', required=True)
     for command in ('fetch', 'build', 'update'):
         p = commands.add_parser(command)
-        p.add_argument('--resources', type=Path, default=Path('oracc'))
+        p.add_argument('--resources', type=Path, default=Path('resources'))
     commands.add_parser('verify')
     commands.add_parser('report')
     p = commands.add_parser('inventory')
@@ -39,14 +39,14 @@ def arguments():
     for name in ('source','pointer','owner','kind','code','value','expression','technical','key',
                  'resolution','location','lemma','meaning','identifier','sense','pos','epos',
                  'norm','base','morph','cont','lang','node','form','aform','exoprj',
-                 'search_form','value_code','state'):
+                 'search_form','value_code','state','segm','xpos'):
         p.add_argument('--'+name.replace('_','-'), default=argparse.SUPPRESS)
-    p.add_argument('--analysis', choices=('word','psu','cof','form'), default=argparse.SUPPRESS)
+    p.add_argument('--analysis', choices=('word','psu','cof','form','mtaac'), default=argparse.SUPPRESS)
     p.add_argument('--scope', choices=('whole','part'), default=argparse.SUPPRESS)
     p.add_argument('--layer', choices=LAYERS, default='default')
     evidence = p.add_mutually_exclusive_group()
     evidence.add_argument('--level', choices=ROUTES, help='include this and stronger evidence classes')
-    evidence.add_argument('--route', choices=(*ROUTES['all'], 'tag'), help='require exactly this evidence class')
+    evidence.add_argument('--route', choices=SINGLE_ROUTES, help='require exactly this evidence class')
     p.add_argument('--marked', action='store_true', help='include damaged or qualified spellings')
     p.add_argument('--passage', action='store_true', help='search cited context, not designations')
     p.add_argument('--also-lemma', action='append', default=[])

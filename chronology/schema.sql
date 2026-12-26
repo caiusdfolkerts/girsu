@@ -27,7 +27,7 @@ CREATE TABLE attachment(
 CREATE TABLE reading(
     source_id TEXT, date_id TEXT, candidate INTEGER,
     ruler TEXT, year INTEGER, position INTEGER, standard_formula TEXT,
-    year_status TEXT, year_rule TEXT, year_source TEXT,
+    year_status TEXT, year_rule TEXT, year_source TEXT, year_basis TEXT,
     calendar TEXT, standard_month TEXT, month INTEGER, intercalary INTEGER,
     month_status TEXT, month_rule TEXT, month_source TEXT,
     precision TEXT NOT NULL, certainty TEXT NOT NULL,

@@ -20,6 +20,7 @@ class YearMatch(NamedTuple):
     rule: str
     quality: str
     source: str
+    basis: str = "formula"
 
 
 _CHARS = str.maketrans({
@@ -237,6 +238,10 @@ def _load() -> None:
 
 _load()
 
+with REFERENCE.with_name("year_editions.tsv").open(encoding="utf-8", newline="") as stream:
+    _EDITIONS = {(r["source_id"], r["version_hash"], r["date_id"], r["reviewed_form"]): r
+                 for r in csv.DictReader(stream, delimiter="\t")}
+
 
 @lru_cache(maxsize=8192)
 def match_year(raw: str | None) -> tuple[YearMatch, ...]:
@@ -260,6 +265,22 @@ def match_year(raw: str | None) -> tuple[YearMatch, ...]:
         and re.search(r"-mu-us2-sa(?:-a)?-bi$", _spelling(raw))
     )
     foundation = key.startswith("usz-e2-nin-urta") and _spelling(raw).startswith("us2-sa-")
-    if len(hits) > 1 or _EDITORIAL.search(raw) or postposed or foundation:
+    # Ellipses are literal in the two published fragment keys. They must
+    # never act as wildcards, or cancel an arbitrary gap in another name.
+    if len(hits) > 1 or _EDITORIAL.search(raw) or "..." in raw or postposed or foundation:
         return tuple(h._replace(quality="possible") if h.year else h for h in hits.values())
     return tuple(hits.values())
+
+
+def match_source_year(source_id, version_hash, date):
+    """Consult a second edition only for the exact unmatched passage reviewed."""
+    raw = date.get("year_formula")
+    direct = match_year(raw)
+    if direct or not raw:
+        return direct
+    parallel = _EDITIONS.get((source_id, version_hash, date["id"], raw))
+    if not parallel:
+        return ()
+    return tuple(hit._replace(quality="possible", basis="edition",
+                              source=hit.source + " + " + parallel["source"])
+                 for hit in match_year(parallel["edition_form"]))

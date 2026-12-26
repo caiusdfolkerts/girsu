@@ -78,6 +78,34 @@ class Corpus(unittest.TestCase):
         self.assertIn("Ozaki", origin["assignments"][0]["date_remarks"])
         self.assertFalse(list(self.index.dates(source_id="P202862", ruler="AS")))
 
+    def test_year_edition_bindings(self):
+        from chronology.years import match_source_year, match_year
+
+        with (PACKAGE / "refs/year_editions.tsv").open(encoding="utf-8") as stream:
+            rules = list(csv.DictReader(stream, delimiter="\t"))
+        self.assertEqual(len(rules), len(list(self.index.dates(year_basis="edition"))))
+        for rule in rules:
+            sid, version = rule["source_id"], rule["version_hash"]
+            date = self.obj(sid, rule["date_id"], year_basis="edition")
+            self.assertEqual(date["version_hash"], version)
+            self.assertEqual(date["year_formula"], rule["reviewed_form"])
+            self.assertFalse(match_year(date["year_formula"]))
+            self.assertTrue(match_year(rule["edition_form"]))
+            for hit in date["readings"]:
+                self.assertEqual(hit["year_status"], "possible")
+                self.assertEqual(hit["certainty"], "possible")
+                self.assertIn(rule["source"], hit["year_source"])
+            self.assertFalse(match_source_year(sid, "changed", date["raw"]))
+            self.assertFalse(match_source_year(sid, version, dict(date["raw"], id="other")))
+            self.assertFalse(match_source_year(sid, version, dict(date["raw"], year_formula=None)))
+        eridu = self.obj("P133462", "date1")
+        self.assertEqual(eridu["year_formula"], "mu en eridu{ki} ba-ta")
+        self.assertEqual({(r["ruler"], r["year"]) for r in eridu["readings"]},
+                         {("SH", 28), ("AS", 8)})
+        # A clearer name elsewhere on the same tablet is not an edition of this line.
+        self.obj("P315553", "date2", year_status="unresolved")
+        self.obj("P108785", "date6", year=33, year_basis="edition")
+
     def test_all_interval_gaps(self):
         from collections import Counter
         from fractions import Fraction
@@ -102,8 +130,11 @@ class Corpus(unittest.TestCase):
         for group, filters in [
                 ("sources", ["--source-id", "P128474", "--start", "SH38", "--end", "SS05"]),
                 ("dates", ["--source-id", "P116398", "--month", "11", "--intercalary"]),
+                ("dates", ["--source-id", "P133462", "--year-basis", "edition",
+                           "--evidence-kind", "calendar", "--ruler", "AS"]),
                 ("entries", ["--source-id", "P361899", "--role", "reference_date", "--limit", "1"]),
-                ("attributed", ["--source-id", "P204239", "--authority", "oracc", "--ruler", "IS"])]:
+                ("attributed", ["--source-id", "P204239", "--authority", "oracc", "--ruler", "IS",
+                                "--external-id", "055101", "--date", "IS01 - 11 - 00"])]:
             p = run(group, *filters)
             self.assertEqual(p.returncode, 0, p.stderr)
             row, = map(json.loads, p.stdout.splitlines())
@@ -243,7 +274,7 @@ class Corpus(unittest.TestCase):
         self.assertNotIn("offset", row["raw"])
         self.obj("P115682", "date2", ruler="AS", year=1, precision="year")
         self.obj("P116548", "date3", ruler="SH", year=48)
-        self.obj("P283812", "date2", ruler="SH", year=41)
+        self.obj("P283812", "date2", ruler="SH", year=41, year_basis="relative")
         self.assertIn("qualified_base:date1", self.obj("P203940", "date2")["issues"])
         self.assertFalse(list(self.index.orderings("P123118")))
         self.assertIn(("date3", "date7", "<"), [(r["earlier"], r["later"], r["comparison"])

@@ -14,7 +14,8 @@ from .arithmetic import endpoint_gap
 # User input never becomes SQL. Every condition in a search belongs to one
 # candidate and, where requested, one attachment of that very same object.
 _COMMON = "ruler year month intercalary day".split()
-_READING = "calendar standard_month standard_formula year_rule year_status month_status precision certainty".split()
+_READING = ("calendar standard_month standard_formula year_rule year_basis year_status "
+            "month_status precision certainty").split()
 _TEMPORAL = "source_id date_id kind evidence_kind evidence_formula evidence_day year_formula month_name year_number month_number relation".split()
 
 

@@ -22,6 +22,7 @@ python3 -m chronology query entries --source-id P361899 --role reference_date --
 python3 -m chronology inspect P361899 /document/dates/1
 python3 -m chronology query dates --calendar Girsu --month 11 --intercalary --limit 3
 python3 -m chronology query sources --start SH46 --end AS02 --role document_date --certainty definite
+python3 -m chronology query dates --source-id P133462 --year-basis edition
 python3 -m chronology query attributed --source-id P204239 --authority oracc
 ```
 
@@ -67,6 +68,7 @@ Filters combine on **one reading of one object** and, where requested, one link.
 
 * `ruler` uses UN, SH, AS, SS or IS. `year` is an integer. The inclusive `start` and `end` filters take labels such as `SH48` and `AS02`. Unplaced names have no position. `year_number` and `month_number` search the upstream numerical fields.
 * Search the adopted wording with `year_formula` and `month_name`. The concordance provides `standard_formula`, `year_rule` and `standard_month`. Use `calendar`, `month`, `intercalary` and `day` together when appropriate. Girsu XI and XI inserted share number 11. Use `intercalary=False` for the ordinary slot. An unknown insertion status matches neither boolean.
+* `year_basis="formula"` restricts the search to the adopted wording. `edition` uses a [reviewed passage](refs/year_editions.tsv) of a second edition for an otherwise unmatched formula. `relative` uses an explicit year displacement from a dated base. Both of the latter are possible. The `year_source` field identifies the supporting reference. Search for catalogue codes separately with `attributed`.
 * `kind` distinguishes calendar, duration, interval and relative objects. `role` takes document_date, entry_date, reference_date, due_date, service_period or duration. `entry_id` and `date_id` are source-local. Inspect a duration's `measurement_pointer` for the native quantity. Inspect an attachment's pointer to see why it applies.
 * `precision` lists aligned components, for example `year+month`, `day`, `ruler` or `none`. Use `year_status` and `month_status` for individual components. The statuses are established, possible, unresolved, unplaced (years only), or null for an absent component. `evidence_kind`, `evidence_formula` and `evidence_day` search the canonical values explicitly, including held fields.
 * `certainty` is definite, possible or unresolved. Definite means unqualified at the stated precision under these rules. An interval can have definite boundaries without a known duration. An externally disputed reading can be definite in the text. A role or entry filter also tests the link. Each reading exposes both its own `certainty` and the strongest matching `match_certainty`. Inspect the unfiltered object to see all alternatives.

@@ -66,6 +66,11 @@ class YearNames(unittest.TestCase):
                 self.assertEqual(labels(raw), {year})
         self.assertEqual(labels("mu si-mu-ru-um lu-lu-bu a-ra2 9-kam ba-hul"),
                          {"SH44", "SH45"})  # Disputed 45b, Firth 2013 n. 17.
+        for raw, year in (("mu an-sza-an{ki} a-ra2 2-kam ba-hul", 34),
+                          ("mu us2-sa a-ra2 2-kam an-sza-an{ki} ba-hul", 35)):
+            hit, = match_year(raw)
+            self.assertEqual((hit.ruler, hit.year, hit.quality), ("SH", year, "possible"))
+        self.assertFalse(match_year("mu us2-sa an-sza-an{ki} ba-hul a-ra2 2(disz)-kam"))
 
     def test_successions_are_listed(self):
         for event, expected in (
@@ -134,6 +139,34 @@ class YearNames(unittest.TestCase):
         self.assertEqual({(h.year, h.source) for h in hits},
                          {(9, "Molina 2023 SH09"), (10, "CDLI T6K2 10")})
         self.assertEqual(len({FORMULAS[h.rule] for h in hits}), 1)
+
+    def test_expanded_concordance_forms(self):
+        # T6K2 21b / 22a, 28b, 36Ur, 45a and T6K5 19.
+        fields = ("{d}nin-urta ensi2 gal {d}en-lil2-la2-ke4 e2-{d}en-lil2 "
+                  "{d}nin-lil2-la2-ke4 esz-bar kin ba-an-du11-ga {d}szul-gi "
+                  "lugal ur2i{ki}-ma-ke4 gan2 ni3-ka9 sza3 e2 {d}en-lil2 "
+                  "{d}nin-lil2-la2-ke4 si bi2-sa2-a")
+        self.assertEqual(labels("mu " + fields), {"SH20", "SH21"})
+        self.assertEqual(labels("mu us2-sa " + fields), {"SH21", "SH22"})
+        self.assertEqual(labels("mu en-nam-szita4 {d}szul-gi-ra-ke4 ba-gub en-{d}en-ki "
+                                "eridu{ki}-ga dumu {d}szul-gi nita kalag-ga lugal ur2i{ki}-ma "
+                                "lugal an ub-da limmu2-ba-ka ba-a-hun"), {"SH28"})
+        for word in ("e2-nun-na", "agrun-na"):
+            self.assertEqual(labels(f"mu {{d}}nanna kar-zi-da{{ki}} {word}-sze3"), {"SH36"})
+        self.assertEqual(labels("mu ar-bi2-lum{ki} si-mu-ru-um{ki} lu-lu-bu{ki} "
+                                "u3 kara2-har{ki} asz-sze3 sag-du-bi szu-bur2-a im-mi-ra"),
+                         {"SH45"})
+        store = ("mu us2-sa {d}i-bi2-{d}en.zu lugal ur2i{ki}-ma-ke4 {d}nin-lil2 "
+                 "u3 {d}inanna e2-gi-na-ab-tum ku3 mu-ne-du3")
+        self.assertEqual(labels(store), {"IS19"})
+        self.assertEqual(match_year(store)[0].quality, "possible")
+
+    def test_published_fragments_are_literal(self):
+        fragment = "mu {d}szul-gi lugal-e a2 mah {d}en-lil2 sum-ma-ni..."
+        self.assertEqual(labels(fragment), {"SH23"})
+        self.assertEqual(match_year(fragment)[0].quality, "possible")
+        self.assertFalse(labels(fragment.replace("en-lil2", "en-...-lil2")))
+        self.assertFalse(labels("mu {d}i-bi2-{d}en.zu lugal ur2i{ki}-ma-ke4 ... bi2-ra"))
 
     def test_broken_and_short(self):
         hit, = match_year("mu us2-sa {d}szu-{d}suen lugal-e bad3 mar#-tu mu-du3#")

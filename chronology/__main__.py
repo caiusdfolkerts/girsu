@@ -28,13 +28,16 @@ def parser():
     search.add_argument("--limit", type=int)
     filters = search.add_argument_group("filters combined on the same reading")
     for key in ("source-id", "ruler", "start", "end", "calendar", "month-name", "standard-month",
-                "year-formula", "standard-formula", "year-rule", "year-status", "month-status",
-                "kind", "role", "precision", "certainty", "date-id", "entry-id", "evidence-formula"):
+                "year-formula", "standard-formula", "year-rule", "year-basis", "year-status", "month-status",
+                "kind", "role", "precision", "certainty", "date-id", "entry-id", "relation",
+                "evidence-formula", "evidence-kind"):
         filters.add_argument("--" + key)
     for key in ("year", "month", "day", "year-number", "month-number", "evidence-day"):
         filters.add_argument("--" + key, type=int)
     filters.add_argument("--intercalary", action=argparse.BooleanOptionalAction)
     external = search.add_argument_group("catalogue filters for attributed")
+    for key in ("external-id", "provenience", "date"):
+        external.add_argument("--" + key)
     external.add_argument("--authority", choices=("bdtns", "cdli", "oracc"))
     external.add_argument("--scope", choices=("origin", "alternative", "referenced", "start", "end", "period"))
     return cli

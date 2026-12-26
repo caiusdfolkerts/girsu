@@ -72,6 +72,49 @@ start of any of several formulas. A lone `us2-sa` also lacks an event.
 The specific double formula `mu us2-sa mu us2-sa-a-bi` has the published
 candidate set SH41, SH48, SS06 (AMB-11a).
 
+## Checks against published forms
+
+I compared the five CDLI tables below, including all 169 rows. I expanded
+slash-separated variants at their word boundaries, retaining the two-word
+alternatives in SH48a, AS04* and AS08a. For SH45a this gives eight combinations
+of three spelling choices. This checks transcription coverage, without
+claiming eight independent attestations. Of the 195 resulting forms, 194
+return the listed position or the corresponding unplaced Ur-Namma name.
+The sole exception is IS24. Ellipses in SH23 and IS09 are literal parts
+of those particular fragment keys. Both return only possible readings.
+
+The Enunna wording of [T6K2 36Ur](https://cdli-gh.github.io/year-names/HTML/T6K2.htm)
+has a separate rule. The shorter Kar-zida expression retains its other
+assignments. Molina, p. 271 nn. 4–5, cites a count of two for Anšan under
+SH34 and its following under SH35, both tentatively. In [P100619](https://cdli.earth/artifacts/100619)
+the count follows the verb. I left that order unresolved. BDTNS has SH35?
+and CDLI has SH36.
+
+## Comparisons with individual editions
+
+The [edition table](year_editions.tsv) handles 15 unmatched objects. Only
+the exact source, record version, date ID and adopted spelling qualify.
+These comparisons always have `year_basis="edition"` and status `possible`.
+The original reading is unchanged. The table stores the alternate text,
+which passes through the same concordance as every other formula.
+
+* Fourteen ePSD2 word spans use the [OR22 archive](../SOURCES.md).
+  For `OR22.P108785.214.1-5`, read the `f.form` values of tokens
+  `P108785.214.1` through `P108785.214.5` in
+  `epsd2/admin/ur3/corpusjson/P108785.json`. This comparison stops before
+  `ba-ak`. An earlier line on this tablet counts a different campaign.
+  In P108489 the comparison begins at token 2 after a gap, and in P206289
+  the adopted field contains the line label. P116127 has a different
+  spelling of the second following marker. All spans were checked against
+  their own passages. The intact formula on P315553 line 14 gives no
+  licence to complete the broken one on line 25.
+* In [BDTNS 044638](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=044638),
+  reverse 4, Lafont and Yıldız's edition as revised by de Maaijer, Jagersma
+  and Molina supplies `hun` between `ba` and `ta`. Girsu P133462 explicitly
+  marks `ba-ta` as written. The comparison yields both SH28 and AS08
+  (AMB-04a). The catalogue's AS08 cannot settle the ambiguity.
+  `BD26` dates this edition check to 26 December 2026.
+
 ## Review of Girsu variants
 
 The second review grouped 812 unmatched occurrences by spelling and inspected

@@ -133,7 +133,7 @@ def add_document(db, row, witness, catalogues, canonical):
         for j, values in enumerate(candidates[key]):
             if key in uncertain and values.certainty == "definite":
                 values = values._replace(certainty="possible")
-            db.execute("INSERT INTO reading VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            db.execute("INSERT INTO reading VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (sid, key, j, *values))
 
     for i, entry in enumerate(entries):

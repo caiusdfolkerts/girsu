@@ -65,6 +65,7 @@ def coverage(index):
     years_by_source, named_by_source = defaultdict(set), defaultdict(set)
     days_by_source = defaultdict(set)
     year_sources, clear_sources = set(), set()
+    direct_sources, edition_objects = set(), 0
     qualifications = Counter()
     for obj in index.dates():
         sid = obj["source_id"]
@@ -92,6 +93,7 @@ def coverage(index):
             continue
         year_sources.add(sid)
         codes = {f"{r['ruler']}{r['year']:02}" for r in readings if r["position"]}
+        edition_objects += readings[0]["year_basis"] == "edition"
         status = readings[0]["year_status"]
         if len(codes) > 1:
             status = "multiple"
@@ -101,6 +103,8 @@ def coverage(index):
         if not doc:
             continue
         years_by_source[sid].update(codes)
+        if codes and readings[0]["year_basis"] == "formula":
+            direct_sources.add(sid)
         if codes and readings[0]["certainty"] == "definite" and doc_dates[sid, obj["date_id"]]:
             clear_sources.add(sid)
         audit["formula_objects"] += 1
@@ -150,6 +154,9 @@ def coverage(index):
         objects=dict(kinds), formulas=dict(year_counts), named_months=dict(months),
         formula_sources=len(year_sources), document_formula_sources=len(formula_docs),
         with_text_candidate=len(matched), simple_oracc=len(simple),
+        with_direct_formula_candidate=len(direct_sources),
+        with_edition_candidate_only=len(matched - direct_sources),
+        edition_formula_objects=edition_objects,
         document_formula_simple_oracc=len(formula_docs & simple),
         without_simple_but_matched=len(matched - simple),
         external_only_on_formula_sources=len((formula_docs - matched) & any_external),

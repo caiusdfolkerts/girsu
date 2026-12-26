@@ -22,6 +22,7 @@ class Reading(NamedTuple):
     year_status: str | None
     year_rule: str | None
     year_source: str | None
+    year_basis: str | None
     calendar: str | None
     standard_month: str | None
     month: int | None
@@ -80,9 +81,9 @@ def preferred_calendar(catalogues):
     return "Girsu"
 
 
-def year_candidates(date, dates):
+def year_candidates(date, dates, source_id=None, version_hash=None):
     if date.get("kind") == "calendar":
-        return years.match_year(date.get("year_formula"))
+        return years.match_source_year(source_id, version_hash, date)
     if date.get("kind") != "relative" or (date.get("offset") or {}).get("unit") != "year":
         return ()
     base = dates.get(date.get("base_ref"))
@@ -90,14 +91,14 @@ def year_candidates(date, dates):
     if not base or base.get("kind") != "calendar" or not delta or delta.denominator != 1:
         return ()
     output = []
-    for hit in years.match_year(base.get("year_formula")):
+    for hit in years.match_source_year(source_id, version_hash, base):
         if hit.year is None:
             return ()
         pos = POSITIONS[hit.ruler, hit.year] + int(delta)
         if not 1 <= pos <= len(YEARS):
             return ()  # Never manufacture uniqueness by discarding a candidate.
         output.append(years.YearMatch(*YEARS[pos - 1], f"{base['id']}:{int(delta):+d}",
-                                      "possible", hit.source))
+                                      "possible", hit.source, "relative"))
     return tuple(output)
 
 
@@ -105,7 +106,7 @@ def readings(envelope, date, dates, issues, preferred):
     """A missing component contributes no assumption. Retain even unaligned objects."""
     kind = date.get("kind")
     is_calendar = kind == "calendar"
-    year_hits = year_candidates(date, dates)
+    year_hits = year_candidates(date, dates, envelope["source_id"], envelope["version_hash"])
     named = date.get("month_name") if is_calendar else None
     number = date.get("month_number") if is_calendar else None
     day = date.get("day") if is_calendar else None
@@ -142,6 +143,7 @@ def readings(envelope, date, dates, issues, preferred):
             yield Reading(
                 hit.ruler if hit else None, hit.year if hit else None, POSITIONS.get(key), standard,
                 y_status, hit.rule if hit else None, hit.source if hit else None,
+                hit.basis if hit else None,
                 month.calendar if month else None, month.name if month else None,
                 month.number if month else number, month.intercalary if month else None,
                 m_status, month.rule if month else ("written" if number is not None else None),

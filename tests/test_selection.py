@@ -18,7 +18,8 @@ class SelectionTests(unittest.TestCase):
         self.raw = encode(dict(document=self.doc, entries=[], qualifications=[], reasoning=[],
                                mentions=[dict(id='m', kind='person', literal='example', search_form='example'),
                                          dict(id='n', kind='deity', literal='{d}nanna', search_form='{d}nanna')],
-                               relations=[dict(id='r', type='title', subject_id='m', evidence=['ev0']),
+                               relations=[dict(id='r', type='title', subject_id='m', evidence=['ev0'],
+                                               value=dict(code='unclassified', native_term='sanga')),
                                           dict(id='s', type='affiliation', subject_id='m', object_id='n',
                                                evidence=['ev1'], scope_refs=['r'])]))
         self.prior = selection.envelope(self.raw, number=3)
@@ -80,3 +81,28 @@ class SelectionTests(unittest.TestCase):
         other['current_version_hash'] = 'c' * 64
         with self.assertRaisesRegex(ValueError, 'skipped'):
             selection.check_steps(other, [change], versions, self.atf, {v: [sound]}, {})
+
+    def test_keep_written_gur_and_the_local_standard(self):
+        for phrase in ('gur lugal', 'gur# lugal#', 'lugal', 'gur lugal2'):
+            atf = f'&P123456 = Test\n1. 1(asz) sze {phrase}\n'.encode()
+            doc = deepcopy(self.doc)
+            doc['source_version'].update(bytes=len(atf), sha256=digest(atf))
+            doc['evidence'][0]['spans'][0]['token_end'] = 2 + len(phrase.split())
+            measure = dict(id='m', evidence=['ev0'], adopted=dict(
+                dimension='capacity', native_standard=dict(
+                    native_term_id='atf:lugal%23' if '#' in phrase else 'atf:lugal')))
+            r = dict(document=doc, reasoning=[dict(id='r', text=encoding._ROYAL_NOTE,
+                                                  evidence_refs=['ev0'])],
+                     entries=[dict(id='e', measurements=[measure])],
+                     qualifications=[dict(id='q', support='well_supported', reasoning_ref='r',
+                                          targets=[dict(record_id='m', field='/adopted/native_standard')])])
+            original = deepcopy(r)
+            changes = encoding.royal_notes(r, atf)
+            if phrase in ('gur lugal', 'gur# lugal#'):
+                self.assertIn(phrase, r['reasoning'][0]['text'])
+                self.assertEqual(len(changes), 1)
+                self.assertEqual(r['entries'], original['entries'])
+                self.assertFalse(encoding.royal_notes(r, atf))
+            else:
+                self.assertFalse(changes)
+                self.assertEqual(r, original)

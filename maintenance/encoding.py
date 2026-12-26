@@ -4,7 +4,8 @@ from .storage import canonical, digest, encode, require
 from .validator import _witness
 from .validator.common import local_index
 from .validator.labels import repair_labels
-from .validator.search import repair_search
+from .validator.search import repair_search, repair_ambiguous_search
+from .validator.titles import repair_titles
 
 
 def invalid_affiliations(record):
@@ -59,16 +60,58 @@ def divine_connections(record, original):
     return changes
 
 
+_ROYAL_NOTE = ("The actual native royal lugal label governs this provision vector in its "
+               "source-specific row. Preserve the native standard and scope without inventing "
+               "a written gur or converting native units.")
+
+
+def royal_notes(record, original):
+    """Correct a stock explanation only where its own posting actually writes gur."""
+    positions = {r["id"]: i for i, r in enumerate(record["reasoning"]) if r["text"] == _ROYAL_NOTE}
+    if not positions:
+        return []
+    evidence, _ = _witness(record["document"], original)
+    index = local_index(record)
+    changes = []
+    for q in record["qualifications"]:
+        key = q["reasoning_ref"]
+        if key not in positions or q["support"] != "well_supported" or len(q["targets"]) != 1:
+            continue
+        target, = q["targets"]
+        if target["field"] != "/adopted/native_standard":
+            continue
+        m = index[target["record_id"]]
+        value = m["adopted"] or {}
+        native = value.get("native_standard", {}).get("native_term_id")
+        phrase = {"atf:lugal": "gur lugal", "atf:lugal%23": "gur# lugal#"}.get(native)
+        reason = index[key]
+        local = set(reason["evidence_refs"]).intersection(m["evidence"])
+        if value.get("dimension") != "capacity" or not phrase or not any(
+                " " + phrase + " " in " " + evidence[e] + " " for e in local):
+            continue
+        require(sum(t["reasoning_ref"] == key for t in record["qualifications"]) == 1,
+                f"{key}: inspect shared royal standard explanation")
+        reason["text"] = (f"The written {phrase} phrase supplies the royal measure on this posting. "
+                          "Retain the local lugal designation with its exact evidence and preserve "
+                          "the native components without conversion.")
+        changes.append((f"/reasoning/{positions[key]}/text", _ROYAL_NOTE, reason["text"],
+                        f"The evidence of {m['id']} explicitly includes {phrase}."))
+    return changes
+
+
 def successor(raw, original):
     """Derive a single change set. Return None if all encodings are already stable."""
     record = canonical(raw)
     connections = divine_connections(record, original)
     captions = repair_labels(record, original)
     searches = repair_search(record, original)
-    if not (connections or captions or searches):
+    searches.extend(repair_ambiguous_search(record, original))
+    edits = dict(connections=connections, captions=captions, searches=searches,
+                 titles=repair_titles(record, original), reasons=royal_notes(record, original))
+    if not any(edits.values()):
         return None
     d = record["document"]
     d["supersedes"] = dict(source_id=d["source_id"], revision=d["revision"],
                            bytes=len(raw), sha256=digest(raw))
     d["revision"] += 1
-    return encode(record), dict(connections=connections, captions=captions, searches=searches)
+    return encode(record), edits

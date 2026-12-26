@@ -263,6 +263,22 @@ class Release(unittest.TestCase):
         self.assertEqual(phrase['entry_id'],'sux:o0039669')
         self.assertEqual([w['form'] for w in phrase['members']],['šu','ba-ti'])
 
+    def test_multiline_labels_keep_their_actual_scope_and_edition_conflicts(self):
+        pointer = '/entries/0/action/native_label'
+        case = self.index.inspect('P129972', pointer)
+        self.assertEqual(case['target']['expression'], 'szu-du8-a-ni\nin-gub')
+        self.assertEqual([p['line'] for p in case['pieces']], [7, 8])
+        self.assertEqual(self.index.count(source='P129972', pointer=pointer, analysis='psu',
+                                          scope='whole', identifier='o0039798'), 1)
+        title = self.index.inspect('P116062', '/relations/2/value/native_term')
+        self.assertEqual([p['line'] for p in title['pieces']], [17, 18])
+        self.assertEqual(title['target']['resolution'], 'conflict')
+        self.assertNotIn(('context', 'erešdiŋir'), [(r['route'], r['cf']) for r in title['readings']])
+        for sid, pointer in [('P134603', '/relations/2/native_label'),
+                             ('P100855', '/relations/27/value/native_term')]:
+            row, = self.index.search(source=sid, pointer=pointer)
+            self.assertEqual(row['location'], 'nonliteral')
+
     def test_qualified_default_and_serialized_alternative(self):
         for sid,p in [('P210013','/relations/95/native_label'), ('P340634','/relations/5/native_label')]:
             row, = self.index.search(source=sid,pointer=p)

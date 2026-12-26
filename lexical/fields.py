@@ -106,25 +106,41 @@ def _locate(text: str, spans: list[tuple[Piece, ...]], tokens: Tokens,
     words = re.findall(r'[^ \t\n\r]+', text)
     if not words:
         return 'nonliteral', ()
+    hits = set()
+    if mode == 'context' and '\n' in text:
+        # CORE §3.7 uses LF between cited spans. This explicitly permits
+        # gaps, but only for complete spans in nonoverlapping source order.
+        parts = text.split('\n')
+        cited = [' '.join(map(read, span)) for span in spans]
+        for i in range(len(spans) - len(parts) + 1):
+            if cited[i:i + len(parts)] == parts:
+                run = tuple(p for span in spans[i:i + len(parts)] for p in span)
+                if all(a[:2] < b[:2] for a, b in zip(run, run[1:])):
+                    hits.add(run)
+
     selected = set(pieces)
-    hits = []
     for first in selected:
         if read(first) != words[0]:
             continue
         line, i, _, _ = first
         seq = [first]
-        for j, word in enumerate(words[1:], i + 1):
-            if seq[-1][3] != len(tokens[line, j - 1]):
+        for word in words[1:]:
+            if seq[-1][3] != len(tokens[line, i]):
                 break
-            piece = (line, j, 0, len(word))
+            i += 1
+            if mode == 'context' and (line, i) not in tokens:
+                # Ordinary spaces can also occur at a physical line break.
+                # Require the next token, with no intervening line or word.
+                line, i = line + 1, 0
+            piece = (line, i, 0, len(word))
             if piece not in selected or read(piece) != word:
                 break
             seq.append(piece)
         else:
-            hits.append(tuple(seq))
-            if len(hits) > 1:
-                return 'ambiguous', ()
-    return ('localized', hits[0]) if hits else ('nonliteral', ())
+            hits.add(tuple(seq))
+    if len(hits) > 1:
+        return 'ambiguous', ()
+    return ('localized', hits.pop()) if hits else ('nonliteral', ())
 
 
 def extract(record: dict, tokens: Tokens) -> Iterator[Field]:

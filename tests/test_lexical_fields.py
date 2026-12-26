@@ -61,6 +61,44 @@ class Witness(unittest.TestCase):
 
 
 class Targets(unittest.TestCase):
+    def test_explicit_breaks_select_complete_cited_spans_in_source_order(self):
+        r = record(anchor('wool', (1, 0, 1)), anchor('type', (3, 0, 1)),
+                   anchor('second', (4, 0, 1)), anchor('end', (4, 1, 2)),
+                   anchor('later', (5, 0, 1)))
+
+        def locate(label, *refs):
+            r['relations'] = [dict(id='r', type='unclassified', evidence=refs, native_label=label)]
+            return next(extract(r, tokenize('1. siki\n2. udu\n3. mug\n4. siki mu\n5. mug')))
+
+        found = locate('siki\nmug', 'wool', 'type', 'end')
+        self.assertEqual(found.status, 'localized')
+        self.assertEqual(found.pieces, ((1, 0, 0, 4), (3, 0, 0, 3)))
+        self.assertEqual(locate('mug\nsiki', 'type', 'wool').status, 'nonliteral')
+        self.assertEqual(locate('siki mug', 'wool', 'type').status, 'nonliteral')
+        self.assertEqual(locate('siki\nmug', 'wool', 'end', 'type').status, 'nonliteral')
+        self.assertEqual(locate('siki\nmug', 'wool', 'type', 'second', 'later').status, 'ambiguous')
+        self.assertEqual(locate('siki\nmu', 'second', 'end').status, 'localized')
+        self.assertEqual(locate('mu mug', 'end', 'later').status, 'localized')
+        self.assertEqual(locate('siki mug', 'second', 'later').status, 'nonliteral')
+
+    def test_a_line_break_cannot_reuse_a_token_or_skip_uncited_material(self):
+        r = record(anchor('all', (1, 0, 3)), anchor('part', (1, 1, 3)), anchor('end', (3, 0, 1)))
+        r['relations'] = [
+            dict(id='r1', type='unclassified', evidence=['part','all'],
+                 native_label='duh ga6-ga2\ngurusz duh ga6-ga2'),
+            dict(id='r2', type='unclassified', evidence=['all','end'], native_label='ga6-ga2\nudu'),
+        ]
+        targets = list(extract(r, tokenize('1. gurusz duh ga6-ga2\n2. x\n3. udu')))
+        self.assertEqual([f.status for f in targets], ['nonliteral', 'nonliteral'])
+
+    def test_a_continuous_cited_run_can_cross_a_line_break(self):
+        r = record(anchor('a', (1, 0, 2)), anchor('b', (2, 0, 2)))
+        r['relations'] = [dict(id='r', type='unclassified', evidence=['a', 'b'],
+                               native_label='aga3-us2\nensi2-me')]
+        found, = extract(r, tokenize('1. ninda aga3-us2\n2. ensi2-me unu'))
+        self.assertEqual(found.status, 'localized')
+        self.assertEqual(found.pieces, ((1, 1, 0, 8), (2, 0, 0, 8)))
+
     def test_context_is_bounded_and_repetitions_do_not_choose_a_word(self):
         r = record(anchor('all', (1, 0, 4)), anchor('one', (1, 2, 3)),
                    anchor('gap', (1, 0, 1), (1, 3, 4)))

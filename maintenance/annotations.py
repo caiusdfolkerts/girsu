@@ -93,3 +93,38 @@ def expression_targets(record):
                                 f"The reading of {mid} concerns surviving terms. Its full value "
                                 "has a separate unresolved assessment."))
     return changes
+
+
+def year_evidence(record, original):
+    """Align the year with its own already-cited lines, without expanding a date."""
+    doc = record["document"]
+    candidates = [(i, date) for i, date in enumerate(doc["dates"])
+                  if (year := date.get("year_formula")) and
+                  ("\n" in year or re.match(r"[0-9]+-[0-9]+\. ", year))]
+    if not candidates:
+        return []
+    evidence, _ = _witness(doc, original)
+    reasons = {r["id"]: r for r in record["reasoning"]}
+    changes = []
+    for i, date in candidates:
+        path = f"/document/dates/{i}"
+        year, refs = date["year_formula"], date["evidence"]
+        text = "\n".join(evidence[key] for key in refs)
+        if year == text:
+            label = re.match(r"[0-9]+-[0-9]+\. (?=\[?mu )", year)
+            if label:
+                date["year_formula"] = year[label.end():]
+                changes.append((path + "/year_formula", year, date["year_formula"],
+                                "Separate the edition's line range from the year designation."))
+            continue
+        target = {"record_id": date["id"], "field": "/year_formula"}
+        for q in record["qualifications"]:
+            if q["targets"] != [target] or q["support"] != "well_supported":
+                continue
+            full = reasons[q["reasoning_ref"]]["evidence_refs"]
+            if full[:len(refs)] == refs and "\n".join(evidence.get(k, "") for k in full) == year:
+                date["evidence"] = list(full)
+                changes.append((path + "/evidence", refs, full,
+                                "Cite the complete written year already assessed at this date."))
+                break
+    return changes

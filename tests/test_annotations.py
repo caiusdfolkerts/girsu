@@ -50,3 +50,30 @@ class AnnotationTests(unittest.TestCase):
             self.assertEqual(hold["targets"][0]["field"], "/adopted")
             self.assertIsNone(m["adopted"])
             self.assertFalse(annotations.expression_targets(r))
+
+    def test_require_the_whole_attested_year_and_its_own_assessment(self):
+        atf = b"&P123456 = Test\n1. mu king\n2. temple built\n3-4. [mu king] did\n"
+        evidence = [dict(id="ev" + str(n), spans=[dict(line=n + 1, token_start=0, token_end=t)])
+                    for n, t in [(1, 2), (2, 2), (3, 4)]]
+        years = [dict(id="a", year_formula="mu king\ntemple built", evidence=["ev1"]),
+                 dict(id="b", year_formula="3-4. [mu king] did", evidence=["ev3"])]
+        doc = dict(source_id="P123456", source_version=dict(bytes=len(atf), sha256=digest(atf)),
+                   evidence=evidence, dates=years)
+        q = dict(id="q", targets=[dict(record_id="a", field="/year_formula")],
+                 support="well_supported", reasoning_ref="r")
+        note = dict(id="r", evidence_refs=["ev1", "ev2"])
+        record = dict(document=doc, qualifications=[q], reasoning=[note])
+        for kind in ("different year", "different reading", "incomplete"):
+            other = deepcopy(record)
+            if kind == "different year":
+                other["qualifications"][0]["targets"][0]["record_id"] = "b"
+            elif kind == "different reading":
+                other["document"]["dates"][0]["year_formula"] += "?"
+            else:
+                other["reasoning"][0]["evidence_refs"].pop()
+            self.assertEqual(len(annotations.year_evidence(other, atf)), 1)
+            self.assertEqual(other["document"]["dates"][0]["evidence"], ["ev1"])
+        self.assertEqual(len(annotations.year_evidence(record, atf)), 2)
+        self.assertEqual(years[0]["evidence"], ["ev1", "ev2"])
+        self.assertEqual(years[1]["year_formula"], "[mu king] did")
+        self.assertFalse(annotations.year_evidence(record, atf))

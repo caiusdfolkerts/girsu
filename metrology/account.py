@@ -97,7 +97,7 @@ def _subject(item):
             tuple(sorted((k, v.get("value")) for k, v in (item.get("attributes") or {}).items() if v)))
 
 
-def _designation(reading):
+def _explicit_standard(reading):
     a = reading.native.get("numerator", reading.native)
     return a.get("standard_ref"), (a.get("native_standard") or {}).get("native_term_id")
 
@@ -174,6 +174,17 @@ class Account:
             for key in ids:
                 self._repeat[key] = ids
 
+    def _original(self, key):
+        """A copied premise still identifies the same input to a product."""
+        seen = set()
+        while key not in seen and self.recipes.get(key, {}).get("operation") == "copy":
+            seen.add(key)
+            deps = self[key].dependencies
+            if len(deps) != 1:
+                break
+            key = deps[0]
+        return min(self._repeat.get(key, {key}))
+
     def _scope(self, mid, *, contributions=False):
         """Expand transitive dependencies for overlap detection, never to fill a gap."""
         pending, seen = [mid], set()
@@ -188,8 +199,14 @@ class Account:
                     pending.extend(self._edges.get(key, ()))
                 else:
                     # Two copies of the same product are still one result.
-                    args = tuple(min(self._repeat.get(x, {x})) for x in self[key].dependencies)
+                    deps = self[key].dependencies
+                    args = tuple(self._original(x) for x in deps)
                     seen.add((operation, tuple(sorted(args)) if operation == "multiply" else args))
+                    if operation == "multiply":
+                        scalars = [self[x] for x in deps if x in self.readings and self[x].value
+                                   and self[x].value.per is None]
+                        if any(r.value.scale.dimension == "ratio" for r in scalars):
+                            pending.extend(r.id for r in scalars if r.value.scale.dimension != "ratio")
                 pending.extend(self._repeat.get(key, ()))
         return seen
 
@@ -239,6 +256,14 @@ class Account:
             keys.update(self._scope(mid))
         return tuple(r for r in self if r.id in keys)
 
+    def _native_result(self, ids, operation):
+        if operation in ("sum_members", "add"):
+            return _sum([r.native_vector() for r in self.independent(ids, native=True)])
+        if any(k not in self.readings for k in ids):
+            raise Incompatible("unavailable operand")
+        first = self[ids[0]].native_vector()
+        return first if operation == "copy" else first - self[ids[1]].native_vector()
+
     def _compare(self, pointer, target, ids, operation, rule, group=None):
         expected = residual = reason = None
         notes = [note for k in (target, *ids) if k in self.readings for note in self[k].assumptions]
@@ -254,15 +279,17 @@ class Account:
                 raise Incompatible("unverified recipe standard")
             if not ids or len(ids) != len(set(ids)) or target in ids:
                 raise Incompatible("invalid operand list")
+            if operation != "sum_members" and len(ids) != (1 if operation == "copy" else 2):
+                raise Incompatible("invalid arity")
             if any(target in self._scope(key) for key in ids) and operation == "sum_members":
                 raise Incompatible("dependent membership")
-            if self.mode == "native" and group is rule:
+            if (self.mode == "native" and operation in {"copy", "add", "subtract", "sum_members"}
+                    and target in self.readings and self[target].function != "rate"):
                 # Formal disagreement may disappear on carrying. It is
                 # never reported as a scalar discrepancy.
-                expected = _sum([r.native_vector() for r in self.independent(ids, native=True)])
-                if target not in self.readings:
-                    raise Incompatible("unavailable target")
-                residual = self[target].native_vector() - expected
+                expected = self._native_result(ids, operation)
+                observed = self[target].native_vector() if rule is group else self[target]._components()
+                residual = observed - expected
             else:
                 if operation in ("sum_members", "add"):
                     inputs = list(self.independent(ids))
@@ -278,7 +305,7 @@ class Account:
                 # labels. A recipe still cannot silently change its input standard.
                 if rule is not group and any(
                         r.value.scale.dimension == result.scale.dimension
-                        and _designation(r) != _designation(self[target]) for r in inputs):
+                        and _explicit_standard(r) != _explicit_standard(self[target]) for r in inputs):
                     raise Incompatible("changed recipe standard")
                 if operation == "copy" and result.per and not expected.per:
                     # A copy can supply the numerator only. The adopted rate owns
@@ -310,10 +337,11 @@ class Account:
             group = self.memberships.get(recipe.get("membership_id"), (None, {}))[1]
         check = self._compare(r.pointer + "/derivation", mid, r.dependencies, op, recipe, group)
         self._checks[mid] = check
-        if check.status != "equal":
+        if check.status not in ("equal", "same vector"):
             self.readings[mid] = replace(r, value=None, reason=r.reason or f"recipe: {check.status}")
         else:
-            self.readings[mid] = replace(r, assumptions=check.assumptions)
+            self.readings[mid] = replace(r, assumptions=check.assumptions,
+                                         verified_vector=check.status == "same vector")
 
     def checks(self):
         """Membership is tested additively. A separate recipe owns its own sign/order."""
@@ -353,7 +381,9 @@ class Account:
         if not first.item or not first.item.get("type_id") or not first.item.get("native_term_id"):
             raise Incompatible("unclassified subject")
         restrictions = set()
-        for r in rows:
+        # A collapsed copy still contributes its action and qualifications.
+        for mid in ids:
+            r = self[mid]
             if len(rows) > 1:
                 if (r.kind != "detail" or r.measurement.get("geometric_axis")
                         or not r.action.get("type") or not r.action.get("state")):

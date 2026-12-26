@@ -77,6 +77,65 @@ class Accounting(unittest.TestCase):
             with self.assertRaises(Incompatible):
                 r.native_vector()
 
+    def test_native_mixed_recipe_and_membership(self):
+        x, y = posting("x", 2, unit="gur"), posting("y", 3)
+        z = posting("z", 3, "add", "x", "y")
+        z["measurements"][0]["adopted"]["components"]["gur"] = "2"
+        total = posting("s", 603)
+        total["membership"] = dict(id="g", state="complete", target_measurement_ref="s",
+                                   member_measurement_ids=["z"])
+        row = ledger(x, y, z, total).row
+        b = Account(row, b"", "native")
+        self.assertEqual(dict(b["z"].native_vector().components), {"gur": 2, "sila3": 3})
+        self.assertEqual([c.status for c in b.checks()], ["different vector", "same vector"])
+        self.assertEqual([c.status for c in Account(row, b"", "conventional").checks()], ["equal", "equal"])
+
+    def test_copy_does_not_create_new_product(self):
+        x, y = posting("x", 6, unit="count"), posting("y", 6, "copy", "x", unit="count")
+        y["measurements"][0]["subject_ref"] = "ix"
+        r = posting("r", 3)
+        m = r["measurements"][0]
+        den = dict(dimension="count", components={"count": "2"}, standard_ref=None)
+        m.update(function="rate", adopted=dict(numerator=m["adopted"], denominator=den, population_ref="ix"))
+        b = ledger(x, y, r, posting("z", 9, "multiply", "x", "r"), posting("w", 9, "multiply", "y", "r"))
+        self.assertTrue(all(c.status == "equal" for c in b.checks()))
+        with self.assertRaisesRegex(Incompatible, "overlapping"):
+            b.aggregate(["w", "z"])
+
+    def test_ratio_does_not_create_an_independent_commodity(self):
+        factor = posting("r", 1, unit="ratio")
+        factor["measurements"][0]["adopted"]["dimension"] = "ratio"
+        b = ledger(factor, posting("x", 2), posting("y", 2, "copy", "x"),
+                   posting("z", 2, "multiply", "x", "r"))
+        self.assertEqual(b["z"].value.number, 2)
+        with self.assertRaisesRegex(Incompatible, "overlapping"):
+            b.aggregate(["y", "z"])
+
+    def test_copy_order_cannot_hide_a_qualification_or_action(self):
+        x, y, z = (posting(k, 2) for k in "xyz")
+        row = ledger(x, y, z, repeats=[("x", "y")]).row
+        row["record"]["qualifications"] = [dict(id="q1", impact=["permitted_use"],
+            support="well_supported", targets=[dict(record_id="y", field="/adopted")])]
+        for ids in (["x", "y", "z"], ["y", "x", "z"]):
+            y["action"]["state"] = "stated"
+            b = Account(row, b"", "conventional")
+            with self.assertRaisesRegex(Incompatible, "q1"):
+                b.aggregate(ids)
+            self.assertEqual(b.aggregate(ids, reviewed={"q1"}).number, 4)
+            y["action"]["state"] = "owed"
+            with self.assertRaises(Incompatible):
+                Account(row, b"", "conventional").aggregate(ids, reviewed={"q1"})
+
+    def test_native_labels_are_distinct_even_if_both_royal(self):
+        row = ledger(posting("x", 2), posting("y", 3)).row
+        row["record"]["relations"] = [
+            dict(id="r" + mid, type="unclassified", subject_id=mid, native_label="metrological_standard",
+                 value={"native_term": label}) for mid, label in (("x", "lugal"), ("y", "gur lugal"))]
+        for mode in ("native", "strict"):
+            with self.assertRaises(Incompatible):
+                Account(row, b"", mode).aggregate(["x", "y"])
+        self.assertEqual(Account(row, b"", "conventional").aggregate(["x", "y"]).number, 5)
+
     def test_derivation_cannot_drop_a_standard(self):
         x = posting("x", 3, unit="gur")
         x["measurements"][0]["adopted"]["native_standard"] = {

@@ -10,6 +10,11 @@ from .units import RULES, VERSION
 MODES = ("native", "strict", "conventional")
 
 
+def _designation(a, evidence):
+    return (a.get("standard_ref") or (a.get("native_standard") or {}).get("native_term_id")
+            or ("scoped " + " / ".join(evidence.labels) if evidence.royal else None))
+
+
 @dataclass(frozen=True)
 class Reading:
     source: str
@@ -29,6 +34,7 @@ class Reading:
     assumptions: tuple = ()
     dependencies: tuple = ()
     rule_version: str = VERSION
+    verified_vector: bool = False
 
     @property
     def id(self):
@@ -43,15 +49,18 @@ class Reading:
         return self.measurement.get("adopted")
 
     def native_vector(self):
-        if (self.function == "rate" or (self.measurement.get("derivation") and not self.value)
-                or self.reason not in (None, "native vector", "no attested standard")):
+        if self.measurement.get("derivation") and not (self.value or self.verified_vector):
+            raise Incompatible("unverified recipe")
+        return self._components()
+
+    def _components(self):
+        if self.function == "rate" or self.reason not in (None, "native vector", "no attested standard"):
             raise Incompatible("no supported native amount")
         a = self.native
         ev = self.evidence[0]
         if ev.problem or any(not rule for _, _, rule in self.rules):
             raise Incompatible("unsupported native standard or unit")
-        scope = (self.source, self.default_hash, self.function, a["dimension"],
-                 a.get("standard_ref"), (a.get("native_standard") or {}).get("native_term_id"), ev.royal)
+        scope = (self.source, self.default_hash, self.function, a["dimension"], _designation(a, ev))
         components = vector(a["components"])
         return NativeVector(scope, tuple(sorted((u, n) for u, n in components.items() if n)))
 
@@ -85,7 +94,8 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
     if not dim:
         raise ValueError("unresolved dimension")
     if (ev.problem == "royal grain designation" and mode == "conventional"
-            and item.get("type_id") == "barley"):
+            and item.get("type_id") == "barley" and not context.uncertain(item["id"])
+            and not context.uncertain(m["id"], target="/subject_ref")):
         assumptions.append("royal grain wording, standard not identified")
     elif ev.problem == "contextual royal code" and mode == "conventional":
         assumptions.append("contextual royal code, literal gur lugal unverified")
@@ -93,7 +103,7 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
         raise ValueError(ev.problem)
     # No standard is needed to retain a single native coefficient. Keeping
     # its scale local prevents back-door conversion or cross-source pooling.
-    tag = a.get("standard_ref") or (a.get("native_standard") or {}).get("native_term_id")
+    tag = _designation(a, ev)
     unit = next(iter(components))
     first = RULES.get((dim, unit))
     if first and first.condition == "local" and len(components) == 1:
@@ -103,8 +113,7 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
             raise ValueError("native vector" if mode == "native" else "no attested standard")
         if not first or first.condition != "ordinary":
             raise ValueError("unsupported unit")
-        identity = tag or ("royal" if ev.royal else "-")
-        return Value(components[unit], Scale(dim, unit, f"local:{context.local}:{identity}"))
+        return Value(components[unit], Scale(dim, unit, f"local:{context.local}:{tag or '-'}"))
     total, base = Fraction(0), None
     for unit, number in components.items():
         rule = RULES.get((dim, unit))
@@ -113,7 +122,8 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
         if base and base != rule.base:
             raise ValueError("incommensurable units")
         if rule.condition == "messenger oil":
-            if mode != "conventional" or not _oil(context, entry, item):
+            if (mode != "conventional" or context.uncertain(m["id"], target="/subject_ref")
+                    or not _oil(context, entry, item)):
                 raise ValueError("unestablished ladle")
             assumptions.append("ordinary messenger oil ladle")
         elif rule.condition == "explicit day":
@@ -132,7 +142,8 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
                      if t and not t.get("deleted")]
             if (number != Fraction(2, 3) or len(terms) < 2 or terms[0]["unit"] != unit
                     or terms[1]["unit"] != "gin2" or terms[1]["op"] != "add"
-                    or not (item.get("native_term_id") or "").startswith("atf:ku3")):
+                    or not (item.get("native_term_id") or "").startswith("atf:ku3")
+                    or context.uncertain(item["id"]) or context.uncertain(m["id"], target="/subject_ref")):
                 raise ValueError("unconfirmed mina fraction")
             assumptions.append("leading two-thirds ša before counted shekels as a mina fraction")
         elif rule.condition == "written reciprocal":
@@ -155,11 +166,10 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
         total += number * rule.factor
     standard = "ur-iii"
     if ev.royal:
-        designation = tag or "scoped " + " / ".join(ev.labels)
         if mode == "strict":
-            standard = "royal:" + designation
+            standard = "royal:" + tag
         else:
-            assumptions.append(f"royal capacity from {designation}")
+            assumptions.append(f"royal capacity from {tag}")
     elif dim not in ("count", "ratio"):
         assumptions.append(f"ordinary Ur III {dim}")
     return Value(total, Scale(dim, base, standard))

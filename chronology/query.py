@@ -6,7 +6,7 @@ from pathlib import Path
 import sqlite3
 
 from girsu import Graph
-from .build import DATABASE, ROOT, inputs
+from .build import APPLICATION_ID, DATABASE, ROOT, inputs
 from .normalize import extract_span
 from .regnal import position
 from .arithmetic import endpoint_gap
@@ -15,7 +15,7 @@ from .arithmetic import endpoint_gap
 # candidate and, where requested, one attachment of that very same object.
 _COMMON = "ruler year month intercalary day".split()
 _READING = "calendar standard_month standard_formula year_rule year_status month_status precision certainty".split()
-_TEMPORAL = "source_id date_id kind evidence_kind evidence_formula year_formula month_name year_number month_number relation".split()
+_TEMPORAL = "source_id date_id kind evidence_kind evidence_formula evidence_day year_formula month_name year_number month_number relation".split()
 
 
 def _where(filters, columns, alias):
@@ -43,6 +43,8 @@ class Chronology:
         self.db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
         self.db.row_factory = sqlite3.Row
         try:
+            if self.db.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
+                raise ValueError("Not a Girsu chronology index")
             snapshot = self.db.execute("SELECT value FROM metadata WHERE key='inputs'").fetchone()
             if not snapshot or json.loads(snapshot[0]) != inputs(self.graph.root):
                 raise ValueError("Stale chronology index. Rebuild with python -m chronology build")
@@ -81,9 +83,16 @@ class Chronology:
     def dates(self, **filters):
         """One result per temporal object. Only matching readings appear in its list."""
         sql, args, certainty = self._select(filters)
+        key = "t.source_id,t.date_id,r.candidate"
+        grouping = ""
+        if "role" in filters or "entry_id" in filters:
+            # Multiple links can apply. In an unfiltered slice report the
+            # strongest matching attachment, using definite < possible.
+            certainty = f"min({certainty})"
+            grouping = " GROUP BY " + key
         rows = self.db.execute(
-            "SELECT t.*, d.version_hash, r.*, min(" + certainty + ") AS match_certainty" + sql +
-            " GROUP BY t.source_id,t.date_id,r.candidate ORDER BY t.source_id,t.date_id,r.candidate", args)
+            "SELECT t.*, d.version_hash, r.*, " + certainty + " AS match_certainty" + sql +
+            grouping + " ORDER BY " + key, args)
         for _, group in groupby(rows, lambda r: (r["source_id"], r["date_id"])):
             matches = list(group)
             first = dict(matches[0])
@@ -157,7 +166,7 @@ class Chronology:
         ids = value.get("evidence", []) if isinstance(value, dict) else []
         field["anchors"] = [dict(ev, text="\n".join(extract_span(lines, s) for s in ev["spans"]))
                             for ev in record["document"]["evidence"] if ev["id"] in ids]
-        reasons = {q["reasoning_ref"] for q in field["qualifications"]}
+        reasons = {q["reasoning_ref"] for q in field.get("qualifications", [])}
         field["reasons"] = [r for r in record["reasoning"] if r["id"] in reasons]
         return field
 

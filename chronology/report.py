@@ -43,7 +43,7 @@ def coverage(index):
     """)}
     catalogues = defaultdict(set)
     external = defaultdict(set)
-    origin_months = defaultdict(set)
+    origin_months, origin_days = defaultdict(set), defaultdict(set)
     oracc = {}
     for sid, name, raw in db.execute("""
             SELECT source_id,authority,date FROM catalogue JOIN document USING(source_id)
@@ -51,16 +51,19 @@ def coverage(index):
         catalogues[name].add(sid)
         if name == "oracc":
             oracc[sid] = raw.split(" - ")[0]
-    for sid, name, ruler, year, month, leap in db.execute("""
-            SELECT source_id,authority,ruler,year,month,intercalary
+    for sid, name, ruler, year, month, leap, day in db.execute("""
+            SELECT source_id,authority,ruler,year,month,intercalary,day
             FROM attribution JOIN document USING(source_id) WHERE current AND scope='origin'"""):
         if year:
             external[name, sid].add(f"{ruler}{year:02}")
         if month and leap is not None:
             origin_months[name, sid].add((month, leap))
+        if day is not None:
+            origin_days[name, sid].add(day)
     simple = {s for s, token in oracc.items() if PLAIN.fullmatch(token)}
     kinds, year_counts, months, audit = Counter(), Counter(), Counter(), Counter()
     years_by_source, named_by_source = defaultdict(set), defaultdict(set)
+    days_by_source = defaultdict(set)
     year_sources, clear_sources = set(), set()
     qualifications = Counter()
     for obj in index.dates():
@@ -71,6 +74,8 @@ def coverage(index):
         kinds[kind] += 1
         qualifications[readings[0]["certainty"]] += 1
         doc = (sid, obj["date_id"]) in doc_dates
+        if doc and obj["day"] is not None:
+            days_by_source[sid].add(obj["day"])
         if obj["month_name"]:
             slots = {(r["calendar"], r["month"], r["intercalary"]) for r in readings if r["standard_month"]}
             status = "established" if all(r["month_status"] == "established" for r in readings) else "possible"
@@ -124,13 +129,19 @@ def coverage(index):
         available = {sid for n, sid in external if n == name}
         comparable = available & matched
         month_docs = {sid for n, sid in origin_months if n == name} & named_by_source.keys()
+        day_docs = {sid for n, sid in origin_days if n == name} & days_by_source.keys()
+        mismatches = {s for s in month_docs if named_by_source[s].isdisjoint(origin_months[name, s])}
         overlap[name] = dict(
             catalogue=len(catalogues[name]), origin_year=len(available),
             formula_sources_with_origin=len(available & formula_docs),
             comparable=len(comparable),
             disjoint=sum(years_by_source[s].isdisjoint(external[name, s]) for s in comparable),
             month_comparable=len(month_docs),
-            month_disjoint=sum(named_by_source[s].isdisjoint(origin_months[name, s]) for s in month_docs),
+            month_disjoint=len(mismatches),
+            inserted_xi_vs_plain_xi=sum(named_by_source[s] == {(11, True)}
+                                        and origin_months[name, s] == {(11, False)} for s in mismatches),
+            day_comparable=len(day_docs),
+            day_disjoint=sum(days_by_source[s].isdisjoint(origin_days[name, s]) for s in day_docs),
         )
     any_external = {s for _, s in external}
     return dict(

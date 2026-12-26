@@ -13,7 +13,7 @@ CREATE TABLE temporal(
     kind TEXT, raw TEXT NOT NULL, issues TEXT NOT NULL,
     year_formula TEXT, month_name TEXT, year_number INTEGER, month_number INTEGER, day INTEGER,
     start_ref TEXT, end_ref TEXT, base_ref TEXT, relation TEXT, measurement_pointer TEXT,
-    evidence_kind TEXT, evidence_formula TEXT,
+    evidence_kind TEXT, evidence_formula TEXT, evidence_day INTEGER,
     PRIMARY KEY(source_id,date_id), UNIQUE(source_id,pointer)
 ) WITHOUT ROWID;
 CREATE TABLE attachment(

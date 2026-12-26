@@ -1,12 +1,16 @@
 """Corpus-level checks. A clean checkout builds one temporary index for the suite."""
 
+import csv
+import json
 from pathlib import Path
+import subprocess
+import sys
 import sqlite3
 import tempfile
 import unittest
 
 from chronology import Chronology, compare
-from chronology.build import DATABASE, build
+from chronology.build import DATABASE, PACKAGE, ROOT, build
 from chronology.report import coverage
 
 
@@ -40,6 +44,38 @@ class Corpus(unittest.TestCase):
         self.assertEqual(counts["unresolved_links"], 267)
         self.assertEqual(sum(counts["formulas"].values()), 13814)
         self.assertEqual(sum(counts["named_months"][s] for s in ("possible", "established", "unresolved")), 13040)
+
+    def test_reviewed_month_evidence(self):
+        for name in ("month_context", "month_segments"):
+            with (PACKAGE / "refs" / f"{name}.tsv").open(encoding="utf-8") as stream:
+                for rule in csv.DictReader(stream, delimiter="\t"):
+                    sid = rule["source_id"]
+                    objects = list(self.index.dates(source_id=sid))
+                    self.assertEqual({row["version_hash"] for row in objects}, {rule["version_hash"]})
+                    forms = {row["month_name"] for row in objects}
+                    if name == "month_context":
+                        self.assertTrue(set(rule["reviewed_forms"].split("|")) <= forms)
+                        self.assertIn(rule["catalogue_row"], {c["locator"] for c in self.index.catalogues(sid)
+                                                              if c["authority"] == "cdli"})
+                    else:
+                        self.assertIn(rule["reviewed_form"], forms)
+                        self.assertIn("OR22." + sid, rule["source"])
+
+    def test_query_cli(self):
+        def run(*options):
+            return subprocess.run([sys.executable, "-m", "chronology", "query", "--db", str(self.path),
+                                   *options], cwd=ROOT, capture_output=True, text=True)
+        for group, filters in [
+                ("sources", ["--source-id", "P128474", "--start", "SH38", "--end", "SS05"]),
+                ("dates", ["--source-id", "P116398", "--month", "11", "--intercalary"]),
+                ("entries", ["--source-id", "P361899", "--role", "reference_date", "--limit", "1"]),
+                ("attributed", ["--source-id", "P204239", "--authority", "oracc", "--ruler", "IS"])]:
+            p = run(group, *filters)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            row, = map(json.loads, p.stdout.splitlines())
+            self.assertEqual(row if group == "sources" else row["source_id"], filters[1])
+        self.assertNotEqual(run("dates", "--start", "AS10").returncode, 0)
+        self.assertNotEqual(run("entries", "--authority", "oracc").returncode, 0)
 
     def test_closing_and_reference(self):
         sid = "P361899"
@@ -122,6 +158,35 @@ class Corpus(unittest.TestCase):
         self.assertIsNone(suppressed["readings"][0]["year"])
         self.assertTrue(self.index.inspect("P141925", suppressed["pointer"])["branches"])
         self.assertNotIn("year_formula", self.obj("P111300", "date2")["raw"])
+        held_day = self.obj("P317482", "date1", evidence_day=27)
+        self.assertIsNone(held_day["day"])
+        self.assertFalse(list(self.index.dates(source_id="P317482", day=27)))
+
+    def test_lettered_and_disputed_years(self):
+        row = self.obj("P128418", "date1", ruler="UN", precision="ruler", year_status="unplaced")
+        self.assertIsNone(row["readings"][0]["position"])
+        self.assertFalse(list(self.index.dates(source_id="P128418", start="UN01", end="UN18")))
+        self.obj("P202579", "date1", ruler="SH", year=6, certainty="possible")
+        self.obj("P202579", "date1", ruler="UN", year=None, certainty="possible")
+        self.assertEqual(len(list(self.index.dates(source_id="P108468", year=44))), 4)
+        self.assertEqual({(r["ruler"], r["year"]) for r in self.obj("P109379", "date1")["readings"]},
+                         {("AS", 6), ("IS", 3), ("IS", 5)})
+
+    def test_qualified_and_clear_links_overlap(self):
+        filters = dict(source_id="P104874", role="document_date")
+        self.obj("P104874", "date1", role="document_date", certainty="definite")
+        self.obj("P104874", "date1", role="document_date", certainty="possible")
+        self.assertEqual(len(list(self.index.dates(**filters, date_id="date1"))), 1)
+        self.assertEqual(len(list(self.index.entries(source_id="P203701", role="document_date"))), 6)
+
+    def test_catalogue_insertion_and_day(self):
+        self.obj("P116398", "date1", month=11, intercalary=True)
+        for authority, leap in (("oracc", False), ("cdli", True)):
+            group, = self.index.attributed(source_id="P116398", authority=authority, month=11, intercalary=leap)
+            self.assertEqual(len(group["assignments"]), 1)
+        self.obj("P110988", "date1", day=19)
+        self.assertFalse(list(self.index.dates(source_id="P110988", day=9)))
+        self.assertEqual(len(list(self.index.attributed(source_id="P110988", day=9))), 1)
 
     def test_qualified_association(self):
         filters = dict(source_id="P110296", role="entry_date", entry_id="e3")

@@ -3,14 +3,15 @@
 import base64
 import gzip
 import hashlib
+import sqlite3
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from chronology import Chronology
-from chronology.build import ROOT, build, encode
-from chronology.verify import check_files
+from chronology.build import ROOT, build, encode, inputs
+from chronology.verify import check_files, verify
 from girsu import Graph, RESEARCH_POLICY_FINGERPRINT
 
 
@@ -58,6 +59,30 @@ def snapshot(root, documents):
 
 
 class Refresh(unittest.TestCase):
+    def test_in_memory_rules_match_disk(self):
+        with patch("chronology.build._reference_hashes", return_value={}):
+            with self.assertRaisesRegex(ValueError, "Restart the interpreter"):
+                inputs(ROOT)
+
+    @patch("chronology.build.load_catalogues", return_value={})
+    def test_detect_index_edits(self, _):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "dates.sqlite"
+            snapshot(root, {"A": "mu {d}amar-{d}suen lugal"})
+            build(path, root)
+            for sql, expected in (("UPDATE reading SET year=2", "Logical data"),
+                                  ("UPDATE metadata SET value='{}' WHERE key='catalogues'", "provenance")):
+                db = sqlite3.connect(path)
+                try:
+                    db.execute(sql)
+                    db.commit()
+                finally:
+                    db.close()
+                with Chronology(path, root=root) as index:
+                    with self.assertRaisesRegex(ValueError, expected):
+                        verify(index, pinned=False)
+
     @patch("chronology.build.load_catalogues", return_value={})
     def test_corrected_and_new(self, _):
         with tempfile.TemporaryDirectory() as folder:

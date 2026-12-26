@@ -19,20 +19,33 @@ from .relations import constraints, signed_offset
 PACKAGE = Path(__file__).parent
 ROOT = PACKAGE.parent
 DATABASE = PACKAGE / "index.sqlite"
+APPLICATION_ID = 0x47524348  # GRCH
 
 
 def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
-def inputs(root):
-    """Fingerprint every semantic input, independently of working directory or Git."""
+def _reference_hashes():
     modules = ("build", "normalize", "regnal", "years", "months", "catalogues",
                "relations", "arithmetic", "extract")
-    paths = [root / "MANIFEST.json", root / "girsu.py", PACKAGE / "schema.sql",
-             *(PACKAGE / f"{name}.py" for name in modules),
+    paths = [PACKAGE / "schema.sql", *(PACKAGE / f"{name}.py" for name in modules),
              *(PACKAGE / "refs").glob("*.tsv"), *(PACKAGE / "refs").glob("*.csv.gz")]
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+
+
+# The matchers compile the tables on import. A long-lived notebook must
+# never stamp yesterday's in-memory rules with today's file hashes.
+_LOADED = _reference_hashes()
+
+
+def inputs(root):
+    """Fingerprint every semantic input, independently of working directory or Git."""
+    if _reference_hashes() != _LOADED:
+        raise ValueError("Chronology rules changed. Restart the interpreter and rebuild")
+    core = {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+            for name in ("MANIFEST.json", "girsu.py")}
+    return {**core, **_LOADED}
 
 
 def add_catalogues(db, sid, rows):
@@ -111,11 +124,12 @@ def add_document(db, row, witness, catalogues, canonical):
         for ref in dependencies[key]:
             if ref in uncertain:
                 flags[key].append("qualified_base:" + ref)
-        db.execute("INSERT INTO temporal VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        db.execute("INSERT INTO temporal VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             sid, key, f"/document/dates/{i}", d.get("kind"), encode(d), encode(flags[key]),
             d.get("year_formula"), d.get("month_name"), d.get("year_number"), d.get("month_number"),
             d.get("day"), d.get("start_ref"), d.get("end_ref"), d.get("base_ref"),
-            d.get("relation"), pointer, original.get("kind"), original.get("year_formula")))
+            d.get("relation"), pointer, original.get("kind"), original.get("year_formula"),
+            original.get("day")))
         for j, values in enumerate(candidates[key]):
             if key in uncertain and values.certainty == "definite":
                 values = values._replace(certainty="possible")
@@ -145,7 +159,9 @@ def populate(db, graph):
             raise ValueError(f"Invalid record binding: {sid}")
         objects = json.loads(r["record_json"])["document"].get("dates") or []
         bindings[sid] = (r["version_hash"], r["original_hash"], r["current"]), objects
-    for row in graph.iter_records(current_only=False):
+    # The pinned reader validates the policy and each default hash here.
+    # Consume its rows in place, without mutating or returning cached objects.
+    for _, row in graph._iter_default_rows():
         sid = row["source_id"]
         binding = row["version_hash"], row["original_hash"], row["current"]
         expected, canonical = bindings.pop(sid)
@@ -182,7 +198,7 @@ def build(path=DATABASE, root=ROOT):
         raise ValueError("Choose a regular file for the index")
     if path.exists():
         with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as old:
-            if old.execute("PRAGMA application_id").fetchone()[0] != 0x47524348:
+            if old.execute("PRAGMA application_id").fetchone()[0] != APPLICATION_ID:
                 raise ValueError("Refusing to replace an unrelated file")
     manifest = inputs(root)
     graph = Graph(root)
@@ -192,7 +208,7 @@ def build(path=DATABASE, root=ROOT):
         db = sqlite3.connect(target)
         try:
             db.executescript((PACKAGE / "schema.sql").read_text(encoding="utf-8"))
-            db.execute("PRAGMA application_id = 0x47524348")
+            db.execute(f"PRAGMA application_id = {APPLICATION_ID}")
             db.executemany("INSERT INTO metadata VALUES (?,?)",
                            [("inputs", encode(manifest)), ("catalogues", encode(DOWNLOADS))])
             populate(db, graph)

@@ -55,13 +55,15 @@ No structural or arithmetic pass establishes that the author read every clause, 
 
 ## Checking inherited captions
 
-The [quality instructions](../prompts/QUALITY_OUTPUT.md) distinguish source-language phrases from explanatory labels. The helper `maintenance.validator.labels.repair_labels(record, original)` is for **successor preparation only**. It modifies the proposed record in place. Preserve each returned tuple of JSON pointer, former caption, replacement and rationale in the version history. Then validate the successor and bind its exact predecessor. Never run this on a historical payload and treat its prior decision as applicable to the result.
+The [quality instructions](../prompts/QUALITY_OUTPUT.md) distinguish source-language phrases from explanatory labels. The release checks each native caption and unclassified attribute term against the assertion’s own evidence. The same check applies after related assignments in each option. It permits editorial reading marks and ordered discontinuous signs. It rejects a fragment inside an unrelated sign. The runtime attribute label `metrological_standard` remains available. The attribute code `gur_lugal` requires the royal designation, including its attested `-ta` form.
 
-* On an unclassified attribute the existing `value.native_term` can replace an editorial gloss when the complete phrase is present in that relation’s own evidence. The test respects token boundaries and treats line joins as whitespace.
-* A binary relation, participant or action lacks that independent term. A mixed caption can retain its original native prefix if it matches the cited text and the entire remainder consists of recognized English descriptors. For example, `kiszib3 attribution` can supply `kiszib3` if that exact token is present.
-* The helper skips the runtime `metrological_standard` label, incomplete matches, obvious usage restrictions and qualifications or candidate assignments that could be contradicted by the change. It does not derive a gloss, classify a role or infer meaning from an adjacent name.
+The first migration of inherited captions proceeds in three steps.
 
-This is a bounded recovery operation. Some labels are noncontiguous native selections or combine an interpretation with source wording that cannot be separated mechanically. A skipped case requires an individual reading before a change. It does not constitute a finding about the underlying assertion.
+1. `validator.labels.repair_labels` can recover a separately attested attribute term or a literal native prefix followed entirely by recognizable English descriptors.
+2. [Reviewed citations](../maintenance/evidence/captions.tsv) supply missing evidence where a caption governs a later entry or name. Each row gives source ID, local ID, a SHA-256 pin, one-based physical line, first token and exclusive stop (zero-based). The pin covers the source version, assertion and ordered evidence spans as a single JSON array in the release row encoding. A changed assertion or span disables that decision.
+3. `validator.native.restore` uses the attested native term or the complete original evidence selection when a gloss cannot be separated safely. It leaves disputed option fields and unsupported royal designations for review. An unattested local attribute code reverts to the V1 unclassified code.
+
+The version ledger retains the earlier wording, exact pointer, replacement and reason alongside the full predecessor. Consult that wording for editorial distinctions and usage cautions. A new interpretation must pass the caption checks before incorporation. Check its meaning and scope independently. The migration cannot determine who or what a phrase governs.
 
 ## Checking inherited mention keys
 

@@ -1,5 +1,7 @@
 """Regression cases for the pinned f22104f corpus. Opt in with GIRSU_LEXICAL_DB."""
-from collections import defaultdict
+from collections import Counter, defaultdict
+import csv
+from itertools import groupby
 import os
 from pathlib import Path
 import re
@@ -8,6 +10,8 @@ from zipfile import ZipFile
 
 from lexical.align import key
 from lexical.query import Index
+from lexical.report import inventory
+from lexical.validation.blind import proposed
 from lexical.variants import CDLI_UR3
 
 
@@ -29,6 +33,62 @@ class Release(unittest.TestCase):
         self.assertEqual(self.index.count(kind='item',by='span'),116151)
         self.assertEqual(self.index.count(kind='mention'),149429)
         self.assertEqual(self.index.count(kind='relation_value',code='title',layer='canonical'),36525)
+
+    def test_inventory_partitions_every_non_null_expression(self):
+        db = self.index.db
+        expected = dict(db.execute('SELECT kind,count(expression) FROM current_target GROUP BY kind'))
+        observed = Counter()
+        statuses = ('context','partial','dictionary','mixed','ambiguous','ambiguous_location',
+                    'nonliteral','conflict','unresolved')
+        for row in inventory(db,kind=None):
+            self.assertEqual(row['fields'],sum(row[s] for s in statuses))
+            self.assertLessEqual(row['spans'],row['fields'])
+            self.assertLessEqual(row['context_unmarked'],row['context'])
+            self.assertLessEqual(row['context'],row['any_context'])
+            self.assertLessEqual(row['whole_context'],row['any_context'])
+            observed[row['kind']] += row['fields']
+        self.assertEqual(observed,Counter(expected))
+
+    def test_every_piece_reproduces_its_source_slice(self):
+        db = self.index.db
+        checked = 0
+        for source, raw in db.execute('SELECT source,witness FROM document'):
+            lines = [re.sub(r"^[ \t]*\d+[A-Za-z'′?]*\.[ \t]*", '', line).split()
+                     for line in raw.split('\n')]
+            for n, i, start, stop, spelling in db.execute("""
+                    SELECT p.line,p.token,p.start,p.end,p.spelling FROM target t
+                    JOIN piece p ON p.target=t.id WHERE t.source=?""", (source,)):
+                self.assertEqual(lines[n-1][i][start:stop],spelling,(source,n,i))
+                checked += 1
+        self.assertEqual(checked,db.execute('SELECT count(*) FROM piece').fetchone()[0])
+
+    def test_disjoint_groups_and_complete_ordered_sign_sequences(self):
+        db = self.index.db
+        for line, start, stop in [('line','start','end'), ('external','first','stop')]:
+            overlap = db.execute(f"""SELECT 1 FROM (
+                SELECT {start} lo,{stop} hi,lag({stop}) OVER (
+                    PARTITION BY source,{line} ORDER BY {start}) prev
+                FROM alignment) WHERE lo>=hi OR lo<prev LIMIT 1""").fetchone()
+            self.assertIsNone(overlap)
+        rows = db.execute("""SELECT a.id,a.local_text,a.first,a.stop,w.position,w.form
+            FROM alignment a JOIN word w ON w.alignment=a.id
+            WHERE a.match IN ('exact','segmented') ORDER BY a.id,w.position""")
+        for aid, group in groupby(rows,lambda r:r[0]):
+            words = list(group)
+            _, text, first, stop, _, _ = words[0]
+            self.assertEqual([r[4] for r in words],list(range(first,stop)),aid)
+            self.assertEqual('-'.join(map(key,text.split())), '-'.join(key(r[5]) for r in words),aid)
+
+    def test_frozen_blind_samples(self):
+        path = Path(__file__).resolve().parents[1]/'lexical'/'validation'
+        for name, count in [('blind-review.csv',120),('layout-review.csv',47)]:
+            with (path/name).open(encoding='utf-8') as f:
+                cases = list(csv.DictReader(f))
+            self.assertEqual(len(cases),count)
+            for row in cases:
+                addr = row['source'],int(row['physical']),int(row['start']),int(row['end'])
+                choice, _ = proposed(self.index.db,*addr)
+                self.assertEqual(choice,tuple(int(row[k]) for k in ('line','first','last')),addr)
 
     def test_published_item_coverage_and_uncertainty_partition(self):
         counts = dict(self.index.db.execute("""SELECT resolution,count(*) FROM current_target

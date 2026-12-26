@@ -1,0 +1,137 @@
+"""Regression cases for the pinned f22104f corpus. Opt in with GIRSU_LEXICAL_DB."""
+import os
+import unittest
+
+from lexical.query import Index
+from lexical.variants import CDLI_UR3
+
+
+@unittest.skipUnless(os.getenv('GIRSU_LEXICAL_DB'), 'requires the built lexical database')
+class Release(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = Index(os.environ['GIRSU_LEXICAL_DB'])
+        cls.addClassCleanup(cls.index.db.close)
+
+    def test_audit_denominators(self):
+        db = self.index.db
+        self.assertEqual(db.execute('SELECT count(*),count(catalogue) FROM document').fetchone(),
+                         (18409,17774))
+        for table in ('current_target', 'canonical_target'):
+            row = db.execute(f"""SELECT count(*), count(expression), count(DISTINCT expression),
+                sum(location='exact') FROM {table} WHERE kind='item'""").fetchone()
+            self.assertEqual(row, (167028,141196,13762,141196))
+        self.assertEqual(self.index.count(kind='item',by='span'),116151)
+        self.assertEqual(self.index.count(kind='mention'),149429)
+        self.assertEqual(self.index.count(kind='relation_value',code='title',layer='canonical'),36525)
+
+    def test_every_citation_and_psu_has_its_exact_period_sense_and_form(self):
+        # Zero in a name title can be absent from the optional mng field.
+        row = self.index.db.execute("""
+            SELECT count(*), count(a.form_id),
+                   sum(s.title=CASE WHEN a.kind='psu' THEN a.inst ELSE
+                       a.cf||'['||a.gw||'//'||a.sense||']'||a.pos||char(39)||a.epos END),
+                   sum(e.namespace IN ('sux','qpn'))
+            FROM analysis a LEFT JOIN lex_sense s USING(sense_id)
+            LEFT JOIN lex_entry e ON a.entry_id=e.entry_id
+            WHERE (a.kind='word' AND a.cf!='') OR a.kind='psu'
+        """).fetchone()
+        self.assertEqual(row, (638990+12454,)*4)
+        self.assertEqual(self.index.db.execute(
+            "SELECT count(*) FROM analysis WHERE aform IS NOT NULL").fetchone()[0],474)
+
+    def test_inflected_barley_sense_and_namespace(self):
+        query = dict(source='P100166', pointer='/entries/43/items/0/native_term_id')
+        row, = self.index.search(**query, technical='še-bi', lemma='sze', pos='N',
+                                 norm='še,bi', morph='~,bi', sense='barley',
+                                 form='sze-bi', identifier='o0012073')
+        self.assertEqual(row['value'],'atf:sze-bi')
+        self.assertEqual(self.index.count(**query,identifier='sux:o0038944.3'),1)
+        self.assertEqual(self.index.count(**query,identifier='epsd2:o0038944.3'),0)
+        self.assertEqual(self.index.count(**query,meaning='volume'),0)
+        with self.assertRaises(ValueError):
+            self.index.count(identifier='o0038944.3')
+
+    def test_marked_spans_are_not_independent_fields(self):
+        q = dict(kind='item',value='atf:siki%23-bi',key='siki-bi')
+        self.assertEqual(self.index.count(**q),420)
+        self.assertEqual(self.index.count(**q,by='span'),4)
+        self.assertEqual(self.index.count(**q,lemma='siki'),0)
+        self.assertEqual(self.index.count(**q,marked=True,lemma='siki'),420)
+        self.assertEqual(self.index.count(**q,technical='siki-bi'),0)
+        self.assertEqual(self.index.count(source='P100888',expression='siki-gi',
+                                          lemma='siki',scope='whole'),0)
+        self.assertGreater(self.index.count(source='P100888',expression='siki-gi',
+                                           lemma='sikigi',identifier='o0037927'),0)
+
+    def test_master_phrase_does_not_replace_contextual_words(self):
+        q = dict(kind='item', expression='siki mug')
+        self.assertEqual(self.index.count(**q, lemma='siki',also=[dict(lemma='mug')]),57)
+        self.assertEqual(self.index.count(**q, scope='whole',lemma='siki mug'),0)
+        self.assertEqual(self.index.count(**q, scope='whole',identifier='o0037915',
+                                          route='dictionary'),57)
+        data = self.index.inspect('P100965','/entries/0/items/0/native_term_id')
+        self.assertEqual(data['catalogue']['bdtns_id'],'012544')
+        self.assertEqual([r['route'] for r in data['readings']],['context','dictionary','context'])
+        self.assertEqual(data['readings'][1]['sense'],'inferior wool')
+        self.assertIn('siki mug',data['passage'][7])
+        self.assertTrue(data['neighbours']['nodes'])
+
+    def test_label_roles_and_economic_identity_are_preserved(self):
+        row, = self.index.search(source='P114836',kind='item',code='sheep_skin',
+                                 expression='udu',lemma='udu',identifier='o0041062')
+        self.assertEqual(row['pointer'],'/entries/2/items/0/native_term_id')
+        detail = self.index.inspect(row['source'],row['pointer'])
+        self.assertEqual(detail['accounting']['items'][0]['type_id'],'sheep_skin')
+        row, = self.index.search(source='P100166',pointer='/entries/0/items/0/native_term_id',
+                                 technical='GAN₂',code='land',lemma='iku',sense='a unit of area')
+        self.assertEqual(row['expression'],'GAN2')
+        self.assertEqual(self.index.count(source='P100166', pointer=row['pointer'],key='gan2'),0)
+        self.assertGreater(self.index.count(kind='relation_value',code='title',
+                                          lemma='ugula',value_code='overseer'),0)
+        self.assertEqual(self.index.count(kind='mention',search_form='szuszin{ki}'),1019)
+
+    def test_action_context_is_not_a_lexical_designation(self):
+        q = dict(source='P100164',kind='action',code='receipt',state='source_asserts_completed',
+                 lemma='šu teŋ',analysis='psu')
+        self.assertEqual(self.index.count(**q),0)
+        hit, = self.index.search(**q,passage=True)
+        self.assertEqual(hit['matched_by'],[['passage']])
+        data = self.index.inspect(hit['source'],hit['pointer'])
+        self.assertFalse(data['readings'])
+        phrase, = data['cited_compounds']
+        self.assertEqual(phrase['entry_id'],'sux:o0039669')
+        self.assertEqual([w['form'] for w in phrase['members']],['šu','ba-ti'])
+
+    def test_qualified_default_and_serialized_alternative(self):
+        for sid,p in [('P210013','/relations/95/native_label'), ('P340634','/relations/5/native_label')]:
+            row, = self.index.search(source=sid,pointer=p)
+            self.assertIsNone(row['value'])
+            canonical, = self.index.search(source=sid,pointer=p,layer='canonical')
+            self.assertIsNotNone(canonical['value'])
+            self.assertEqual(canonical['location'],'nonliteral')
+
+    def test_subwords_splits_and_incomplete_context(self):
+        for sid,p in [('P100855','/entries/1/items/0/native_term_id'), ('P100144','/mentions/0/literal')]:
+            self.assertEqual(self.index.count(source=sid,pointer=p,level='context',marked=True),0)
+            self.assertEqual(self.index.count(source=sid,pointer=p,passage=True,marked=True),0)
+        for sid,p in [('P109033','/mentions/1/literal'),('P110716','/entries/11/items/0/native_term_id')]:
+            self.assertEqual(self.index.count(source=sid,pointer=p,analysis='psu',scope='whole'),0)
+            self.assertEqual(self.index.count(source=sid,pointer=p,analysis='psu',scope='part'),1)
+        row, = self.index.search(source='P110779',pointer='/mentions/6/literal',route='tag')
+        self.assertEqual(row['resolution'],'partial')
+        self.assertGreater(self.index.count(source='P100891',kind='item',expression='gu4 1(disz)',
+                                          route='tag',pos='n'),0)
+
+    def test_disagreement_and_non_textual_notes(self):
+        q = dict(source='P106928',pointer='/entries/0/items/0/native_term_id',lemma='sag')
+        self.assertEqual(self.index.count(**q),0)
+        self.assertEqual(self.index.count(**q,route='variant'),1)
+        data = self.index.inspect(q['source'], q['pointer'])
+        variant, = [r for r in data['readings'] if r['route']=='variant']
+        self.assertEqual(variant['convention'], CDLI_UR3)
+        self.assertEqual(variant['signs'],[['saga','sag10','|IGI.ERIN₂|']])
+        self.assertEqual(self.index.count(source='P133740',pointer='/entries/3/items/2/native_term_id',
+                                          marked=True,level='all'),0)
+        self.assertEqual(self.index.count(source='P333949',level='context',marked=True),0)
+        self.assertGreater(self.index.count(source='P109151',kind='item',lemma='še'),0)

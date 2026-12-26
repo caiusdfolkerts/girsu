@@ -22,18 +22,23 @@ from lexical.query import Index
 from lexical.snapshot import checksum
 
 STRATA = ('psu', 'title', 'attribute', 'participant', 'action', 'purpose', 'unit',
-          'year_formula', 'relation_label', 'relation_value', 'mention', 'item')
+          'year_formula', 'relation_label', 'relation_value', 'mention', 'item', 'multiline')
 
 
 def draw(db):
     pool = defaultdict(dict)
-    for sid, pointer, kind, code, psu in db.execute("""
-        SELECT t.source,t.pointer,t.kind,t.code,max(a.kind='psu') FROM current_target t
+    for sid, pointer, kind, code, psu, multiline in db.execute("""
+        SELECT t.source,t.pointer,t.kind,t.code,max(a.kind='psu'),
+               t.location='localized' AND instr(t.expression,char(10))>0 FROM current_target t
         JOIN hit h ON t.id=h.target JOIN analysis a ON a.id=h.analysis
         WHERE h.route='context' GROUP BY t.id
     """):
-        group = 'title' if code == 'title' else kind.split('.')[0]
-        for stratum in (group, 'psu') if psu else (group,):
+        groups = ['title' if code == 'title' else kind.split('.')[0]]
+        if psu:
+            groups.append('psu')
+        if multiline:
+            groups.append('multiline')
+        for stratum in groups:
             if stratum in STRATA:
                 rank = sha256(f'field-v1|{stratum}|{sid}|{pointer}'.encode()).digest()
                 if sid not in pool[stratum] or rank < pool[stratum][sid][0]:

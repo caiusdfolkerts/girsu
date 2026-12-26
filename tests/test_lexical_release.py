@@ -62,6 +62,20 @@ class Release(unittest.TestCase):
                 checked += 1
         self.assertEqual(checked,db.execute('SELECT count(*) FROM piece').fetchone()[0])
 
+    def test_localizations_reproduce_the_field_in_strict_physical_order(self):
+        pieces = self.index.db.execute("""
+            SELECT t.id,t.expression,p.line,p.token,p.spelling
+            FROM current_target t JOIN piece p ON p.target=t.id
+            WHERE t.location='localized' ORDER BY t.id,p.position""")
+        count = 0
+        for target, group in groupby(pieces, lambda r: r[0]):
+            rows = list(group)
+            self.assertEqual([row[4] for row in rows], rows[0][1].split(), target)
+            coords = [row[2:4] for row in rows]
+            self.assertEqual(coords, sorted(set(coords)), target)
+            count += 1
+        self.assertEqual(count, self.index.count(location='localized'))
+
     def test_disjoint_groups_and_complete_ordered_sign_sequences(self):
         db = self.index.db
         for line, start, stop in [('line','start','end'), ('external','first','stop')]:

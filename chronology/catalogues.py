@@ -26,6 +26,10 @@ DOWNLOADS = {
         "https://oracc.museum.upenn.edu/json/epsd2-admin-ur3.zip",
         "b220f3ee0707912d3c9c7dd5532b00a55248ba5f7b9c81ff5df121c53da69d92",
     ),
+    "oracc_extra": (
+        "https://oracc.museum.upenn.edu/json/epsd2-catalogue.zip",
+        "961485955202e62b698ab9d05d4aca72ff091d09aaa13ccb83c6531906c2e253",
+    ),
 }
 
 
@@ -197,10 +201,10 @@ def parse(raw, scope="origin"):
                     yield _parts(scope, chunk, ruler, prefix + match[2] + suffix, month, day, flags)
 
 
-def attributions(row):
+def attributions(row, authority=None):
     """Separate catalogue origin, alternative years, mentions and accounting endpoints."""
     raw = row["date"]
-    reviewed = REVIEWED.get((row.get("external_id"), raw))
+    reviewed = REVIEWED.get((row.get("external_id"), raw)) if authority == "bdtns" else None
     for item in parse(reviewed or raw):
         if reviewed:
             item = item._replace(raw=raw, flags=(*item.flags, "BD26." + row["external_id"]))

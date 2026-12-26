@@ -53,7 +53,7 @@ def add_catalogues(db, sid, rows):
         key = sid, authority, row["locator"]
         db.execute("INSERT INTO catalogue VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                    (*key, *(row.get(k) for k in HEADER[2:])))
-        for i, a in enumerate(attributions(row)):
+        for i, a in enumerate(attributions(row, authority)):
             db.execute("INSERT INTO attribution VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 *key, i, a.scope, a.raw, a.ruler, a.year, POSITIONS.get((a.ruler, a.year)),
                 a.month, a.intercalary, a.day, encode(a.flags)))

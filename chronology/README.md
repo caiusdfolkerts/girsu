@@ -24,6 +24,7 @@ python3 -m chronology query dates --calendar Girsu --month 11 --intercalary --li
 python3 -m chronology query sources --start SH46 --end AS02 --role document_date --certainty definite
 python3 -m chronology query dates --source-id P133462 --year-basis edition
 python3 -m chronology query attributed --source-id P204239 --authority oracc
+python3 -m chronology query attributed --source-id P361899 --authority oracc_extra
 ```
 
 Each query prints one JSON value per line. See `python3 -m chronology query --help` for filters. The Python interface accepts the same names with underscores.
@@ -73,7 +74,7 @@ Filters combine on **one reading of one object** and, where requested, one link.
 * `kind` distinguishes calendar, duration, interval and relative objects. `role` takes document_date, entry_date, reference_date, due_date, service_period or duration. `entry_id` and `date_id` are source-local. Inspect a duration's `measurement_pointer` for the native quantity. Inspect an attachment's pointer to see why it applies.
 * `precision` lists aligned components, for example `year+month`, `day`, `ruler` or `none`. Use `year_status` and `month_status` for individual components. The statuses are established, possible, unresolved, unplaced (years only), or null for an absent component. `evidence_kind`, `evidence_formula` and `evidence_day` search the canonical values explicitly, including held fields.
 * `certainty` is definite, possible or unresolved. Definite means unqualified at the stated precision under these rules. An interval can have definite boundaries without a known duration. An externally disputed reading can be definite in the text. A role or entry filter also tests the link. Each reading exposes both its own `certainty` and the strongest matching `match_certainty`. Inspect the unfiltered object to see all alternatives.
-* `attributed` accepts `authority` (bdtns, cdli, oracc), `external_id`, `provenience`, `source_id`, ruler, year, range, month, intercalary and day. The default scope is origin. Other scopes are alternative, referenced, start, end and unsplit period. In Python `scope=None` searches all. Use `raw` for the individual assignment string in that scope and `date` for the full origin field of the catalogue row. No external assignment creates an entry link.
+* `attributed` accepts `authority` (bdtns, cdli, oracc, oracc_extra), `external_id`, `provenience`, `source_id`, ruler, year, range, month, intercalary and day. The default scope is origin. Other scopes are alternative, referenced, start, end and unsplit period. In Python `scope=None` searches all. Use `raw` for the individual assignment string in that scope and `date` for the full origin field of the catalogue row. No external assignment creates an entry link.
 
 Count entries with one `entries` call. For several calls, union the keys `(source_id, version_hash, entry_id)`. A single entry can have both clear and qualified links. The result sets for those filters can overlap. An expanded join of readings, attachments and amounts can multiply a posting. See the [schema](schema.sql).
 
@@ -91,4 +92,4 @@ When reusing saved date or entry handles, pass their `version_hash` to `inspect`
 
 Ordinary queries exclude archival records. Use `Chronology(include_archival=True)` explicitly. The report always counts the current population. `verify` checks the [release pin](release.json), file integrity, row digest, all source objects and associations, and historical deductions. For a changed release run `verify --current` and review the new report before repinning. The pinned upstream README has a documented checksum discrepancy. Only that exact README and manifest pair is recognized.
 
-The optional `python3 -m chronology.extract DOWNLOADS OUTPUT` rebuilds the three extract files from the exact bulk downloads listed in [catalogues.py](catalogues.py). Use a separate output directory and compare before updating any reference data. Preserve the [source acknowledgements and use conditions](SOURCES.md).
+The optional `python3 -m chronology.extract DOWNLOADS OUTPUT` rebuilds the four extract files from the exact bulk downloads listed in [catalogues.py](catalogues.py). Use a separate output directory and compare before updating any reference data. Preserve the [source acknowledgements and use conditions](SOURCES.md).

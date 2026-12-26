@@ -85,13 +85,15 @@ class CatalogueTests(unittest.TestCase):
             ("196882", "0000 . 08 - 28", None, 8, 28), ("066288", "SH48 - XIbis - 00", 48, 11, None),
             ("036190", "SH46 - 11, - 00", 46, 11, None),
         ):
-            item, = attributions(dict(external_id=eid, date=code))
+            row = dict(external_id=eid, date=code)
+            item, = attributions(row, "bdtns")
             self.assertEqual(item.raw, code)
             self.assertIn("BD26." + eid, item.flags)
             self.assertEqual((item.year, item.month, item.day), (year, month, day))
             self.assertEqual(item.intercalary, eid == "066288")
-            other, = attributions(dict(external_id="other", date=code))
+            other, = attributions(dict(external_id="other", date=code), "bdtns")
             self.assertIsNone(other.month)
+            self.assertIsNone(next(attributions(row, "oracc")).month)
 
     def test_pinned_crosswalk(self):
         rows = load_catalogues()
@@ -99,3 +101,9 @@ class CatalogueTests(unittest.TestCase):
                          ["IS01 - 11 - 00", "Amar-Suen.01.11.00", "IS01 - 11 - 00"])
         self.assertEqual(dict(rows["P204239"])["oracc"]["external_id"], "055101")
         self.assertEqual(sum(name == "bdtns" for name, _ in rows["P248978"]), 2)
+        self.assertFalse(any({"oracc", "oracc_extra"} <= dict(group).keys() for group in rows.values()))
+        self.assertEqual(sum("oracc_extra" in dict(group) for group in rows.values()), 11526)
+        supplement = dict(rows["P362236"])["oracc_extra"]
+        self.assertEqual(supplement["locator"], "cdli:P362236")
+        self.assertEqual(supplement["external_id"], "204348")
+        self.assertEqual(dict(rows["P362236"])["bdtns"]["external_id"], "164965")

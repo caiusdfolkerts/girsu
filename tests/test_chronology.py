@@ -163,6 +163,23 @@ class Corpus(unittest.TestCase):
         self.assertEqual(len(entries), 4)
         self.assertEqual(self.index.inspect(sid, entries[0]["pointer"])["value"]["id"], entries[0]["entry_id"])
 
+    def test_joint_catalogue_supplement(self):
+        origin, = self.index.attributed(source_id="P361899", authority="oracc_extra")
+        item, = origin["assignments"]
+        self.assertEqual((item["ruler"], item["year"], item["external_id"]), ("AS", 1, "204757"))
+        self.assertFalse(list(self.index.attributed(source_id="P361899", authority="oracc")))
+        group, = self.index.attributed(source_id="P362236")
+        self.assertEqual({(a["ruler"], a["year"]) for a in group["assignments"]},
+                         {("SH", 44), ("IS", 3)})
+        self.assertTrue(all(a["raw"] == "SH44//IS03+ - 00 - 00" for a in group["assignments"]))
+        self.assertFalse(list(self.index.attributed(source_id="P362236", start="SH45", end="IS02")))
+        # The supplement agrees with the recorded festival. The other
+        # two catalogues still give XI, retained solely as attributions.
+        self.obj("P499198", "date1", month=7)
+        self.assertFalse(list(self.index.dates(source_id="P499198", month=11)))
+        group, = self.index.attributed(source_id="P499198", month=11)
+        self.assertEqual({a["authority"] for a in group["assignments"]}, {"cdli", "bdtns"})
+
     def test_multi_month_account(self):
         rows = list(self.index.dates(source_id="P320461"))
         self.assertEqual(len(rows), 160)

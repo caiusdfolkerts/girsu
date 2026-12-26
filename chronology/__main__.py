@@ -7,6 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from .build import DATABASE, build
+from .catalogues import DOWNLOADS
 from .query import Chronology
 from .report import coverage
 from .verify import verify
@@ -40,7 +41,7 @@ def parser():
     external = search.add_argument_group("catalogue filters for attributed")
     for key in ("external-id", "provenience", "date", "raw"):
         external.add_argument("--" + key)
-    external.add_argument("--authority", choices=("bdtns", "cdli", "oracc"))
+    external.add_argument("--authority", choices=tuple(DOWNLOADS))
     external.add_argument("--scope", choices=("origin", "alternative", "referenced", "start", "end", "period"))
     return cli
 

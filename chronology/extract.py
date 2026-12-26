@@ -1,4 +1,4 @@
-"""Re-extract the date fields from three independently versioned bulk downloads."""
+"""Re-extract the date fields from the pinned bulk downloads."""
 
 import argparse
 import csv
@@ -14,14 +14,20 @@ from girsu import Graph
 from .catalogues import DOWNLOADS, HEADER
 
 
+ORACC = {"oracc": "epsd2/admin/ur3", "oracc_extra": "epsd2/catalogue"}
+
+
 def records(name, path):
-    if name == "oracc":
+    if name in ORACC:
         with zipfile.ZipFile(path) as archive:
-            cat = json.loads(archive.read("epsd2/admin/ur3/catalogue.json"))
+            cat = json.loads(archive.read(ORACC[name] + "/catalogue.json"))
         for sid, row in cat["members"].items():
+            if not sid.startswith("P"):
+                continue
             if row["id_text"] != sid:
                 raise ValueError(f"Inconsistent catalogue key {sid}")
-            yield sid, sid, row
+            locator = sid if name == "oracc" else row["project"] + ":" + sid
+            yield sid, locator, row
         return
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, delimiter="\t" if name == "bdtns" else ",")
@@ -31,9 +37,11 @@ def records(name, path):
             yield sid, str(number), row
 
 
+ORACC_FIELDS = ("date_of_origin", "provenience", "bdtns_id", "dates_referenced", "date_remarks")
 FIELDS = {
     "bdtns": ("Date", "Provenience", "BDTNS_no"),
-    "oracc": ("date_of_origin", "provenience", "bdtns_id", "dates_referenced", "date_remarks"),
+    "oracc": ORACC_FIELDS,
+    "oracc_extra": ORACC_FIELDS,
     "cdli": ("date_of_origin", "provenience", "external_id", "dates_referenced",
              "date_remarks", "alternative_years", "accounting_period", "date_updated"),
 }
@@ -54,6 +62,20 @@ def extract(name, path, ids, output):
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(HEADER[:2 + len(FIELDS[name])])
             writer.writerows(sorted(rows))
+    return {row[0] for row in rows}
+
+
+def extract_all(downloads, output, ids):
+    def write(name, wanted):
+        url, _ = DOWNLOADS[name]
+        return extract(name, downloads / url.rsplit("/", 1)[1], wanted, output)
+
+    write("bdtns", ids)
+    write("cdli", ids)
+    # The joint catalogue repeats the specialist project's assignments.
+    # Keep the latter intact for the 08b control population.
+    specialist = write("oracc", ids)
+    write("oracc_extra", ids - specialist)
 
 
 if __name__ == "__main__":
@@ -64,5 +86,4 @@ if __name__ == "__main__":
     args.output.mkdir(parents=True, exist_ok=True)
     graph = Graph()
     identifiers = {r["source_id"] for ds in ("sources", "catalogue") for r in graph.rows(ds)}
-    for key, (url, _) in DOWNLOADS.items():
-        extract(key, args.downloads / url.rsplit("/", 1)[1], identifiers, args.output)
+    extract_all(args.downloads, args.output, identifiers)

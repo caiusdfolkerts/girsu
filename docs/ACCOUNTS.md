@@ -1,0 +1,55 @@
+# Accounting checks
+
+Run the full [record validator](VALIDATOR.md) on the canonical record and the bound original bytes. Its accounting pass uses [the V1 account conventions](schema/ACCOUNT_VALUE_CONVENTIONS_V1.md) and [runtime refinements](schema/SOURCE_RECORD_RUNTIME_REFINEMENTS_V1.md). It requires the maintenance dependencies in `requirements.txt`.
+
+## Written quantities
+
+`maintenance.accounts.expression_components(expression)` returns a native vector of canonical rational strings or `None` if an essential operand is missing or the expression is unresolved. The calculation uses exact fractions. It skips marked deletions, respects subtraction and keeps distinct native components separate. A cancellation can produce an explicit zero. A missing component never supplies a zero.
+
+For example, the expression below evaluates to `{"gur": "2", "sila3": "-1/6"}`.
+
+```python
+from maintenance.accounts import expression_components
+
+expression = {
+    "rule": "native_vector",
+    "terms": [
+        {"op": "add", "number": "2", "unit": "gur"},
+        {"op": "subtract", "number": "1/2", "unit": "sila3"},
+        {"op": "add", "number": "1/3", "unit": "sila3"},
+    ],
+}
+assert expression_components(expression) == {"gur": "2", "sila3": "-1/6"}
+```
+
+This function evaluates supplied operands. The validator separately checks the original signs against the evidence anchors, including exact native unit spellings. A compound sign can support several explicitly qualified operands. In P204466, the shared anchor `5(disz)+[3(disz)]` supports two ordered terms with coefficients 5 and 3. Comparing each term to the entire compound would give the wrong check.
+
+The validator checks physical order using the first anchor of each known, operative term. It excludes later anchors used for shared units. For memberships it checks the first written operand of each member when all members have expressions. A calculation without a written position prevents this ordering test.
+
+## Standards and rate bases
+
+`UNITS` and `STANDARDS` expose the frozen V1 vocabulary. No unit conversion is defined. The royal designation `gur_lugal` requires the appropriate capacity components and evidence for the words `gur` and `lugal`. Inherited scope can supply those words separately. Open native labels must reproduce the selected evidence exactly. Arithmetic keeps each label's identity, including its editorial notation.
+
+A scoped relation can carry the governing standard across a panel. For P110601, `rel1` identifies `gur lugal` on line 6 and names the entries within its scope. Inspect this relation alongside the quantities before inferring that a standard is absent.
+
+A rate expression evaluates the numerator. The denominator, population and time basis are independent claims. An absent time basis supplies no period. For P111745, the two bird rates have numerators of 5 and 12 in the native `gin2-ta` unit. Qualification `q6` leaves their physical dimension unresolved while preserving both native values and per-animal bases.
+
+## Membership and calculation
+
+`recipe_inputs(recipe, memberships)` resolves the authoritative ordered operands. For a recap it follows the membership ID. The written target remains a separate measurement.
+
+`evaluate_recipe(recipe, measurements, memberships)` accepts dictionaries keyed by local IDs. It returns `(dimension, (standard_ref, native_standard_id), components)`, or `None` for a held input or incomplete membership. It raises `ValueError` on incompatible arithmetic. The function uses the supplied adopted inputs. The record validator checks their caches, dependencies and cycles independently.
+
+Addition and subtraction require the same dimension and standard identity. A quotient requires scalar operands on the same axis and a nonzero denominator. Multiplication requires an explicit ratio or a compatible rate and population. A duration can supply the basis of a time rate whose population is absent. A recipe with a conversion standard fails because V1 defines no conversion factors.
+
+A membership can establish documentary scope without authorizing a numerical sum. P123004's four personnel and ration classes contribute count and rate operands to the written grain recap. Their membership supplies no calculation. P110517 retains the first saga recap as written, even though its detail terms differ. The validator checks separately written values against their own expressions and calculated values against their recipes.
+
+## Repetition and overlap
+
+Membership and additive recipes must avoid overlapping operand branches. A written recap and its own details cannot contribute separately to one sum. A repeated pair inside one branch can describe the same posting in a detail and a recap. Adding the two branches independently would duplicate that posting.
+
+A supported documentary correspondence identifies exact local item pairs across a tablet and envelope. P204992 preserves the shorter tablet skin designation and the fuller envelope designation separately. P116312 preserves the quality `gibil` only on the envelope. Its qualified repetition describes one account without supplying that quality to the tablet.
+
+The validator checks the representations, not their historical interpretation. It cannot infer an omitted operand, a physical conversion or a missing association from numerical agreement. Source review remains necessary.
+
+Run the accounting regressions from the repository root with `python3 -m unittest discover -s tests -p test_accounts.py`.

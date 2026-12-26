@@ -1,4 +1,4 @@
-"""Audit whole item spans with the proposed answer hidden from reviewers.
+"""Audit item spans and changed layout matches with answers hidden from reviewers.
 
 Draw once from a frozen release. Preserve the draw across later revisions.
 Displayed CDL line ordinals and inclusive word numbers start at one.
@@ -16,6 +16,7 @@ from lexical.query import Index
 
 HERE = Path(__file__).parent
 QUOTAS = {'baseline': 90, 'segmented': 10, 'repeat': 10, 'elsewhere': 10}
+LAYOUT = {'blank': 11, 'reflow': 21, 'swapped': 1, 'control': 14}
 NONE = (0, 0, 0)
 
 
@@ -150,19 +151,24 @@ def outcome(answer, prediction):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db',type=Path,required=True)
+    parser.add_argument('--layout',action='store_true',help='check the separate layout sample')
     selection=parser.add_mutually_exclusive_group()
     selection.add_argument('--draw',action='store_true',help='show the original cases without answers')
     selection.add_argument('--redraw',action='store_true',help='sample the current build afresh')
     args=parser.parse_args()
+    if args.layout and args.redraw:
+        parser.error('The layout follow-up uses frozen coordinates from a comparison of two builds')
     with Index(args.db) as index:
         if args.redraw:
             for case,(address,_) in enumerate(draw(index.db),1):
                 print(display(index.db,case,address))
             return
-        with (HERE/'blind-review.csv').open(encoding='utf-8') as f:
+        filename = 'layout-review.csv' if args.layout else 'blind-review.csv'
+        with (HERE/filename).open(encoding='utf-8') as f:
             review=list(csv.DictReader(f))
-        if (Counter(r['group'] for r in review)!=Counter(QUOTAS)
-                or len({r['source'] for r in review})!=len(review)):
+        if (Counter(r['group'] for r in review)!=Counter(LAYOUT if args.layout else QUOTAS)
+                or len({r['source'] for r in review})!=(33 if args.layout else 120)
+                or sum(bool(r['second_line']) for r in review)!=(9 if args.layout else 24)):
             raise ValueError('Unexpected review sample')
         initial, result, paired = Counter(), Counter(), Counter()
         writer=csv.writer(sys.stdout,lineterminator='\n')
@@ -177,13 +183,11 @@ def main():
             if args.draw:
                 print(shown)
                 continue
-            if addr[1:] not in selections(index.db,addr[0]):
+            if not args.layout and addr[1:] not in selections(index.db,addr[0]):
                 raise ValueError(f'Item selection {case} changed')
             external = edition(index.db,addr[0])
             answer = reviewed(r,external)
             original = reviewed(r,external,'initial_')
-            if bool(r['second_line']) != ((case-1)%30<6):
-                raise ValueError(f'Unexpected overlap in case {case}')
             if r['second_line']:
                 second = reviewed(r,external,'second_')
                 paired['agree' if second==answer else 'disagree']+=1

@@ -1,0 +1,48 @@
+case,group,source,physical,start,end,initial_line,initial_first,initial_last,digest,line,first,last,note,second_line,second_first,second_last,second_note
+1,reflow,P116695,8,0,1,4,1,1,65a959728e804651e6ad14163e497700215f76ddde73fe6de7b5f9f73b864edf,4,1,1,Name stands alone between lu₂-{geš}tukul and mu-da-gen-na.,,,,
+2,reflow,P203614,11,0,1,6,4,4,d2b60d593cf6beabb0b7f2cf2d18ad4c6ec77a3c55df0b3ae0a67c6dc906919e,6,4,4,Joined obverse lines place maš-e between {d}nanna and i₃-pa₃.,,,,
+3,control,P317763,28,1,2,0,0,0,4eb0973878358ab6c3135f17e401ff5a1d5a7f08be01b82ff13a173bd4cbfb18,0,0,0,Month before day twelve has KIN in place of sag₁₁,,,,
+4,reflow,P205205,7,1,2,3,1,1,83e0c002f58225b551347a809851d82c2c0e1014ba2fb595a153fc3bd68c5366,3,1,1,Separate line between zi-ga and i₃-gal₂,,,,
+5,blank,P317763,28,0,1,23,1,1,cd67cfcb0b6eec2ad1b7d382def7dd25bca966bc7ad8737e20b8d699e5c66a40,23,1,1,Month marker between še-bi 4(ban₂) and day twelve despite changed month reading,,,,
+6,control,P204480,23,1,2,0,0,0,7e0feed1e776330489c111e968919bb7f3eb9aea5bafcc5302b6623a9d39a9f6,0,0,0,After seven anše apin-bi ORACC reads urub{ki} instead of uru₁₁{ki}.,,,,
+7,control,P317633,38,0,1,0,0,0,523811cfc1c2a853ff2f3faee604b887a0cd74bd8e0bb8d0a650f352d8268b16,0,0,0,Before 2(šar₂) ORACC reads šu-nigin₂ with a different index from šunigin,,,,
+8,control,P317131,24,0,1,0,0,0,9f86f44424101111b4807448c19cae9a4339172d82927e98549e5b4851f3799a,0,0,0,Before 5(šar₂) ORACC reads šu-nigin₂ with an index absent from šunigin.,,,,
+9,blank,P317526,19,2,3,14,3,3,f46ce908ba2f8496480b7713540282eb3117934777f76d9c6c6720d379a5398f,14,3,3,First reverse total places 2(u) between 5(geš₂) and udu,,,,
+10,control,P406615,10,2,3,0,0,0,f11a388986a43451074b7043dce8496a459845e74b0369405ecb3bd1cb5a7ff3,0,0,0,After kilib₃-ba the reading is tak₄-a versus taka₄-a,,,,
+11,reflow,P202827,9,1,2,4,1,1,862e1605bde66bf47657aa6e171665e70d786262096a7ea610419c4539616187,4,1,1,After ARAD₂-mu the next line begins dumu before lugal-nemurₓ,,,,
+12,reflow,P111232,7,1,2,2,2,2,42b18d657b150af1dbb9f6d9a87f89d9a9204112629d069f9d2a28a76bc065fb,2,2,2,Second pisan precedes ba-zi with dumu na-silim on next line,,,,
+13,control,P500250,8,0,1,0,0,0,bf48b34cb43e120295e182cb0ed3d748aff450a986e582a3408bc2e24dcb1f1c,0,0,0,Both editions lose the opening of the name before šu,,,,
+14,blank,P406615,10,0,1,5,1,1,d40d40e6a4345909d05b70d21f97f27c018d7af121aefde6f0bb0ba73d7b6f25,5,1,1,Reverse še-bi immediately precedes kilib₃-ba and the year formula follows,5,1,1,Reverse še-bi precedes kilib₃-ba and the Simurum year formula.
+15,control,P317145,23,0,1,0,0,0,82788bcc5bb122f8ab2f68e17d705dcbd138e9f02d09f86d72ba3ba276123e27,0,0,0,Second total before 1(geš₂) reads šu-nigin₂ where Girsu has šunigin.,,,,
+16,reflow,P413900,9,0,1,3,1,1,900d56ca61aedca9e9ac89ce1caff109f346a71a3730c317a561243334bbda0d,3,1,1,After iri-ul the name precedes dumu with he₂-ti on the next line.,,,,
+17,control,P406627,10,3,4,0,0,0,22be6ef6bbc85b68ff43c2c8e65b40d73c8e067227597f28d0576ba2f4cda600,0,0,0,After nin-šubur dumu the name ends ba-u₂ versus ba-ba₆,,,,
+18,reflow,P205204,9,1,2,3,2,2,52bde4322d61637e5136ca6cab2b9a8fdf58f48d806562bdcdf75edf690d0d26,3,2,2,After lu₂ with ugnim{ki} on the following line.,,,,
+19,control,P114401,24,6,7,0,0,0,2a5a2748d2e339bb1437ac3e0dcefd729fc811072af3b4fbd229ab85adc2d5c2,0,0,0,Surfaces reversed and še-ba zi₃ before zi-ga lacks the še₃ suffix,0,0,0,Surfaces reversed and še-ba zi₃ differs from še-ba-še₃ before zi-ga.
+20,blank,P204480,23,0,1,17,1,1,be84789376531aece97b4de09dfdf3732690e06e051afc928e2c67395f47afa5,17,1,1,Obverse first column between anše apin-bi 7(diš) and 41 gu₄,,,,
+21,reflow,P205489,9,6,7,5,3,3,49c3ed395d993142b1ab49676035b42d3a0fb38e48a9d908d425cf8a5f4376a4,5,3,3,Second e₂-uš-bar follows u₃ and {d}ba-ba₆ begins next line,,,,
+22,reflow,P500250,9,0,1,4,3,3,92f8a126b71360ac4a137e35b417303dd8e342def9890e23a537aaa4a2dbadca,4,3,3,Joined obverse lines end with šu ba-ti before reverse month,,,,
+23,blank,P406627,10,2,3,5,3,3,4722c5173b2be309be75a1430da549dd0d952aa51bab51900ee014987d5c4cb1,5,3,3,Reverse dumu follows giri₃ lu₂-{d}nin-šubur despite change in following name,,,,
+24,blank,P317131,23,1,2,18,2,2,5a3050f472ea035e44bc9b9d648c0dbf72a8031d93961ae327196da09ac1c71b,18,2,2,First total after {d}nanna-si-sa₂ continues with 2(geš₂) and 2(u).,,,,
+25,control,P315908,27,1,2,0,0,0,13e34f92b4a764c58780b317899a1b58f90d2033bfa4b890b5b84338ce5d38a7,0,0,0,Both editions show an unreadable final sign in ur-AN-[x] after the gu₄ compound.,,,,
+26,reflow,P132466,7,1,2,3,2,2,94fc6c917c89519f9914d4933293eda93416bef89e161757100a57466391e7d0,3,2,2,Between la₂-ia₃ and the joined word beginning gu₄-e.,,,,
+27,reflow,P102059,15,5,6,9,4,4,382ec7eb2b2c3de9c7b7643ff2eae7dda73d6eb260585255a07f50045a1d4754,9,4,4,Second part of year formula between 1(u) and 1(diš)-kam-aš,,,,
+28,reflow,P202761,11,0,1,6,4,4,bda1afca98e22f4bfbb5a570c58a7913a1c9e21f879f5cc034725c7c64c71611,6,4,4,Joined obverse lines place maš-e between {d}nanna and i₃-pa₃,6,4,4,Joined obverse lines place maš-e between {d}nanna and i₃-pa₃.
+29,blank,P208289,14,1,2,9,2,2,9e8828be692547707dc93339175770dade05da9878337bf7bc36dd21317e4f3a,9,2,2,Reverse repetition precedes fifteen guruš and lu₂-{d}nin-gir₂-su.,,,,
+30,reflow,P111174,10,0,1,5,1,1,6b1fd96e275a2b8528f9ed21cd3a9761b8bbf186b02f21014cc4fe8165f9d31c,5,1,1,Reverse opens with ki before ur-nigar{gar} and the joined seal clause.,5,1,1,Reverse opens with ki ur-nigar{gar} followed by the seal entry
+31,reflow,P204991,9,0,1,2,3,3,9ad1949707ea93ec0d24922038731597194d3b56ef7f28396c1c62c9fdc3d773,2,3,3,ORACC joins gurum₂-ma to kišib₃ ra-a immediately before šabra-ne.,2,3,3,Joined to kišib₃ ra-a immediately before šabra-ne
+32,blank,P315908,67,1,2,57,2,2,fd136d2a3ba1a79b9e626326ffb028b39829d25bf7c7f5b95d2544731bbcec35,57,2,2,Third consecutive one in totals has geš-ur₃ hun-ga₂ before twenty workers,,,,
+33,control,P316965,18,0,3,0,0,0,208bdbe0e3b0008e86c0812125cd1a67d8b5090779a91d1e104aea2d496c8910,0,0,0,Reverse fifteen follows šu-nigin₂ whose final index differs from šunigin,,,,
+34,reflow,P203591,7,1,2,3,2,2,cf8796d7ea6e895a6543a7268f8d9d12977c58f6c4f44c4fbbbe7f71a0a8ec7d,3,2,2,Between mu and lu-lu-bu-um{ki} on the combined line.,,,,
+35,control,P317526,19,0,1,0,0,0,a605f056bf9184912637ed92ea59931e9b1a6447e50298934aa5aba14810361d,0,0,0,First total after Nanna reads šu-nigin₂ with changed final index,,,,
+36,reflow,P110912,20,4,5,9,3,3,7cfa88270070c4edd5cf176f6d55c371195d019a81a330f0eeaadff0d363beba,9,3,3,Split reverse line ends with nig₂-ka₉-ta šu su-ba before mu.,9,3,3,Split reverse line ends with nig₂-ka₉-ta šu su-ba.
+37,reflow,P116603,23,0,1,13,1,1,7989be4d4710626e8d892577a43642cf62c0d4a330e7ff90d798aabfb38fc2a9,13,1,1,Second seal column after dub-sar with al-la-mu and šabra,13,1,1,Second seal column after dub-sar and before al-la-mu šabra.
+38,blank,P317145,22,6,7,17,7,7,aeadffe8b7e5792621e5c7381fbe95378f8e6ed243160f97d942eac9126ba0d7,17,7,7,First total after {d}nanna-si-sa₂ has the half between 1(diš) and sila₃.,17,7,7,First total after {d}nanna-si-sa₂ gives half before sila₃ for 162 udu
+39,reflow,P113386,14,2,3,10,1,1,9a33ebfed45408886246b3cf664ffc2bca4f881dd443c0707e6016762f8274da,10,1,1,Separate line between lugal-me-lam₂ and lugal-an-na-ab-tum₂-e retains the full suffix.,,,,
+40,reflow,P458551,13,0,1,6,3,3,a83d0c6d4637c2725de1b243c35b4509fc22f31fbef67b5dea50cedab77175c8,6,3,3,Second seal column joins šabra to dumu al-la-mu before ARAD₂-zu,,,,
+41,swapped,P114401,23,4,5,5,5,5,9cd92f9f95a0b7f0733b3f8b6cc1fd8e684e7ee79ff1577cdfe96a41f59e59bd,5,5,5,Surfaces reversed. The total after lugal-ušumgal has 9(aš) before 1(ban₂).,,,,
+42,blank,P317633,336,2,3,316,3,3,967331417cb4cc5e33c6cf0ca1f76b3eafcb2953dadee18cbdf2aa59b51d3840,316,3,3,Column seven has 6(diš) before erin₂ and ugula na-ba-sa₆ after še-ba.,,,,
+43,control,P208289,18,0,2,0,0,0,9d535c62b7b0130f17cd7bb04d6b9c0c6b1a4e2f92a2ee6de0077ca93513d28f,0,0,0,Before en-nu-lum-ma ORACC reads gan₂ lugal-TUR-še₃ instead of GAN₂ lugal-dumu-gi₇.,,,,
+44,reflow,P202803,8,0,1,4,1,1,20033d6262262e45191160a11724d4058a385a06d992babd77b152c12c1893b2,4,1,1,First mu us₂-sa precedes e₂ puzur₄-da-ga on the combined envelope line.,,,,
+45,blank,P316965,17,6,7,12,5,5,e3fb36cba33c56f4865e5f2c61f96f7f45f1cecf12a123abb89a877f845a2211,12,5,5,First reverse total combines 9(geš₂)+5(u)+5(diš) leaving fraction at word five,,,,
+46,reflow,P201235,8,7,8,5,3,3,3ce06fc338007735a22bcec06f5fdb45cf5439b51a55366532b809e31220274e,5,3,3,First da-da-kal-la follows erin₂-tur-tur and precedes ugula before ba-u₃.,5,3,3,First obverse kišib₃ da-da-kal-la ends in ugula before ba-u₃
+47,control,P205489,7,4,5,0,0,0,7b35b37167252467fb24bf6c1d17eed96d6149adf6f804e82d3eb42d96d7d9e5,0,0,0,Both editions show unreadable x after lu₂ following uš-bar.,,,,

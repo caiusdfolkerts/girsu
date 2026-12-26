@@ -1,0 +1,2 @@
+# Maintenance only. The reader uses Python's standard library.
+jsonschema-rs==0.67.0

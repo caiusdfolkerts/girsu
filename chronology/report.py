@@ -96,6 +96,7 @@ def coverage(index):
     years_by_source, named_by_source = defaultdict(set), defaultdict(set)
     days_by_source = defaultdict(set)
     year_sources, clear_sources = set(), set()
+    qualified_sources, incomplete_sources, competing = set(), set(), set()
     direct_sources, edition_objects = set(), 0
     qualifications = Counter()
     for obj in index.dates():
@@ -136,8 +137,14 @@ def coverage(index):
         years_by_source[sid].update(codes)
         if any(r["position"] and r["year_basis"] == "formula" for r in readings):
             direct_sources.add(sid)
-        if codes and readings[0]["certainty"] == "definite" and doc_dates[sid, obj["date_id"]]:
+        if len(codes) > 1:
+            competing.add(sid)
+        if any(r["position"] is None for r in readings):
+            incomplete_sources.add(sid)
+        if codes and all(r["certainty"] == "definite" for r in readings) and doc_dates[sid, obj["date_id"]]:
             clear_sources.add(sid)
+        else:
+            qualified_sources.add(sid)
         audit["formula_objects"] += 1
         formula = obj["year_formula"].strip().removeprefix("mu ").strip()
         if formula in CONTROLS:
@@ -153,6 +160,7 @@ def coverage(index):
 
     formula_docs = set(years_by_source)
     matched = {s for s in formula_docs if years_by_source[s]}
+    single = {s for s in matched if len(years_by_source[s]) == 1}
     gaps = defaultdict(Counter)
     for sid in formula_docs - simple:
         group = gaps[representation(oracc.get(sid))]
@@ -188,6 +196,13 @@ def coverage(index):
         objects=dict(kinds), formulas=dict(year_counts), named_months=dict(months),
         formula_sources=len(year_sources), document_formula_sources=len(formula_docs),
         with_text_candidate=len(matched), simple_oracc=len(simple),
+        document_years=dict(
+            one_number=len(single), several_numbers=len(matched - single),
+            none=len(formula_docs - matched),
+            one_with_unplaced_or_missing=len(single & incomplete_sources),
+            one_all_objects_clear=len(single - qualified_sources),
+            several_on_one_object=len(competing),
+        ),
         with_direct_formula_candidate=len(direct_sources),
         with_edition_candidate_only=len(matched - direct_sources),
         edition_formula_objects=edition_objects,

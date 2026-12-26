@@ -36,6 +36,9 @@ class Corpus(unittest.TestCase):
         self.assertEqual(counts["objects"], dict(calendar=20033, relative=577, interval=731,
                                                 duration=1925, held=1))
         self.assertEqual(counts["document_formula_sources"], 11068)
+        self.assertEqual(counts["document_years"], dict(
+            one_number=8584, several_numbers=2119, none=365, one_with_unplaced_or_missing=27,
+            one_all_objects_clear=6552, several_on_one_object=2096))
         self.assertEqual(counts["simple_oracc"], 9191)
         self.assertEqual(counts["cdli_2026_references"], dict(
             sources=18409, nonempty=16718, with_alternatives=515,

@@ -22,67 +22,108 @@
     "catalogues": {
       "bdtns": {
         "catalogue": 16346,
-        "comparable": 10126,
-        "day_comparable": 1242,
+        "comparable": 10141,
+        "day_comparable": 1244,
         "day_disjoint": 39,
-        "disjoint": 169,
-        "formula_sources_with_origin": 10390,
+        "disjoint": 168,
+        "formula_sources_with_origin": 10392,
         "inserted_xi_vs_plain_xi": 108,
-        "month_comparable": 7807,
-        "month_disjoint": 249,
-        "origin_year": 10818
+        "month_comparable": 7796,
+        "month_disjoint": 247,
+        "origin_year": 10820
       },
       "cdli": {
         "catalogue": 18399,
-        "comparable": 10418,
-        "day_comparable": 1333,
+        "comparable": 10432,
+        "day_comparable": 1336,
         "day_disjoint": 18,
-        "disjoint": 198,
+        "disjoint": 199,
         "formula_sources_with_origin": 10694,
         "inserted_xi_vs_plain_xi": 0,
-        "month_comparable": 8284,
-        "month_disjoint": 36,
+        "month_comparable": 8278,
+        "month_disjoint": 37,
         "origin_year": 11257
       },
       "oracc": {
         "catalogue": 17774,
-        "comparable": 10342,
+        "comparable": 10355,
         "day_comparable": 1296,
         "day_disjoint": 41,
-        "disjoint": 77,
+        "disjoint": 76,
         "formula_sources_with_origin": 10604,
-        "inserted_xi_vs_plain_xi": 110,
-        "month_comparable": 7966,
-        "month_disjoint": 250,
+        "inserted_xi_vs_plain_xi": 109,
+        "month_comparable": 7952,
+        "month_disjoint": 247,
         "origin_year": 10971
+      },
+      "oracc_extra": {
+        "catalogue": 601,
+        "comparable": 258,
+        "day_comparable": 15,
+        "day_disjoint": 0,
+        "disjoint": 0,
+        "formula_sources_with_origin": 259,
+        "inserted_xi_vs_plain_xi": 0,
+        "month_comparable": 193,
+        "month_disjoint": 3,
+        "origin_year": 262
       }
+    },
+    "cdli_2026_references": {
+      "changed": 386,
+      "flagged_fake": 2,
+      "newly_filled": 334,
+      "nonempty": 16718,
+      "period_comments": 55,
+      "school_text": 15,
+      "shared": 18399,
+      "sources": 18409,
+      "uncertain_period": 2,
+      "uncertain_provenience": 314,
+      "with_alternatives": 515
     },
     "current": 18409,
     "day_ordinals": 2549,
     "document_formula_simple_oracc": 8950,
     "document_formula_sources": 11068,
-    "external_only_on_formula_sources": 291,
+    "document_years": {
+      "none": 365,
+      "one_all_objects_clear": 6552,
+      "one_number": 8584,
+      "one_with_unplaced_or_missing": 27,
+      "several_numbers": 2119,
+      "several_on_one_object": 2096
+    },
+    "edition_formula_objects": 19,
+    "external_only_on_formula_sources": 279,
     "formula_sources": 11383,
     "formulas": {
-      "established": 9323,
-      "multiple": 2550,
+      "established": 9322,
+      "multiple": 2556,
       "numbered_and_unplaced": 14,
-      "possible": 1449,
+      "possible": 1464,
       "unplaced": 9,
-      "unresolved": 469
+      "unresolved": 449
     },
+    "linked_catalogue_sources": {
+      "equivalence": 12,
+      "identifier": 280,
+      "publication": 331
+    },
+    "linked_origin_year": 377,
+    "linked_origin_year_only": 4,
     "named_months": {
-      "established": 12126,
-      "multiple": 195,
-      "possible": 841,
+      "established": 12108,
+      "multiple": 197,
+      "possible": 859,
       "unresolved": 73,
       "with_intercalary_candidate": 428
     },
-    "no_year_candidate": 92,
+    "no_year_candidate": 86,
     "object_certainty": {
-      "definite": 15347,
-      "possible": 7263,
-      "unresolved": 657
+      "definite": 15318,
+      "possible": 7300,
+      "unresolved": 649
     },
     "objects": {
       "calendar": 20033,
@@ -96,7 +137,7 @@
       "absent": {
         "oracc_numbered": 0,
         "sources": 275,
-        "with_text_candidate": 266
+        "with_text_candidate": 270
       },
       "alternatives": {
         "oracc_numbered": 558,
@@ -121,23 +162,25 @@
       "other_qualified": {
         "oracc_numbered": 50,
         "sources": 50,
-        "with_text_candidate": 33
+        "with_text_candidate": 34
       },
       "placeholder": {
         "oracc_numbered": 0,
         "sources": 144,
-        "with_text_candidate": 45
+        "with_text_candidate": 46
       },
       "single_plus": {
         "oracc_numbered": 1038,
         "sources": 1038,
-        "with_text_candidate": 1023
+        "with_text_candidate": 1025
       }
     },
     "unresolved_links": 267,
-    "with_definite_document_reading": 6765,
-    "with_text_candidate": 10685,
-    "without_simple_but_matched": 1944
+    "with_definite_document_reading": 6740,
+    "with_direct_formula_candidate": 10687,
+    "with_edition_candidate_only": 16,
+    "with_text_candidate": 10703,
+    "without_simple_but_matched": 1952
   },
   "verification": {
     "historical_deductions": {
@@ -147,26 +190,31 @@
     },
     "inputs": {
       "MANIFEST.json": "34914e88590a3aafded7abc5e00b75868f7a2c91d5dc3cbc56223edf8b4c3345",
-      "arithmetic.py": "ea871cc783c5b2d92e3f31250b556deaa6e286940be2e672df270c36f52d515a",
+      "arithmetic.py": "bd89494c0d81bf3aa06a857ea36d952dd94de371c3914c75859675d4d8247d52",
       "bdtns.csv.gz": "818549f001529e863e0b55e2c21b32afe37887e9075dfcd4a6ed263e612a96c5",
-      "build.py": "e234ae430f86359dada86dfeb36cb43cb1ce04550267505c834ea91662ff2af7",
-      "catalogues.py": "a29aa6f20746f7fd339bcb0c001c9f83eb2e570e420cd57a77f7ff9ced4ec213",
+      "build.py": "1ba22418a14564ae2663b12cd28084d5808dc2f1a1dd6474c704259cc8e9b466",
+      "catalogues.py": "5731c4206787f28420dc1ef495782a684474c20bbdcae9e6ca915208191f5b4f",
       "cdli.csv.gz": "88afe1ff49a398651cf111df5090c6ffb0328b49d6ea0a4a464704ede039fc3f",
-      "extract.py": "2b7199d2a1aeba60cadf9eb84a68a782ee9c44befa4165e4b9177f39d156cb7f",
+      "cdli_2026.csv.gz": "ded4dab040499bce6f278e0c5174a71de63c5394254bbbae0153c7698fb88b87",
+      "extract.py": "c69f4e6f181dff152cd0fe15c02278cfb8284d62406312b21f0ae873bc523010",
       "girsu.py": "d0df6ade9f81dea64c8473d52d5e92830d7105f6b42b909e3bb45a98dcf7faa7",
-      "month_context.tsv": "e9c3493eb46b076451603efb83cd0e3134dc538ebfa57f6ef1b3b4df1d7b10ca",
+      "identity.tsv": "97e351772339a02ce0ae90a93374f668d5dd845fe74e77ce007005cdd51a99e6",
+      "linked.csv.gz": "9a7165597baaeddfb391195f49716b8f839f6253fdc06cf2c287cbcd2189a385",
+      "month_context.tsv": "880efc77252767c78baefe64e3fd5c818df14fd9d42ab46ab9abccca50f57ffe",
       "month_segments.tsv": "8d857f368f77bc4799369e6cd4a88211f79bb32da9d010554604d6e6bef41ccf",
-      "months.py": "f04edeaf68a8b98700dfc9344fa09567d4259bf787eacbf40b98a4c1854bcbdf",
-      "months.tsv": "2ba0d07f21a0776a7156393ee8a1524da50128ae6d74695563b572b18d7df117",
-      "normalize.py": "152aec6c8e10f5cdc960dd4efd795b4eac7d2a2042e3706c5a6422665ee6929a",
+      "months.py": "98da95e4258fd3a5d0fc5abd6e9e48b82a593dca990fecb9db0b43983bb586e6",
+      "months.tsv": "0b3f9654bfd18d8ee8b524f50e1d98bc618331e85ff6fc8d014d27b250d11e94",
+      "normalize.py": "36c356468c7f952f04b5279eae597a7aab4d4abd7e739a409749fe8e0c69f9d0",
       "oracc.csv.gz": "01cddc2c13dbd76c8860560446e15a5bdaee33fb5fdec9afff7a6f44cbdfcce7",
+      "oracc_extra.csv.gz": "e40a454e358c26dbd824cd7aee9d71d8f48e805ecf6338cd2ef0b0bcc5e5592d",
       "regnal.py": "21ec059213e3c83857ad88d114922035817145867efd9ca59e4879ebf651670e",
       "relations.py": "b360fbc6e91f13a4899ae52865f81f9b6a23cb7ebb70310bb2e660534923dde3",
-      "schema.sql": "9ff0f077e57f7e0a253689b4135b0cd3592c4ccf6d58879cdca66977fa204f4e",
-      "year-names-v1.tsv": "784e6b38355fa2168f74e909182fc071d8c0c5ca874c5f4ee5b312d83613317c",
-      "years.py": "d130e2092d4b2f744abea376f947cef314aad34bb9a76ba6bf9457cff5dc1c1d"
+      "schema.sql": "2e6fdf702c883cb0d13c71f6f4f7c9ddde4b39e304c60853cdc7275b08e66043",
+      "year-names-v1.tsv": "e508855caf58a68fa7852a58e3c1596482294dfaa68a6a5b9b6e267bd2efc811",
+      "year_editions.tsv": "9ac90bfee7516611b739ecd3de94620eb9f209c984be2759320611cb15728743",
+      "years.py": "6d41e8ec5b53ac2f35e876109297a3a0757762f2dbed1084c2530c10662435e3"
     },
-    "logical_sha256": "1bdcd9512b320798e3f9db0a0574bea46aa88ed98c2215597de1e5f328697db1",
+    "logical_sha256": "1a9a8d8a6086fe7eca87692ef9944a22052879c3e8f82e719d32967fe9a0c1a3",
     "reconciled": {
       "links": 124381,
       "objects": 23267,

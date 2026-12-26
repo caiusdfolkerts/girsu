@@ -14,6 +14,7 @@ from .resolve import Match, positions
 REVISION = '66e0643efd230401210e27db353ebb6d7228b1bb'
 URL = f'https://api.github.com/repos/cdli-gh/mtaac_gold_corpus/zipball/{REVISION}'
 COLLECTIONS = {'to_dict': 'mtaac_manual', 'external': 'mtaac_projected'}
+EMPTY_SEGMENTATIONS = ('', '_', '_[_]', '?')
 
 
 def load(path):
@@ -67,7 +68,7 @@ def attach(db, doc, file):
             coords = (link.basis,link.match,link.line,link.start,link.end,link.marked) if link else (None,)*6
             db.execute("INSERT INTO mtaac VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (aid, str(path), header, raw, form, segm, xpos, *coords))
-            if link and link.match in ('exact','segmented') and segm not in ('', '_', '_[_]'):
+            if link and link.match in ('exact','segmented') and segm not in EMPTY_SEGMENTATIONS:
                 location[link.line,link.start].append((link, aid, COLLECTIONS[path.parent.name]))
     return location
 

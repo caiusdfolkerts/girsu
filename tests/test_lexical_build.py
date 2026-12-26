@@ -271,7 +271,8 @@ class Lifecycle(unittest.TestCase):
                      'o.2.1\tudu\tudu[sheep]\tN\t_\t_\t_\n')
         with ZipFile(supplemental, 'w') as archive:
             archive.writestr('morph/to_dict/P1.conll', annotated)
-            archive.writestr('morph/external/P3.conll', annotated.replace('P1','P3'))
+            projected = annotated.replace('P1','P3').replace('mug[wool]\tN', '?\t?')
+            archive.writestr('morph/external/P3.conll', projected)
             archive.writestr('morph/to_annotate/P2.conll', 'unannotated')
         with patch.dict(build.ARCHIVES, {supplemental.name: checksum(supplemental)}):
             self.rebuild()
@@ -280,6 +281,8 @@ class Lifecycle(unittest.TestCase):
                 self.assertEqual(db.count(route='mtaac_manual',xpos='N'), 2)
                 self.assertEqual(db.count(route='mtaac_projected',xpos='N'), 1)
                 self.assertEqual(db.count(route='mtaac_projected',layer='canonical'), 2)
+                self.assertEqual(db.count(route='mtaac_projected',layer='canonical',segm='?'), 0)
+                self.assertEqual(db.db.execute("SELECT count(*) FROM mtaac WHERE segm='?'").fetchone(), (1,))
                 row, = db.search(segm='siki[wool]', route='mtaac_manual')
                 self.assertEqual(row['matched_by'], [['mtaac_manual']])
                 with patch.object(girsu.Graph, 'neighbours', side_effect=KeyError):

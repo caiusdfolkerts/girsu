@@ -132,7 +132,8 @@ def check_tables(db):
             OR l.match NOT IN ('exact','segmented'))''',
         'unsupported MTAAC link': '''SELECT 1 FROM hit h JOIN mtaac m ON h.analysis=m.analysis
             WHERE h.route NOT IN ('mtaac_manual','mtaac_projected') OR m.match IS NULL
-            OR m.match NOT IN ('exact','segmented') OR m.end-m.start!=h.stop-h.first''',
+            OR m.match NOT IN ('exact','segmented') OR m.end-m.start!=h.stop-h.first
+            OR m.segm IN ('', '_', '_[_]', '?')''',
         'duplicate occurrence': '''SELECT 1 FROM alignment
             GROUP BY source,line,start HAVING count(*)>1''',
         'wrong form': '''SELECT 1 FROM analysis a JOIN lex_form f USING(form_id)

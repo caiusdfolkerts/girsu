@@ -63,6 +63,28 @@ class Release(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.index.count(identifier='o0038944.3')
 
+    def test_manual_and_projected_morphology_keep_their_own_ids(self):
+        examples = [
+            ('manual','P100149','/entries/0/items/0/native_term_id','o.1.4','zid[flour]','N'),
+            ('projected','P254348','/document/purposes/1/native_term',
+             'o.10.2','nam-til3[life]','N.3-SG-H-POSS.TERM'),
+        ]
+        for collection, source, pointer, node, segm, xpos in examples:
+            route = 'mtaac_' + collection
+            row, = self.index.search(source=source, pointer=pointer, node=node,
+                                     route=route, segm=segm, xpos=xpos)
+            self.assertEqual(row['matched_by'], [[route]])
+            detail = self.index.inspect(source,pointer)
+            reading, = [r for r in detail['readings'] if r['route']==route and r['node']==node]
+            self.assertIsNone(reading['sense_id'])
+            self.assertTrue(reading['mtaac']['path'].endswith(source + '.conll'))
+            self.assertEqual(reading['mtaac']['row_text'].split('\t')[:4],
+                             [node,reading['mtaac']['written'],segm,xpos])
+        self.assertIsNone(detail['oracc'])
+        self.assertEqual(self.index.count(source='P254350',route='mtaac_projected',segm='?'),0)
+        self.assertEqual(self.index.db.execute(
+            "SELECT count(*) FROM mtaac WHERE segm='?'").fetchone(), (80,))
+
     def test_marked_spans_are_not_independent_fields(self):
         q = dict(kind='item',value='atf:siki%23-bi',key='siki-bi')
         self.assertEqual(self.index.count(**q),420)

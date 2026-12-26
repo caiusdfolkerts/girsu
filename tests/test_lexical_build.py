@@ -1,0 +1,175 @@
+"""Small, offline, end-to-end editions, including replacement and stale evidence."""
+import base64
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+import shutil
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+import girsu
+from lexical import build
+from lexical.query import Index
+from lexical.oracc import PROJECT
+from lexical.snapshot import checksum
+from test_lexical_oracc import entry, header, lemma, line
+
+
+def text(sid, spelling='siki mug', kind='unclassified', held=False):
+    raw = f'&{sid}\n@tablet\n1. {spelling}\n2. udu\n'.encode()
+    original = sha256(raw).hexdigest()
+    ev = [{'id': 'e1', 'spans': [{'line': 3,'token_start': 0,'token_end': len(spelling.split())}]},
+          {'id': 'e2', 'spans': [{'line': 4,'token_start': 0,'token_end': 1}]}]
+    record = dict(document=dict(evidence=ev, source_id=sid, dates=[], purposes=[],
+                  source_version=dict(sha256=original, bytes=len(raw))),
+                  mentions=[], relations=[], qualifications=[], reasoning=[],
+                  entries=[{'id': 'x', 'action': dict(id='a',type='issue',evidence=['e1']),
+                            'items': [dict(id='i',type_id=kind,designation=['e1'],
+                                           native_term_id='atf:'+spelling.replace(' ','%20').replace('#','%23')),
+                                      dict(id='i2',type_id='sheep_skin',designation=['e2'],
+                                           native_term_id='atf:udu')]}])
+    payload = json.dumps(record)
+    base = dict(source_id=sid, current=True, original_hash=original,
+                version_hash=sha256(payload.encode()).hexdigest())
+    canonical_hash = girsu.digest(record)
+    if held:
+        record['entries'][0]['items'][0]['native_term_id'] = None
+    return {'records': dict(base, record_json=payload),
+            'originals': dict(source_id=sid, sha256=original, kind='canonical',
+                              original_bytes_b64=base64.b64encode(raw).decode()),
+            'default_records': dict(base, record=record, research_population='current',
+                                    record_canonical_json_sha256=canonical_hash, branches=[],
+                                    default_record_sha256=girsu.digest(record))}
+
+
+def publish(root, *docs):
+    files = []
+    for name in ('originals','records','default_records'):
+        folder = root/'data'/name
+        folder.mkdir(parents=True, exist_ok=True)
+        part = folder/'part.jsonl.gz'
+        part.write_bytes(gzip.compress(b''.join(json.dumps(d[name]).encode()+b'\n' for d in docs),mtime=0))
+        data = dict(path=str(part.relative_to(root)),sha256=checksum(part),bytes=part.stat().st_size)
+        index = folder/'index.json'
+        sources = {d[name]['source_id']: [[0,i]] for i,d in enumerate(docs)}
+        index.write_text(json.dumps(dict(files=[data], sources=sources,
+            policy_fingerprint=girsu.RESEARCH_POLICY_FINGERPRINT)))
+        files.extend([data,dict(path=str(index.relative_to(root)),sha256=checksum(index),
+                               bytes=index.stat().st_size)])
+    (root/'MANIFEST.json').write_text(json.dumps({'files':files}))
+
+
+def resources(root):
+    entries = [entry('o1','siki','hair','wool','siki'),entry('o2','mug','wool','low quality wool','mug'),
+               entry('o3','udu','sheep','sheep','udu'),entry('o4','iku','unit','area','GAN₂')]
+    master = [entry('o5','siki mug','wool','inferior wool','siki mug'),
+              entry('o6','gana','field','field','GAN₂')]
+    for e in entries+master:
+        e['oid'] = e['id']
+    nodes = [line()]
+    for i, e in enumerate(entries[:3]):
+        if i==2:
+            nodes.append(dict(line('P1.4','o 2'),n='2'))
+        nodes.append(lemma('l'+str(i),f'P1.{3+i//2}.{i%2+1}',e['cf'],cf=e['cf'],gw=e['gw'],
+                           sense=e['senses'][0]['mng'],pos='N',epos='N',morph='~'))
+    with ZipFile(root/'epsd2-admin-ur3.zip','w') as z:
+        z.writestr(PROJECT+'/corpusjson/P1.json',json.dumps(header(textid='P1',cdl=nodes)))
+        z.writestr(PROJECT+'/catalogue.json',json.dumps(header(members={'P1':{'id_text':'P1'}})))
+        for lang, rows in (('sux',entries),('qpn',[])):
+            z.writestr(f'{PROJECT}/gloss-{lang}.json', json.dumps(header(lang=lang,entries=rows)))
+    with ZipFile(root/'epsd2.zip','w') as z:
+        z.writestr('epsd2/gloss-sux.json',json.dumps(dict(project='epsd2',lang='sux',entries=master)))
+    with ZipFile(root/'ogsl.zip','w') as z:
+        z.writestr('ogsl/ogsl-sl.json',json.dumps(dict(project='ogsl',signs={})))
+    return {f.name:checksum(f) for f in root.glob('*.zip')}
+
+
+class Lifecycle(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.path = self.root/'index.db'
+        shutil.copy(build.ROOT/'girsu.py', self.root)
+        self.enterContext(patch.dict(build.ARCHIVES, resources(self.root), clear=True))
+        publish(self.root,text('P1'),text('P2','GAN2'),text('P3','siki mug',held=True))
+        self.rebuild()
+
+    def rebuild(self, update=False):
+        return build.build(self.path, self.root, root=self.root, update=update)
+
+    def test_scopes_and_conjunction(self):
+        with Index(self.path, root=self.root) as db:
+            self.assertEqual(db.count(kind='item',meaning='wool'),1)
+            self.assertEqual(db.count(kind='item',lemma='siki',also=[dict(lemma='mug')]),1)
+            self.assertEqual(db.count(lemma='siki',meaning='low quality'),0)
+            self.assertEqual(db.count(lemma='siki',scope='whole'),0)
+            self.assertEqual(db.count(lemma='siki mug'),0)
+            self.assertEqual(db.count(identifier='o5',level='dictionary',scope='whole'),1)
+            self.assertEqual(db.count(kind='action',lemma='siki'),0)
+            self.assertEqual(db.count(kind='action',lemma='siki',passage=True),1)
+            self.assertEqual(db.count(technical='GAN₂'),1)
+            self.assertEqual(db.count(lemma='gana',level='dictionary'),0)
+            self.assertEqual(db.count(lemma='gana',level='candidates'),1)
+            self.assertEqual(db.count(level='candidates',kind='item',source='P2',expression='GAN2'),1)
+            self.assertEqual(db.count(lemma='udu',code='sheep'),0)
+            self.assertEqual(db.count(lemma='udu',code='sheep_skin'),1)
+            self.assertEqual(db.count(expression='siki mug',layer='canonical'),2)
+            self.assertEqual(db.count(expression='siki mug'),1)
+            self.assertEqual(db.count(expression='siki mug',by='span'),1)
+            self.assertEqual(db.count(by='source'),3)
+            self.assertEqual(db.count(by='object'),9)
+            with self.assertRaises(ValueError):
+                db.count(identifier='o1.0')
+            with self.assertRaises(ValueError):
+                db.count(lemma='gana',level='all',also=[dict(lemma='iku')])
+            self.assertEqual(db.count(expression="' OR 1=1 --"),0)
+
+    def test_scope_and_correction_replace_old_links(self):
+        before = checksum(self.path)
+        self.rebuild(update=True)
+        self.assertEqual(before, checksum(self.path))
+        publish(self.root,text('P1','siki# mug','textile'),text('P4','siki'))
+        with self.assertRaisesRegex(ValueError,'Stale'):
+            Index(self.path,root=self.root)
+        self.rebuild(update=True)
+        with Index(self.path,root=self.root) as db:
+            self.assertEqual(db.count(source='P2'),0)
+            self.assertGreater(db.count(source='P4'),0)
+            self.assertEqual(db.count(expression='siki mug'),0)
+            self.assertEqual(db.count(key='siki mug',code='textile'),1)
+            self.assertEqual(db.count(lemma='siki'),0)
+            self.assertEqual(db.count(lemma='siki',marked=True),1)
+            self.assertEqual(db.count(lemma='siki',source='P4',level='dictionary'),1)
+        original = checksum(self.path)
+        self.rebuild()
+        self.assertEqual(original,checksum(self.path))
+
+    def test_failures_leave_previous_index_intact(self):
+        before = checksum(self.path)
+        with patch('lexical.build.store_document',side_effect=RuntimeError('interrupted')):
+            with self.assertRaises(RuntimeError):
+                self.rebuild()
+        self.assertEqual(checksum(self.path),before)
+        (self.root/'epsd2.zip').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError,'archive'):
+            self.rebuild()
+        self.assertEqual(checksum(self.path),before)
+        with self.assertRaises(ValueError):
+            build.build(self.root/'data'/'other.db',self.root,root=self.root)
+
+    def test_corruption_and_recovery(self):
+        with sqlite3.connect(self.path) as db:
+            db.execute("DELETE FROM hit")
+        db.close()
+        with self.assertRaisesRegex(ValueError,'changed'):
+            build.verify(self.path,self.root)
+        self.rebuild(update=True)
+        build.verify(self.path,self.root)
+        (self.root/'data'/'records'/'part.jsonl.gz').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError,'partition'):
+            Index(self.path,root=self.root)

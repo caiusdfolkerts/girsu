@@ -1,0 +1,151 @@
+batch	case	pool	source	line	start	end	owner	category	refs	cf	pos	assessment
+A	00061d8a	text_person	P132219	5	3	4		person	P132219.3.4	Ŋirnun	PN	match
+A	0009af75	PN	P135755	19	1	2	m5	person	P135755.17.2	UrBaba	PN	match
+A	000bd371	PN	P316015	8	1	2	m5	person	P316015.6.2	Lugal.dam	PN	match
+A	00111cbd	PN	P102381	17	0	1	m6	person	P102381.15.1	Uršulpaeak	PN	match
+A	00139183	text_person	P123017	6	0	1		person	P123017.4.1	ŠIM	PN	match
+A	0015fe9b	SN	P132383	28	2	3	m21	place	P132383.26.3	Guʾabak	SN	match
+A	001bb6ba	PN	P133031	17	0	1	m3	person	P133031.13.1	UrNinŋešzidakak	PN	match
+A	001dd650	PN	P379918	20	0	1	m9	person	P379918.18.1	Kudaŋu	PN	match
+A	002325db	text_deity	P107195	12	2	3		deity	P107195.10.3	Nanna	DN	match
+A	0034b6df	place_class	P317351	11	1	2	m6	place	P317351.9.2	ebih	N	conflict
+A	0039e743	SN	P108657	14	1	2	m6	place	P108657.12.2	Ŋirsu	SN	match
+A	00451d81	components	P133354	8	1	3	m3	institution	P133354.6.2 P133354.6.3	e Dingir.šu.ba.ni	N PN	match
+A	0053975a	DN	P320458	15	1	2	m5	deity	P320458.13.2	Nin.MAR.KI	DN	match
+A	006e5c75	lexeme	P218214	7	1	2	m1	institution	P218214.5.2	eʾušbar	N	match
+A	0077f5cd	DN	P455844	8	0	1	m2	deity	P455844.6.1	Baʾu	DN	match
+A	00a3c61c	components	P206323	8	0	2	m18	institution	P206323.6.1 P206323.6.2	e Inanak	N DN	match
+A	00cf0f70	place_phrase	P108924	14	1	3	m4	place	P108924.12.2 P108924.12.3	ašag GAN₂.zi	FN	match
+A	0117d127	components	P134255	7	1	3	m2	institution	P134255.5.2 P134255.5.3	e Ur.DUN	N PN	match
+A	012653f8	place_class	P204229	11	0	1	m4	place	P204229.9.1	ekinkin	N	conflict
+A	015ed8f3	components	P201247	6	1	3	m5	institution	P201247.4.2 P201247.4.3	e Šulgir	N RN	match
+A	0187c963	text_place_phrase	P378185	7	1	3		place	P378185.5.2 P378185.5.3	ašag Du₆.geš.i₃	FN	match
+A	01ebf98e	GN	P500351	8	0	1	m16	place	P500351.6.1	Šimaški	GN	match
+A	02108f43	place_marked	P133560	14	0	1	m5	place	P133560.12.1	Šimaški	GN	open
+A	03415945	deity_marked	P113228	7	1	2	m1	deity	P113228.5.2	Meslamtaʾea	DN	open
+A	03c32a96	lexeme	P114887	21	1	2	m18	institution	P114887.19.2	ekinkin	N	match
+A	0456e335	lexeme	P133524	14	3	4	m9	institution	P133524.12.5	ekinkin	N	match
+A	053689bd	temple	P115205	9	2	3	m2	institution	P115205.7.3	Bagara	TN	match
+A	06d576c2	FN	P135907	8	2	3	m4	place	P135907.6.3	A.lal₃	FN	match
+A	14ce4d34	temple	P135906	13	3	4	m6	institution	P135906.11.4	Eanak	TN	match
+A	1f418695	institution_marked	P499286	17	1	2	m4	institution	P499286.13.2	Bagara	TN	open
+A	3ed69929	AN	P132199	12	1	2	m4	place	P132199.9.2	Kar.lugal	AN	match
+A	80dddbe4	extra_house	P205964	13	1	3		institution	P205964.11.2 P205964.11.3	e Ur.DUN	N PN	match
+B	0007cc99	text_place	P114447	17	3	4		place	P114447.15.4	Unug	SN	match
+B	000a42d4	lexeme	P330407	10	1	2	m3	institution	P330407.8.2	egal	N	match
+B	000cdb5d	PN	P133722	10	2	3	m4	person	P133722.8.3	Lamma.lu₂.sa₆.sa₆	PN	match
+B	00119f7d	lexeme	P379005	7	2	3	m3	institution	P379005.5.3	egal	N	match
+B	00149863	PN	P500248	6	1	2	m1	person	P500248.4.2	Aradŋu	PN	match
+B	00162bd9	person_class	P379344	11	3	4	m5	person	P379344.9.4	arad	N	conflict
+B	001c3708	PN	P340476	7	3	4	m3	person	P340476.5.4	Urmes	PN	match
+B	001e26b5	PN	P105349	13	2	3	m9	person	P105349.11.3	Du₁₁.ga.abzu	PN	match
+B	0027489a	SN	P111060	8	2	3	m2	place	P111060.6.3	Urim	SN	match
+B	00375b45	components	P101987	8	4	6	m5	institution	P101987.6.6 P101987.6.7	e Namhani	N PN	match
+B	003a83d8	text_deity	P110866	15	6	7		deity	P110866.13.7	Ninlil	DN	match
+B	0047cb67	DN	P204703	12	2	3	m4	deity	P204703.10.3	Nanna	DN	match
+B	00675223	place_phrase	P133792	13	1	3	m5	place	P133792.11.2 P133792.11.3	ašag Šabra.sa₆	FN	match
+B	0072f61e	SN	P107168	22	1	2	m2	place	P107168.20.2	Guʾabak	SN	match
+B	008d645f	institution_class	P110703	18	2	3	m13	institution	P110703.16.3	E₂.anše	WN	conflict
+B	00c868db	temple	P129906	16	2	3	m7	institution	P129906.14.3	Bagara	TN	match
+B	00cfc74e	institution_phrase	P102105	6	0	2	m1	institution	P102105.4.1 P102105.4.2	idub Ninazida	AN	match
+B	011bf671	components	P110289	34	0	2	m26	institution	P110289.32.1 P110289.32.2	e Nindara	N DN	match
+B	01405fba	place_phrase	P110137	10	0	2	m2	place	P110137.8.1 P110137.8.2	ašag E₂.nam.du.du	FN	match
+B	017718ca	text_place_phrase	P133082	8	0	2		place	P133082.6.1 P133082.6.2	idub Tir.ba.bil₂.la	AN	match
+B	01882581	text_place_phrase	P200644	8	0	2		place	P200644.6.1 P200644.6.2	ašag A.ba.al.la	FN	match
+B	01ed8762	place_marked	P131533	18	4	5	m8	place	P131533.16.5	A.za.ru.um.da.gi	SN	open
+B	026c6f02	deity_marked	P128387	12	3	4	m4	deity	P128387.9.4	Nanna	DN	open
+B	03769b9d	RN	P134300	5	3	4	m4	person	P134300.3.4	Ibbisuen	RN	match
+B	03ec7bc8	RN	P205809	10	1	2	m4	person	P205809.8.2	Ibbisuen	RN	match
+B	045a83b9	lexeme	P205729	22	4	5	m7	institution	P205729.20.5	egal	N	match
+B	055c8ccc	lexeme	P117379	8	0	1	m5	institution	P117379.6.1	marsa	N	match
+B	06e9f387	FN	P378249	6	2	3	m3	place	P378249.4.3	Im.pa.e₃	FN	match
+B	14ec9fc5	WN	P318207	7	0	1	m4	place	P318207.4.1	Piriŋgindu	WN	match
+B	23f202ec	WN	P507798	7	1	2	m1	place	P507798.5.2	Idigna	WN	match
+B	43b44693	AN	P115696	16	0	1	m9	place	P115696.14.1	E₂.gu.gu	AN	match
+B	a6e9fbe8	extra_house	P205975	9	1	3		institution	P205975.6.2 P205975.6.3	e Ur.DUN	N PN	match
+C	00086721	place_phrase	P318622	10	1	3	m2	place	P318622.7.2 P318622.7.3	ašag Du₆.eš₃	FN	match
+C	000acc99	DN	P457480	8	1	2	m3	deity	P457480.6.2	Ninŋirsuk	DN	match
+C	000f3113	text_place	P105529	14	6	7		place	P105529.12.7	Harši	SN	match
+C	0011dbd6	temple	P500271	9	1	2	m7	institution	P500271.7.2	Ebabbar	TN	match
+C	0014a84d	PN	P390981	9	1	2	m1	person	P390981.7.2	Nammah	PN	match
+C	001646e4	text_place	P135805	9	0	1		place	P135805.7.1	Šušin	SN	match
+C	001c980c	person_marked	P116575	8	1	2	m2	person	P116575.6.2	Ur.nin.hur.sag	PN	open
+C	001e9e99	PN	P132575	14	0	1	m3	person	P132575.12.1	Šedagugu	PN	match
+C	002f4bd6	DN	P478004	6	1	2	m2	deity	P478004.4.2	Baʾu	DN	match
+C	0038a02b	institution_phrase	P100955	7	0	2	m2	institution	P100955.5.1 P100955.5.2	idub Tir.du₈.gid₂.da	AN	match
+C	003ef494	text_person	P115359	6	1	2		person	P115359.4.2	Tar.bu.bu	PN	match
+C	0053728e	text_deity	P132313	11	2	3		deity	P132313.9.3	Enkik	DN	match
+C	00687699	place_phrase	P132932	7	0	2	m2	place	P132932.5.1 P132932.5.2	idub E₂.gibil₄.le.ka	AN	match
+C	0076da4a	deity_class	P110889	8	0	1	m1	deity	P110889.6.1	Gudea	PN	conflict
+C	00902e10	text_place_phrase	P355970	9	1	3		place	P355970.7.2 P355970.7.3	ašag Gu₂.sur	FN	match
+C	00c86db6	extra_temple	P115316	10	2	3		institution	P115316.8.3	Karzida	TN	match
+C	00fc0cb4	components	P202760	13	1	3	m7	institution	P202760.11.2 P202760.11.3	idub Irisaŋrig	N SN	match
+C	011ec1d3	components	P203460	7	0	3	m5	institution	P203460.5.1 P203460.5.2 P203460.5.3	idub eduru Kaʾa	N N PN	match
+C	01490a4f	institution_phrase	P132876	6	1	3	m2	institution	P132876.4.2 P132876.4.3	idub Meluhha	AN	match
+C	01783131	extra_temple	P500940	18	3	4		institution	P500940.14.4	Karzida	TN	match
+C	01acfc3c	components	P318921	9	2	4	m2	institution	P318921.6.3 P318921.6.4	e sukkal	N N	match
+C	01f91cff	components	P112857	12	0	3	m5	institution	P112857.10.1 P112857.10.2 P112857.10.3	idub ašag Šul.gi.zi.kalam.ma	N N PN	match
+C	02d765c0	RN	P458858	6	0	1	m1	person	P458858.4.1	Šulgir	RN	match
+C	037a7c4d	institution_phrase	P109996	15	0	2	m2	institution	P109996.13.1 P109996.13.2	idub E₂.kisal	AN	match
+C	03f17de5	institution_phrase	P340552	11	0	2	m5	institution	P340552.9.1 P340552.9.2	idub He.gal₂	AN	match
+C	04c427a2	FN	P205881	11	1	2	m3	place	P205881.9.2	E₂.du₁₀.us₂	FN	match
+C	05693b7e	GN	P200990	15	1	2	m6	place	P200990.13.2	Magan	GN	match
+C	06eab8fc	GN	P110157	8	1	2	m3	place	P110157.6.2	Šimaški	GN	match
+C	17b26345	temple	P128441	9	3	4	m4	institution	P128441.7.4	Šu.ga.lam.ma	TN	match
+C	26c45a72	WN	P203412	11	0	1	m3	place	P203412.9.1	Piriŋgindu	WN	match
+C	63e250ee	AN	P135969	12	1	2	m7	place	P135969.10.2	Tir.gaba.gid₂.da	AN	match
+C	b4a52c11	extra_house	P205923	8	1	3		institution	P205923.6.2 P205923.6.3	e Ur.DUN	N PN	match
+D	00093504	PN	P127900	8	0	1	m2	person	P127900.6.1	Urmes	PN	match
+D	000aeb5d	PN	P116424	29	0	1	m10	person	P116424.27.1	Urniŋ	PN	match
+D	0010d56f	text_place	P201246	12	1	2		place	P201246.10.2	Karhar	SN	match
+D	00138a77	person_marked	P101938	9	0	1	m2	person	P101938.7.1	Lugal.zi	PN	open
+D	0014c145	text_person	P135624	8	1	2		person	P135624.6.2	UrBaba	PN	match
+D	0018456f	text_deity	P113574	17	2	3		deity	P113574.10.3	Enkik	DN	match
+D	001cfb3c	person_class	P378131	16	0	1	m4	person	P378131.14.1	zig	V/i	conflict
+D	001f1ea6	PN	P114971	6	0	1	m2	person	P114971.4.1	U₂.da.mu	PN	match
+D	003312d3	institution_phrase	P132492	9	0	2	m3	institution	P132492.7.1 P132492.7.2	idub Nag.esir₂	AN	match
+D	0039284c	deity_class	P111517	13	3	4	m1	deity	P111517.11.4	Šusuen	RN	conflict
+D	004259eb	SN	P204710	12	2	3	m5	place	P204710.10.3	Nibru	SN	match
+D	00538580	place_phrase	P116016	7	0	2	m3	place	P116016.5.1 P116016.5.2	ašag Nanše.ga₂.ra	FN	match
+D	0068dd8e	SN	P108533	24	2	3	m2	place	P108533.22.3	Ŋirsu	SN	match
+D	007772c6	institution_phrase	P374174	9	0	2	m2	institution	P374174.6.1 P374174.6.2	idub Igi.gal₂	AN	match
+D	00971407	DN	P133662	15	1	2	m6	deity	P133662.13.2	Enlil	DN	match
+D	00ca4cfc	place_phrase	P133138	6	1	3	m1	place	P133138.4.2 P133138.4.3	ašag En.nu	FN	match
+D	0115f439	extra_temple	P202707	10	2	3		institution	P202707.8.3	Karzida	TN	match
+D	0121b47d	institution_phrase	P374120	7	0	2	m1	institution	P374120.5.1 P374120.5.2	idub E₂.gibil.le	AN	match
+D	014d985a	place_phrase	P248921	8	0	2	m1	place	P248921.6.1 P248921.6.2	ašag Ninmarkik	FN	match
+D	0180b42e	components	P132222	11	0	3	m4	institution	P132222.9.1 P132222.9.2 P132222.9.3	idub ašag gibil	N N V/i	match
+D	01bfa3ff	extra_temple	P132870	13	3	4		institution	P132870.11.4	Karzida	TN	match
+D	01f9c893	components	P102082	12	0	2	m5	institution	P102082.10.1 P102082.10.2	e Dumuzid	N DN	match
+D	033f70fd	FN	P132580	12	1	2	m1	place	P132580.10.2	E.su.dar	FN	match
+D	037aa2c2	institution_class	P102395	23	2	3	m20	institution	P102395.21.3	Ninŋirsuk	DN	conflict
+D	04084f27	RN	P464110	6	0	1	m1	person	P464110.4.1	Šulgir	RN	match
+D	04d78a9d	lexeme	P127948	13	3	4	m10	institution	P127948.11.4	ekišibak	N	match
+D	062c3a32	GN	P121768	10	2	3	m6	place	P121768.8.3	Kiuri	GN	match
+D	070bb784	temple	P456639	7	1	2	m2	institution	P456639.5.2	Bagara	TN	match
+D	19cd80af	institution_marked	P100880	18	1	2	m6	institution	P100880.16.2	Bagara	TN	open
+D	27f185d3	WN	P500263	8	1	2	m1	place	P500263.6.2	Gešimmar.du₃.a	WN	match
+D	7b48890a	AN	P116515	10	1	2	m4	place	P116515.8.2	MUŠ₂.ar.mu.gub	AN	match
+D	c0813f49	extra_house	P380103	6	0	2		institution	P380103.4.1 P380103.4.2	e Namhani	N PN	match
+E	0231b433	count_difference	P210014	278	1	2	m84	person	P210014.262.2	Urlammar	PN	match
+E	0a0b0c43	count_difference	P113582	103	3	4		person	P113582.101.4	Da.ba	PN	match
+E	0d7e366c	count_difference	P210014	23	3	4	m5	person	P210014.21.4	Kuli	PN	match
+E	2ffbab43	count_difference	P135713	38	1	2	m18	person	P135713.29.2	Ludiŋirak	PN	match
+E	319e96fa	count_difference	P135713	37	1	2	m77	person	P135713.28.2	NiŋBaʾuk	PN	match
+E	360a3082	count_difference	P113763	46	1	2	m80	person	P113763.43.2	Urlammar	PN	match
+E	3c251430	count_difference	P210014	179	2	3	m42	person	P210014.164.3	Ursaga	PN	match
+E	4cb4ac55	count_difference	P113582	13	1	2	m4	person	P113582.11.2	UrNinŋešzidakak	PN	match
+E	77869f33	count_difference	P210014	203	0	1	m52	person	P210014.188.1	UrBaba	PN	match
+E	8d77443c	count_difference	P135713	82	1	2	m84	person	P135713.73.2	Ludiŋirak	PN	match
+E	9084df0b	count_difference	P210014	347	1	2	m103	person	P210014.330.2	Ursaga	PN	match
+E	91910da0	count_difference	P210014	156	0	1	m32	person	P210014.141.1	Ursaga	PN	match
+E	972837e7	count_difference	P135587	146	1	2	m54	person	P135587.145.2	Šeškala	PN	match
+E	a5285022	count_difference	P135713	83	1	2	m85	person	P135713.74.2	Urigalim	PN	match
+E	b42aac9d	count_difference	P210014	245	0	1	m71	person	P210014.229.1	A.hu	PN	match
+E	b6242580	count_difference	P210014	245	2	3	m135	person	P210014.229.2	Luduga	PN	match
+E	b664f586	count_difference	P117120	54	1	2	m65	person	P117120.52.2	Abba	PN	match
+E	c436e084	count_difference	P135713	40	1	2	m20	person	P135713.31.2	UrBaba	PN	match
+E	c4f0d00a	count_difference	P210014	46	0	1	m14	person	P210014.43.1	A.hu	PN	match
+E	c810dff1	count_difference	P210014	28	0	1	m8	person	P210014.26.1	Ursaga	PN	match
+E	d3f78613	count_difference	P210014	276	3	4	m83	person	P210014.260.3	Urnanše	PN	match
+E	fcaf9db8	count_difference	P210014	181	1	2	m207	person	P210014.166.3	Abbaŋu	PN	match

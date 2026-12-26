@@ -8,7 +8,7 @@ import sqlite3
 
 from .build import DATABASE, build
 from .catalogues import DOWNLOADS
-from .query import Chronology
+from .query import VIA, Chronology
 from .report import coverage
 from .verify import verify
 
@@ -30,10 +30,11 @@ def parser():
     search.add_argument("result", choices=("dates", "entries", "sources", "attributed"))
     search.add_argument("--limit", type=int)
     filters = search.add_argument_group("filters combined on the same reading")
+    filters.add_argument("--via", choices=tuple(VIA), help="follow a linked interval or relative date")
     for key in ("source-id", "ruler", "start", "end", "calendar", "month-name", "standard-month",
                 "year-formula", "standard-formula", "year-rule", "year-basis", "year-status", "month-status",
                 "kind", "role", "precision", "certainty", "date-id", "entry-id", "relation",
-                "evidence-formula", "evidence-kind"):
+                "evidence-formula", "evidence-kind", "start-ref", "end-ref", "base-ref", "via-id"):
         filters.add_argument("--" + key)
     for key in ("year", "month", "day", "year-number", "month-number", "evidence-day"):
         filters.add_argument("--" + key, type=int)

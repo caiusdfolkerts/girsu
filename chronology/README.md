@@ -19,6 +19,7 @@ The default file is `chronology/index.sqlite`. Each command also accepts `--db P
 
 ```sh
 python3 -m chronology query entries --source-id P361899 --role reference_date --ruler SH --year 39
+python3 -m chronology query sources --role service_period --via start --calendar Girsu --month 2
 python3 -m chronology inspect P361899 /document/dates/1
 python3 -m chronology query dates --calendar Girsu --month 11 --intercalary --limit 3
 python3 -m chronology query sources --start SH46 --end AS02 --role document_date --certainty definite
@@ -58,7 +59,7 @@ with Chronology() as index:
 | --- | --- |
 | `dates(**filters)` | One temporal object, with its raw default, issues and matching readings |
 | `sources(**filters)` | One source ID |
-| `entries(**filters)` | One directly linked entry handle, including source, version and JSON pointer |
+| `entries(**filters)` | One matching entry handle, including source, version and JSON pointer |
 | `attachments(source_id, **filters)` | One link, including a held role or null target |
 | `attributed(scope="origin", **filters)` | One source with its matching external assignments and catalogue rows |
 | `catalogues(source_id)` | All original catalogue rows, including empty dates |
@@ -72,11 +73,25 @@ Filters combine on **one reading of one object** and, where requested, one link.
 * Search the adopted wording with `year_formula` and `month_name`. The concordance provides `standard_formula`, `year_rule` and `standard_month`. Use `calendar`, `month`, `intercalary` and `day` together when appropriate. Girsu XI and XI inserted share number 11. Use `intercalary=False` for the ordinary slot. An unknown insertion status matches neither boolean.
 * `year_basis="formula"` restricts the search to the adopted wording. `edition` uses a [reviewed passage](refs/year_editions.tsv) of a second edition for an otherwise unmatched formula. `relative` uses an explicit year displacement from a dated base. Both of the latter are possible. The `year_source` field identifies the supporting reference. Search for catalogue codes separately with `attributed`.
 * `kind` distinguishes calendar, duration, interval and relative objects. `role` takes document_date, entry_date, reference_date, due_date, service_period or duration. `entry_id` and `date_id` are source-local. Inspect a duration's `measurement_pointer` for the native quantity. Inspect an attachment's pointer to see why it applies.
+* Entry searches and role filters use **direct links** by default. In `dates`, `entries` and `sources`, use `via="start"` or `via="end"` to search an attached interval by a boundary, or `via="base"` for the base of an attached relative date. The role and optional `via_id` describe the attached object. The date filters and returned readings describe its endpoint or base. Match certainty includes every step. Follow the link in reverse with `start_ref`, `end_ref` or `base_ref`.
 * `precision` lists aligned components, for example `year+month`, `day`, `ruler` or `none`. Use `year_status` and `month_status` for individual components. The statuses are established, possible, unresolved, unplaced (years only), or null for an absent component. `evidence_kind`, `evidence_formula` and `evidence_day` search the canonical values explicitly, including held fields.
 * `certainty` is definite, possible or unresolved. Definite means unqualified at the stated precision under these rules. An interval can have definite boundaries without a known duration. An externally disputed reading can be definite in the text. A role or entry filter also tests the link. Each reading exposes both its own `certainty` and the strongest matching `match_certainty`. Inspect the unfiltered object to see all alternatives.
 * `attributed` accepts `authority` (bdtns, cdli, oracc, oracc_extra), `external_id`, `provenience`, `source_id`, ruler, year, range, month, intercalary and day. The default scope is origin. Other scopes are alternative, referenced, start, end and unsplit period. In Python `scope=None` searches all. Use `raw` for the individual assignment string in that scope and `date` for the full origin field of the catalogue row. No external assignment creates an entry link.
 
 Count entries with one `entries` call. For several calls, union the keys `(source_id, version_hash, entry_id)`. A single entry can have both clear and qualified links. The result sets for those filters can overlap. An expanded join of readings, attachments and amounts can multiply a posting. See the [schema](schema.sql).
+
+P130358 assigns 306 entries to a service period from II to X. Neither boundary has a direct posting link. These queries retrieve the same 306 handles without implying when the services occurred within that period.
+
+```python
+from chronology import Chronology
+
+with Chronology() as index:
+    period = dict(source_id="P130358", role="service_period")
+    start = list(index.entries(**period, via="start", month=2))
+    end = list(index.entries(**period, via="end", month=10))
+    assert start == end and len(start) == 306
+    assert not list(index.entries(**period, month=2))
+```
 
 ## What arithmetic means
 

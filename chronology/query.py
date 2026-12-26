@@ -16,7 +16,9 @@ from .arithmetic import endpoint_gap
 _COMMON = "ruler year month intercalary day".split()
 _READING = ("calendar standard_month standard_formula year_rule year_basis year_status "
             "month_status precision certainty").split()
-_TEMPORAL = "source_id date_id kind evidence_kind evidence_formula evidence_day year_formula month_name year_number month_number relation".split()
+_TEMPORAL = ("source_id date_id kind evidence_kind evidence_formula evidence_day year_formula "
+             "month_name year_number month_number relation start_ref end_ref base_ref").split()
+VIA = {"start": "start_ref", "end": "end_ref", "base": "base_ref"}
 
 
 def _where(filters, columns, alias):
@@ -62,31 +64,43 @@ class Chronology:
     def __exit__(self, *exc):
         self.close()
 
-    def _select(self, filters, entries=False):
+    def _select(self, filters, *, entries=False, via=None):
         columns = {k: "t." + k for k in _TEMPORAL}
         columns.update({k: "r." + k for k in _READING + _COMMON if k != "day"})
         columns["day"] = "t.day"
         sql = " FROM temporal t JOIN reading r USING(source_id,date_id) JOIN document d USING(source_id)"
-        if entries or "role" in filters or "entry_id" in filters:
+        target = "t"
+        if via is not None:
+            if via not in VIA:
+                raise ValueError(f"Unknown temporal relationship: {via}")
+            # The entry cites p, whose endpoint or relative base is t.
+            # Only follow the requested, explicit source-local reference.
+            sql += (f" JOIN temporal p ON p.source_id=t.source_id AND p.{VIA[via]}=t.date_id"
+                    " JOIN reading pr ON pr.source_id=p.source_id AND pr.date_id=p.date_id")
+            columns["via_id"] = "p.date_id"
+            target = "p"
+        if entries or via is not None or "role" in filters or "entry_id" in filters:
             # Search the smaller set of dated objects before fanning out to entries.
-            sql += " CROSS JOIN attachment a INDEXED BY by_date USING(source_id,date_id)"
+            sql += (" CROSS JOIN attachment a INDEXED BY by_date"
+                    f" ON a.source_id=t.source_id AND a.date_id={target}.date_id")
             columns.update(role="a.role", entry_id="a.entry_id")
-            columns["certainty"] = (
-                "CASE WHEN r.certainty='definite' AND a.issues!='[]' "
-                "THEN 'possible' ELSE r.certainty END"
-            )
+            # Take the weakest step along one path. The textual order is
+            # definite < possible < unresolved. A separate path may be stronger.
+            parent = "pr.certainty," if via is not None else ""
+            columns["certainty"] = (f"max(r.certainty,{parent}"
+                                    "CASE WHEN a.issues='[]' THEN 'definite' ELSE 'possible' END)")
         tests, args = _where(filters, columns, "r")
         if not self.include_archival:
             tests.append("d.current=1")
         where = " WHERE " + " AND ".join(tests) if tests else ""
         return sql + where, args, columns["certainty"]
 
-    def dates(self, **filters):
+    def dates(self, *, via=None, **filters):
         """One result per temporal object. Only matching readings appear in its list."""
-        sql, args, certainty = self._select(filters)
+        sql, args, certainty = self._select(filters, via=via)
         key = "t.source_id,t.date_id,r.candidate"
         grouping = ""
-        if "role" in filters or "entry_id" in filters:
+        if via is not None or "role" in filters or "entry_id" in filters:
             # Multiple links can apply. In an unfiltered slice report the
             # strongest matching attachment, using definite < possible.
             certainty = f"min({certainty})"
@@ -105,15 +119,15 @@ class Chronology:
             item["readings"] = [{k: row[k] for k in keys[start:]} for row in matches]
             yield item
 
-    def sources(self, **filters):
+    def sources(self, *, via=None, **filters):
         """One source ID per match, even with repeated objects and alternatives."""
-        sql, args, _ = self._select(filters)
+        sql, args, _ = self._select(filters, via=via)
         rows = self.db.execute("SELECT DISTINCT t.source_id" + sql + " ORDER BY t.source_id", args)
         return (r[0] for r in rows)
 
-    def entries(self, **filters):
-        """Yield distinct entry handles. No implicit links from source to entries."""
-        sql, args, _ = self._select(filters, entries=True)
+    def entries(self, *, via=None, **filters):
+        """One handle per entry, linked directly or through a specified temporal reference."""
+        sql, args, _ = self._select(filters, entries=True, via=via)
         for row in self.db.execute(
                 "SELECT DISTINCT a.source_id, d.version_hash, a.entry_id, "
                 "substr(a.pointer,1,instr(a.pointer,'/dates/')-1) AS pointer" +

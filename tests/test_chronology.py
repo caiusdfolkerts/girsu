@@ -129,6 +129,8 @@ class Corpus(unittest.TestCase):
                                    *options], cwd=ROOT, capture_output=True, text=True)
         for group, filters in [
                 ("sources", ["--source-id", "P128474", "--start", "SH38", "--end", "SS05"]),
+                ("sources", ["--source-id", "P130358", "--via", "start", "--month", "2",
+                             "--via-id", "date3", "--role", "service_period"]),
                 ("dates", ["--source-id", "P116398", "--month", "11", "--intercalary"]),
                 ("dates", ["--source-id", "P133462", "--year-basis", "edition",
                            "--evidence-kind", "calendar", "--ruler", "AS"]),
@@ -162,6 +164,37 @@ class Corpus(unittest.TestCase):
         entries = list(self.index.entries(source_id=sid, role="reference_date", ruler="SH", year=39))
         self.assertEqual(len(entries), 4)
         self.assertEqual(self.index.inspect(sid, entries[0]["pointer"])["value"]["id"], entries[0]["entry_id"])
+
+    def test_explicit_interval_and_base_links(self):
+        periods = dict(source_id="P130358", role="service_period")
+        self.assertFalse(list(self.index.entries(**periods, month=2)))
+        start = list(self.index.entries(**periods, via="start", month=2, certainty="definite"))
+        end = list(self.index.entries(**periods, via="end", month=10))
+        self.assertEqual(len(start), 306)
+        self.assertEqual(start, end)
+        self.assertFalse(list(self.index.entries(**periods, via="end", month=2)))
+        self.assertFalse(list(self.index.entries(**periods, via="start", via_id="date2")))
+        first, = self.index.dates(**periods, via="start", via_id="date3")
+        self.assertEqual(first["date_id"], "date1")
+        parent, = self.index.dates(**periods, start_ref="date1", end_ref="date2")
+        self.assertEqual(parent["date_id"], "date3")
+
+        # A clear coordinate cannot cancel the qualification on the interval.
+        close = dict(source_id="P318006", role="document_date", via="end", year=48, month=4)
+        self.assertFalse(list(self.index.sources(**close, certainty="definite")))
+        boundary, = self.index.dates(**close, certainty="possible")
+        self.assertEqual(boundary["readings"][0]["certainty"], "definite")
+        self.assertEqual(boundary["readings"][0]["match_certainty"], "possible")
+        self.assertEqual(len(list(self.index.entries(**close))), 243)
+
+        relative = dict(source_id="P115682", role="reference_date", ruler="AS")
+        self.assertEqual(list(self.index.entries(**relative, year=1)),
+                         list(self.index.entries(**relative, via="base", year=2)))
+        self.assertFalse(list(self.index.entries(**relative, year=2)))
+        with self.assertRaises(ValueError):
+            list(self.index.entries(via="unknown"))
+        with self.assertRaises(TypeError):
+            list(self.index.entries(via_id="date1"))
 
     def test_joint_catalogue_supplement(self):
         origin, = self.index.attributed(source_id="P361899", authority="oracc_extra")

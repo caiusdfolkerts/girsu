@@ -37,6 +37,11 @@ class Corpus(unittest.TestCase):
                                                 duration=1925, held=1))
         self.assertEqual(counts["document_formula_sources"], 11068)
         self.assertEqual(counts["simple_oracc"], 9191)
+        self.assertEqual(counts["cdli_2026_references"], dict(
+            sources=18409, nonempty=16718, with_alternatives=515,
+            shared=18399, changed=386, newly_filled=334,
+            uncertain_provenience=314, uncertain_period=2, period_comments=55,
+            school_text=15, flagged_fake=2))
         self.assertEqual(counts["audit"], dict(formula_objects=12785, controls=1311,
                                                concordance=1311, comparable=1277,
                                                agreement=1270, urbilum=162, both_retained=162))
@@ -315,6 +320,49 @@ class Corpus(unittest.TestCase):
         self.obj("P100619", "date1", ruler="SH", year=35, certainty="possible")
         self.assertFalse(list(self.index.dates(source_id="P100619", year=36)))
         self.assertTrue(list(self.index.attributed(source_id="P100619", authority="cdli", year=36)))
+
+    def test_cdli_references_are_not_origins(self):
+        references = dict(authority="cdli_2026", scope="referenced")
+        self.assertFalse(list(self.index.attributed(authority="cdli_2026")))
+        for sid, old, new in (("P204603", ("AS", 4), ("SH", 43)),
+                              ("P205328", ("SS", 2), ("SS", 3))):
+            origin, = self.index.attributed(source_id=sid, authority="cdli")
+            ref, = self.index.attributed(source_id=sid, **references)
+            for record, coordinate in ((origin, old), (ref, new)):
+                a, = record["assignments"]
+                self.assertEqual((a["ruler"], a["year"]), coordinate)
+            self.assertIsNone(ref["assignments"][0]["date"])
+            self.obj(sid, "date1", ruler=new[0], year=new[1])
+        conflict, = self.index.attributed(source_id="P362379", year=47, month=6, **references)
+        self.assertIn("id_conflict:CDLI-109343", conflict["assignments"][0]["flags"])
+        self.assertFalse(list(self.index.dates(source_id="P362379", year=47)))
+
+    def test_cdli_qualifications(self):
+        references = dict(authority="cdli_2026", scope="referenced")
+        days, = self.index.attributed(source_id="P111300", month=7, **references)
+        self.assertEqual([(a["day"], "exceptional_day" in a["flags"]) for a in days["assignments"]],
+                         [(28, False), (29, False), (30, False), (31, True), (32, True)])
+        self.assertIn("?", days["assignments"][-1]["flags"])
+        for sid in ("P117152", "P127824", "P128061"):
+            ref, = self.index.attributed(source_id=sid, **references)
+            last = ref["assignments"][-1]
+            self.assertEqual(len(last["dates_referenced"]), 255)
+            self.assertEqual([a for a in ref["assignments"] if "possibly_truncated" in a["flags"]], [last])
+        row, = self.index.attributed(source_id="P134572", provenience="Nippur (mod. Nuffar)", **references)
+        self.assertEqual(row["assignments"][0]["is_provenience_uncertain"], 1)
+        self.obj("P134572", "date1", calendar="Girsu", month=8, month_status="possible")
+        self.assertIn("cdli_2026:is_artifact_fake", self.obj("P202427", "date1")["issues"])
+
+    def test_cdli_cautions_outside_boolean_fields(self):
+        row, = (r for r in self.index.catalogues("P128427") if r["authority"] == "cdli_2026")
+        self.assertEqual((row["is_period_uncertain"], row["period_comments"]), (0, "period uncertain"))
+        raw = self.obj("P128427", "date1", ruler="SH", year=1, year_status="established",
+                       certainty="possible")
+        self.assertIn("cdli_2026:period_comments", raw["issues"])
+        row, = (r for r in self.index.catalogues("P143202") if r["authority"] == "cdli_2026")
+        self.assertEqual((row["is_provenience_uncertain"], row["provenience_comments"]), (0, "Lagash ?"))
+        self.assertTrue(list(self.index.dates(source_id="P143202", calendar="Girsu", month=8,
+                                             month_status="possible")))
 
     def test_catalogue_raw_token_and_origin(self):
         filters = dict(source_id="P128430", authority="cdli", scope="referenced")

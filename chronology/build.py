@@ -11,7 +11,9 @@ import tempfile
 
 from girsu import Graph
 from .arithmetic import compare
-from .catalogues import DOWNLOADS, HEADER, ID_FLAGS, attributions, bound_catalogues, load_catalogues
+from .catalogues import (
+    CDLI_CONTEXT, DOWNLOADS, HEADER, ID_FLAGS, attributions, bound_catalogues, load_catalogues,
+)
 from .normalize import cautions, preferred_calendar, readings
 from .regnal import POSITIONS
 from .relations import constraints, signed_offset
@@ -48,12 +50,14 @@ def inputs(root):
     return {**core, **_LOADED}
 
 
+CATALOGUE_FIELDS = ("original_id", "match_by", "link_ref", *HEADER[2:], *CDLI_CONTEXT)
+CATALOGUE_INSERT = "INSERT INTO catalogue VALUES (" + ",".join("?" * (3 + len(CATALOGUE_FIELDS))) + ")"
+
+
 def add_catalogues(db, sid, rows, identity_flags):
     for authority, row in rows:
         key = sid, authority, row["locator"]
-        db.execute("INSERT INTO catalogue VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                   (*key, row["original_id"], row["match_by"], row["link_ref"],
-                    *(row.get(k) for k in HEADER[2:])))
+        db.execute(CATALOGUE_INSERT, (*key, *(row.get(k) for k in CATALOGUE_FIELDS)))
         for i, a in enumerate(attributions(row, authority)):
             db.execute("INSERT INTO attribution VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 *key, i, a.scope, a.raw, a.ruler, a.year, POSITIONS.get((a.ruler, a.year)),
@@ -78,7 +82,14 @@ def add_document(db, row, witness, catalogues, canonical):
     objects = record["document"].get("dates") or []
     dates = {d["id"]: d for d in objects}
     document_id = record["document"].get("id")
-    flags = {k: [*identity_flags, *check(d, document_id)] for k, d in dates.items()}
+    context_flags = list(identity_flags)
+    for name, source in catalogues:
+        for field in ("is_period_uncertain", "is_artifact_fake"):
+            if source.get(field) == "1":
+                context_flags.append(f"{name}:{field}")
+        if source.get("period_comments") in ("check period!", "period uncertain", "or EOB"):
+            context_flags.append(f"{name}:period_comments")
+    flags = {k: [*context_flags, *check(d, document_id)] for k, d in dates.items()}
     for d in objects:
         key = d["id"]
         if d.get("kind") == "relative":

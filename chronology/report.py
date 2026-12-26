@@ -33,6 +33,27 @@ def representation(token):
     return "other_qualified"
 
 
+def cdli_references(db):
+    """Compare like fields from the two CDLI exports, never an origin to a mention."""
+    row = db.execute("""
+        SELECT count(*) AS sources, sum(new.dates_referenced != '') AS nonempty,
+               sum(new.alternative_years != '') AS with_alternatives,
+               count(old.source_id) AS shared,
+               sum(new.dates_referenced != old.dates_referenced) AS changed,
+               sum(new.dates_referenced != '' AND old.dates_referenced = '') AS newly_filled,
+               sum(new.is_provenience_uncertain) AS uncertain_provenience,
+               sum(new.is_period_uncertain) AS uncertain_period,
+               sum(new.period_comments != '') AS period_comments,
+               sum(new.is_school_text) AS school_text,
+               sum(new.is_artifact_fake) AS flagged_fake
+        FROM catalogue new JOIN document d USING(source_id)
+        LEFT JOIN catalogue old ON old.source_id=new.source_id
+            AND old.authority='cdli' AND old.match_by='direct'
+        WHERE d.current AND new.authority='cdli_2026'
+    """).fetchone()
+    return {key: value or 0 for key, value in dict(row).items()}
+
+
 def coverage(index):
     """The audit 07/08b population is current, independent of reader preferences."""
     db = index.db
@@ -140,6 +161,8 @@ def coverage(index):
         group["oracc_numbered"] += (("oracc", sid) in external)
     overlap = {}
     for name in DOWNLOADS:
+        if name == "cdli_2026":
+            continue  # The later export has no origin column.
         available = {sid for n, sid in external if n == name}
         comparable = available & matched
         month_docs = {sid for n, sid in origin_months if n == name} & named_by_source.keys()
@@ -175,7 +198,7 @@ def coverage(index):
         linked_catalogue_sources={method: len(ids) for method, ids in linked.items()},
         linked_origin_year=len(linked_years),
         linked_origin_year_only=len(linked_years - direct_external),
-        audit=dict(audit), catalogues=overlap,
+        audit=dict(audit), catalogues=overlap, cdli_2026_references=cdli_references(db),
         day_ordinals=db.execute("SELECT count(*) FROM temporal JOIN document USING(source_id) "
                                 "WHERE current AND day IS NOT NULL").fetchone()[0],
         attachments=dict(db.execute("""

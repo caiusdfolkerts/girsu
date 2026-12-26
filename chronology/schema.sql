@@ -48,6 +48,8 @@ CREATE TABLE catalogue(
     original_id TEXT NOT NULL, match_by TEXT NOT NULL, link_ref TEXT,
     date TEXT, provenience TEXT, external_id TEXT, dates_referenced TEXT, date_remarks TEXT,
     alternative_years TEXT, accounting_period TEXT, date_updated TEXT,
+    designation TEXT, is_provenience_uncertain INTEGER, is_period_uncertain INTEGER,
+    is_artifact_fake INTEGER, provenience_comments TEXT, period_comments TEXT, is_school_text INTEGER,
     PRIMARY KEY(source_id,authority,locator)
 ) WITHOUT ROWID;
 CREATE TABLE attribution(

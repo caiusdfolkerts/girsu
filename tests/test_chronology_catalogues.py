@@ -64,6 +64,8 @@ class CatalogueTests(unittest.TestCase):
             ("origin", 1), ("alternative", 25), ("alternative", 44), ("referenced", 39),
             ("referenced", 1), ("start", 39), ("end", 1)])
         self.assertFalse(next(parse("IS.05", "alternative")).flags)
+        self.assertEqual(next(parse("Šulgi.48.00.00", "alternative")).year, 48)
+        self.assertEqual(next(parse("Šū-Suen. 02.00.00")).year, 2)
 
     def test_irregular_boundaries(self):
         unknown, = parse("Ur-Ninmar ensi2.00.00.00")
@@ -98,8 +100,14 @@ class CatalogueTests(unittest.TestCase):
 
     def test_pinned_crosswalk(self):
         rows = load_catalogues()
-        self.assertEqual([r["date"] for n, r in rows["P204239"]],
+        self.assertEqual([r["date"] for n, r in rows["P204239"] if "date" in r],
                          ["IS01 - 11 - 00", "Amar-Suen.01.11.00", "IS01 - 11 - 00"])
+        current = dict(rows["P204239"])["cdli_2026"]
+        self.assertNotIn("date", current)
+        self.assertEqual(current["dates_referenced"], "Amar-Suen.01.11.00")
+        self.assertEqual(current["external_id"], "bdtns:055101")
+        self.assertEqual(dict(rows["P361847"])["cdli_2026"]["external_id"],
+                         "bdtns:164586; bdtns:164576; bdtns:204703")
         self.assertEqual(dict(rows["P204239"])["oracc"]["external_id"], "055101")
         self.assertEqual(sum(name == "bdtns" for name, _ in rows["P248978"]), 2)
         direct = {sid: {name: r for name, r in group if r["match_by"] == "direct"}

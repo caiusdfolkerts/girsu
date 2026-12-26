@@ -76,6 +76,9 @@ def preferred_calendar(catalogues):
     # The corpus is Girsu. A competing findspot is reason to expose alternatives,
     # never enough to substitute a different calendar.
     for _, row in catalogues:
+        comment = row.get("provenience_comments", "")
+        if row.get("is_provenience_uncertain") == "1" or "?" in comment or comment == "Unknown.":
+            return None
         if row["provenience"] not in ("", "Ĝirsu", "Girsu", "Girsu (mod. Tello)"):
             return None
     return "Girsu"

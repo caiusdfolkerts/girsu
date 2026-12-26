@@ -13,7 +13,7 @@ import zipfile
 
 from girsu import Graph
 
-from .catalogues import DOWNLOADS, FIELDS, HEADER
+from .catalogues import CDLI_CONTEXT, DOWNLOADS, FIELDS, HEADER
 
 
 ORACC = {"oracc": "epsd2/admin/ur3", "oracc_extra": "epsd2/catalogue"}
@@ -38,7 +38,11 @@ def records(name, path):
         reader = csv.DictReader(stream, delimiter="\t" if name == "bdtns" else ",")
         for number, row in enumerate(reader, 2):
             # Count CSV records, not physical lines. CDLI id is a database key.
-            sid = row["CDLI_no"] if name == "bdtns" else "P" + row["id_text"].zfill(6)
+            if name == "bdtns":
+                sid = row["CDLI_no"]
+            else:
+                key = "artifact_id" if name == "cdli_2026" else "id_text"
+                sid = "P" + row[key].zfill(6)
             yield sid, str(number), row
 
 
@@ -71,7 +75,26 @@ def related_editions(editions, targets):
             yield sid, name, old, "publication", title, row
 
 
+def extract_references(path, output, ids):
+    """CDLI's later dates field lists references, with no separate origin."""
+    columns = ("source_id", "locator", "provenience", "external_id",
+               "dates_referenced", "alternative_years", *CDLI_CONTEXT)
+    rows = []
+    for sid, locator, row in records("cdli_2026", path):
+        if sid not in ids:
+            continue
+        if row["retired"] != "0" or None in row or None in row.values():
+            raise ValueError(f"Check CDLI 2026 row {locator}")
+        resources = zip(row["external_resources"].split("; "),
+                        row["external_resources_key"].split("; "), strict=True)
+        numbers = "; ".join("bdtns:" + key for name, key in resources if name == "BDTNS")
+        rows.append((sid, locator, row["provenience"], numbers, row["dates"],
+                     row["alternative_years"], *(row[k] for k in CDLI_CONTEXT)))
+    write(output, "cdli_2026", columns, rows)
+
+
 def extract_all(downloads, output, ids):
+    extract_references(downloads / "cdli-2026.csv", output, ids)
     specialist = set()
     identifiers = defaultdict(dict)
     numbers, titles = defaultdict(set), {}

@@ -6,7 +6,9 @@ In [P113988](https://cdli.earth/artifacts/113988) the tablet has `gu4-ra2-bi2-mu
 
 ## The local convention
 
-By default the matcher uses Girsu when the name fits that calendar. This is a working convention for this collection. A findspot alone cannot establish which calendar a scribe used. [P203222](https://cdli.earth/artifacts/203222), for example, was found at Girsu. CDLI identifies the writing context as Drehem. Reverse 4–7 preserves parts of two month names, a period of two months and an abbreviated Urbilum year. The two month names admit Drehem IV and V under either Šulgi 45 or Amar-Suen 2. Both readings remain qualified because the ends of the names are restored.
+By default the matcher uses Girsu when the name fits that calendar. This is a working convention for this collection. A competing findspot or an explicit uncertainty about provenience in a directly matched catalogue withholds that preference. For [P134572](https://cdli.earth/artifacts/134572) the 2022 and 2026 CDLI extracts give Girsu and an uncertain Nippur respectively. The Baba festival remains a possible Girsu VIII.
+
+A findspot alone cannot establish which calendar a scribe used. [P203222](https://cdli.earth/artifacts/203222), for example, was found at Girsu. CDLI identifies the writing context as Drehem. Reverse 4–7 preserves parts of two month names, a period of two months and an abbreviated Urbilum year. The two month names admit Drehem IV and V under either Šulgi 45 or Amar-Suen 2. Both readings remain qualified because the ends of the names are restored.
 
 | Girsu | Usual lookup label | Girsu | Usual lookup label |
 |---|---|---|---|

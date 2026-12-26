@@ -6,10 +6,17 @@ The tablet [P204239](https://cdli.earth/artifacts/204239) illustrates why the ca
 
 * [Database of Neo-Sumerian Texts](https://bdtns.cesga.es/), © Manuel Molina Martos, CSIC, via the [Sumerian Networks archive](https://github.com/niekveldhuis/sumnet/blob/5a574dfed8d58d8c339af6cd62c3175968d40d44/QUERY_catalogue.txt). The Git commit dates to 12 April 2021. It establishes an archive date for the export. [Part I](https://niekveldhuis.github.io/sumnet/PartI-ExtractLemmatizationfromJSON.html) describes its 101,390 rows and linkage via CDLI numbers. The [BDTNS notice](https://bdtns.cesga.es/extras/doc/2011_12_20_Copyright_BDTNS.pdf) permits non-profit teaching, learning and research use of material under Molina's copyright with acknowledgement and proper source citation. Other owners' conditions remain applicable.
 * [Cuneiform Digital Library Initiative](https://cdli.earth/), [catalogue committed 23 August 2022](https://github.com/cdli-gh/data/blob/f90ba9d295c1266bde300c0ea8ea4442a8158d3d/cdli_cat.csv). The [archive](https://github.com/cdli-gh/data) states that its last update was August 2022. The [terms](https://cdli.earth/terms-of-use) request acknowledgement and a link for substantial reuse of text in academic work. No images are used.
+* [CDLI search](https://cdli.earth/search), CSV export of 26 December 2026. Compare the [metadata fields](https://cdli.earth/docs/artifact-metadata-fields#dates) with the chronology panel of [P205328](https://cdli.earth/artifacts/205328). The field `dates` supplies Dates Referenced. Keep it separate from `alternative_years`. This export supplies no separate date of origin.
 * [ePSD2, Ur III administrative texts](https://oracc.museum.upenn.edu/epsd2/admin/ur3/), [Oracc JSON archive](https://oracc.museum.upenn.edu/json/epsd2-admin-ur3.zip), member `epsd2/admin/ur3/catalogue.json`. Its UTC timestamp is 2022-12-07T11:48:26. The file declares [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and contains 80,181 members. The download URL can change in place. Verify its digest before rebuilding. The [project history](https://oracc.museum.upenn.edu/epsd2/news/index.html) documents imports from CDLI and BDTNS. A project link in a record does not establish who assigned each date.
 * [ePSD2 joint catalogue](https://oracc.museum.upenn.edu/json/epsd2-catalogue.zip), member `epsd2/catalogue/catalogue.json`, 2023-01-19T23:12:39 UTC, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The 157,930 members cover many projects. Across the two registry populations below, all 18,488 IDs shared with the 2022 specialist export agree in every extracted field. Keep the 2022 series intact as `oracc` and take only the additional 11,526 IDs as `oracc_extra`. The latter locator combines the record's project and member key, for example `cdli:P362236`. The project label does not date the underlying record.
 
-The [source definitions](catalogues.py) give the download hashes and fields. The [extractor](extract.py) matches BDTNS `CDLI_no`, CDLI `id_text` as a six-digit P-number, and the ePSD2 member key. The CDLI column named `id` is an internal row key. The tabular locator counts CSV records with header 1. Preserve leading zeros, split identifications, blank dates and differing proveniences. No links were inferred from museum numbers.
+The [source definitions](catalogues.py) give the download hashes and fields. The [extractor](extract.py) matches BDTNS `CDLI_no`, CDLI `id_text` (2022) or `artifact_id` (2026) as a six-digit P-number, and the ePSD2 member key. The CDLI column named `id` is an internal row key. The tabular locator counts CSV records with header 1. Preserve leading zeros, split identifications, blank dates and differing proveniences. No links were inferred from museum numbers.
+
+### Reproducing the extracts
+
+The included extracts suffice for all builds and tests. To check them against the original downloads, put `QUERY_catalogue.txt`, `cdli_cat.csv`, `epsd2-admin-ur3.zip`, `epsd2-catalogue.zip` and `cdli-2026.csv` in one directory and run `python3 -m chronology.extract DOWNLOADS OUTPUT`. Each input must match its SHA-256. A new search may differ from the frozen files.
+
+For `cdli-2026.csv` use the search URL in [catalogues.py](catalogues.py) with `Accept: text/csv`, following the `Link` header for the next page as in the [CDLI client](https://github.com/cdli-gh/framework-api-client). The Girsu, Ur III query returned 31 pages with 30,227 distinct IDs in increasing order. Concatenate the unmodified bytes in page order, omitting only the first line through LF on pages after the first. The resulting SHA-256 was `f943fed62bacfe42f3a2875a604894fac651a27af838de188da51331d6ed364d`. Append the [individual CSV for P134572](https://cdli.earth/artifacts/134572/csv), also omitting the header. Its hash with header was `3d8c8b36b965b537b94aaea4d83ea4ec4256ff76f742e990098752ae712b4b87`. This one current source had moved to an uncertain Nippur provenience. Three search hits fall outside both Girsu ID lists.
 
 ## Scope of the comparison
 
@@ -21,12 +28,19 @@ The release contains 19,208 registered sources and 11,048 additional catalogue-o
 | CDLI 2022 | 19,195 | 19,195 | 16,929 | 10,982 |
 | ePSD2 2022 | 18,430 | 18,430 | 16,467 | 60 |
 | ePSD2 2023 supplement | 629 | 629 | 485 | 10,897 |
+| CDLI 2026 | 19,208 | 19,208 | — | 11,017 |
 
 Of the 601 additional **current** records, 462 have a nonempty origin. For 240 there is a numerical origin year where the other exports have none under that P-number. In [P361899](https://cdli.earth/artifacts/361899) the supplementary AS01 agrees with the closing year. In [P499198](https://cdli.earth/artifacts/499198) the supplement has SH47 VII, matching the written Šulgi festival. Both earlier catalogues have XI.
 
 Four P-numbers have two BDTNS assignments apiece in the 2021 file. P120218, P134254 and P248978 each have differing raw dates. P135253 has identical dates but two BDTNS numbers. Among registered sources with matching P and BDTNS identifiers, the BDTNS and ePSD2 strings differ 3,224 times. That figure includes changes in notation. It cannot be used as a count of historical disagreements.
 
-For 842 registered P-numbers CDLI `date_of_origin` differs from `dates_referenced`. Another field, `alternative_years`, is populated in 522 registered records. Keep these fields, the accounting period and date remarks distinct. In P100856 the same year, IS03, occurs as the origin and among the alternatives. Repetition adds no support.
+For 842 registered P-numbers CDLI 2022 `date_of_origin` differs from `dates_referenced`. Another field, `alternative_years`, is populated in 522 registered records. Keep these fields, the accounting period and date remarks distinct. In P100856 the same year, IS03, occurs as the origin and among the alternatives. Repetition adds no support.
+
+### CDLI 2026 qualifications
+
+All 18,409 current sources have a direct match. Of these, 16,718 have a nonempty reference field and 515 have alternative years. The 18,399 shared records include 386 reference fields that differ from 2022, of which 334 had been blank. In both exports the 255-character fields for P117152, P127824 and P128061 break off mid-date or mid-note. The final assignment carries `possibly_truncated`.
+
+The [extract](refs/cdli_2026.csv.gz) preserves the designation, linked BDTNS numbers in order, and flags and comments on provenience and period. The 314 uncertain proveniences and explicit doubts in the comments qualify the local calendar convention. Two period flags, 55 further period queries in comments and two flags for suspected inauthenticity qualify the affected objects. These cautions report CDLI metadata. The 15 school-text flags are available for inspection without changing the reading. No link to a second BDTNS number by itself transfers a date.
 
 ## Indirect references
 

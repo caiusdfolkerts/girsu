@@ -30,11 +30,19 @@ DOWNLOADS = {
         "https://oracc.museum.upenn.edu/json/epsd2-catalogue.zip",
         "961485955202e62b698ab9d05d4aca72ff091d09aaa13ccb83c6531906c2e253",
     ),
+    # All CSV pages, followed by the single P134572 export. See SOURCES.md.
+    "cdli_2026": (
+        "https://cdli.earth/search?limit=1000&f%5Bprovenience%5D%5B%5D=Girsu+%28mod.+Tello%29"
+        "&f%5Bperiod%5D%5B%5D=Ur+III+%28ca.+2100-2000+BC%29",
+        "d66805b7f76f52dff01999f380af3446a7110d74be3e125467c25a1183a7e3f1",
+    ),
 }
 
 
 HEADER = ("source_id", "locator", "date", "provenience", "external_id",
           "dates_referenced", "date_remarks", "alternative_years", "accounting_period", "date_updated")
+CDLI_CONTEXT = ("designation", "is_provenience_uncertain", "is_period_uncertain", "is_artifact_fake",
+                "provenience_comments", "period_comments", "is_school_text")
 ORACC_FIELDS = ("date_of_origin", "provenience", "bdtns_id", "dates_referenced", "date_remarks")
 FIELDS = {
     "bdtns": ("Date", "Provenience", "BDTNS_no"),
@@ -214,7 +222,7 @@ def parse(raw, scope="origin"):
             body = body[:-1]
             flags.append("irregular_separator")
         flags.extend(notes)
-        if scope == "alternative":
+        if scope == "alternative" and body.count(".") < 2:
             code = re.sub(r"^Shulgi ", "SH", body).replace(".", "")
             match = SHORT.fullmatch(code)
             if match and match[1] in REIGNS:
@@ -223,6 +231,9 @@ def parse(raw, scope="origin"):
                 yield Attribution(scope, chunk, flags=("unparsed",))
             continue
         dotted = body.removeprefix("Ur III.").removesuffix(".").split(".")
+        if len(dotted) == 4 and any(s != s.strip() for s in dotted):
+            dotted = [s.strip() for s in dotted]
+            flags.append("irregular_separator")
         if re.fullmatch(r"00\.00\.\.\d\d\.\d\d", body):
             del dotted[2]
             flags.append("irregular_separator")
@@ -266,7 +277,7 @@ def parse(raw, scope="origin"):
 
 def attributions(row, authority=None):
     """Separate catalogue origin, alternative years, mentions and accounting endpoints."""
-    raw = row["date"]
+    raw = row.get("date")
     reviewed = REVIEWED.get((row.get("external_id"), raw)) if authority == "bdtns" else None
     # A historical equation between two P-numbers may itself be disputed.
     # It is available for comparison, never a separate origin for both.
@@ -279,8 +290,14 @@ def attributions(row, authority=None):
     if alternatives:
         for value in re.split(r",?\s+(?=(?:UN|SH|AS|SS|IS)\s*\d)", alternatives):
             yield from parse(value, "alternative")
-    for value in re.split(r",\s*(?!\s*\()", row.get("dates_referenced") or ""):
-        yield from parse(value.strip(), "referenced")
+    references = row.get("dates_referenced") or ""
+    for value in re.split(r",\s*(?!\s*\()", references):
+        for item in parse(value.strip(), "referenced"):
+            # The three 255-character fields in both CDLI exports break off
+            # mid-date or mid-annotation. Retain the tail as supplied.
+            if len(references) == 255 and references.endswith(value):
+                item = item._replace(flags=(*item.flags, "possibly_truncated"))
+            yield item
     period = row.get("accounting_period")
     if period:
         endpoints = period.split(" to ")

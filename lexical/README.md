@@ -2,7 +2,9 @@
 
 Start with a field. In P114836, ePSD2 lemmatizes `udu` as a sheep word. Girsu classifies the item as `sheep_skin`. The index lets you retrieve the field by either description, examine the same witness, and keep both decisions intact.
 
-This is a read-only companion to the [Girsu graph](../docs/SEMANTICS.md). Python 3.11+ and its standard library suffice. Run these commands from the repository root with the supplied database and resources beside the checkout.
+This is a read-only companion to the [Girsu graph](../docs/SEMANTICS.md). Python 3.11+ and its standard library suffice. Run from the repository root with the database and resources beside the checkout.
+
+The portable release contains `girsu-lexical.sqlite3.gz`. For frequent use, unpack once with `gunzip -k ../girsu-lexical.sqlite3.gz` on a disk with 2 GB free. The examples below use that unpacked file. For a lookup or a Python batch without unpacking, pass the `.gz` path instead. That option needs SQLite deserialization and about 4 GB of free memory while opening the database. It reads the whole file each time. Use an unpacked destination for `build` and `update`.
 
 ```sh
 db=../girsu-lexical.sqlite3

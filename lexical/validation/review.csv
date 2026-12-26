@@ -1,0 +1,139 @@
+id,group,source,line,start,end,witness,oracc_line,first,stop,form,basis,match,marked,judgment,note
+1,siki#-bi,P109290,37,0,1,siki#-bi,P109290.35,0,1,siki-bi,parallel,exact,1,supported,Marked opening before 5(u) 2(disz) ma-na after the dumu line.
+2,siki#-bi,P453060,416,0,1,siki#-bi,P453060.218,0,1,siki-bi,parallel,exact,1,supported,"Between sze-bi and tug2-bi, before 7(asz) in both."
+3,siki#-bi,P126302,11,0,1,siki#-bi,P126302.9,0,1,siki-bi,parallel,exact,1,supported,After ga-ar3-bi and before 1(u) 5(disz) ma-na.
+4,siki-gi,P111752,5,3,4,siki-gi,P111752.3,3,4,siki-gi,parallel,exact,0,supported,"First line ends in ad-tab siki-gi, before the apin line."
+5,siki-gi,P108522,5,6,7,siki-gi,P108522.3,6,7,siki-gi,edge,exact,0,supported,"After 3(disz) ma-na, immediately before ur-{d}dumu-zi-da."
+6,siki-gi,P141854,6,2,3,siki-gi,P141854.4,2,3,siki-gi,parallel,exact,0,supported,"Middle of 3(u) ma-na ... za-ri2, despite differing final signs."
+7,siki mug,P133292,5,6,7,mug,P133292.3,6,7,mug,parallel,exact,0,supported,Follows ma-<na> siki at the end of the opening line.
+8,siki mug,P132749,25,1,2,mug,P132749.23,1,2,mug,parallel,exact,0,supported,"Between siki and 2(asz), preceding the 7(asz) line."
+9,siki mug,P110321,8,5,6,mug,P110321.6,5,6,mug,parallel,exact,0,supported,Follows ma-na siki before the ki ad-da-tur-ta line.
+10,sze-bi,P114903,24,0,1,sze-[bi,P114903.22,0,1,še-bi,parallel,exact,1,supported,Both passages open the same damaged line with restored bi following the 3(iku) line.
+11,sze-bi,P206161,78,0,1,sze-bi,P206161.76,0,1,še-bi,parallel,exact,0,supported,Single-word line between geme2-bur-sag-ga2 and a-tu i3-dab5.
+12,sze-bi,P356019,26,0,1,sze#-bi,P356019.24,0,1,še-bi,parallel,exact,1,supported,Same marked opening before 2(ban2) 3(disz) sila3.
+13,udu,P205556,8,3,4,udu,P205556.6,3,4,udu,parallel,exact,0,supported,Between 5(disz) and 1(disz) 1/2(disz) on the same long line.
+14,udu,P388668,5,2,3,udu#,P388668.3,2,3,udu,parallel,exact,1,supported,Marked after 5(gesz2) before the gap and the kiszib3 line.
+15,udu,P135616,5,2,3,udu,P135616.3,2,3,udu,parallel,exact,0,supported,Opening line ends in 5(disz) udu before ki ur-{d}lamma.
+16,GAN2,P102559,14,4,5,GAN2,P102559.12,4,5,GAN₂,parallel,exact,0,supported,Between 1/2(iku) and 1(asz) within a distinctive series.
+17,GAN2,P108396,67,5,6,GAN2,P108396.65,5,6,GAN₂,parallel,exact,0,supported,Before nam on the a-sza3 line. Preceding GAN2 has bar.
+18,GAN2,P108610,151,4,5,GAN2,P108610.149,4,5,GAN₂,parallel,exact,0,supported,Before bar on the fractional line. Following GAN2 is after 6(bur3).
+19,displaced_repeat,P317633,50,1,2,GAN2,P317633.44,1,2,GAN₂,run,exact,0,supported,Only repeat with preceding ugula and following 3(iku) GAN2.
+20,displaced_repeat,P113341,128,0,1,1(iku),P113341.197,0,1,1(iku),run,exact,0,supported,"First of two nearby copies after na-gada, followed by damaged ugula. Column labels differ."
+21,displaced_repeat,P115712,19,2,3,ak,P115712.17,2,3,ak,run,exact,0,supported,"Envelope copy before kiszib3, which the tablet continuation lacks."
+22,displaced_repeat,P117331,9,6,7,sila3,P117331.7,6,7,sila₃,run,exact,0,supported,Following lu2-dingir-ra distinguishes this from the later an-ne2 copy.
+23,displaced_repeat,P283814,54,1,2,dumu,P283814.50,1,2,dumu,run,exact,0,supported,The la2-ia3 line before ur-mes distinguishes this copy.
+24,displaced_repeat,P109958,147,1,2,u2-gu,P109958.146,1,2,u₂-gu,run,exact,0,supported,After the 1(disz) gu4 line at column end. Other copy precedes gub-ba-am3.
+25,displaced_repeat,P116371,20,4,5,1(barig),P116371.18,4,5,1(barig),run,exact,0,supported,Second copy starts the envelope after the ki-masz line.
+26,displaced_repeat,P110263,130,0,1,ugu2-a,P110263.127,0,1,ugu₂-a,run,exact,0,supported,Between si-du3 kuruszda and 1(u) udu. Other copy follows kiszib3.
+27,displaced_repeat,P272541,181,0,1,dumu-ni-me,P272541.180,0,1,dumu-ni-me,run,exact,0,supported,The copy between lu2-hu-rim3 and bahar3 is distinctive.
+28,displaced_repeat,P115699,20,0,1,ki,P115699.18,0,1,ki,run,exact,0,supported,Envelope copy follows sze zi3 KA-sze3 and precedes kiszib3.
+29,displaced_repeat,P116555,20,0,1,[nu-banda3,P116555.18,0,1,nu-banda₃,run,exact,1,supported,"Envelope copy followed by kiszib3 x-x-la, unlike the tablet copy."
+30,displaced_repeat,P116508,29,1,2,us2-sa,P116508.25,1,2,us₂-sa,run,exact,0,supported,"Envelope date immediately before ka-tar seal, unlike tablet date."
+31,token_shift,P206266,30,3,4,la2,P206266.28,5,6,la₂,parallel,exact,0,supported,Follows split igi-4(disz)-gal2 and precedes 2(disz) sze.
+32,token_shift,P315629,7,5,6,[asz],P315629.5,4,5,aš,parallel,exact,1,supported,Restored line ending after gu2 despite different blank markers.
+33,token_shift,P205451,5,7,8,lugal,P205451.3,8,9,lugal,parallel,exact,0,supported,Common gur lugal ending despite a change before gur.
+34,token_shift,P145748,10,3,4,3(disz)-kam,P145748.8,2,3,3(diš)-kam,parallel,exact,0,supported,Marked us2 after target and 1(disz) opening distinguish next line.
+35,token_shift,P204059,25,4,5,3(disz),P204059.23,0,1,3(diš),parallel,exact,0,supported,First numeral on zi-ga line after witness spacing directive.
+36,token_shift,P129924,23,1,3,ka la2-a,P129924.21,2,3,ka-la₂-a,parallel,segmented,0,supported,Two to one after the split of nig2-ka9-ak. Both line endings match.
+37,token_shift,P374392,5,3,4,4(disz)-kam,P374392.3,2,3,4(diš)-kam,parallel,exact,0,supported,"After joined tug2 guz-za, before us2 on opening line."
+38,token_shift,P108565,32,1,2,sze,P108565.28,2,3,še,parallel,exact,0,supported,Split nig2-ka9-ak precedes target. Both end with ur5-ra.
+39,token_shift,P132755,9,4,5,siki,P132755.7,3,4,siki,parallel,exact,0,supported,Last word after usz-bar between two ki-la2-bi lines.
+40,token_shift,P110788,46,4,5,gaszam,P110788.44,3,4,gašam,parallel,exact,0,supported,"Final word after geme2, with siki ba joined earlier in ORACC."
+41,token_shift,P108474,98,4,5,gur,P108474.96,3,4,gur,parallel,exact,0,supported,Line-final after joined zi3 sig15 before 3(barig) zi3-gu.
+42,token_shift,P378815,12,3,4,3(ban2),P378815.10,2,3,3(ban₂),parallel,exact,0,supported,Middle 3(ban2) surrounded by 4(ban2) entries with gu4 numun joined.
+43,line_shift,P114453,17,2,3,lu2,P114453.13,2,3,lu₂,run,exact,0,supported,Full igi-a-a line and ensuing za-ul then i-din lines agree. Two intervening witness lines absent in ORACC.
+44,line_shift,P113319,93,1,2,1(disz),P113319.92,1,2,1(diš),bracketed,exact,0,supported,"First 1(disz) before ma-na, distinct from later one before sze."
+45,line_shift,P204480,67,0,1,1(u),P204480.63,0,1,1(u),run,exact,0,supported,Middle gu4 line between su-su nu-su and su-ga with one-line label shift.
+46,line_shift,P109970,107,3,4,ugula-iri?,P109970.106,3,5,ugula iri,run,segmented,1,supported,After bi2-za-za and before the a-ru-a line. Split and question mark differ.
+47,line_shift,P132411,68,0,1,zi-[ga],P132411.66,0,1,zi-ga,run,exact,1,supported,"Isolated restored word after ud5 and masz2-nita2, before 7(disz)."
+48,line_shift,P210014,250,4,5,dumu,P210014.234,4,5,dumu,run,exact,0,supported,Between da-da and u2-u2. Same ba-a-da-ri2 passage despite side and column differences.
+49,line_shift,P129969,21,0,1,u2-da,P129969.16,0,1,u₂-da,run,exact,0,supported,Between the 2(disz) ud5 and ki sipa-e-ne-ta lines.
+50,line_shift,P207491,12,0,1,1(u),P207491.9,0,1,1(u),run,exact,0,supported,Opening after ur-dun with ur-{d}ba-ba6 at line end. Side labels differ.
+51,line_shift,P135713,64,0,1,1(disz),P135713.55,0,1,1(diš),bracketed,exact,0,supported,"Before geme2-{d}ba-ba6 just after libir-am3, despite terminal loss in ORACC."
+52,line_shift,P133140,5,5,6,sze,P133140.10,5,6,še,run,exact,0,supported,ORACC r 6 starts the same nine tablet lines after five reordered envelope lines. Same damaged amount and next gin2 line.
+53,line_shift,P203620,16,0,1,dumu,P203620.13,0,1,dumu,run,exact,0,supported,Final envelope seal line after dub-sar. Earlier ORACC lines 3 and 4 are combined.
+54,line_shift,P111174,14,2,3,ba-dim2,P111174.11,2,3,ba-dim₂,run,exact,0,supported,Closing word of the ma2-gur8-mah line after ezem-{d}li9-si4.
+55,changed_number,P113307,19,2,3,uru11{ki}-ta,P113307.17,2,3,uru₁₁{ki}-ta,renumbered,exact,0,supported,Envelope ki sanga line before kiszib3. Same final sequence despite shifted numbering.
+56,changed_number,P205195,13,1,2,mu-szu-du7,P205195.10,1,2,mu-šu-du₇,renumbered,exact,0,supported,Month after lu2-e2-dar-a. ORACC continues obverse numbering through reverse.
+57,changed_number,P131439,18,3,4,sze,P131439.14,3,4,še,renumbered,exact,0,supported,Second sze of the combined line unique to the second copy. ORACC continues reverse numbering.
+58,changed_number,P340550,22,1,2,nig2-u2-rum,P340550.18,1,2,nig₂-u₂-rum,renumbered,exact,0,supported,Second copy confirmed by restored iti and year at r 12–13. Envelope label absent in ORACC.
+59,changed_number,P111318,9,0,1,mu,P111318.5,0,1,mu,renumbered,exact,0,supported,Before 4(disz)-kam and mu-a. Prime marks differ.
+60,changed_number,P110813,19,4,5,gur,P110813.17,4,5,gur,renumbered,exact,0,supported,Envelope gur after 4(disz) sila3 between two different i3-dub lines.
+61,changed_number,P114850,21,3,4,4(barig),P114850.19,3,4,4(barig),renumbered,exact,1,supported,Envelope opening before sze gur lugal after the an-sza-an line.
+62,changed_number,P113357,21,0,1,mu,P113357.17,0,1,mu,renumbered,exact,0,supported,Envelope line before szesz-kal-la ugula-sze3 at end of obverse.
+63,changed_number,P112771,16,0,1,4(ban2),P112771.14,0,1,4(ban₂),renumbered,exact,0,supported,Between dub lugal and sa2-du11 ku5-ra2 on envelope.
+64,changed_number,P132168,21,2,3,engar,P132168.17,2,3,engar,renumbered,exact,0,supported,Envelope between erin2 and sza3-gu4 before the dumu-zi line.
+65,changed_number,P116756,17,1,2,7(asz)#,P116756.15,1,2,7(aš),renumbered,exact,1,supported,"Envelope opening before sze gur, followed by restored i3-dub."
+66,changed_number,P116302,28,0,1,sze,P116302.25,0,1,še,renumbered,exact,0,supported,Before nin-a2-zi-da between 8(gesz2) and i3-dub lines on envelope.
+67,bracketed,P102684,65,2,3,2(disz),P102684.63,2,3,2(diš),bracketed,exact,0,supported,Between 1(gesz2) and 1/3(disz) before sar.
+68,bracketed,P141843,14,5,6,tug2,P141843.12,5,6,tug₂,bracketed,exact,0,supported,After 8(disz) ma-na with 3(disz)-kam. Next line has 4(disz)-kam.
+69,bracketed,P145429,12,2,3,dim,P145429.10,2,3,dim,bracketed,exact,0,supported,Both end in dim on the 4(disz) line before szinig despite differing adjacent readings.
+70,bracketed,P141842,45,8,9,us2,P141842.43,8,9,us₂,bracketed,exact,0,supported,"Final word of 3(disz)-kam line at column start, before 4(disz) line."
+71,bracketed,P102520,36,2,3,1(gesz2),P102520.34,2,3,1(geš₂),bracketed,exact,0,supported,First amount after sze-bi before 2(u) 3(asz) gur.
+72,bracketed,P111386,28,1,2,a-ni-na,P111386.23,1,2,a-ni-na,bracketed,exact,0,supported,"After nam-erim2-am3, before the maszkim line. ORACC continues numbering across sides."
+73,bracketed,P406424,21,1,2,4(bur3),P406424.18,1,2,4(bur₃),bracketed,exact,0,supported,First quantity after a-sza3. Rest of numeric series agrees despite different final sign.
+74,bracketed,P249065,21,1,2,1(u),P249065.19,1,2,1(u),bracketed,exact,0,supported,Reverse opening quantity before 2(disz) gesz hi-a after the blank marker line.
+75,bracketed,P108486,41,7,8,1(asz),P108486.39,7,8,1(aš),bracketed,exact,0,supported,After 3(disz)-kam us2. Next similar ending follows 4(disz)-kam.
+76,bracketed,P132375,7,5,6,1(u),P132375.5,5,6,1(u),bracketed,exact,0,supported,Second 1(u) on this line between ma-na and gin2.
+77,bracketed,P102424,13,7,8,gurusz,P102424.11,5,6,guruš,bracketed,exact,0,supported,Line 6 subdivision d ends in 2(disz) gurusz before ugula line.
+78,bracketed,P110278,150,1,2,1(disz),P110278.147,1,2,1(diš),bracketed,exact,0,supported,"First of two giri3-gub occurrences, with extra final word. Column labels differ."
+79,edge,P517323,12,5,6,ma-na,P517323.9,5,6,ma-na,edge,exact,0,supported,Final word after 5(u) 3(disz) following ki-la2-bi despite divergent first number sign.
+80,edge,P121375,6,0,1,2(u),P121375.4,0,1,2(u),edge,exact,0,supported,Second ab-ba line with 2(disz) 1/2(disz) before e2-gal-sze3.
+81,edge,P210036,5,2,3,2(u),P210036.3,2,3,2(u),edge,exact,0,supported,Opening line between 8(asz) gu2 and 2(disz) 1/2(disz) ma-na.
+82,edge,P204056,7,5,6,1(u),P204056.5,2,3,1(u),edge,exact,0,supported,On udu-gal row before 7(disz). Column separators absent in ORACC.
+83,edge,P114452,10,3,4,5(u),P114452.8,3,4,5(u),edge,exact,0,supported,Followed by 2(disz) ma-<na>. Next 5(u) followed by 1(disz).
+84,edge,P132655,19,4,5,i3-pa3,P132655.16,4,5,i₃-pa₃,edge,exact,0,supported,Last word after masz2-e on the line following lu2-{gesz}gigir.
+85,edge,P110260,38,1,2,1(iku),P110260.35,1,2,1(iku),edge,exact,0,supported,Before GAN2 1(u) sar between two kiri6 lines.
+86,edge,P132734,6,1,2,3(asz),P132734.4,1,2,3(aš),edge,exact,0,supported,Second line with 5(u) 5(disz) and siki tug2 us2 szar3.
+87,edge,P110323,7,4,5,us2,P110323.5,4,5,us₂,edge,exact,0,supported,"After 3(disz)-kam before a-hu-um-dingir, distinct from earlier us2."
+88,edge,P317526,6,6,7,1/2(disz),P317526.3,6,7,1/2(diš),edge,exact,0,supported,Fraction before sila3 on second udu line despite changed previous numeral.
+89,edge,P135721,30,4,5,1(barig)-ta,P135721.28,4,5,1(barig)-ta,edge,exact,0,supported,After gurusz in first total following ezem-{d}ba-ba6. Next total ends differently.
+90,edge,P133118,12,2,3,1(asz),P133118.10,2,3,1(aš),edge,exact,0,supported,Between 2(u) and gu2 in long siki hi-a line.
+91,segmented,P136201,20,1,2,gu4-gesz,P136201.18,1,3,gu₄ geš,parallel,segmented,0,supported,Split group on the middle line with su-su nu-su im-ma.
+92,segmented,P374673,12,2,4,sze sa,P374673.10,2,3,še-sa,parallel,segmented,0,supported,Joined before gu2-tur between gu2-gal and gig.
+93,segmented,P116636,5,2,3,si-e3,P116636.3,2,4,si e₃,parallel,segmented,0,supported,Split between munu4 and lugal on first line.
+94,segmented,P500227,33,5,6,igi-6(disz)-gal2,P500227.31,4,7,igi 6(diš) gal₂,parallel,segmented,0,supported,All three pieces between gin2 and ku3 before zi-ga.
+95,segmented,P115198,6,4,6,gi NE,P115198.4,4,5,gi-NE,parallel,segmented,0,supported,"Joined group after sa on second line, distinct from gi SZID."
+96,segmented,P110274,39,1,2,sila4-nita2,P110274.35,1,3,sila₄ nita₂,run,segmented,0,supported,Split group after 7(disz) between kir11 and igi line.
+97,segmented,P100906,15,1,2,{gesz}gu-za-mah,P100906.13,1,3,{geš}gu-za mah,parallel,segmented,0,supported,Final mah separate between mu and {d}en-lil2-la2.
+98,segmented,P135684,329,9,11,zi3 KA],P135684.327,9,10,zi₃-KA,parallel,segmented,1,supported,Restored joined ending after second gur before la2-ia3.
+99,segmented,P110775,195,2,3,sila4-nita2,P110775.193,2,4,sila₄ nita₂,parallel,segmented,0,supported,Split after 6(disz) between kir11 and la2-ia3.
+100,segmented,P204320,8,2,3,sila4-nita2,P204320.6,2,4,sila₄ nita₂,parallel,segmented,0,supported,Split after 3(u) 2(disz) between kir11 and masz2-sag.
+101,segmented,P116503,18,1,2,nig2-ka9-ak,P116503.16,1,3,nig₂-ka₉ ak,run,segmented,0,supported,"Final ak separate after si-i3-tum on envelope, before ki sa6-sa6-ga-ta."
+102,segmented,P133295,11,1,3,zi3 KA-sze3,P133295.9,1,2,zi₃-KA-še₃,parallel,segmented,0,supported,"Joined after sze at reverse start, between ba-ti and iti lines."
+103,copy,P205657,34,0,1,ugula,P205657.32,0,1,ugula,parallel,exact,0,supported,Final seal line before usz-bar after ur-nigar.
+104,copy,P203716,7,1,2,a2-sun2,P203716.5,1,2,a₂-sun₂,parallel,exact,0,supported,Envelope between i3-dub and ki ba-zi-ta line.
+105,copy,P381655,18,0,1,nita,P381655.14,0,1,nita,parallel,exact,0,supported,"Middle of seal sequence between szul-gi and lugal, before kal-ga."
+106,copy,P499356,18,1,2,na-mu,P499356.15,1,2,na-mu,parallel,exact,0,supported,Seal ending after dub-sar and dumu.
+107,copy,P116031,20,1,2,ur-[{d}]utu?,P116031.17,1,2,ur-{d}utu,parallel,exact,1,supported,Restored after seal dumu following dub-sar. Editorial marks differ.
+108,copy,P206552,15,0,1,dub-sar,P206552.13,0,1,dub-sar,parallel,exact,0,supported,Seal between ur-ki-siki-ka and dumu nansze-kam.
+109,copy,P340209,13,0,1,lugal-gu2-gal,P340209.11,0,1,lugal-gu₂-gal,parallel,exact,0,supported,Seal opening between year line and dub-sar.
+110,copy,P102080,17,0,1,dub-sar,P102080.15,0,1,dub-sar,parallel,exact,0,supported,Seal between ur-{d}ba-ba6 and dumu inim-{d}inanna.
+111,copy,P102054,20,0,1,ki,P102054.18,0,1,ki,parallel,exact,0,supported,"Envelope before lugal-me3-ta, followed by kiszib3."
+112,copy,P141939,30,0,1,dub-sar,P141939.28,0,1,dub-sar,parallel,exact,0,supported,Seal between ur-{d}ba-ba6 and dumu na-mu.
+113,copy,P202335,5,0,1,la2-ia3,P202335.3,0,1,la₂-ia₃,parallel,exact,0,supported,Envelope opening before same long numeric series and si-i3-tum line.
+114,copy,P205733,29,1,2,AB,P205733.27,1,2,AB,parallel,exact,0,supported,Sole preserved AB in second seal line after ur-{d}szul-pa-e3.
+115,marked,P130367,56,1,2,ga2-ga2],P130367.54,1,2,ga₂-ga₂,parallel,exact,1,supported,Restored column opening after ugu2-a before 8(disz) total.
+116,marked,P102614,207,3,4,1/3(disz)#,P102614.202,3,4,1/3(diš),parallel,exact,1,supported,Fraction between 3(disz) and sila3 in damaged line.
+117,marked,P110592,439,2,3,ti#-[a],P110592.433,2,3,ti-a,parallel,exact,1,supported,Marked after 4(barig) szu before 4(barig) i3-dub.
+118,marked,P110815,14,6,7,lugal],P110815.12,6,7,lugal,parallel,exact,1,supported,Restored line ending after sze gur before sze-ba.
+119,marked,P318542,35,0,1,dumu-ni-<me>,P318542.32,0,1,dumu-ni-me,parallel,exact,1,supported,Single-word line with inserted me before nin-ma2-gur8 line.
+120,marked,P135578,83,2,3,[GAN2,P135578.81,2,3,GAN₂,parallel,exact,1,supported,"Restored before bar after 2(esze3) 2(iku), unlike next line ending."
+121,marked,P205544,14,3,4,{d}nanna#-si#-<sa2>,P205544.12,3,4,{d}nanna-si-sa₂,parallel,exact,1,supported,Marked ending with inserted sa2 after sze-bi and 3(ban2).
+122,marked,P128460,147,3,4,dug#,P128460.142,3,4,dug,parallel,exact,1,supported,"Standalone after 6(disz) before lugud2-da, unlike previous determinative."
+123,marked,P202652,49,6,7,<1(u),P202652.47,6,7,1(u),parallel,exact,1,supported,Second 1(u) after sila3 within inserted sequence ending gin2.
+124,marked,P124383,27,0,1,2(disz)?,P124383.25,0,1,2(diš),parallel,exact,1,supported,Questioned numeral before lugal-inim-gi-na following i3-dab5.
+125,marked,P109908,77,0,1,ugula!,P109908.75,0,1,ugula,parallel,exact,1,supported,Marked opening before nig2-si-sa2-e and next ad-da-mu line.
+126,marked,P134286,83,0,1,iti#,P134286.44,0,1,iti,parallel,exact,1,supported,Marked before sze-il2-la and next giri3 line.
+127,parallel,P133744,39,3,4,ur-e2-gal,P133744.37,3,4,ur-e₂-gal,parallel,exact,0,supported,Line ending after he2-dab5 u3 dumu before erin2-ka.
+128,parallel,P108594,20,1,2,ansze,P108594.18,1,2,anše,parallel,exact,0,supported,Middle ansze line lacks the su-su that appears on the next line.
+129,parallel,P108502,10,2,3,2(barig),P108502.8,2,3,2(barig),parallel,exact,0,supported,After 8(gesz2) 5(u) before gur and a-sza3 line.
+130,parallel,P108493,21,0,1,tug2-ba,P108493.19,0,1,tug₂-ba,parallel,exact,0,supported,"Between tug2 mug and 4(disz) tug2 du, before zi3 ba-ba."
+131,parallel,P114738,67,1,2,4(u),P114738.65,1,2,4(u),parallel,exact,0,supported,After gu4 line before la2 1(disz) ansze.
+132,parallel,P114486,6,2,3,geme2,P114486.4,2,3,geme₂,parallel,exact,0,supported,"After 3(u) 2(disz) before 4(ban2), unlike next geme2."
+133,parallel,P206546,10,2,3,1(gesz'u),P206546.8,2,3,1(gešʾu),parallel,exact,0,supported,Reverse opening between 4(szar2) and 6(gesz2).
+134,parallel,P500342,18,4,5,sila3,P500342.16,4,5,sila₃,parallel,exact,0,supported,"Second sila3 before restored zi3, following 2(disz)."
+135,parallel,P500354,6,1,2,kasz,P500354.4,1,2,kaš,parallel,exact,0,supported,"Second kasz entry before du, followed by sa2-du11."
+136,parallel,P128562,39,1,2,ab-ba-mu,P128562.37,1,2,ab-ba-mu,parallel,exact,0,supported,"After 3(asz) before szu-i, unlike next 3(asz) line."
+137,parallel,P102039,13,3,4,masz-e,P102039.11,3,4,maš-e,parallel,exact,0,supported,Between {d}nanna and pa3 in final line after szu-numun.
+138,parallel,P132160,9,1,2,ur-e2-ninnu,P132160.6,1,2,ur-e₂-ninnu,parallel,exact,0,supported,Between kiszib3 and e2 on the line before su-su-dam.

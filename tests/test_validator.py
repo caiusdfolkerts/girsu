@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 if find_spec("jsonschema_rs"):
     from maintenance.storage import encode
+    from maintenance.validator.labels import repair_labels
     from maintenance.validator import (
         extract_evidence, line_tokens, native_term_id, source_lines, validate,
         written_coefficient,
@@ -264,6 +265,71 @@ class ValidatorTests(unittest.TestCase):
             "exhaustive": False, "options": [{"id": "opt", "assignments": [
                 {"target": {"record_id": "m", "field": "/subject_ref"}, "value": "name"}]}]}
         self.fails("candidate_reference")
+
+
+@unittest.skipUnless(find_spec("jsonschema_rs"), "maintenance dependency jsonschema-rs")
+class LabelTests(unittest.TestCase):
+    def setUp(self):
+        self.record = minimal()
+        self.attribute = {
+            "id": "rel", "type": "unclassified", "subject_id": "e",
+            "native_label": "animal_class", "evidence": ["noun", "sex"],
+            "value": {"code": "unclassified", "native_term": "udu nita2"},
+        }
+        self.record["relations"].append(self.attribute)
+
+    def test_exact_native_term_with_history(self):
+        before = deepcopy(self.record)
+        changes = repair_labels(self.record, ORIGINAL)
+        self.assertEqual(len(changes), 1)
+        self.assertEqual(changes[0][:3], ("/relations/0/native_label", "animal_class", "udu nita2"))
+        self.assertTrue(changes[0][3])
+        before["relations"][0]["native_label"] = "udu nita2"
+        self.assertEqual(before, self.record)
+        self.assertEqual(repair_labels(self.record, ORIGINAL), [])
+        with self.assertRaises(ValueError):
+            repair_labels(self.record, ORIGINAL + b" ")
+
+    def test_visible_prefix_requires_an_independent_complete_phrase(self):
+        link = {"id": "l", "ref": "a", "role": "unclassified",
+                "native_label": "nita2 native account designation", "evidence": ["sex"]}
+        self.record["entries"][0]["participants"] = [link]
+        self.attribute["native_label"] = "udu"
+        changes = repair_labels(self.record, ORIGINAL)
+        self.assertEqual(len(changes), 1)
+        self.assertEqual(changes[0][:3], ("/entries/0/participants/0/native_label",
+                                        "nita2 native account designation", "nita2"))
+        for label in ["nita2 no receipt", "nita2 ba-a-gar", "nita2 ... status",
+                      "nita2-gal2 account designation", "nita2 unclear", "account holder"]:
+            link["native_label"] = label
+            self.assertEqual(repair_labels(self.record, ORIGINAL), [])
+        link["native_label"] = "nita2 designation"
+        qualify(self.record, "l", "/role")
+        self.assertEqual(repair_labels(self.record, ORIGINAL), [])
+
+    def test_skip_missing_or_unsafe_terms(self):
+        for label, term, evidence in [
+            ("stock_status", "u", "noun"), ("stock_status", "udu", "sex"),
+            ("metrological_standard", "udu", "noun"), ("stock_status", "2(disz)", "count"),
+            ("stock_status", "$ end broken", "lost"), ("no further stock", "udu", "noun"),
+            ("lu2", "[lu2]", "name"), ("udu", "udu", "noun"),
+        ]:
+            with self.subTest(label=label, term=term):
+                self.attribute.update(native_label=label, evidence=[evidence])
+                self.attribute["value"]["native_term"] = term
+                self.assertEqual(repair_labels(self.record, ORIGINAL), [])
+
+    def test_skip_qualified_or_candidate_caption(self):
+        qualify(self.record, "rel", "/native_label")
+        self.assertEqual(repair_labels(self.record, ORIGINAL), [])
+        q = self.record["qualifications"][0]
+        q["targets"][0]["field"] = "/value"
+        self.assertEqual(repair_labels(self.record, ORIGINAL), [])
+        q["targets"][0]["field"] = "/subject_id"
+        q["alternatives"] = {"options": [{"assignments": [
+            {"target": {"record_id": "rel", "field": "/native_label"}, "value": "udu"},
+        ]}]}
+        self.assertEqual(repair_labels(self.record, ORIGINAL), [])
 
 
 if __name__ == "__main__":

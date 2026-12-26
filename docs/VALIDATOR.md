@@ -52,3 +52,13 @@ Canonical serialization is checked before interpreting bytes. Original and suppo
 Run `python3 -m unittest discover -s tests -p 'test_validator*.py'` with the maintenance dependency installed. The tests mutate small records to check rejection paths without changing stored evidence.
 
 No structural or arithmetic pass establishes that the author read every clause, selected the right semantic role, or supplied every needed inference. An exact label can still be attached to the wrong entity. Assess those questions against the original and the full record, and retain the independent review history.
+
+## Checking inherited captions
+
+The [quality instructions](../prompts/QUALITY_OUTPUT.md) distinguish source-language phrases from explanatory labels. The helper `maintenance.validator.labels.repair_labels(record, original)` is for **successor preparation only**. It modifies the proposed record in place. Preserve each returned tuple of JSON pointer, former caption, replacement and rationale in the version history. Then validate the successor and bind its exact predecessor. Never run this on a historical payload and treat its prior decision as applicable to the result.
+
+* On an unclassified attribute the existing `value.native_term` can replace an editorial gloss when the complete phrase is present in that relation’s own evidence. The test respects token boundaries and treats line joins as whitespace.
+* A binary relation, participant or action lacks that independent term. A mixed caption can retain its original native prefix if it matches the cited text and the entire remainder consists of recognized English descriptors. For example, `kiszib3 attribution` can supply `kiszib3` if that exact token is present.
+* The helper skips the runtime `metrological_standard` label, incomplete matches, obvious usage restrictions and qualifications or candidate assignments that could be contradicted by the change. It does not derive a gloss, classify a role or infer meaning from an adjacent name.
+
+This is a bounded recovery operation. Some labels are noncontiguous native selections or combine an interpretation with source wording that cannot be separated mechanically. A skipped case requires an individual reading before a change. It does not constitute a finding about the underlying assertion.

@@ -7,25 +7,32 @@ EXAMPLES = ('sze-bi','siki#-bi','siki-gi','siki mug','udu','GAN2')
 
 
 def inventory(db, kind='item', layer='default'):
-    """One row per preserved expression, counting each physical selection once."""
+    """One row per kind and preserved expression. Use kind=None for all kinds."""
     table = LAYERS[layer]
+    restricted = 'AND t.kind=?' if kind is not None else ''
     return rows(db, f"""
         WITH totals AS (
-            SELECT t.expression, count(*) AS fields, count(DISTINCT source) AS sources,
+            SELECT t.kind, t.expression, count(*) AS fields, count(DISTINCT source) AS sources,
                 count(DISTINCT t.source || '/' || {SPAN_SQL}) AS spans,
                 sum(t.marked) AS marked,
+                sum(EXISTS(SELECT 1 FROM hit h WHERE h.target=t.id
+                    AND h.route='context')) AS any_context,
+                sum(EXISTS(SELECT 1 FROM hit h WHERE h.target=t.id
+                    AND h.route='context' AND h.scope='whole')) AS whole_context,
                 sum(resolution='context' AND NOT t.marked) AS context_unmarked,
                 sum(resolution='context') AS context, sum(resolution='partial') AS partial,
                 sum(resolution='mixed') AS mixed, sum(resolution='dictionary') AS dictionary,
-                sum(resolution='ambiguous') AS ambiguous, sum(resolution='conflict') AS conflict,
+                sum(location='ambiguous') AS ambiguous_location,
+                sum(resolution='ambiguous' AND location!='ambiguous') AS ambiguous,
+                sum(resolution='conflict') AS conflict,
                 sum(resolution='unresolved') AS unresolved, sum(resolution='nonliteral') AS nonliteral,
                 min(t.id) AS example
-            FROM {table} t WHERE kind=? AND t.expression IS NOT NULL GROUP BY t.expression
+            FROM {table} t WHERE t.expression IS NOT NULL {restricted} GROUP BY t.kind,t.expression
         )
         SELECT t.value, t.technical, t.key, totals.*, t.source, t.pointer
         FROM totals JOIN target t ON t.id=totals.example
-        ORDER BY fields DESC, totals.expression
-    """, (kind,))
+        ORDER BY totals.kind, fields DESC, totals.expression
+    """, (kind,) if kind is not None else ())
 
 
 def report(db):

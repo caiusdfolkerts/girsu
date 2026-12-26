@@ -157,6 +157,12 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(vocab['udu']['fields'], 3)
             self.assertEqual(vocab['GAN2']['ambiguous'], 1)
             self.assertNotIn(None, vocab)
+            self.assertEqual(sum(r['any_context'] for r in vocab.values()), 2)
+            self.assertEqual(sum(r['whole_context'] for r in vocab.values()), 1)
+            all_terms = list(inventory(db.db,kind=None))
+            self.assertEqual([r for r in all_terms if r['kind']=='item'],list(vocab.values()))
+            self.assertEqual(sum(r['fields'] for r in all_terms),
+                             db.count() - db.count(expression=None))
 
     def test_routes_and_accounting_grouping(self):
         with Index(self.path, root=self.root) as db:

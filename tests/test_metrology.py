@@ -209,3 +209,27 @@ class Corpus(unittest.TestCase):
         self.assertFalse(r.evidence[0].royal)
         self.assertIn("contextual royal code, literal gur lugal unverified", r.assumptions)
         self.assertEqual(r.value.number, 50)
+        # A deleted gur before the intact phrase is not its support.
+        self.assertEqual(self.book("P116432", "strict")["measure1"].value.number, 420)
+        self.assertIsNone(self.book("P116508")["measure3"].value)
+
+    def test_population_and_period_are_references_not_coefficients(self):
+        for source, mid, n in [("P102090", 1, 30), ("P141846", 2, 240),
+                               ("P132753", 7, 10), ("P111125", 1, 2)]:
+            with self.subTest(source=source):
+                self.assertEqual(self.book(source)[f"measure{mid}"].value.number, n)
+        r = self.book("P111308")["measure2"]
+        self.assertEqual(r.value.number, Fraction(3, 2))
+        self.assertIn("time basis explicitly unwritten", r.assumptions)
+        for source, mid in [("P115654", 11), ("P203825", 2), ("P340530", 80)]:
+            r = self.book(source)[f"measure{mid}"]
+            self.assertIsNotNone(r.native)
+            self.assertIsNone(r.value)
+
+    def test_written_discrepancies(self):
+        def residuals(source):
+            return {c.pointer: c.residual.number for c in self.book(source).checks()
+                    if c.residual is not None}
+        counts = residuals("P100904")
+        self.assertEqual([counts[f"/entries/{i}/membership"] for i in (23, 24, 30)], [59, -60, 0])
+        self.assertEqual(residuals("P116098")["/entries/8/membership"], -300)

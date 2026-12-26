@@ -43,7 +43,7 @@ def _product(a, b, context, notes):
             raise Incompatible("rate denominator mismatch")
         rate = b.native
         population = rate.get("population_ref")
-        if population and population != a.measurement.get("subject_ref"):
+        if population and population not in (a.id, a.measurement.get("subject_ref")):
             raise Incompatible("population mismatch")
         if not population and x.scale.dimension == "count":
             raise Incompatible("missing population")
@@ -54,7 +54,8 @@ def _product(a, b, context, notes):
             if a.function != "duration":
                 raise Incompatible("requires a duration")
             date = context.dates.get(time, {})
-            if date.get("kind") == "duration" and date.get("measurement_ref") != a.id:
+            if ((date.get("kind") == "duration" and date.get("measurement_ref") != a.id)
+                    or (time in context.measures and time != a.id)):
                 raise Incompatible("duration mismatch")
             if time:
                 notes.append(f"duration {time} from {a.id}")
@@ -309,6 +310,8 @@ class Account:
                     or self.context.uncertain(item["id"])):
                 raise Incompatible("unclassified or uncertain subject")
         time = r.native.get("time_basis_ref")
+        if time is None and "time_basis_ref" in r.native:
+            raise Incompatible("unwritten time basis")
         period = (r.source, r.default_hash, time) if time else None
         if not r.action.get("state") or self.context.uncertain(r.action.get("id")):
             raise Incompatible("uncertain allocation")

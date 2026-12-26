@@ -27,6 +27,7 @@ _EXCEPTION = re.compile(
     r"|(?:sila3 )?\d+\((?:gesz2|barig|disz)\)(?: \d+\((?:disz|u)\))* (?:sila3|gin2)(?:-da)?-ta"
     r"|2\(barig\)-ta)|lugal libir-ta|ba-an 5\(disz\) sila3-ta)(?!\S)")
 _WEIGHT = re.compile(r"(?<!\S)(?:na4[ -]mah-ta|ma-na lugal)(?!\S)")
+_GUR_LUGAL = re.compile(r"(?<!\S)gur[ -]lugal(?:-ta|-am3|-sze3)?(?!\S)")
 
 
 def royal_term(text):
@@ -85,6 +86,9 @@ class Context:
         self.populations = {item["id"] for e in record["entries"] if e
                             for item in e.get("items") or [] if item}
         self.populations.update(e["id"] for e in record["entries"] if e and e.get("kind") == "group")
+        self.populations.update(p["id"] for p in record.get("mentions") or [] if p and p.get("kind") == "person")
+        self.measures = {m["id"]: m for e in record["entries"] if e
+                         for m in e.get("measurements") or [] if m}
         self.lines = original.decode("utf-8").split("\n")
         self.spans = {x["id"]: x["spans"] for x in record["document"]["evidence"]}
         self.targets = defaultdict(list)
@@ -137,6 +141,34 @@ class Context:
                 and any(t and not t.get("deleted") and t.get("number") is None
                         for t in (m.get("expression") or {}).get("terms") or []))
 
+    def _qualified(self, m, keys):
+        # A missing subject limits pooling, independently of magnitude.
+        # A supported reconstruction does not decipher the lost term.
+        gaps = {t["id"] for t in (m.get("expression") or {}).get("terms") or ()
+                if t and t.get("number") is None} if self.reconstruction(m) else set()
+        for key in keys:
+            for field, q in self.targets.get(key, ()):
+                if q["support"] == "well_supported" or (key, field, q["id"]) in self.selected:
+                    continue
+                if key == m["id"] and field == "/subject_ref":
+                    continue
+                if key in gaps and field == "/number":
+                    continue
+                return True
+        return False
+
+    def _royal_code(self, anchors):
+        # Remove deleted tokens without joining across them. Retain the
+        # distinction between editorial restoration and a queried reading.
+        texts = [re.sub(r"<<.*?>>", " … ", self.literal(k)) for k in anchors]
+        texts = [s.translate(_MARKS) for s in texts if "<<" not in s and ">>" not in s]
+        if any(_GUR_LUGAL.search(s) for s in texts):
+            return True, None
+        if (not any("lugal?" in s for s in texts)
+                and any(re.search(r"(?<!\S)lugal(?:-ta)?(?!\S)", s) for s in texts)):
+            return False, "contextual royal code"
+        return False, "unverified royal code"
+
     def workday(self, m, role):
         # A clipped unit anchor can stop at the worker title. Require
         # the day expression immediately after that same occurrence.
@@ -174,30 +206,13 @@ class Context:
                 if d == "capacity" and name in {"atf:sze%20lugal", "atf:sze%20lugal-ta"}:
                     problem = "royal grain designation"
         if royal and code == "gur_lugal":
-            # The runtime contract requires the owning evidence to include
-            # the phrase. A royal caption elsewhere is insufficient.
-            phrases = [self.literal(k).translate(_MARKS) for k in anchors
-                       if "<<" not in self.literal(k) and ">>" not in self.literal(k)]
-            if not any(re.search(r"(?<!\S)gur[ -]lugal(?:-ta|-am3)?(?!\S)", t) for t in phrases):
-                royal = False
-                problem = ("contextual royal code" if any(
-                    re.search(r"(?<!\S)lugal(?:-ta)?(?!\S)", t) for t in phrases)
-                           else "unverified royal code")
+            royal, problem = self._royal_code(anchors)
         for field, q in self.targets.get(m["id"], ()):
             if field.startswith("/adopted" + path + "/") and (
                     "standard_ref" in field or "native_standard" in field):
                 if not (code or name) or q["support"] != "well_supported":
                     problem = "withheld standard"
-        # A missing commodity is not a missing magnitude. It does, however,
-        # preclude a commodity aggregate. Keep the qualification on the reading.
-        reconstruct = self.reconstruction(m)
-        if (any(q["support"] != "well_supported" and (key, field, q["id"]) not in self.selected
-                and not (reconstruct and field == "/number" and any(
-                    t and t["id"] == key and t.get("number") is None for t in exp.get("terms") or ()))
-                for key in keys[1:] for field, q in self.targets.get(key, ())) or any(
-                q["support"] != "well_supported" and field != "/subject_ref"
-                and (m["id"], field, q["id"]) not in self.selected
-                for field, q in self.targets.get(m["id"], ()))):
+        if self._qualified(m, keys):
             problem = "qualified measurement"
         rel_ids = []
         for rel in self.relations.get(entry["id"], []) + self.relations.get(m["id"], []):
@@ -245,6 +260,8 @@ class Context:
                     labels.append(hit[0])
                     anchors.append(key)
                     problem = "competing measure"
+        if path == "/denominator":
+            keys.extend(m["adopted"].get(ref) for ref in ("population_ref", "time_basis_ref"))
         qids = [q["id"] for key in keys for _, q in self.targets.get(key, ())]
         return Evidence(tuple(dict.fromkeys(labels)), tuple(rel_ids), tuple(dict.fromkeys(qids)),
                         tuple(dict.fromkeys(anchors)), bool(royal), problem)

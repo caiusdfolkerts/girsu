@@ -150,6 +150,42 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
     return Value(total, Scale(dim, base, standard))
 
 
+def _rate(context, entry, item, m, num, den, assumptions):
+    a = m["adopted"]
+    dim = den.scale.dimension
+    if den.number <= 0:
+        raise ValueError("nonpositive denominator")
+    # Keep commodity-denominated clauses and price evidence native. This
+    # layer supplies neither commodity equivalences nor a price series.
+    silver = item.get("type_id") == "silver" or (item.get("native_term_id") or "").startswith("atf:ku3")
+    predicate = (entry.get("action") or {}).get("native_label") or ""
+    if dim in ("capacity", "mass") or (silver and dim == "count") or "sa10" in predicate:
+        raise ValueError("commodity or price basis")
+    pop, time = a.get("population_ref"), a.get("time_basis_ref")
+    if not pop:
+        temporal = dim == "time" and context.supported(m["id"], "/adopted/population_ref", missing=True)
+        if dim not in ("area", "length", "volume") and not temporal:
+            raise ValueError("unresolved population")
+    elif pop not in context.populations:
+        # A count measurement can itself identify the population. Never
+        # substitute its magnitude for the adopted rate denominator.
+        population = context.measures.get(pop, {})
+        if population.get("function") != "amount" or (population.get("adopted") or {}).get("dimension") != dim:
+            raise ValueError("unresolved population")
+    if time is not None:
+        if time not in context.dates and context.measures.get(time, {}).get("function") != "duration":
+            raise ValueError("unresolved time basis")
+    elif "time_basis_ref" in a:
+        fields = ("/adopted", "/adopted/time_basis_ref")
+        if not any(context.supported(m["id"], f, missing=True) for f in fields):
+            raise ValueError("unresolved time basis")
+        assumptions.append("time basis explicitly unwritten")
+    if context.uncertain(pop, time):
+        raise ValueError("qualified rate basis")
+    basis = (context.local, pop, time, m.get("subject_ref") or m["id"])
+    return Value(num.number / den.number, num.scale, den.scale, basis)
+
+
 def normalize(row, context, entry, item, m, pointer, mode):
     if mode not in MODES:
         raise ValueError(mode)
@@ -185,22 +221,7 @@ def normalize(row, context, entry, item, m, pointer, mode):
         values = [_scalar(q, ev, mode, context, entry, item, m, assumptions)
                   for q, ev in zip(quantities, evidence)]
         if function == "rate":
-            num, den = values
-            if den.number <= 0:
-                raise ValueError("nonpositive denominator")
-            pop, time = a.get("population_ref"), a.get("time_basis_ref")
-            geometric = den.scale.dimension in ("area", "length", "volume")
-            temporal = den.scale.dimension == "time" and context.supported(
-                m["id"], "/adopted/population_ref", missing=True)
-            if (("time_basis_ref" in a and time not in context.dates)
-                    or (pop and pop not in context.populations)
-                    or (not pop and not (geometric or temporal))):
-                raise ValueError("unresolved rate basis")
-            if context.uncertain(pop, time):
-                raise ValueError("qualified rate basis")
-            # Scope local IDs, including the absence of an asserted population.
-            basis = (context.local, pop, time)
-            value = Value(num.number / den.number, num.scale, den.scale, basis)
+            value = _rate(context, entry, item, m, *values, assumptions)
         else:
             value = values[0]
     except (ValueError, ZeroDivisionError) as error:

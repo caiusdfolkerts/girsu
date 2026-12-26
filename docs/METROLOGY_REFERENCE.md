@@ -2,7 +2,8 @@
 
 Version `ur-iii/1` is a table of exact ratios for the [query layer](METROLOGY.md).
 [units.py](../metrology/units.py) lists the accepted pairs of dimension and exact unit ID,
-including marked spellings, base, factor, reference and condition. Each factor multiplies
+including marked spellings, base, factor, reference and condition. Adopted native counts
+retain their exact spelling locally, with the restoration described below. Each factor multiplies
 an **already decoded** Girsu coefficient. The layer never decodes the number signs a second time.
 A new spelling remains available for review without changing the table.
 
@@ -44,7 +45,7 @@ terms, operations, native units and subjects.
 * [ORACC numerical reference, p. 14](https://build-oracc.museum.upenn.edu/doc/downloads/numref.pdf#page=14)
   gives `2/3(|NINDA2x(SZE.2(ASZ))|)` as ⅔ gin₂. The adopted fraction already has its magnitude.
   In P499296 measure2 it is subtracted. [Jagersma, *A Descriptive Grammar of Sumerian*,
-  pp. 264–265](https://theswissbay.ch/pdf/Books/Linguistics/A%20descriptive%20grammar%20of%20Summerian%20-%20Abraham%20Hendrisk%20Jagersma.pdf#page=290)
+  pp. 264–265](https://scholarlypublications.universiteitleiden.nl/handle/1887/16107?m=9940739822802711&rep=02)
   explains the mina fractions and the ša gloss. In a silver mass expression a leading ⅔ with this gloss
   immediately followed by added shekels is treated as ⅔ mina, conditionally. P110961 lacks the second
   component. P204523 already adopts its written reciprocals as 1/5 and 1/15.
@@ -54,20 +55,23 @@ terms, operations, native units and subjects.
   linear *n* is in rods, as in the explicitly annotated 60 × (90 + 180) / 2 = 8,100 sar.
   These abbreviations are restricted to their respective sources. P206139's length gin₂
   permits comparison within the source with no conversion to cubits.
-* [Englund, *Administrative Timekeeping in Ancient Mesopotamia*, pp. 124–127](https://www.jstor.org/stable/3632096)
-  supplies the administrative labor convention. For abbreviated gurusz or geme₂ units require the
-  one-day clause at that occurrence. P203111's 55/2 erin₂ is a local workforce equivalent.
-  It can multiply an allowance per erin₂ without a duration or biological headcount.
+* [Englund, *Administrative Timekeeping in Ancient Mesopotamia*, pp. 124–127, 172–173](https://www.jstor.org/stable/3632096)
+  documents the subdivision of the accounting day into 60 gin₂. Abbreviated gurusz or geme₂
+  requires the one-day clause at that occurrence to count as a worker-day. A rate with a
+  supported native work basis can retain its own coefficient (P317042 q107, P111573 q2).
   Worker-days encoded as time remain separate from those encoded as relative work.
+  The sowing work in P135588 q35 is measured locally in gaba-tab. Compare
+  [Englund, 2010, p. 106](https://cdli.earth/files-up/publications/englund2010a.pdf#page=12).
 * [Rost, *Insights into the Administration of Ancient Irrigation Systems*, pp. 185–186](https://doi.org/10.1007/978-3-030-48389-0_5)
-  documents a subdivision of 60 gin₂ per sar in the measurement of canal work. In P102516 and P102542
-  retain the adopted relative-work dimension. The second table in `units.py` applies to work sar and
-  its fractional parts. A standalone gin₂ needs an accompanying work sar in that same entry, as
-  an adjustment in P102516 or a rate per ninda in P102542. The latter's measure5 yields ¼ sar per ninda.
+  documents 60 gin₂ per sar in volumetric canal work. In P102516 and P102542 use only this
+  subdivision within the adopted relative-work dimension. A standalone gin₂ requires an explicit
+  rate per ninda and a work sar in the same entry. P102542 measure5 yields ¼ sar per ninda.
   At 430 ninda the result is 107½ sar, as in measure6 and the record's conditional diagnostic.
   No quantity is converted to land, volume or days. The two schedules remain source-local.
-* The counted units dug, sa, gurdub, id-gur₂ and nigin₂ retain their own source-local identities.
-  In P205142 a 64-gurdub recap sums thirteen counts while package weights vary.
+* Counted units such as dug, sa, gurdub and id-gur₂ keep separate source-local identities.
+  In P205142 a 64-gurdub recap sums thirteen counts while package weights vary. P204092 q1
+  and q10 support the restored opening gurdub in the 82-bundle recap. Only conventional mode
+  aligns the two bracketed spellings listed in the table with gurdub.
   A null dimension remains null, including the many instances of id-gur₂ or gin₂.
 
 ## Standards and exceptions
@@ -79,6 +83,19 @@ its term supports that identification and it targets the measurement or a single
 quantity in a linked entry. An explicit scope limits the relationship. A shared anchor
 can support several identified measurements. In P100896 the barley and emmer in the same entry
 remain separate. No positive designation comes from scanning the document for *lugal*.
+
+Even a direct designation can leave a finer gin₂ or higher guru₇ outside the interpreted
+royal scale (P110297 q17, P108484 q25). Strict conversion covers only the four units from
+gur through sila₃. An unresolved scope can flag the evidence cited by its qualification,
+without extending a neighboring standard (P379072 q2). A separate price or rate clause
+can share an amount line (P204996). In P114786 q2 the unknown denominator blocks the rate.
+The five later amounts cite the royal designation independently. P107209 q16 instead limits
+a competing clause to the envelope. The qualifier in P116288 q1 remains unresolved despite
+the opening royal label.
+
+Powell §IV B.1e, p. 505 gives 60 sila₃ for Ur III [ba-ri₂-ga](https://oracc.museum.upenn.edu/epsd2/cbd/sux/o0025059.html).
+In P378776 q15 the 59 ba-ri₂-ga are thus 3,540 sila₃ only by convention. The separately
+designated *gur ba-ri₂-ga* and its unresolved scope receive no such calibration.
 
 The coded `gur_lugal` requires the phrase in the owning evidence for strict conversion.
 In conventional mode, contextual royal wording alone receives the ordinary table with a caution.
@@ -98,12 +115,29 @@ In P102537, 34,620 × 2/60 = 1,154 sila₃ reproduces a separate increment. The 
 sila clauses remain native, consistent with the distinction illustrated by TRU 374 in
 [Englund, p. 151 n. 27](https://www.jstor.org/stable/3632096). Agreement never supplies a standard.
 
+## Measured rates
+
+The denominator of a rate states its basis. In P127271 the adopted 60 + 40 sila₃ per
+gur is explicitly marked as interest. P206629 writes one barig and four ban₂ per gur.
+Under the ordinary convention each gives ⅓. P203954 states one gin₂ per five gin₂ of silver.
+[Garfinkle, *Shepherds, Merchants, and Credit*, p. 10](https://www.academia.edu/4713768/Shepherds_Merchants_and_Credit_Some_Observations_on_Lending_Practices_in_Ur_III_Mesopotamia)
+documents both formulas. No period, accrued amount or repayment follows. A bare per-gur
+clause in P114608 does not establish an interest rate.
+
+Other supported bases include an explicit deduction (P101918), a work allowance per gur
+(P128559) and a count per talent (P463986). The records supply the numerator, denominator and
+their connection. A silver wage with a personnel and period basis (P114551) is distinct
+from a commodity valuation (P203032). The latter remains native.
+
 ## Elective messenger oil convention
 
+[Powell §IV B.1a, p. 503](https://publikationen.badw.de/de/025849082) proposes 4 gin₂ for
+Ĝirsu oil rations and notes variation. For messenger menus
 [Veldhuis, *A Multiple Month Account from the Gu’abba Rest House*, §3.2, p. 98 nn. 23–24](https://www.academia.edu/509393/A_Multiple_Month_Account_from_the_Guabba_Rest_House)
-gives an oil ladle of 2 gin₂, hence 1/30 sila₃. Compare [Li, *Support for Messengers*,
-§3.4, pp. 48–49](https://edoc.ub.uni-muenchen.de/28429/1/Li_Zhi.pdf#page=50) for Ĝirsu provisions
-and [Powell §IV B.1a, p. 503](https://publikationen.badw.de/de/025849082) on variation.
+gives 2 gin₂, hence 1/30 sila₃. The latter fits the specific comparison in P141935 obv. ii 7–8,
+where 87 ladles correspond to 2⅚ sila₃ and 4 gin₂, or 174 gin₂. See
+[Li, *Support for Messengers*, §3.4, pp. 48–49](https://edoc.ub.uni-muenchen.de/28429/1/Li_Zhi.pdf#page=50)
+for the provisioning context.
 
 Only the explicit option licenses this assumption. Require a detail, adopted capacity, a recognized
 oil expression, a supported ladle spelling and a messenger context. Context means a messenger heading,

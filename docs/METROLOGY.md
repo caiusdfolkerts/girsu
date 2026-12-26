@@ -25,14 +25,15 @@ for key in r.evidence[0].anchors:
 A reading retains the expression, editorial deletions, adopted quantity or rate, evidence for each arm,
 assumptions and recipe dependencies. The source, record version, default hash, pointer and witness hash
 locate it. `field` gives the default branch and qualification annotations. Follow evidence IDs and
-qualification targets in `book.row["record"]`. A missing scalar has a `reason`. Never replace it with zero.
+qualification targets in `book.row["record"]`. For the written amount use `r.measurement["evidence"]`
+and the term anchors. A missing scalar has a `reason`. Never replace it with zero.
 
 ## Choose a calculation
 
 | Mode | What it licenses |
 | --- | --- |
 | `native` | Read the written terms and adopted components. Add and subtract compatible `native_vector()` results without carrying. Membership checks distinguish equal and different component vectors. |
-| `strict` (default) | Convert capacity on record-specific royal evidence. Keep distinct literal, coded and scoped designations separate. Retain ordinary single units on a source-local scale when no conversion is licensed. |
+| `strict` (default) | Convert gur, barig, ban₂ and sila₃ on record-specific royal evidence. Keep literal, coded and scoped designations separate. Retain supported single units on a source-local scale when no conversion is licensed. |
 | `conventional` | Select the ordinary Ur III tables in [the reference](METROLOGY_REFERENCE.md). Recognized royal designations and eligible unmarked measures can now share a scale. The reading records the applied convention. |
 
 The further option `messenger_oil=True` is available only in conventional mode. It is off by default.
@@ -52,7 +53,7 @@ python3 -m metrology.index ../girsu-conventional.sqlite conventional
 ```python
 from metrology.index import Index
 
-completed = dict(function="amount", kind="detail", derived=False,
+completed = dict(function="amount", kind="detail", derived=False, posting_uncertain=False,
                  action="receipt", state="source_asserts_completed")
 with Index(g, "../girsu-conventional.sqlite") as ix:
     assert ix.mode == "conventional" and not ix.messenger_oil
@@ -70,7 +71,9 @@ with Index(g, "../girsu-conventional.sqlite") as ix:
     print(check, detail.support(check.operands))
 ```
 
-These filters ask for incoming deliveries with completion asserted. Wool uses the exact term
+These filters ask for incoming deliveries with completion asserted. `posting_uncertain=False`
+excludes active uncertainty about the subject link, item or action. Magnitude and standard
+restrictions are checked separately. Wool uses the exact term
 `atf:siki`, often classified as `unclassified`. Broader searches can select other designations or
 action predicates separately. The hits are measurements. Group postings, other spellings, outgoing
 issues and other action states require different filters. No participant join multiplies a posting.
@@ -80,7 +83,9 @@ pointer. Supply the output dimension, unit and function. For native and strict q
 the exact `standard` as well, e.g. `royal:gur_lugal`. The default for conventional numeric comparisons
 is `ur-iii`. Pass the standard from the reading for source-local comparisons. Use `label` for a literal designation or
 relation cue and `native_unit` for an adopted component in either arm. Both searches include held
-readings. A `royal` flag records evidence and can coexist with a veto. Use `reason` and `trace` to investigate.
+readings. A `royal` flag records evidence in either arm and can coexist with a veto. Use
+`per_dimension` to find adopted denominators even on held rates. Filter by `population_ref` or
+`time_basis_ref` only with a `source`, since the IDs are local. Use `reason` and `trace` to investigate.
 
 ## Arithmetic and scope
 
@@ -111,7 +116,8 @@ arithmetic across incompatible dimensions, standards, periods or rate bases rais
 The scalar carries its scale. Keep its reading for provenance. A quotient of measures is pure arithmetic
 and establishes no commodity equivalence.
 
-A rate uses its own denominator. Population and period references stay local. `class_rate` is an explicit
+A rate uses its own [denominator](METROLOGY_REFERENCE.md#measured-rates). Population and period
+references stay local. `class_rate` is an explicit
 comparison of allocation descriptions (commodity, population class, attributes, action state and period).
 It permits comparing two differently identified groups in the same stated period without merging them.
 An absent period supplies no daily multiplier.
@@ -128,7 +134,8 @@ with Index(g, "../girsu-conventional.sqlite") as ix:
 ```
 
 `aggregate` requires one compatible posting cohort. `reviewed` acknowledges specific permitted-use
-qualifications. It cannot remove a hold on a value, resolve a conflict or override overlap checks.
+qualifications, including those on expressions, terms, recipes and copies outside the selection.
+It cannot remove a hold on a value, resolve a conflict or override overlap checks.
 `subtotals` groups by source and returns the supporting readings or a reason for each hold.
 Review documentary independence before adding values across sources. P129998, P205883, P321181 and
 P321182 illustrate the risk of treating repeated text as independent deliveries.
@@ -138,6 +145,8 @@ the signs and order for a balance, reconstruction or other calculation. A residu
 **target minus expected**. A complete list may still have dependent members. Copies with supported
 measurement-level correspondence contribute once. Entry-only links cannot pair individual numbers.
 `support(ids)` follows the recorded links, including copies and premises, for inspection.
+Reconstructed differences require a supported membership for the total, exact coverage by the
+known operands and compatibility with all surviving written terms. A lost numeral remains null.
 Written results stay visible when a check differs. An unverified computed result is withheld.
 
 ## Regenerate and verify

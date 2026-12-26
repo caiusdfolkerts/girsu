@@ -122,8 +122,14 @@ class Release(unittest.TestCase):
                     (n, i, j), _ = proposed(self.index.db, source, line, first - 1, last)
                     external.append(f'{n}:{i}-{j}' if n else '-')
             self.assertEqual(pieces, expected, case)
-            # M27 has aligned positions but conflicting har/HAR readings.
-            complete = '-;-' if case == 'M27' else r['reviewed_external']
+            complete = r['reviewed_external']
+            if case == 'M27':
+                # The positions agree. Case-sensitive readings still conflict.
+                links = self.index.inspect(source, r['pointer'])['alignments']
+                conflicts = [(a['line'], a['local_text'], a['form']) for a in links
+                             if a['match'] == 'conflict']
+                self.assertEqual(conflicts, [(11, 'har', 'HAR'), (12, 'har', 'HAR')])
+                complete = '-;-'
             self.assertEqual(';'.join(external) or '-', complete, case)
 
     def test_published_item_coverage_and_uncertainty_partition(self):

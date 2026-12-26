@@ -1,0 +1,93 @@
+# Girsu lexical index
+
+Start with a field. In P114836, ePSD2 lemmatizes `udu` as a sheep word. Girsu classifies the item as `sheep_skin`. The index lets you retrieve the field by either description, examine the same witness, and keep both decisions intact.
+
+This is a read-only companion to the [Girsu graph](../docs/SEMANTICS.md). Python 3.11+ and its standard library suffice. Run these commands from the repository root with the supplied database and resources beside the checkout.
+
+```sh
+db=../girsu-lexical.sqlite3
+python3 -m lexical --db "$db" search --kind item --lemma udu --code sheep_skin
+python3 -m lexical --db "$db" inspect P114836 /entries/2/items/0/native_term_id
+python3 -m lexical --db "$db" search --kind item --expression 'siki mug' --accounting --limit 1
+```
+
+`search` writes one JSON object per matching (source, field pointer) in source partition order. `matched_by` lists the successful evidence routes for each required reading. `inspect` returns the complete accounting context, cited anchors and original lines, selected pieces, alignment groups, alternative readings, compound members, catalogue, resource hashes and, in the default view, graph evidence, qualifications and neighbours where available. To retrieve an entire original record, use [Graph](../docs/COOKBOOK.md).
+
+## Search
+
+```sh
+python3 -m lexical --db "$db" search --kind item --technical 'še-bi' --morph '~,bi' --sense barley --count field
+python3 -m lexical --db "$db" search --kind item --value 'atf:siki%23-bi' --lemma siki --marked --count span
+python3 -m lexical --db "$db" search --kind item --expression 'siki mug' --lemma siki --also-lemma mug --count field
+python3 -m lexical --db "$db" search --kind item --identifier o0037915 --scope whole --route dictionary --limit 2
+python3 -m lexical --db "$db" search --kind relation_value --code title --value-code overseer --lemma ugula --limit 2
+python3 -m lexical --db "$db" search --kind action --code receipt --state source_asserts_completed --passage --lemma 'šu teŋ' --analysis psu --count accounting
+python3 -m lexical --db "$db" search --kind item --meaning wool --limit 3
+python3 -m lexical --db "$db" search --route mtaac_manual --segm 'zid[flour]' --xpos N --limit 1
+python3 -m lexical --db "$db" forms 'siki mug'
+python3 -m lexical --db "$db" entry o0037915
+```
+
+* **Field filters** work even without lexical evidence. `--value` matches the stored value, including percent escapes. `--expression` matches the complete decoded text. `--technical` equates ATF and Unicode encodings with whitespace folded. `--key` additionally ignores common editorial flags and brackets. These preserve case, determinatives, sign indices, suffixes and word boundaries. A key match alone implies no analysis. Use `--source`, `--owner`, `--pointer`, `--code`, `--search-form`, `--value-code`, `--state`, `--location` and `--resolution` to narrow results.
+* **Reading filters** apply together to one analysis. `--lemma` accepts citation forms in ATF or Unicode. `--form` matches a linked glossary spelling, including any disambiguator. `--meaning` searches English guide words and sense meanings by case-insensitive substring. `--sense` requires exact sense text. Grammatical and edition fields include `--pos`, `--epos`, `--norm`, `--base`, `--morph`, `--cont`, `--lang`, `--aform`, `--exoprj` and `--node`. Use `--analysis word|psu|cof|form|mtaac` for a node class. `--also-lemma` adds a separate existential condition in the same field. It imposes neither order nor adjacency and cannot assert co-occurrence of competing candidates.
+* **Identifiers** accept a bare entry or sense OID such as `o0038944` or `o0012073`, or a qualified entry, sense or form such as `sux:o0038944.3`. The Ur III glossaries use `sux` and `qpn`, the master glossary `epsd2`, and supplemental glossaries their project and language, e.g. `epsd2/admin/lagash2/sux`. Local IDs can collide. `entry` returns the complete downloaded glossary entry and credits. `forms` searches all glossaries independently of account use, flagging spellings with a disambiguator.
+* **Scope** defaults to either a constituent or the whole expression. `--scope whole` requires one analysis covering the entire field. `--scope part` isolates members. `--passage` instead asks which words the field's evidence cites. This includes role and action codes without attributing a lemma to the code. A phrase requires all members in the citation. Passage searches use aligned words and compounds only. Inspect the separate `cited_words` and `cited_compounds` for alternatives and disagreements.
+* **Counting** uses `--count field` for field pointers, `object` for nearest source-local ID-bearing owners, `accounting` for enclosing entries, mentions, relations, dates or purposes, and `source` for distinct documents. `span` counts distinct nonempty ordered selections of physical slices per source, excluding fields with no direct selection. It measures the field selection even in passage searches. `--accounting` returns each enclosing record once with all matching fields. A limit then applies to those records. None of these units measures economic transactions, quantities or historical individuals.
+
+Open the index once for a batch. All CLI reading and field filters have Python equivalents, with underscores in place of hyphens. `None` filters a field for null. A second reading can have its own set of filters.
+
+```python
+from lexical.query import Index
+
+with Index("../girsu-lexical.sqlite3") as index:
+    q = dict(kind="item", expression="siki mug", lemma="siki",
+             also=[dict(lemma="mug", pos="N")])
+    print(index.count(**q), index.count(by="span", **q))
+    for row in index.accounting(limit=2, **q):
+        print(row["source"], row["pointer"], row["accounting"]["items"])
+    detail = index.inspect("P100166", "/entries/43/items/0/native_term_id")
+    for reading in detail["readings"]:
+        print(reading["route"], reading["cf"], reading["sense"], reading["morph"])
+```
+
+## What qualifies as evidence
+
+A query with reading filters defaults to unmarked contextual evidence. Field-only queries inventory all matching fields, including held nulls and marked spellings. `--marked` admits marked hits, including restorations. An unmarked word can occur inside an otherwise marked expression. Inspect the field and hit flags separately.
+
+| Single `--route` | Meaning |
+| --- | --- |
+| `context` | A lemmatized word or attested compound aligned to complete selected groups |
+| `dictionary` | One compatible glossary identification for the spelling, without a contextual assertion |
+| `ambiguous` | Multiple compatible dictionary identifications, all retained |
+| `variant` | A bounded sign or determinative correspondence between differing readings |
+| `conflict` | A residual edition disagreement or a form lookup touching that disagreement |
+| `tag` | A source POS tag without a citation form, often numeric |
+| `mtaac_manual`, `mtaac_projected` | Separate MTAAC columns filtered with `--segm` and `--xpos` |
+
+Cumulative `--level context`, `dictionary`, `candidates` and `all` successively add dictionary matches, ambiguous and variant candidates, then conflicts. Tags and MTAAC require their own explicit route. These controls affect lexical hits. `inspect` always exposes the full evidence.
+
+The default layer follows Girsu's current research records. `--layer canonical` selects the stored canonical view for those same current sources. See [provenance](../docs/PROVENANCE.md). The two views overlap. Never add their counts. Targets cover items, `attribute.<key>`, mentions, actions, participants, place/date/purpose links, relation labels and values, code-only relations, purposes, months, year formulae, ordinals, units, native standards and components. For `native_component` the indexed value is the unit key, while its pointer addresses the coefficient.
+
+A field's `location` records dedicated verbatim evidence (`exact`), a single literal sequence within a broader citation (`localized`), competing positions (`ambiguous`), unverified wording (`nonliteral`), a code (`code_only`) or a null (`missing`). Only the first two supply pieces. A physical line is one-based and includes directives. Token, character and group offsets are zero-based, end-exclusive. Character offsets count Unicode code points.
+
+For located fields `resolution=context` means contextual coverage of all pieces. A phrase can attain it through separate word readings. `dictionary` can cover a whole spelling or all its parts. `mixed` combines contextual and unique dictionary coverage. `partial` leaves gaps, `ambiguous` records competing form candidates, `conflict` flags an edition disagreement even if a variant is available, and `unresolved` has no usable lexical identification. The remaining fields keep their location status. The per-hit route and extent carry more detail than this summary.
+
+## Build and update
+
+```sh
+# Omit fetch for the supplied offline release. Existing files are checked.
+python3 -m lexical fetch --resources ../resources
+python3 -m lexical --db "$db" build --resources ../resources
+python3 -m lexical --db "$db" update --resources ../resources
+python3 -m lexical --db "$db" verify
+python3 -m lexical --db "$db" report
+python3 -m lexical --db "$db" inventory --kind item > ../item-vocabulary.jsonl
+```
+
+Run `update` after each new Girsu export with its regenerated manifest and partitions. It checks the input files, reader, policy, builder and resource pins. For unchanged input it verifies the database. For changed input it regenerates the entire index, automatically including additions and dropping obsolete associations. Rebuilding the release takes minutes and avoids a second incremental merge algorithm. No daemon or network request runs on search. Keep an existing index open for one immutable snapshot only and reopen it after replacement.
+
+Builds use a temporary file beside the destination, check bindings and relational integrity and install it atomically. Allow space for both copies and SQLite temporary files. Use a separate path outside `data/`. An unexpected archive checksum stops the import. Keep the pinned ZIPs even if the public URLs later change. To adopt a new edition, review its format, attribution, identifiers and joins, update the pins in [build.py](build.py), rebuild and repeat [validation](validation/README.md). Never substitute a live file for a pinned edition.
+
+`verify` recomputes input and table digests, verifies the schema, foreign keys, source hashes and occurrence constraints. Opening `Index` checks source partitions and schema without rescanning every derived row. For raw SQL, open read-only and use `current_target` or `canonical_target`, joining `hit` to `analysis` and `piece` to `alignment` separately to avoid multiplying results. See [schema.sql](schema.sql), [indexes.sql](indexes.sql) and the glossary tables in [oracc.py](oracc.py). Cite source, view, version, original and default hashes, pointer and slices, plus the ORACC project, archive digest and node or the MTAAC path and row ID. Integer row IDs are local to one build.
+
+[Sources and alignment](SOURCES.md) · [Validation and measurements](validation/README.md)

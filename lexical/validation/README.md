@@ -1,10 +1,53 @@
-# Occurrence review
+# Validation at f22104f
+
+The current population has 18,409 documents, excluding three archival selections. The default index contains 1,382,627 fields across 24 kinds. 334,834 reproduce a dedicated selection and 229,244 can be located uniquely in wider citations. The remainder include 689,955 code-only fields, 50,864 nulls, 77,451 fields with no verified literal selection and 279 with competing locations. In particular 11,825 native component keys have no unit evidence of their own.
+
+Of 957,143 imported ORACC words, 857,477 have a one-to-one match and 23,933 belong to 15,177 segmented groups. The rest are paired disagreements (26,226), lost or excluded (44,554), or unpaired (4,953). At least one exact or segmented group occurs in 17,662 documents. All 639,260 lemmatized words and 12,461 PSUs resolve to their own project entry, sense and form, including nodes with no accounting link. No COF occurs in the selected texts. The tests exercise one in P330548 elsewhere in the Ur III archive.
+
+## Written item designations
+
+All 141,196 non-null item designations across 13,762 expressions reproduce their cited witness slices. There are 167,028 item slots and 116,151 distinct nonempty physical selections. The following field counts partition the written subset, including marked evidence.
+
+| Resolution | Fields | Of which marked |
+| --- | ---: | ---: |
+| Complete contextual coverage | 126,569 | 8,759 |
+| Dictionary | 949 | 129 |
+| Mixed | 1,186 | 105 |
+| Partial | 3,307 | 1,226 |
+| Ambiguous | 2,765 | 563 |
+| Conflict | 4,797 | 753 |
+| Unresolved | 1,623 | 1,037 |
+
+134,005 designations (94.91%) have some direct contextual evidence. All pieces are covered for 126,569 (89.64%), including 117,810 (83.44%) with no marks. 109,460 (77.52%) have a single whole-expression contextual analysis. These counts overlap. A complete example occurs for 8,322 distinct expressions. The 480 designations linked to PSUs form a subset. None of these figures measures correctness. A dictionary-only candidate or supplemental morphological annotation never enters contextual coverage.
+
+| Expression | Fields | Complete context | Distinct selections | Example to inspect |
+| --- | ---: | ---: | ---: | --- |
+| `sze-bi` | 5,281 | 5,242 | 2,503 | P100166 entry 43 has `še`, barley, morphology `~,bi` |
+| `siki#-bi` | 420 | 420 | 4 | P109290 entry 15 preserves `atf:siki%23-bi`, `siki` and `~,bi`. All 420 require `--marked` for contextual search |
+| `siki-gi` | 115 | 114 | 92 | P100888 entry 8 has its own citation form `sikigi` and OID `o0037927` |
+| `siki mug` | 57 | 57 | 54 | P100965 entry 0 has separate contextual `siki` and `mug`. The master phrase `o0037915` is a dictionary match in 56 fields. P133008 entry 2 selects lines 7 and 9 |
+| `udu` | 3,587 | 3,513 | 3,445 | P114836 entry 2 is classified `sheep_skin` |
+| `GAN2` | 5,720 | 5,608 | 5,281 | P100166 entry 0 has `iku`, an area unit, alongside the accounting code `land` |
+
+Entry numbers are zero-based. The first item pointer is `/entries/0/items/0/native_term_id`. For an occupational title inspect P100145 `/relations/0/value/native_term`. For the receipt in P100164 `/entries/0/action/type` the PSU `šu teŋ` belongs to the cited passage. The controlled action has no direct lexical designation.
+
+The largest residual groups illustrate different causes. 539 `sze` fields have competing dictionary identifications, 281 `zi3` have dictionary evidence and 282 `[...]` are unresolved. Of 341 conflicts for `kasz saga`, 313 have a sign candidate. In P100888 entry 27 the full `tug2 usz-bar` supports a candidate against `{tug₂}uš-bar`. The isolated `tug2` at P108486 entry 7 item 1 cannot inherit a garment reading. Across all designations, 2,152 have sign candidates and 765 have determinative candidates. An apparent total in the two editions, `szunigin` and `šu+nigin₂`, illustrates why a sign match to a citation form cannot settle sense.
+
+## Accounting and source checks
+
+The default view has full contextual coverage on 125,804 of 149,429 mentions, 33,253 of 36,525 title slots, 15,615 of 21,772 item attribute slots, 4,921 of 130,707 action fields and 10,464 of 13,777 purpose fields. These denominators include nulls and controlled codes. Only 5,352 action fields have a uniquely located literal label. `--passage` provides a separate search of cited context for codes. Of the 26,182 written items coded `unclassified` in the default view, 22,378 have complete contextual readings. The canonical audit's 26,185 is a different view.
+
+`accounting.py` selects twelve contextual fields per stratum from twelve strata using a fixed SHA-256 rank and excluding previously selected sources. Strata include PSUs, titles, attributes, participants, actions, purposes, units, year formulae, relation labels, relation values, mentions and items. It adds one field from each of the ten supplemental ePSD2 texts. All 154 fields in 154 sources passed the mechanical checks, comprising 57 exact and 97 localized selections, 22 of them marked. The script compares the reader's field and witness, anchor and slice, raw CDL node and refs, compound links, spelling and full sense title. It bypasses the production extractor, CDL parser, line matcher and resolver, sharing the encoding key. It checks consistency of the imported links, including partial fields.
+
+The supplemental test rereads all 3,281 CoNLL rows from 138 files, compares aligned group spellings and checks the scope and attribution of links. The manual evidence reaches 1,188 default fields in 64 sources and the external projection reaches 612 in 71. Eighty rows with `?` for segmentation remain in the source stream without producing a hit.
+
+## Occurrence review
 
 An independent computational review compared 138 proposed links in 138 distinct sources. All 138 had contextual support, with 0 indeterminate and 0 incorrect. There were 124 exact and 14 segmented links, including 27 links with editorial marks across both classes. Line pairing used parallel order for 75, matching runs for 24, bracketed gaps for 14, edges for 13 and renumbering for 12.
 
 The review tests whether both passages point to the same textual occurrence. It cannot establish corpus-wide precision, recall, lexical or economic correctness, the validity of restorations, or the physical layout of the tablets. The selection deliberately emphasizes difficult cases. There was no specialist adjudication, and the proposed spans were visible during review.
 
-## Selection
+### Selection
 
 From current Girsu witnesses paired to ePSD2 admin/ur3, draw.py considers only exact or segmented proposals. It ranks candidates by SHA-256 of a fixed seed, group, source ID, physical line and starting token, retaining the lowest rank per source in each group. It takes the lowest remaining ranks in the following order, excluding all sources selected earlier.
 
@@ -13,7 +56,7 @@ From current Girsu witnesses paired to ePSD2 admin/ur3, draw.py considers only e
 
 Group membership can overlap before sampling. The actual match and basis columns describe each proposal independently of its selection group. The sample covers textual occurrences, including numerals. It does not sample downstream accounting fields.
 
-## Review
+### Review
 
 For each selected pair, compare the two written spans, the remainder of the line, and the preceding and following available lines. Check directives and expand context when labels differ or a copy competes. A distinctive shared passage or a repeat distinguished by its neighbors and position supports a match. An unresolved tie would be indeterminate. A competing occurrence clearly required by the passage would make the proposed match incorrect.
 
@@ -21,7 +64,7 @@ For P133140, ORACC r 6 starts the same nine lines as the tablet after the five e
 
 In review.csv, line counts physical witness lines from one, including directives. Both ranges are zero-based and half-open. The ORACC line reference identifies the source line, and first and stop count written words within it. In the generated passages, witness labels show the physical line followed by the printed number. ORACC passages display fragments when available, while form records the form used for alignment.
 
-## Inline blank review
+### Inline blank review
 
 The revised line matcher compares an inline ATF blank with three ORACC placeholders. Redrawing the sample retained 137 passages unchanged. The P249065 link at witness line 21 still maps to the same reverse opening, but its basis changed from bracketed to parallel, so it left the bracketed sample. Its replacement, P128454 at line 18, follows the ba-ti line and ends with siki tug2 us2 szar3. The next line has 3(disz)-kam after tug2. ORACC opens a damage mark earlier on the sampled line without closing it, so the marked flag is conservative.
 
@@ -29,15 +72,24 @@ Separately, blank-review.csv records all 22 supplied additions across three othe
 
 ## Reproduction
 
-From the Girsu root, with the supplied archives in the adjacent oracc directory, run the following checks.
+Run from the Girsu root. The first suite uses miniature offline fixtures. The second enables the real-archive and pinned-database regressions, including the original reader tests. When adopting a new Girsu snapshot, rerun the audits and review the checkpoint-specific expectations separately.
 
 ```sh
-PYTHONPATH=. python3 lexical/validation/verify.py --archive ../oracc/epsd2-admin-ur3.zip
-PYTHONPATH=. python3 lexical/validation/draw.py --archive ../oracc/epsd2-admin-ur3.zip > passages.csv
+db=../girsu-lexical.sqlite3
+zip=../resources/epsd2-admin-ur3.zip
+python3 -m unittest discover -s tests
+GIRSU_ORACC_ZIP="$zip" GIRSU_LEXICAL_DB="$db" python3 -m unittest discover -s tests -v
+python3 -m lexical --db "$db" verify
+PYTHONPATH=. python3 lexical/validation/accounting.py --resources ../resources --db "$db" > ../accounting.csv
+PYTHONPATH=. python3 lexical/validation/verify.py --archive "$zip"
+PYTHONPATH=. python3 lexical/validation/draw.py --archive "$zip" > ../passages.csv
 ```
 
-The first command checks the 138 sampled proposals and all 22 supplementary links and prints the digest of the displayed passages. The second redraws the sample from all eligible documents. Judgments are recorded separately and require reading the passages. The original draw used a compressed projection of the two sources. The earlier review reproduced the 137 retained passages from the original files. The replacement, the displaced proposal and the 22 supplementary links were checked against their original source records and archive members.
+The passage verifier checks the 138 sampled proposals and all 22 supplementary links and prints the digest of the displayed passages. The last command redraws the sample from all eligible documents. Judgments are recorded separately and require reading the passages. The original draw used a compressed projection of the two sources. The earlier review reproduced the 137 retained passages from the original files. The replacement, the displaced proposal and the 22 supplementary links were checked against their original source records and archive members.
+
+The upstream `python3 girsu.py verify` command reports a pre-existing checksum mismatch for `README.md` at f22104f. A separate comparison found no other mismatch in the 592 manifest entries. The lexical verifier checks all input partitions and their indices against the unchanged manifest. Neither the upstream README nor its manifest has been rewritten.
 
 * Reviewed alignment module SHA-256 `97aff09018d47b871e2fb31013b8afdd872fe778ff19730f8d3a141a3b786a19`
 * Passage digest from verify.py `1648fbff6e071ed72f70d079331f7dd961fda9e3203c0b79ecffee6935e15f77`
 * Full UTF-8 passages.csv SHA-256 with LF endings `c01933f3e938366f9d49e6d5924b846b98334c360f723daa629e40db795017b9`
+* Full UTF-8 accounting.csv SHA-256 with LF endings `5a65b9966fe8b46130920cc51f00438a99b907130acd377b7340bb716fb8000c`

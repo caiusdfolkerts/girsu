@@ -142,6 +142,16 @@ def _line_pairs(local, external):
 
 def _groups(left, right):
     """Return minimal equal runs bounded by *whole words* in both editions."""
+    # A deleted copy can flank the live word on either side. Accept the
+    # remaining positions only if the entire line then agrees word for word.
+    # A deletion inside a word or spanning words cannot license this shortcut.
+    if len(left) > len(right) and any('<<' in w for w in left):
+        live = [i for i, w in enumerate(left) if not re.fullmatch(r'<<[^<>]+>>', w)]
+        if [key(left[i]) for i in live] == [key(w) for w in right]:
+            for j, i in enumerate(live):
+                yield i, i+1, j, j+1, 'exact'
+            return
+
     def parts(words):
         signs, bounds = [], {0: 0}
         for i, w in enumerate(words):

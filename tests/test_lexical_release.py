@@ -224,3 +224,11 @@ class Release(unittest.TestCase):
                          ('determinative','{tug₂}uš-bar'))
         self.assertEqual(self.index.count(source='P108486',pointer='/entries/7/items/1/native_term_id',
                                           route='variant',marked=True),0)
+
+    def test_deleted_copy_is_not_the_attested_occurrence(self):
+        for sid, i, lemma, line, token in [('P107116',0,'udu',5,3), ('P113518',5,'kaš',12,1)]:
+            pointer = f'/entries/{i}/items/0/native_term_id'
+            self.assertEqual(self.index.count(source=sid,pointer=pointer,lemma=lemma),1)
+            detail = self.index.inspect(sid,pointer)
+            link, = [l for l in detail['alignments'] if l['start']==token and l['line']==line]
+            self.assertEqual((link['match'],link['end']),('exact',token+1))

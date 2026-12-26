@@ -3,8 +3,11 @@ import os
 import unittest
 
 from girsu import Graph
-from lexical.align import align, editorial, technical, key, readable, _groups
+from lexical.align import Link, align, editorial, technical, key, readable, _groups
+from lexical.fields import Field, tokenize
 from lexical.oracc import Text, Word, Line, OraccArchive
+from lexical.resolve import Reading, Resolver
+from lexical.store import Forms
 from lexical.variants import attached_determinative, correspondence
 
 
@@ -68,6 +71,28 @@ class Occurrence(unittest.TestCase):
         for name in ['ur-gi7#','mu','gu4-gal']:
             result = list(_groups([name,name,'lugal'],[key(name),'lugal']))
             self.assertEqual([r for r in result if r[-1]=='exact'], [(2,3,1,2,'exact')])
+
+    def test_live_occurrence_next_to_a_deleted_duplicate(self):
+        for spelling, i in [('udu <<udu>>', 1), ('<<udu>> udu', 2)]:
+            src = '1. kusz '+spelling+'\n2. al-la\n3. giri3'
+            other = edition(('1','kuš udu'),('2','al-la'),('3','giri₃'))
+            hits = [(l.start,l.first) for l in align(src,other) if l.line==1 and l.match=='exact']
+            self.assertEqual(hits,[(0,0),(i,1)])
+        self.assertNotIn((1,2,1,2,'exact'),list(_groups(['ka','udu','<<udu>>'],['ki','udu'])))
+
+    def test_reordered_or_interrupted_tokens_do_not_complete_one_group(self):
+        tokens = tokenize('1. tug2 usz-bar mug')
+        link = Link(1,0,2,0,0,1,'run','conflict',False)
+        resolver = Resolver(tokens, {link:1}, Forms({}), set(), set())
+        resolver.add(Reading(1,(link,),'word'))
+        resolver.variants.add(1)
+        def hits(order):
+            pieces = tuple((1,i,0,len(tokens[1,i])) for i in order)
+            f = Field('/item','i','item',None,None,None,(),pieces,'exact')
+            return resolver.resolve(f)[2]
+        self.assertEqual(hits([0,1])[0].route, 'variant')
+        self.assertFalse(hits([1,0]))
+        self.assertFalse(hits([0,2,1]))
 
     def test_differing_segments_and_rejected_subword(self):
         self.assertEqual(list(_groups(['pisan-dub-ba','zi','ga'],['pisan','dub-ba','zi-ga'])),

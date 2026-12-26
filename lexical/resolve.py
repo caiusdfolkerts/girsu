@@ -62,12 +62,20 @@ class Resolver:
         conflicts = {i for pos, i in selected.items()
                      if pos in self.links and self.links[pos].match == 'conflict'}
         incomplete = {i for pos, i in selected.items() if self.links.get(pos) in self.incomplete}
+
+        def complete(part):
+            # A field may cite disjoint pieces in an authored order. The
+            # tokens of each individual alignment must still be consecutive.
+            i = selected.get((part.line, part.start))
+            return i is not None and all(
+                selected.get((part.line, j)) == i + j - part.start
+                for j in range(part.start + 1, part.end))
+
         for link in dict.fromkeys(self.links[p] for p in selected if p in self.links):
             for reading in self.readings.get(link, ()):
-                group = [p for part in reading.links for p in positions(part)]
-                if not all(p in selected for p in group):
+                if not all(map(complete, reading.links)):
                     continue
-                indices = sorted(selected[p] for p in group)
+                indices = sorted(selected[p] for part in reading.links for p in positions(part))
                 first, stop = indices[0], indices[-1] + 1
                 whole = len(indices) == size and reading.kind != 'member'
                 marked = bool(marks.intersection(indices))

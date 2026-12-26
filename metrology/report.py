@@ -32,6 +32,10 @@ def census(graph):
                     result["standards/" + dim][label] += 1
             result["functions"][r.function or "(null)"] += 1
             result["conventional"][r.reason or "scalar"] += 1
+            if r.value:
+                result["scalars by function"][r.function] += 1
+            if r.function == "rate":
+                result["rates"][r.reason or "scalar"] += 1
             if r.function != "amount":
                 continue
             a = r.native or {}

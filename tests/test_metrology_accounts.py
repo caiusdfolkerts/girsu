@@ -96,6 +96,9 @@ class Accounting(unittest.TestCase):
         rows = [posting(k, 2) for k in "xyz"]
         a = ledger(*rows, repeats=[("x", "y"), ("y", "z")])
         self.assertEqual(a.aggregate(["x", "z"]).number, 2)
+        linked = ledger(*rows, repeats=[("ex", "ey"), ("ey", "ez")])
+        with self.assertRaises(Incompatible):
+            linked.aggregate(["x", "z"])
         for b in (ledger(*rows, repeats=[("ex", "ey")]),
                   ledger(rows[0], posting("y", 3), repeats=[("x", "y")])):
             with self.assertRaises(Incompatible):

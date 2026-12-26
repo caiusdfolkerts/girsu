@@ -1,0 +1,70 @@
+"""Small real-release slice, including exact sorting and rollback on failure."""
+from pathlib import Path
+import tempfile
+import unittest
+
+from girsu import Graph
+from metrology import exact
+from metrology.index import build, Index
+
+
+class Sample(Graph):
+    sources = ("P100163", "P129998", "P110297", "P100862", "P102673", "P100166")
+
+    def iter_records(self, current_only=True):
+        for sid in self.sources:
+            yield self.research(sid, current_only)
+
+
+class QuantitativeIndex(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "sample.sqlite"
+        self.graph = Sample()
+        build(self.graph, self.path, "conventional")
+
+    def test_examples(self):
+        with Index(self.graph, self.path) as index:
+            common = dict(function="amount", kind="detail", action="receipt",
+                          state="source_asserts_completed", derived=False)
+            hits = list(index.search(**common, source="P100163", item="barley",
+                                     dimension="capacity", unit="sila3", above=500))
+            self.assertEqual(len(hits), 1)
+            self.assertEqual(index.trace(hits[0]).value.number, 689)
+            wool = list(index.search(**common, term="atf:siki", dimension="mass",
+                                     unit="gin2", above=180))
+            self.assertEqual(index.trace(wool[0]).value.to("ma-na").number, 7365)
+            self.assertTrue(list(index.search(label="gur_lugal", source="P110297")))
+            self.assertTrue(list(index.search(label="atf:gur%20lugal", source="P110297")))
+            rates = list(index.search(source="P100862", function="rate", per_unit="count"))
+            self.assertEqual(rates[0]["time_basis_ref"], "date2")
+            self.assertTrue(any(c["residual"] == "-20" for c in index.checks()))
+
+    def test_exact_thresholds_and_stable_order(self):
+        with Index(self.graph, self.path) as index:
+            kw = dict(dimension="capacity", unit="sila3", function="amount", ordered=True)
+            numbers = [exact(h["number"]) for h in index.search(**kw)]
+            self.assertEqual(numbers, sorted(numbers))
+            for n in (689, exact("19771/6")):
+                smaller = n - exact("1/1000000000000000000000000")
+                self.assertEqual(exact(next(index.search(**kw, above=smaller))["number"]), n)
+                self.assertTrue(all(exact(h["number"]) > n for h in index.search(**kw, above=n)))
+            for invalid in ({"above": 5}, {"typo": 1}, dict(kw, function="rate")):
+                with self.assertRaises(ValueError):
+                    index.search(**invalid)
+
+    def test_failed_refresh_then_new_release(self):
+        self.graph.sources = ("P100163", "absent")
+        with self.assertRaises(KeyError):
+            build(self.graph, self.path)
+        with Index(self.graph, self.path) as index:
+            self.assertTrue(list(index.search(source="P129998")))
+        self.graph.sources = ("P100163",)
+        build(self.graph, self.path)
+        with Index(self.graph, self.path) as index:
+            self.assertFalse(list(index.search(source="P129998")))
+        self.graph.root = self.path.parent
+        (self.graph.root / "MANIFEST.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "rebuild"):
+            Index(self.graph, self.path)

@@ -125,6 +125,13 @@ class Corpus(unittest.TestCase):
         self.assertEqual(count.native["components"], {"atf:id-gur2": "87"})
         self.assertIsNone(count.value)
 
+    def test_exact_allocation_classes_do_not_imply_identical_populations(self):
+        b = self.book("P100862", "strict")
+        with self.assertRaises(Incompatible):
+            b["measure2"].value.ratio(b["measure6"].value)
+        self.assertEqual(b.class_rate("measure2").ratio(b.class_rate("measure6")), Fraction(3, 2))
+        self.assertIn("one stated period date2", b["measure17"].assumptions)
+
     def test_selected_branch_and_surviving_discrepancy(self):
         b = self.book("P102673")
         results = {c.target: c for c in b.checks() if c.pointer.endswith("membership")}

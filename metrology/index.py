@@ -1,5 +1,6 @@
 """Optional local search index. Store rationals as reduced text, never REAL."""
 import hashlib
+import json
 from pathlib import Path
 import sqlite3
 
@@ -30,11 +31,18 @@ def _insert(db, book):
         v = r.value
         a = r.native or {}
         dim = (a.get("numerator") or a).get("dimension")
-        db.execute("INSERT INTO reading VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        per = v.per if v else None
+        values = (
             r.source, r.pointer, r.id, r.kind, r.function,
             r.action.get("type"), r.action.get("state"), r.item.get("type_id"),
             r.item.get("native_term_id"), dim, v.scale.unit if v else None,
-            v.scale.standard if v else None, str(v.number) if v else None, r.reason))
+            v.scale.standard if v else None, str(v.number) if v else None, r.reason,
+            per.dimension if per else None, per.unit if per else None, per.standard if per else None,
+            a.get("population_ref"), a.get("time_basis_ref"), bool(r.measurement.get("derivation")),
+            r.evidence[0].royal, json.dumps(r.assumptions), r.action.get("native_label"),
+            r.measurement.get("geometric_axis"))
+        placeholders = ",".join("?" for _ in values)
+        db.execute(f"INSERT INTO reading VALUES ({placeholders})", values)
         for label in sorted({s for ev in r.evidence for s in ev.labels}):
             db.execute("INSERT INTO designation VALUES (?,?,?)", (r.source, r.id, label))
     for c in book.checks():
@@ -48,7 +56,7 @@ def build(graph, path, mode="strict", *, messenger_oil=False):
     db = _connect(path)
     try:
         with db:
-            db.execute("BEGIN")
+            db.execute("BEGIN IMMEDIATE")
             existing = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if existing:
                 if existing != {"metrology", "reading", "designation", "equation"}:
@@ -59,7 +67,9 @@ def build(graph, path, mode="strict", *, messenger_oil=False):
             db.execute("INSERT INTO metrology VALUES (?,?,?,?)", (VERSION, _fingerprint(graph), mode, messenger_oil))
             db.execute("""CREATE TABLE reading(
                 source, pointer, id, kind, function, action, state, item, term, dimension,
-                unit, standard, number TEXT COLLATE rational, reason, PRIMARY KEY(source,id))""")
+                unit, standard, number TEXT COLLATE rational, reason,
+                per_dimension, per_unit, per_standard, population_ref, time_basis_ref,
+                derived, royal, assumptions, predicate, axis, PRIMARY KEY(source,id))""")
             db.execute("CREATE TABLE designation(source, id, label)")
             db.execute("CREATE TABLE equation(source, pointer, target, operation, status, residual TEXT, unit)")
             for book in accounts(graph, mode, messenger_oil=messenger_oil):
@@ -76,6 +86,7 @@ class Index:
 
     def __init__(self, graph, path):
         self.graph = graph
+        self._book = None
         self.db = _connect(Path(path).resolve().as_uri() + "?mode=ro")
         try:
             version, fingerprint, self.mode, oil = self.db.execute("SELECT * FROM metrology").fetchone()
@@ -93,14 +104,20 @@ class Index:
         self.db.close()
 
     def trace(self, hit):
-        book = next(accounts(self.graph, self.mode, sources=[hit["source"]],
-                             messenger_oil=self.messenger_oil))
-        return book[hit["id"]]
+        if not self._book or self._book.row["source_id"] != hit["source"]:
+            self._book = next(accounts(self.graph, self.mode, sources=hit["source"],
+                                       messenger_oil=self.messenger_oil))
+        r = self._book[hit["id"]]
+        if r.pointer != hit["pointer"] or (str(r.value.number) if r.value else None) != hit["number"]:
+            raise ValueError("hit does not match the live reading")
+        return r
 
     def search(self, *, label=None, above=None, ordered=False, **filters):
         """Conjoin exact fields. Compare amounts only within a specified scale."""
         columns = {"source", "id", "kind", "function", "action", "state", "item",
-                   "term", "dimension", "unit", "standard", "reason"}
+                   "term", "dimension", "unit", "standard", "reason", "per_dimension", "per_unit",
+                   "per_standard", "population_ref", "time_basis_ref", "derived", "royal",
+                   "predicate", "axis"}
         if not filters.keys() <= columns:
             raise ValueError("unknown filter")
         if above is not None or ordered:

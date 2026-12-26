@@ -106,6 +106,22 @@ class Corpus(unittest.TestCase):
         self.obj("P315553", "date2", year_status="unresolved")
         self.obj("P108785", "date6", year=33, year_basis="edition")
 
+    def test_nisaba_editions_use_the_earlier_word_references(self):
+        simurrum = {("SH", 25), ("SH", 32), ("SH", 44), ("IS", 3)}
+        for sid, old, expected in (("P362009", "P518150", {("SH", 46)}),
+                                   ("P362256", "P517645", simurrum),
+                                   ("P362279", "P517666", simurrum)):
+            linked, = [c for c in self.index.catalogues(sid)
+                       if c["authority"] == "oracc" and c["match_by"] == "publication"]
+            self.assertEqual(linked["original_id"], old)
+            self.assertFalse(list(self.index.sources(source_id=old)))
+            date = self.obj(sid, "date1", year_basis="edition", certainty="possible")
+            self.assertEqual({(r["ruler"], r["year"]) for r in date["readings"]}, expected)
+            for hit in date["readings"]:
+                self.assertIn("OR22." + old + ".", hit["year_source"])
+        self.obj("P361954", "date1", year_status="unresolved")
+        self.obj("P361792", "date1", month_status="unresolved", year=48)
+
     def test_all_interval_gaps(self):
         from collections import Counter
         from fractions import Fraction

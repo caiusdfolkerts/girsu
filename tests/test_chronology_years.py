@@ -122,6 +122,8 @@ class YearNames(unittest.TestCase):
                         sources.add(h.source)
                 raw = "mu us2-sa " + event if n == 0 else raw + " mu us2-sa-bi"
         self.assertEqual(len(sources), 24)
+        self.assertEqual(labels("mu dumu lugal-ke4 us2-sa"), {"SH31", "IS06"})
+        self.assertFalse(labels("mu dumu lugal-ke4"))
 
         # A check on the corpus of marked codes. Never infer extra
         # alternatives or an interval from '+' itself.

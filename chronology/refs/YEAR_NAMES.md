@@ -95,13 +95,13 @@ distinct count of three in P101738 remains unresolved.
 
 ## Comparisons with individual editions
 
-The [edition table](year_editions.tsv) handles 15 unmatched objects. Only
+The [edition table](year_editions.tsv) handles 18 unmatched objects. Only
 the exact source, record version, date ID and adopted spelling qualify.
 These comparisons always have `year_basis="edition"` and status `possible`.
 The original reading is unchanged. The table stores the alternate text,
 which passes through the same concordance as every other formula.
 
-* Fourteen ePSD2 word spans use the [OR22 archive](../SOURCES.md).
+* Seventeen ePSD2 word spans use the [OR22 archive](../SOURCES.md).
   For `OR22.P108785.214.1-5`, read the `f.form` values of tokens
   `P108785.214.1` through `P108785.214.5` in
   `epsd2/admin/ur3/corpusjson/P108785.json`. This comparison stops before
@@ -111,12 +111,34 @@ which passes through the same concordance as every other formula.
   spelling of the second following marker. All spans were checked against
   their own passages. The intact formula on P315553 line 14 gives no
   licence to complete the broken one on line 25.
+* Three of these spans use the earlier P-numbers for [Nisaba 33](../SOURCES.md#indirect-references).
+  P518150 joins the place determinative to Ḫurti in P362009, also visible
+  across a line break in [BDTNS 204863](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204863).
+  P517645 and P517666 supply the spelling of Simurrum in P362256 and
+  P362279. Compare [204359](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204359)
+  and [204380](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204380),
+  both reverse 2. All four AMB-02a candidates remain available for each.
 * In [BDTNS 044638](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=044638),
   reverse 4, Lafont and Yıldız's edition as revised by de Maaijer, Jagersma
   and Molina supplies `hun` between `ba` and `ta`. Girsu P133462 explicitly
   marks `ba-ta` as written. The comparison yields both SH28 and AS08
   (AMB-04a). The catalogue's AS08 cannot settle the ambiguity.
   `BD26` dates this edition check to 26 December 2026.
+
+In P361941 the adopted text itself gives `mu dumu lugal-ke4 us2-sa`.
+[BDTNS 204798](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204798),
+reverse 2, and OR22.P518085.6.1-4 confirm the ending and the postposed
+following marker. The rule for this wording retains SH31 and IS06
+(Molina 2023, AMB-05b). The lost deity in [P361954](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204812)
+has no comparable textual support. Its AS04 and AS05 remain external.
+
+The distinction between two editions and two different texts matters in
+P119659. [Firth, CDLB 2016/2 §3.2.5](https://cdli.earth/articles/cdlb/2016-2)
+suggests a fair copy relationship with [P202528](https://cdli.earth/artifacts/202528).
+The latter names Ḫarši and Ki-maš. The former reads `bi-nu`. Keep SH48 as
+a catalogue proposal for P119659. The parallel does not restore its formula.
+Likewise the bare following of a boat construction in [P117005](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=027650)
+leaves the particular vessel unidentified. There is no unique textual year.
 
 ## Review of Girsu variants
 

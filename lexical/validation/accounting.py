@@ -106,10 +106,13 @@ def audit(index, graph, archive, sid, pointer, group):
             require([m['node'] for m in r['members']] ==
                     [l['xlink_href'].lstrip('#') for l in psu['links']], 'PSU members')
             require(r['inst'] == psu['xlink_title'], 'PSU title')
-        row = index.db.execute("""SELECT e.cf,e.gw,e.pos,s.meaning,s.pos FROM lex_entry e
-            JOIN lex_sense s USING(entry_id) WHERE e.entry_id=? AND s.sense_id=?""",
+        # Proper names can omit a zero-valued gw or mng in the glossary.
+        # The full official sense title preserves those zeros.
+        title = r['inst'] if r['kind'] == 'psu' else (
+            f"{r['cf']}[{r['gw']}//{r['sense']}]{r['pos']}'{r['epos']}")
+        row = index.db.execute('SELECT title FROM lex_sense WHERE entry_id=? AND sense_id=?',
                                (r['entry_id'], r['sense_id'])).fetchone()
-        require(row == (r['cf'],r['gw'],r['pos'],r['sense'],r['epos']), 'sense')
+        require(row == (title,), 'sense')
         senses.append(r['sense_id'])
 
     aligned = defaultdict(list)

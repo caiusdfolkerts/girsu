@@ -78,6 +78,10 @@ The collection can be queried by documentary content: commodities, quantities, p
 
 The current canonical records contain 172,723 entries, 149,429 mentions, 171,251 relation objects and 165,959 measurements. They also contain 251,231 qualifications and 246,756 reasoning objects. 
 
+## Searching personal names, places and institutions
+
+The optional [names index](docs/NAMES.md) links written occurrences to ePSD2 Ur III annotations, spelling variants, accounting entries and source passages. Search by headword, spelling, component or role. Each result keeps the textual occurrence separate from any question of historical identity.
+
 ## Start using it
 
 Clone this repo, and you're off to the races! Reader requires Python 3.11 or later and only the standard library. 

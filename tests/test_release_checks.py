@@ -114,3 +114,52 @@ class StoredLinksTests(unittest.TestCase):
                 write_dataset(root, "accounting_conclusions", [bad])
                 with self.assertRaises(ValueError):
                     links.proofs(root)
+
+
+class HeldDraftTests(unittest.TestCase):
+    def setUp(self):
+        item = dict(source_id="P123456", version_hash="v", author="a", reason="Envelope only")
+        observation = dict(original_sha256="w", scope="missing_evidence")
+        doc = dict(coverage=dict(status="partial"), supersedes=None)
+        history = dict(v=dict(source_id="P123456", current=False, original_hash="w",
+                              record_json=encode(dict(document=doc)).decode()))
+        votes = dict(v=[dict(verdict="blocked", reviewer="b",
+                             findings=[dict(family="external_gap_only")])])
+        self.case = (item, observation, history, votes)
+
+    def test_exact_blocked_version_only(self):
+        self.assertEqual(assessments.check_draft(*self.case), "partial")
+        item, observation, history, votes = self.case
+        for changes in (dict(current=True), dict(original_hash="other"), dict(source_id="P123457")):
+            with self.assertRaisesRegex(ValueError, "misbound"):
+                assessments.check_draft(item, observation, {"v": dict(history["v"], **changes)}, votes)
+        item["recovered_version_hash"] = "previous"
+        with self.assertRaisesRegex(ValueError, "chain"):
+            assessments.check_draft(*self.case)
+
+    def test_author_cannot_clear_a_draft(self):
+        vote = self.case[3]["v"][0]
+        vote["reviewer"] = "a"
+        with self.assertRaisesRegex(ValueError, "assessment"):
+            assessments.check_draft(*self.case)
+        vote.update(reviewer="b", verdict="sound")
+        with self.assertRaisesRegex(ValueError, "block"):
+            assessments.check_draft(*self.case)
+        vote.update(verdict="blocked", findings=[dict(family="unread_posting")])
+        with self.assertRaisesRegex(ValueError, "assessment"):
+            assessments.check_draft(*self.case)
+
+    def test_scientifically_assessed_draft_must_pass_mechanical_checks(self):
+        raw = encode(dict(document=dict(source_id="P123456", supersedes=None)))
+        version = digest(raw)
+        tables = dict(records=[], reviews=[dict(version_hash=version, verdict="blocked",
+                                                findings=[dict(family="external_gap_only")])],
+                      history=[dict(source_id="P123456", version_hash=version, original_hash="w",
+                                    record_json=raw.decode())])
+        with patch.object(receipts.registry, "originals", return_value=({("P123456", "w"): b"text"}, {})), \
+                patch.object(receipts, "rows", side_effect=lambda root, name: tables[name]), \
+                patch.object(receipts.validator, "validate", return_value=["damaged binding"]):
+            with self.assertRaisesRegex(ValueError, "reviewed version"):
+                list(receipts.reports(Path(), "pin"))
+            tables["reviews"][0]["verdict"] = "correction"
+            self.assertFalse(next(receipts.reports(Path(), "pin"))["result"]["valid"])

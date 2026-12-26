@@ -130,6 +130,7 @@ def checks(root, *, jobs, write):
         "selection": (selection.validate, {}),
         "reviews": (review.validate, {}),
         "dispositions": (assessments.validate, {}),
+        "drafts": (assessments.drafts, {}),
         "inspections": (inspections.validate, {}),
     }
     results = {}

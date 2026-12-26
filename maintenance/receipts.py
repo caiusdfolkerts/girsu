@@ -36,6 +36,9 @@ def receipt(raw, original, *, witnesses, predecessor, runtime_hash):
 
 def reports(root, runtime_hash):
     witnesses, _ = registry.originals(root)
+    assessed = {d["version_hash"] for d in rows(root, "reviews")
+                if d["verdict"] == "sound" or (d["verdict"] == "blocked" and d["findings"]
+                    and all(f["family"] == "external_gap_only" for f in d["findings"]))}
     saved = {r["version_hash"]: r["record_json"].encode()
              for name in ("records", "history") for r in rows(root, name)}
     for name in ("records", "history"):
@@ -46,6 +49,10 @@ def reports(root, runtime_hash):
             original = witnesses[row["source_id"], row["original_hash"]]
             report = receipt(raw, original, witnesses=witnesses, predecessor=prior, runtime_hash=runtime_hash)
             require(report["version_hash"] == row["version_hash"], "mechanical binding mismatch")
+            if report["version_hash"] in assessed:
+                result = report["result"]
+                require(result["valid"] is True and result["errors"] == [],
+                        f"{row['source_id']}: reviewed version has diagnostics: {result['errors'][:3]}")
             yield dict(report, dataset=name)
 
 

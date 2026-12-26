@@ -98,3 +98,59 @@ def validate(root):
                 all_cases=len(inventory), exact_heads=sum(r["selected_version"] == r["assessed_version"]
                                                           for r in inventory),
                 all_dispositions=dict(Counter(row["status"] for row in inventory)))
+
+
+def check_draft(item, observation, history, decisions):
+    """Check a non-current reading against the historical block and the exact review."""
+    from .selection import reviewed
+
+    sid = item["source_id"]
+    version = item["version_hash"]
+    record = history.get(version)
+    require(record and record["source_id"] == sid and record["current"] is False
+            and record["original_hash"] == observation["original_sha256"],
+            f"{sid}: missing or misbound draft")
+    require(item["author"].strip() and item["reason"].strip(), f"{sid}: unidentified draft")
+    votes = decisions.get(version, ())
+    require(reviewed(votes, item["author"]), f"{sid}: unresolved draft assessment")
+    doc = json.loads(record["record_json"])["document"]
+    scope = doc["coverage"]["status"]
+    if scope == "partial":
+        require(all(v["verdict"] == "blocked" for v in votes), f"{sid}: missing draft block")
+    else:
+        require(observation["scope"] == "blocked" and all(v["verdict"] == "sound" for v in votes),
+                f"{sid}: draft cannot resolve missing evidence")
+    prior = item.get("recovered_version_hash")
+    if prior:
+        old = history.get(prior)
+        require(old and old["source_id"] == sid and old["original_hash"] == record["original_hash"]
+                and (version == prior or (doc["supersedes"] or {}).get("sha256") == prior),
+                f"{sid}: recovered draft chain")
+    return scope
+
+
+def drafts(root):
+    """Keep earlier and newly assessed drafts searchable only as version history."""
+    from . import coverage
+    from .storage import decode
+
+    blocked = {s: row for s, row in coverage.baseline().items()
+               if row["scope"] in {"blocked", "missing_evidence"}}
+    path = root / "maintenance/evidence/reviews/drafts.jsonl"
+    items = list(map(decode, path.read_bytes().splitlines()))
+    require(Counter(x["source_id"] for x in items) == Counter(blocked.keys()),
+            "missing or repeated draft")
+    history = {r["version_hash"]: r for r in rows(root, "history") if r["source_id"] in blocked}
+    decisions = defaultdict(list)
+    for row in rows(root, "reviews"):
+        if row["source_id"] in blocked:
+            decisions[row["version_hash"]].append(row)
+    for source in rows(root, "sources"):
+        sid = source["source_id"]
+        if sid in blocked:
+            require(source["current_version_hash"] is None and
+                    source["canonical_state"] == blocked[sid]["baseline_state"],
+                    f"{sid}: draft changed the historical disposition")
+    scopes = Counter(check_draft(x, blocked[x["source_id"]], history, decisions) for x in items)
+    return dict(without_current=len(items), extraction_coverage=dict(scopes),
+                recovered_drafts=sum("recovered_version_hash" in x for x in items))

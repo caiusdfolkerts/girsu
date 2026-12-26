@@ -2,6 +2,7 @@
 
 from base64 import b64decode, b64encode
 from collections import Counter
+from pathlib import Path
 import re
 
 from .storage import canonical, decode, digest, encode, require, rows
@@ -178,6 +179,7 @@ def validate(root, *, semantics=True):
         check_source(source, witnesses, kinds)
 
     versions, history, ancestors = {}, {}, []
+    missing = {}
     for row in rows(root, "history"):
         require(row["current"] is False, "historical head marked current")
         doc = register(row, witnesses, versions)["document"]
@@ -195,6 +197,8 @@ def validate(root, *, semantics=True):
         r = register(row, witnesses, versions)
         doc = r["document"]
         found = check_predecessor(doc, versions)
+        if found is False:
+            missing[doc["supersedes"]["sha256"]] = doc["supersedes"]
         if found is not None:
             counts["resolved_predecessors" if found else "missing_predecessors"] += 1
         source = sources[sid]
@@ -222,7 +226,12 @@ def validate(root, *, semantics=True):
                 failures.append((sid, errors))
         counts["canonical_bytes"] += versions[v][2]
     for doc in ancestors:
-        check_predecessor(doc, versions)
+        if check_predecessor(doc, versions) is False:
+            missing[doc["supersedes"]["sha256"]] = doc["supersedes"]
+    unavailable = Path(__file__).with_name("evidence") / "baseline/unavailable.json"
+    declared = unique(decode(unavailable.read_bytes()), "sha256")
+    require(declared == missing, "predecessor inventory differs from the documented gaps")
+    counts["unavailable_across_all_versions"] = len(missing)
     require(selected - set(archived) == {s for s, r in sources.items() if r["current_version_hash"]},
             "selected population mismatch")
     require(not failures, f"{len(failures)} invalid selections: {failures[:10]}")

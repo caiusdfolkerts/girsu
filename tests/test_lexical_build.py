@@ -14,6 +14,7 @@ from zipfile import ZipFile
 import girsu
 from lexical import build
 from lexical.query import Index
+from lexical.report import report
 from lexical.oracc import PROJECT
 from lexical.snapshot import checksum
 from test_lexical_oracc import entry, header, lemma, line
@@ -128,6 +129,19 @@ class Lifecycle(unittest.TestCase):
             with self.assertRaises(ValueError):
                 db.count(lemma='gana',level='all',also=[dict(lemma='iku')])
             self.assertEqual(db.count(expression="' OR 1=1 --"),0)
+
+    def test_inventory_and_independent_dictionary_lookup(self):
+        with Index(self.path, root=self.root) as db:
+            data = report(db.db)
+            self.assertEqual(data['documents']['current'], 3)
+            self.assertEqual(data['current_target']['designations'], 5)
+            self.assertEqual(data['canonical_target']['designations'], 6)
+            self.assertEqual(data['current_target']['whole_context'], 1)
+            self.assertEqual(data['current_target']['all_context'], 2)
+            self.assertEqual({r['oid'] for r in db.forms('GAN2')}, {'o4', 'o6'})
+            self.assertEqual(list(db.forms('siki# mug')), [])
+            self.assertEqual(next(db.forms('siki# mug', marked=True))['oid'], 'o5')
+            self.assertEqual(list(db.forms('gan2')), [])
 
     def test_scope_and_correction_replace_old_links(self):
         before = checksum(self.path)

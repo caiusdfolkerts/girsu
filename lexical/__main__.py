@@ -7,6 +7,7 @@ import sys
 
 from . import build
 from .query import Index, LAYERS, ROUTES
+from .report import report
 
 
 def emit(value):
@@ -21,6 +22,10 @@ def arguments():
         p = commands.add_parser(command)
         p.add_argument('--resources', type=Path, default=Path('oracc'))
     commands.add_parser('verify')
+    commands.add_parser('report')
+    p = commands.add_parser('forms')
+    p.add_argument('spelling')
+    p.add_argument('--marked', action='store_true')
     p = commands.add_parser('inspect')
     p.add_argument('source')
     p.add_argument('pointer')
@@ -56,7 +61,12 @@ def main():
         emit(build.verify(path))
     else:
         with Index(path) as index:
-            if command == 'inspect':
+            if command == 'report':
+                emit(report(index.db))
+            elif command == 'forms':
+                for result in index.forms(**args):
+                    emit(result)
+            elif command == 'inspect':
                 emit(index.inspect(**args))
             else:
                 count, limit = args.pop('count'), args.pop('limit')

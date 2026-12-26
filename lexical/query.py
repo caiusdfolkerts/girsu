@@ -181,6 +181,29 @@ class Index:
             raise ValueError('Unknown counting unit')
         return self.db.execute(query, args).fetchone()[0]
 
+    def forms(self, spelling, *, marked=False):
+        """Independent form lookup, including homographs in the full dictionary.
+
+        A match need not occur in any Girsu source. Leave disambiguators
+        visible and report them as a separate kind of candidate.
+        """
+        if not marked and technical(spelling) != key(spelling):
+            return
+        k = key(spelling)
+        if not k:
+            return
+        for row in rows(self.db, """
+            SELECT e.namespace,e.entry_id,e.oid,e.headword,f.form_id,f.form,
+                   s.sense_id,s.oid AS sense_oid,s.meaning,s.pos
+            FROM lex_form f JOIN lex_entry e ON e.entry_id=f.entry_id
+            LEFT JOIN lex_sense_form sf ON sf.form_id=f.form_id
+            LEFT JOIN lex_sense s ON s.sense_id=sf.sense_id
+            WHERE f.key=? OR (f.key>=? AND f.key<?)
+            ORDER BY e.namespace,e.entry_id,s.sense_id,f.form_id
+        """, (k,k+chr(92),k+']')):
+            row['disambiguated'] = key(row['form']) != k
+            yield row
+
     def inspect(self, source, pointer, *, layer='default'):
         """Return the accounting context and every lexical alternative with evidence."""
         target = next(self.search(source=source, pointer=pointer, layer=layer), None)

@@ -2,7 +2,7 @@
 
 The current population has 18,409 documents, excluding three archival selections. The default index contains 1,382,627 fields across 24 kinds. 334,834 reproduce a dedicated selection and 229,244 can be located uniquely in wider citations. The remainder include 689,955 code-only fields, 50,864 nulls, 77,451 fields with no verified literal selection and 279 with competing locations. In particular 11,825 native component keys have no unit evidence of their own.
 
-Of 957,143 imported ORACC words, 857,477 have a one-to-one match and 23,933 belong to 15,177 segmented groups. The rest are paired disagreements (26,226), lost or excluded (44,554), or unpaired (4,953). At least one exact or segmented group occurs in 17,662 documents. All 639,260 lemmatized words and 12,461 PSUs resolve to their own project entry, sense and form, including nodes with no accounting link. No COF occurs in the selected texts. The tests exercise one in P330548 elsewhere in the Ur III archive.
+Of 957,143 imported ORACC words, 857,498 have a one-to-one match and 23,933 belong to 15,177 segmented groups. The rest are paired disagreements (26,226), lost or excluded (44,533), or unpaired (4,953). At least one exact or segmented group occurs in 17,662 documents. All 639,260 lemmatized words and 12,461 PSUs resolve to their own project entry, sense and form, including nodes with no accounting link. No COF occurs in the selected texts. The tests exercise one in P330548 elsewhere in the Ur III archive.
 
 ## Written item designations
 
@@ -10,15 +10,15 @@ All 141,196 non-null item designations across 13,762 expressions reproduce their
 
 | Resolution | Fields | Of which marked |
 | --- | ---: | ---: |
-| Complete contextual coverage | 126,569 | 8,759 |
-| Dictionary | 949 | 129 |
+| Complete contextual coverage | 126,574 | 8,759 |
+| Dictionary | 947 | 127 |
 | Mixed | 1,186 | 105 |
 | Partial | 3,307 | 1,226 |
-| Ambiguous | 2,765 | 563 |
+| Ambiguous | 2,762 | 560 |
 | Conflict | 4,797 | 753 |
 | Unresolved | 1,623 | 1,037 |
 
-134,005 designations (94.91%) have some direct contextual evidence. All pieces are covered for 126,569 (89.64%), including 117,810 (83.44%) with no marks. 109,460 (77.52%) have a single whole-expression contextual analysis. These counts overlap. A complete example occurs for 8,322 distinct expressions. The 480 designations linked to PSUs form a subset. None of these figures measures correctness. A dictionary-only candidate or supplemental morphological annotation never enters contextual coverage.
+134,009 designations (94.91%) have some direct contextual evidence. All pieces are covered for 126,574 (89.64%), including 117,815 (83.44%) with no marks. 109,464 (77.53%) have a single whole-expression contextual analysis. These counts overlap. A complete example occurs for 8,322 distinct expressions. The 480 designations linked to PSUs form a subset. None of these figures measures correctness. A dictionary-only candidate or supplemental morphological annotation never enters contextual coverage.
 
 | Expression | Fields | Complete context | Distinct selections | Example to inspect |
 | --- | ---: | ---: | ---: | --- |
@@ -26,16 +26,16 @@ All 141,196 non-null item designations across 13,762 expressions reproduce their
 | `siki#-bi` | 420 | 420 | 4 | P109290 entry 15 preserves `atf:siki%23-bi`, `siki` and `~,bi`. All 420 require `--marked` for contextual search |
 | `siki-gi` | 115 | 114 | 92 | P100888 entry 8 has its own citation form `sikigi` and OID `o0037927` |
 | `siki mug` | 57 | 57 | 54 | P100965 entry 0 has separate contextual `siki` and `mug`. The master phrase `o0037915` is a dictionary match in 56 fields. P133008 entry 2 selects lines 7 and 9 |
-| `udu` | 3,587 | 3,513 | 3,445 | P114836 entry 2 is classified `sheep_skin` |
+| `udu` | 3,587 | 3,514 | 3,445 | P114836 entry 2 is classified `sheep_skin` |
 | `GAN2` | 5,720 | 5,608 | 5,281 | P100166 entry 0 has `iku`, an area unit, alongside the accounting code `land` |
 
 Entry numbers are zero-based. The first item pointer is `/entries/0/items/0/native_term_id`. For an occupational title inspect P100145 `/relations/0/value/native_term`. For the receipt in P100164 `/entries/0/action/type` the PSU `šu teŋ` belongs to the cited passage. The controlled action has no direct lexical designation.
 
-The largest residual groups illustrate different causes. 539 `sze` fields have competing dictionary identifications, 281 `zi3` have dictionary evidence and 282 `[...]` are unresolved. Of 341 conflicts for `kasz saga`, 313 have a sign candidate. In P100888 entry 27 the full `tug2 usz-bar` supports a candidate against `{tug₂}uš-bar`. The isolated `tug2` at P108486 entry 7 item 1 cannot inherit a garment reading. Across all designations, 2,152 have sign candidates and 765 have determinative candidates. An apparent total in the two editions, `szunigin` and `šu+nigin₂`, illustrates why a sign match to a citation form cannot settle sense.
+The largest residual groups illustrate different causes. 539 `sze` fields have competing dictionary identifications, 280 `zi3` have dictionary evidence and 282 `[...]` are unresolved. Of 341 conflicts for `kasz saga`, 313 have a sign candidate. In P100888 entry 27 the full `tug2 usz-bar` supports a candidate against `{tug₂}uš-bar`. The isolated `tug2` at P108486 entry 7 item 1 cannot inherit a garment reading. Across all designations, 2,152 have sign candidates and 765 have determinative candidates. An apparent total in the two editions, `szunigin` and `šu+nigin₂`, illustrates why a sign match to a citation form cannot settle sense.
 
 ## Accounting and source checks
 
-The default view has full contextual coverage on 125,804 of 149,429 mentions, 33,253 of 36,525 title slots, 15,615 of 21,772 item attribute slots, 4,921 of 130,707 action fields and 10,464 of 13,777 purpose fields. These denominators include nulls and controlled codes. Only 5,352 action fields have a uniquely located literal label. `--passage` provides a separate search of cited context for codes. Of the 26,182 written items coded `unclassified` in the default view, 22,378 have complete contextual readings. The canonical audit's 26,185 is a different view.
+The default view has full contextual coverage on 125,807 of 149,429 mentions, 33,254 of 36,525 title slots, 15,616 of 21,772 item attribute slots, 4,921 of 130,707 action fields and 10,464 of 13,777 purpose fields. These denominators include nulls and controlled codes. Only 5,352 action fields have a uniquely located literal label. `--passage` provides a separate search of cited context for codes. Of the 26,182 written items coded `unclassified` in the default view, 22,378 have complete contextual readings. The canonical audit's 26,185 is a different view.
 
 `accounting.py` selects twelve contextual fields per stratum from twelve strata using a fixed SHA-256 rank and excluding previously selected sources. Strata include PSUs, titles, attributes, participants, actions, purposes, units, year formulae, relation labels, relation values, mentions and items. It adds one field from each of the ten supplemental ePSD2 texts. All 154 fields in 154 sources passed the mechanical checks, comprising 57 exact and 97 localized selections, 22 of them marked. The script compares the reader's field and witness, anchor and slice, raw CDL node and refs, compound links, spelling and full sense title. It bypasses the production extractor, CDL parser, line matcher and resolver, sharing the encoding key. It checks consistency of the imported links, including partial fields.
 

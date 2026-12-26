@@ -30,6 +30,17 @@ class Release(unittest.TestCase):
         self.assertEqual(self.index.count(kind='mention'),149429)
         self.assertEqual(self.index.count(kind='relation_value',code='title',layer='canonical'),36525)
 
+    def test_published_item_coverage_and_uncertainty_partition(self):
+        counts = dict(self.index.db.execute("""SELECT resolution,count(*) FROM current_target
+            WHERE kind='item' AND expression IS NOT NULL GROUP BY resolution"""))
+        self.assertEqual(counts, dict(context=126574, dictionary=947, mixed=1186, partial=3307,
+                                      ambiguous=2762, conflict=4797, unresolved=1623))
+        self.assertEqual(self.index.count(kind='item',route='context',marked=True),134009)
+        self.assertEqual(self.index.count(kind='item',route='context',marked=True,scope='whole'),109464)
+        self.assertEqual(self.index.db.execute("""SELECT count(*),sum(NOT marked),count(DISTINCT expression)
+            FROM current_target WHERE kind='item' AND resolution='context'""").fetchone(),
+                         (126574,117815,8322))
+
     def test_every_citation_and_psu_has_its_exact_period_sense_and_form(self):
         # Zero in a name title can be absent from the optional mng field.
         row = self.index.db.execute("""

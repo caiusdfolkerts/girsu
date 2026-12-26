@@ -33,7 +33,7 @@ _ROYAL = re.compile(
     r"^(" + "|".join(_KINGS) + r")"
     r"(?:-nita-kal(?:ag|a)?-ga)?-lugal(?:-e)?"
     r"(?:-uri5(?:-ma(?!-da))?(?:-ke4|-ra)?)?"
-    r"(?:(?:-lugal)?-an-ub-da-(?:4|limmu[25])-ba(?:-ke4)?)?(?=-|$)"
+    r"(?:(?:-lugal)?-an-ub-da-(?:4|limmu[25])-ba(?:-ke4|-ka)?)?(?=-|$)"
 )
 _PREFIX = re.compile(r"^(?:([234])-kam-)?us2-sa(?:-a(?!-ra2))?(?:-mu)?-")
 _SUFFIX = re.compile(r"-(?:mu-)?(?:([234])-kam-)?us2(?:-sa)?(?:-a)?(?:-bi|-ba)?$")
@@ -56,11 +56,12 @@ _VARIANTS = (
     (r"za-ab-sze-li", "za-ab-sza-li"),
     (r"ma2-a2-dara3", "ma2-dara3"),
     (r"ma2-gur7-mah", "ma2-gur8-mah"),
-    (r"si-mu-(?:ur4-)?ru(?:-um)?|si-mu-ur4(?:-um)?|szi-mu-ru-um", "si-mu-ru-um"),
+    (r"si-mu-(?:(?:ur[45]?|u2)-)?ru(?:-um)?|si-mu-ur4(?:-um)?|szi-mu-ru-um", "si-mu-ru-um"),
     (r"sza3?-asz2?-(?:szu[24]-)?ru(?:-um)?", "sza-asz-ru-um"),
-    (r"lu-lu-(?:bu(?:-um)?|bum2)", "lu-lu-bu-um"),
+    (r"lu-lu-(?:bu(?:10)?(?:-um)?|bum2)", "lu-lu-bu-um"),
     (r"(?:ar|ur)-(?:bi2?-(?:(?:i3|il6)-)?lum|bil2?-lum|bilum)(?:\{um\})?", "ur-bi2-lum"),
     (r"szi-ma-num2|si-ma-(?:nu-um|a-num2)", "si-ma-num2"),
+    (r"hu-hu-uh2-nu-ri", "hu-hu-nu-ri"),
     (r"hu-(?:u4-)?(?:hu|uh[23])-(?:u4-)?nu-(?:ri2?|ru)", "hu-hu-nu-ri"),
     (r"ki-masz2", "ki-masz"),
     (r"ha-ar-szum", "ha-ar-szi"),
@@ -69,11 +70,12 @@ _VARIANTS = (
     (r"puzur4-da-gan", "puzur4-isz-da-gan"),
     (r"na-du3-a-mah", "na-ru2-a-mah"),
     (r"dara4", "dara3"),
+    (r"bi2-i3-pa3|i3-ib2-pa3", "i3-pa3"),
     (r"ab-zu", "abzu"),
     (r"en-ki-ka", "en-ki"),
     (r"inana", "inanna"),
     (r"en-inanna-unu", "en-inanna-unug"),
-    (r"masz2-e", "masz-e"),
+    (r"masz2-e3?", "masz-e"),
     (r"(?:i3|ib2|bi2|in)-pad?3", "i3-pa3"),
     (r"(?:ba|in)-(?:a-)?hu[ng](?:-ga2)?", "ba-hun"),
     (r"ba-an?-ku4", "ba-ku4"),
@@ -82,7 +84,7 @@ _VARIANTS = (
     (r"nin-lil2-la2", "nin-lil2"),
     (r"nu2-nin-lil2", "na2-nin-lil2"),
     (r"en-nir-zi-an-na", "en-nir-si2-an-na"),
-    (r"kam(?:-ma)?-(?:asz|sze3)|kam-ma", "kam"),
+    (r"kam(?:-ma)?-(?:asz(?:-sze3)?|sze3)|kam-ma", "kam"),
     (r"ha-ar-szi-hu-ur5-ti-ki-masz", "ha-ar-szi-ki-masz-hu-ur5-ti"),
     (r"lu-lu-bu-um-si-mu-ru-um", "si-mu-ru-um-lu-lu-bu-um"),
 )
@@ -96,7 +98,7 @@ _READINGS = {
     "nanna(szesz)": "nanna", "suen(en)": "suen", "unu6(te)": "unu6",
     "unux(te)": "unu6", "hun(ku)": "hun", "hux(ri)": "hu",
     "ri(pa)": "ri", "uh2(ud)": "uh2", "ti(igi)": "ti", "li(sza)": "li",
-    "du3(ni)": "du3", "ensi2{+si}": "ensi2", "bi(ta)": "bi",
+    "mu(iti)": "mu", "du3(ni)": "du3", "ensi2{+si}": "ensi2", "bi(ta)": "bi",
 }
 
 
@@ -119,7 +121,11 @@ def _spelling(raw: str) -> str:
     s = re.sub(r"(?<=\d)\((?:disz|asz)(?:@t)?\)", "", s)
     s = re.sub(r"[\s/:-]+", "-", s).strip("-")
     s = s.replace("-da-gan{an}-", "-da-gan-")
+    # In P108468 and P123112 the field also contains an account rubric.
+    # Limit this to whole boundary words adjacent to an explicit mu.
+    s = re.sub(r"^(?:nig2-ka9|sze(?:-nig2-gal2-la)?)-(?=mu-)", "", s)
     s = re.sub(r"^mu-(?:1-a-kam-mu-)?", "", s)
+    s = re.sub(r"-mu-gal2$", "", s)
     # Case endings on endpoints, e.g. ba-du3-ta … ba-hul-sze3.
     if s in {"lugal-e-uri5-ta", "lugal-e-nibru-ta"}:
         return s
@@ -132,7 +138,12 @@ def _key(raw: str) -> tuple[str | None, str, int]:
     if _DOUBLE.fullmatch(s):
         return None, "following-only", 0
     # In a temple foundation name, uš can be transcribed us2.
-    s = re.sub(r"^us2-(?=e2-nin-(?:urta|gub))", "usz-", s)
+    s = re.sub(r"^us2-(?=(?:e2-)?nin-urta|e2-nin-gub)", "usz-", s)
+    # MVN 7 513 and 92, Molina 2023 p. 263. Leave a terminal us2-sa intact.
+    if s in {"us2-sa-e2-nin-urta-ki-ba-a-gar", "us2-sa-e2-nin-urta-us2-sa"}:
+        s = s.replace("us2-sa-", "usz-", 1)
+    if s == "us2-en-inanna-ba-hun-ga2":  # P120139, abbreviated following.
+        s = "us2-sa-en-inanna-ba-hun-ga2"
     n = 0
     while m := _PREFIX.match(s):
         n += int(m[1] or "1")
@@ -173,39 +184,32 @@ def _candidate(code: str, rule: str, ref: str, n: int) -> YearMatch:
     elif label.startswith("F"):
         label = label[1:]
         source = "Firth 2013 §§3.2.2–6, 4.4–5"
+    elif label.startswith("L"):
+        label = label[1:]
+        source = "Sollberger 1954–56 p. 15 via Molina 2023 p. 264"
     elif label.startswith("C"):
         label = label[1:]
         source = "Carroué 2000 pp. 167–72 via Molina 2023 p. 268"
     else:
         king = ("UN", "SH", "AS", "SS", "IS").index(label[:2]) + 1
         source = f"CDLI T6K{king} {label[2:].lstrip('0')}"
-    if label.startswith("UN") and label[2].isalpha():
-        if ref.startswith("T6K1 "):
-            source += ", CDLI " + ref
-        return YearMatch("UN", None, rule + (f"+{n}" if n else ""), "unplaced", source)
-    ruler, year = label[:2], int(label[2:4])
     if ref.startswith("AMB-"):
-        source = "Molina 2023 " + ref[:-1] + chr(ord(ref[-1]) + n)
-    elif rule == "royal-journey" and year == 6:
-        source += ", p. 264 (RTC 280)"
-    elif (rule, n) in {("Anshan-marriage", 0), ("Kimash", 1)}:
-        source += "/b"
-    elif rule == "Enmahgalanna-choice":
-        source += "/c"
-    elif rule == "Enunugalanna-Nanna":
-        source += ", cf. P204796 (Nanna differs)"
-    elif rule == "Dara-short":
-        source += ", cf. P100310 (queried final sign)"
-    elif rule == "Enmemahgalanna":
-        source += ", cf. P100916 (extra me)"
-    elif rule == "ninth-short":
-        source += ", cf. Firth 2013 n. 17"
-    elif rule == "Ennamshita":
-        source += ", cf. Firth 2013 §3.2.9"
+        if rule == "Inanna" and n:
+            # AMB-10c is specifically the installation, never a bare following.
+            source += " A (Molina 2023 pp. 274, 276)"
+        else:
+            source = "Molina 2023 " + ref[:-1] + chr(ord(ref[-1]) + n)
+    elif ref:
+        source += ", " + ref
+    if n:
+        rule += f"+{n}"
+    if label.startswith("UN") and label[2].isalpha():
+        return YearMatch("UN", None, rule, "unplaced", source)
+    ruler, year = label[:2], int(label[2:4])
     if ruler == "IS" and year > 8:
         source += ", cf. Molina 2023 pp. 277–81"
     quality = "possible" if code.startswith("?") or (ruler == "IS" and year > 8) else "established"
-    return YearMatch(ruler, year, rule + (f"+{n}" if n else ""), quality, source)
+    return YearMatch(ruler, year, rule, quality, source)
 
 
 _INDEX: dict[tuple[str, int], list[tuple[str, str | None, YearMatch]]] = {}
@@ -255,6 +259,7 @@ def match_year(raw: str | None) -> tuple[YearMatch, ...]:
         n == 1 and not any(h.rule in {"Kimash+1", "Simurrum-II+1"} for h in hits.values())
         and re.search(r"-mu-us2-sa(?:-a)?-bi$", _spelling(raw))
     )
-    if len(hits) > 1 or _EDITORIAL.search(raw) or postposed:
+    foundation = key.startswith("usz-e2-nin-urta") and _spelling(raw).startswith("us2-sa-")
+    if len(hits) > 1 or _EDITORIAL.search(raw) or postposed or foundation:
         return tuple(h._replace(quality="possible") if h.year else h for h in hits.values())
     return tuple(hits.values())

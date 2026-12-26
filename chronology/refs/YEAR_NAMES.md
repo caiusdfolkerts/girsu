@@ -29,9 +29,11 @@ entries play no part in choosing between these candidates.
   unplaced reading also prevents a unique numerical result. Letters from
   different lists cannot be compared as ordinals.
   A leading `?` flags a tentative assignment or very short cue. The prefixes
-  `M`, `F` and `C` identify Molina, Firth and Carroué as described below.
+  `M`, `F`, `C` and `L` identify Molina, Firth, Carroué and Sollberger.
 * `source` gives the first of Molina's ambiguity codes where applicable.
-  Each additional stage advances one letter. These 24 sets retain potentially
+  Each additional stage in those sets advances one letter. The bare following
+  of the Inanna name is a separate union of named followings. Other values
+  in this column give cross-references for a row. These 24 sets retain potentially
   relevant years, including rare or disputed candidates such as SH32 for bare
   Simurrum and SH28 for the year following Ḫarši. Molina discusses their low
   likelihood on pp. 285–86. The returned source names the specific entry.
@@ -97,6 +99,36 @@ spellings within a row and check that each candidate appears only once.
   has a queried final `du` where SS02 has `du8`. All three rules return
   `possible` even if an upstream transcription omits the editorial marks.
   None licenses a general substitution between deities, names or final signs.
+
+A further pass examined the remaining short forms, including every repeated
+unmatched spelling. The Ur-Namma additions identified nine previously
+unmatched occurrences without assigning a year number. Another 87 formulas
+matched after reviewing abbreviated names, sign variants and account headings.
+Three boundaries matter in particular.
+
+* The word `us2` can represent the foundation of a temple. The two formulas
+  on lines 24–25 of [RTC 276](https://cdli.earth/artifacts/128430) give SH04
+  and SH05. Only the second has a following-year suffix. Molina 2023 p. 263
+  also explicitly lists MVN 7 513 and 92 with those years. The unusual initial
+  `us2-sa` in the latter pair stays qualified. Likewise, the journey fragment
+  in [RTC 272](https://cdli.earth/artifacts/128426) retains Sollberger's SH02
+  beside Molina's SH06 (p. 264). The road formula of [BM 28770](https://cdli.earth/artifacts/202579)
+  is cited under SH06 in T6K2 and as UNa by Molina on p. 261.
+* [P108468](https://cdli.earth/artifacts/108468) lines 10, 38, 105 and 137
+  prefix a year with `sze` or `nig2-ka9`. [P123112](https://cdli.earth/artifacts/123112)
+  lines 14 and 27 preserve the same event with and without terminal
+  `mu-gal2`. These boundary expressions are removed only in the comparison
+  key. An arbitrary internal sequence, unidentified object or royal name
+  alone does not supply an event.
+* For [P109379](https://cdli.earth/artifacts/109379), the bare following
+  of an Inanna name admits AS06, IS03 and IS05 under the listed followings
+  in Molina, pp. 274 and 276. AMB-10c requires an installation verb.
+  [P500267](https://cdli.earth/artifacts/500267) combines En-am-gal-an-na
+  with a choice formula. The two possibilities here rest on the disputed
+  parallel in [*History of the Tummal*, lines 28–29](https://etcsl.orinst.ox.ac.uk/edition2/etcslgloss.php?charenc=gcirc&lookup=c213.29).
+  P. Michalowski, “The Strange History of Tumal”, in *Approaches to Sumerian
+  Literature* (2006), p. 148, argues for IS04 and reports the case for IS02.
+  Both remain possible. Neither changes the ordinary installation rule.
 
 ## Sources
 

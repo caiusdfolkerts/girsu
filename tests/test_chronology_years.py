@@ -153,6 +153,27 @@ class YearNames(unittest.TestCase):
         self.assertEqual(labels("mu {d}lugal-ba-gara2"), {"UN", "SH22", "SH12"})
         self.assertEqual(labels("mu us2 e2 {d}nin-gubalag ki ba-a-gar"), {"UN", "SH02"})
 
+    def test_published_short_forms(self):
+        for raw, expected in (
+            ("mu lugal-e giri3 si bi-sa2-a", "UN SH06"),  # BM 28770
+            ("mu lugal-e {d}nibru{ki}-ta", "SH02 SH06"),  # RTC 272
+            ("mu us2 {d}nin-urta-ta", "SH04"),  # RTC 276
+            ("mu us2 {d}nin-urta us2-sa", "SH05"),
+            ("mu us2-sa e2 {d}nin#-urta ki ba-a-gar", "SH04"),
+            ("mu us2-sa e2 {d}nin-urta us2-sa", "SH05"),
+            ("mu us2 en {d}inanna ba-hun-ga2", "AS06 IS05"),
+            ("us2-sa en {d}inanna", "AS06 IS03 IS05"),
+            ("mu us2-sa en {d}inanna unu{ki}-ga masz2-e3 in-pa3", "IS03"),
+            ("mu en-am-gal-an-na en {d}inanna masz-e i3-pa3#", "IS02 IS04"),
+            ("sze mu ur-bi2-lum{ki}", "SH45 AS02"),
+            ("nig2-ka9 mu us2-sa bad3 ma-da ba-du3-ka", "SH38"),
+            ("mu hu-hu-uh2-nu-ri{ki} ba-hul", "AS07"),
+        ):
+            self.assertEqual(labels(raw), set(expected.split()), raw)
+        self.assertFalse(labels("mu us2-sa ma2"))
+        self.assertFalse(labels("mu us2-sa e2"))
+        self.assertFalse(labels("mu {d}szu-{d}suen lugal-e ur-bi2-lum{ki} mu-hul"))
+
     def test_reference_round_trips(self):
         for (ruler, year), raw in STANDARD.items():
             self.assertIn(f"{ruler}{year:02}", labels(raw), raw)
@@ -163,7 +184,7 @@ class YearNames(unittest.TestCase):
                 forms = row["formulas"].split("|")
                 self.assertEqual(len({_key(f) for f in forms}), len(forms), row["rule"])
                 for n, stage in enumerate(row["years"].split(">")):
-                    codes = (c.lstrip("?MFC") for c in stage.split(","))
+                    codes = (c.lstrip("?MFCL") for c in stage.split(","))
                     expected = {c[:4] if c[2].isdigit() else c[:2] for c in codes}
                     for s in forms:
                         raw = "mu " + ("us2-sa " if n else "") + s.removeprefix("mu ")
@@ -172,7 +193,7 @@ class YearNames(unittest.TestCase):
                         self.assertEqual(len(match_year(raw)), len(expected), raw)
                         for hit in match_year(raw):
                             self.assertRegex(hit.source, r"^(CDLI T6K[1-5] |Molina 2023 |"
-                                                         r"Firth 2013 |Carroué 2000 )")
+                                                         r"Firth 2013 |Carroué 2000 |Sollberger 1954–56 )")
 
 
 if __name__ == "__main__":

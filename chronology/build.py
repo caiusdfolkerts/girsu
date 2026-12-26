@@ -73,7 +73,7 @@ def add_document(db, row, witness, catalogues, canonical):
                 for i, e in enumerate(entries) for j, m in enumerate(e.get("measurements") or [])}
     objects = record["document"].get("dates") or []
     dates = {d["id"]: d for d in objects}
-    flags = {k: check(d) for k, d in dates.items()}
+    flags = {k: check(d, record["document"].get("id")) for k, d in dates.items()}
     for d in objects:
         key = d["id"]
         if d.get("kind") == "relative":

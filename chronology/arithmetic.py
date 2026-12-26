@@ -53,17 +53,22 @@ def endpoint_gap(start, end, facts):
         return None
     a, b = start["raw"], end["raw"]
     qualified = any(r["certainty"] != "definite" for d in (start, end) for r in d["readings"])
-    if a.get("day") and b.get("day"):
+    # Omission supplies no conflicting context. A written, unresolved or
+    # different year cannot silently share the other endpoint's scale.
+    def compatible(field):
+        return (field not in a and field not in b) or (a.get(field) is not None and a[field] == b.get(field))
+
+    same_year = compatible("year_formula") and compatible("year_number")
+    if same_year and compatible("month_number") and a.get("day") and b.get("day"):
         # Require the same adopted month with shared evidence (sometimes
         # the endpoints are together in a single phrase).
         if (a.get("month_name") and a["month_name"] == b.get("month_name")
-                and a.get("year_formula") == b.get("year_formula")
                 and set(a["evidence"]) & set(b["evidence"])
                 and 1 <= a["day"] <= b["day"] <= 30):
             return dict(unit="day", value=str(b["day"] - a["day"]),
                         basis="shared_month_ordinals", qualified=qualified)
-    if (a.get("month_number") and b.get("month_number")
-            and a["month_number"] <= b["month_number"] and a.get("year_formula") == b.get("year_formula")):
+    if (same_year and a.get("month_number") and b.get("month_number")
+            and a["month_number"] <= b["month_number"]):
         return dict(unit="month", value=str(b["month_number"] - a["month_number"]),
                     basis="written_month_ordinals", qualified=qualified)
     if all(len(d["readings"]) == 1 for d in (start, end)):

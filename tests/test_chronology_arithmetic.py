@@ -1,6 +1,7 @@
 from fractions import Fraction
 import unittest
 
+from chronology.arithmetic import endpoint_gap
 from chronology.relations import constraints, signed_offset
 from chronology.normalize import year_candidates
 
@@ -17,6 +18,21 @@ def interval(start, end):
 
 
 class Relationships(unittest.TestCase):
+    def test_distinct_ordinal_contexts(self):
+        def date(key, **raw):
+            return dict(date_id=key, issues=[], kind="calendar", raw=dict(evidence=["e"], **raw),
+                        readings=[dict(position=None, certainty="definite")])
+
+        a = date("a", day=1, year_number=1, month_name="szu-numun")
+        for year in (2, None):
+            b = date("b", day=7, year_number=year, month_name="szu-numun")
+            self.assertIsNone(endpoint_gap(a, b, ()))
+        b = date("b", day=7, year_number=1, month_name="szu-numun", month_number=4)
+        self.assertIsNone(endpoint_gap(a, b, ()))
+        a = date("a", month_number=1, year_number=1)
+        b = date("b", month_number=4, year_number=2)
+        self.assertIsNone(endpoint_gap(a, b, ()))
+
     def test_strict_and_weak(self):
         dates = {"a": {}, "b": relative("a", "after"), "c": {}, "d": interval("b", "c")}
         derived, = [f for f in constraints(dates) if f.rule == "transitive_order"]

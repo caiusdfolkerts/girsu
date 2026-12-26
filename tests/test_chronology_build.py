@@ -19,18 +19,21 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def snapshot(root, documents):
+def snapshot(root, documents, *, qualify_dates=False):
     """Write just the input partitions the chronology consumes."""
     datasets = {"records": [], "default_records": [], "originals": []}
     for sid, formula in documents.items():
         witness = ("1. " + formula).encode()
         anchor = dict(line=1, token_start=0, token_end=len(formula.split()))
         date = dict(id="d1", kind="calendar", year_formula=formula, evidence=["ev1"])
-        document = dict(source_id=sid, source_version=dict(sha256=sha(witness), bytes=len(witness)),
+        document = dict(id="doc", source_id=sid, source_version=dict(sha256=sha(witness), bytes=len(witness)),
                         dates=[date], evidence=[dict(id="ev1", spans=[anchor])])
         link = dict(id="a1", role="document_date", ref="d1", evidence=["ev1"])
         record = dict(document=document, entries=[dict(id="e1", dates=[link])],
                       qualifications=[], reasoning=[])
+        if qualify_dates:
+            record["qualifications"].append(dict(id="q1", support="ambiguous",
+                                                targets=[dict(record_id="doc", field="/dates")]))
         raw = encode(record)
         version = sha(raw.encode())
         context = dict(source_id=sid, original_hash=sha(witness), version_hash=version, current=True)
@@ -59,6 +62,18 @@ def snapshot(root, documents):
 
 
 class Refresh(unittest.TestCase):
+    @patch("chronology.build.load_catalogues", return_value={})
+    def test_qualified_document_dates(self, _):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "dates.sqlite"
+            snapshot(root, {"A": "mu {d}amar-{d}suen lugal"}, qualify_dates=True)
+            build(path, root)
+            with Chronology(path, root=root) as index:
+                date, = index.dates(certainty="possible", year_status="established")
+                self.assertIn("scope:q1/dates", date["issues"])
+                self.assertFalse(list(index.entries(certainty="definite")))
+
     def test_in_memory_rules_match_disk(self):
         with patch("chronology.build._reference_hashes", return_value={}):
             with self.assertRaisesRegex(ValueError, "Restart the interpreter"):
@@ -107,9 +122,20 @@ class Refresh(unittest.TestCase):
                 self.assertEqual(list(index.sources(ruler="AS", year=1)), ["B"])
                 current, = index.dates(source_id="A")
                 self.assertNotEqual(current["version_hash"], first["version_hash"])
-                self.assertEqual(index.inspect("A", current["pointer"])["anchors"][0]["text"], new)
+                with self.assertRaisesRegex(ValueError, "different source version"):
+                    index.inspect("A", first["pointer"], version_hash=first["version_hash"])
+                field = index.inspect("A", current["pointer"], version_hash=current["version_hash"])
+                self.assertEqual(field["anchors"][0]["text"], new)
             build(path, root)
             self.assertEqual(path.read_bytes(), after)
+            # A withdrawn source must disappear on the next release.
+            snapshot(root, {"B": old})
+            build(path, root)
+            with Chronology(path, root=root) as index:
+                self.assertEqual(list(index.sources()), ["B"])
+                self.assertEqual(list(index.entries(source_id="A")), [])
+                self.assertEqual(list(index.attachments("A")), [])
+            after = path.read_bytes()
             (root / "data/records/part.gz").write_bytes(b"corrupted")
             with self.assertRaisesRegex(ValueError, "Partition hash mismatch"):
                 build(path, root)

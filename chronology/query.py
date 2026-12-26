@@ -133,7 +133,7 @@ class Chronology:
 
     def attributed(self, *, scope="origin", **filters):
         """One result per source with matching external assignments and raw records."""
-        columns = {k: "a." + k for k in _COMMON + ["source_id", "authority", "scope"]}
+        columns = {k: "a." + k for k in _COMMON + ["source_id", "authority", "scope", "raw"]}
         columns.update(external_id="c.external_id", date="c.date", provenience="c.provenience")
         if scope is not None:
             filters["scope"] = scope
@@ -153,11 +153,13 @@ class Chronology:
             " WHERE source_id=? AND (d.current OR ?) ORDER BY authority,locator",
             (source_id, self.include_archival))]
 
-    def inspect(self, source_id, pointer):
+    def inspect(self, source_id, pointer, *, version_hash=None):
         """Resolve a handle against the bound default, canonical reading and witness."""
         current = not self.include_archival
-        field = self.graph.inspect(source_id, pointer, current)
         row = self.db.execute("SELECT * FROM document WHERE source_id=?", (source_id,)).fetchone()
+        if version_hash is not None and (not row or version_hash != row["version_hash"]):
+            raise ValueError("The saved handle belongs to a different source version")
+        field = self.graph.inspect(source_id, pointer, current)
         if not row or (field["version_hash"], field["default_record_sha256"], field["original_hash"]) != (
                 row["version_hash"], row["default_hash"], row["original_hash"]):
             raise ValueError("Mismatched evidence version")

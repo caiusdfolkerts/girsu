@@ -41,8 +41,9 @@ with Chronology() as index:
 
     rows = list(index.entries(source_id="P361899", role="reference_date"))
     assert len(rows) == 4
-    entry = index.inspect(rows[0]["source_id"], rows[0]["pointer"])
-    witness = index.inspect("P361899", reference["pointer"])
+    row = rows[0]
+    entry = index.inspect(row["source_id"], row["pointer"], version_hash=row["version_hash"])
+    witness = index.inspect("P361899", reference["pointer"], version_hash=reference["version_hash"])
     print(witness["anchors"], entry["value"])
 
     options, = index.dates(source_id="P128474")
@@ -60,7 +61,7 @@ with Chronology() as index:
 | `attachments(source_id, **filters)` | One link, including a held role or null target |
 | `attributed(scope="origin", **filters)` | One source with its matching external assignments and catalogue rows |
 | `catalogues(source_id)` | All original catalogue rows, including empty dates |
-| `inspect(source_id, pointer)` | Default value, canonical evidence, qualifications, branches, reasons and direct anchor texts |
+| `inspect(source_id, pointer, version_hash=…)` | Default value, canonical evidence, qualifications, branches, reasons and direct anchor texts |
 | `orderings(source_id)` | One source-local comparison with premise IDs, qualification and any exact offset |
 | `interval(source_id, date_id)` | Both endpoints where available and any supported gap |
 
@@ -72,7 +73,7 @@ Filters combine on **one reading of one object** and, where requested, one link.
 * `kind` distinguishes calendar, duration, interval and relative objects. `role` takes document_date, entry_date, reference_date, due_date, service_period or duration. `entry_id` and `date_id` are source-local. Inspect a duration's `measurement_pointer` for the native quantity. Inspect an attachment's pointer to see why it applies.
 * `precision` lists aligned components, for example `year+month`, `day`, `ruler` or `none`. Use `year_status` and `month_status` for individual components. The statuses are established, possible, unresolved, unplaced (years only), or null for an absent component. `evidence_kind`, `evidence_formula` and `evidence_day` search the canonical values explicitly, including held fields.
 * `certainty` is definite, possible or unresolved. Definite means unqualified at the stated precision under these rules. An interval can have definite boundaries without a known duration. An externally disputed reading can be definite in the text. A role or entry filter also tests the link. Each reading exposes both its own `certainty` and the strongest matching `match_certainty`. Inspect the unfiltered object to see all alternatives.
-* `attributed` accepts `authority` (bdtns, cdli, oracc), `external_id`, `date`, `provenience`, `source_id`, ruler, year, range, month, intercalary and day. Other scopes are alternative, referenced, start, end and unsplit period. In Python `scope=None` searches all. Check the original strings and flags. No external assignment creates an entry link.
+* `attributed` accepts `authority` (bdtns, cdli, oracc), `external_id`, `provenience`, `source_id`, ruler, year, range, month, intercalary and day. The default scope is origin. Other scopes are alternative, referenced, start, end and unsplit period. In Python `scope=None` searches all. Use `raw` for the individual assignment string in that scope and `date` for the full origin field of the catalogue row. No external assignment creates an entry link.
 
 Count entries with one `entries` call. For several calls, union the keys `(source_id, version_hash, entry_id)`. A single entry can have both clear and qualified links. The result sets for those filters can overlap. An expanded join of readings, attachments and amounts can multiply a posting. See the [schema](schema.sql).
 
@@ -85,6 +86,8 @@ An interval asserts start ≤ end. Strict before/after statements, same-unit dif
 ## Refresh and verify
 
 Run `build` after replacing the upstream snapshot with a valid new release. It enumerates the selected records afresh, including corrections and withdrawals. Version-bound context rules lapse on a changed record. New IDs still receive textual matching even if absent from the external extracts. Restart long-running Python sessions after code or reference changes. The builder checks bindings, writes a temporary database alongside the target and replaces only a chronology database after success.
+
+When reusing saved date or entry handles, pass their `version_hash` to `inspect` (CLI `--version-hash`). It rejects a pointer from an older version of the source. Omitting the version requests the pointer in the selected record.
 
 Ordinary queries exclude archival records. Use `Chronology(include_archival=True)` explicitly. The report always counts the current population. `verify` checks the [release pin](release.json), file integrity, row digest, all source objects and associations, and historical deductions. For a changed release run `verify --current` and review the new report before repinning. The pinned upstream README has a documented checksum discrepancy. Only that exact README and manifest pair is recognized.
 

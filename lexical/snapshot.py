@@ -20,15 +20,17 @@ def inputs(root: Path, *, verify=False) -> dict:
     hashes = {}
     for dataset in ('records', 'default_records', 'originals'):
         index = f'data/{dataset}/index.json'
-        if checksum(root / index) != files[index]['sha256']:
+        if ((root / index).stat().st_size != files[index]['bytes']
+                or checksum(root / index) != files[index]['sha256']):
             raise ValueError(f'Stale index: {index}')
         hashes[index] = files[index]['sha256']
         for part in json.loads((root / index).read_bytes())['files']:
             path = part['path']
             if not path.startswith('data/' + dataset + '/') or '..' in Path(path).parts:
                 raise ValueError(f'Unexpected partition: {path}')
-            if (part['sha256'] != files[path]['sha256'] or
-                    (verify and checksum(root / path) != part['sha256'])):
+            if (part['sha256'] != files[path]['sha256'] or part['bytes'] != files[path]['bytes']
+                    or (verify and ((root/path).stat().st_size != part['bytes']
+                                    or checksum(root / path) != part['sha256']))):
                 raise ValueError(f'Stale partition: {path}')
             hashes[path] = part['sha256']
     return {'policy': RESEARCH_POLICY_FINGERPRINT, 'files': hashes}
@@ -45,19 +47,48 @@ class Document:
     default: dict
 
 
+def _physical_rows(root, dataset):
+    """Reconstruct the random-access map while reading each partition once."""
+    graph = Graph(root)
+    index = graph._index(dataset)
+    positions = {}
+    for i, part in enumerate(index['files']):
+        rows = graph._part(part['path'], part['sha256'])
+        if part.get('rows', len(rows)) != len(rows):
+            raise ValueError(f'Bad row count in {part["path"]}')
+        for j, row in enumerate(rows):
+            positions.setdefault(row['source_id'], []).append([i, j])
+            yield row
+    if positions != index['sources']:
+        raise ValueError(f'Bad source offsets in {dataset}')
+
+
+def _defaults(root):
+    """Use the reader's verified default stream in canonical source order."""
+    graph = Graph(root)
+    sources = graph._index('default_records')['sources']
+    if (sources.keys() != graph._index('records')['sources'].keys()
+            or any(p < 0 or r < 0 for positions in sources.values() for p, r in positions)):
+        raise ValueError('Bad source offsets in default_records')
+    try:
+        for _, row in graph._iter_default_rows():
+            yield row
+    except IndexError as exc:
+        raise ValueError('Bad source offsets in default_records') from exc
+
+
 def documents(root: Path):
     # Separate readers keep each stream's partition cache warm. Default and
     # canonical partitions have different boundaries, and witnesses have
     # several versions per ID. Never join these streams by row number.
     witnesses = {}
-    for row in Graph(root).rows('originals'):
+    for row in _physical_rows(root, 'originals'):
         raw = base64.b64decode(row['original_bytes_b64'], validate=True)
         if hashlib.sha256(raw).hexdigest() != row['sha256']:
             raise ValueError(f"Bad witness: {row['source_id']}")
         witnesses[row['source_id'], row['sha256']] = raw
-    graph = Graph(root)
     seen = set()
-    for expected, (_, row) in zip(Graph(root).rows('records'), graph._iter_default_rows(), strict=True):
+    for expected, row in zip(_physical_rows(root, 'records'), _defaults(root), strict=True):
         sid = expected['source_id']
         if sid in seen or any(row[k] != expected[k] for k in (
                 'source_id', 'version_hash', 'current', 'original_hash')):

@@ -232,6 +232,57 @@ class Lifecycle(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'partition'):
             Index(self.path,root=self.root)
 
+    def test_bad_source_offsets_never_replace_a_usable_index(self):
+        before = checksum(self.path)
+        for dataset in ('records', 'originals', 'default_records'):
+            with self.subTest(dataset=dataset):
+                publish(self.root, text('P1'), text('P2','GAN2'), text('P3','siki mug',held=True))
+                file = self.root/'data'/dataset/'index.json'
+                idx = json.loads(file.read_bytes())
+                idx['sources']['P3'] = [[0, 99]]
+                file.write_text(json.dumps(idx))
+                manifest = self.root/'MANIFEST.json'
+                meta = json.loads(manifest.read_bytes())
+                info = next(f for f in meta['files'] if self.root/f['path'] == file)
+                info.update(sha256=checksum(file), bytes=file.stat().st_size)
+                manifest.write_text(json.dumps(meta))
+                with self.assertRaisesRegex(ValueError, 'offsets'):
+                    self.rebuild(update=True)
+                self.assertEqual(checksum(self.path), before)
+
+    def test_manifest_length_is_part_of_the_binding(self):
+        manifest = self.root/'MANIFEST.json'
+        meta = json.loads(manifest.read_bytes())
+        meta['files'][-1]['bytes'] += 1
+        manifest.write_text(json.dumps(meta))
+        with self.assertRaisesRegex(ValueError, 'Stale index'):
+            Index(self.path, root=self.root)
+        with self.assertRaisesRegex(ValueError, 'Stale index'):
+            self.rebuild(update=True)
+
+    def test_provenance_and_table_digests_are_checked_on_open(self):
+        before = checksum(self.path)
+        for key in ('ogsl', 'catalogues', 'tables', 'header'):
+            with self.subTest(key=key):
+                with sqlite3.connect(self.path) as db:
+                    db.execute('DELETE FROM metadata WHERE name=?', (key,))
+                db.close()
+                with self.assertRaisesRegex(ValueError, 'metadata'):
+                    Index(self.path, root=self.root)
+                self.rebuild(update=True)
+                self.assertEqual(checksum(self.path), before)
+
+    def test_never_replace_an_unrelated_file(self):
+        path = self.root/'unrelated.db'
+        with sqlite3.connect(path) as db:
+            db.execute('CREATE TABLE unrelated(a)')
+        db.close()
+        before = checksum(path)
+        for update in (False, True):
+            with self.assertRaisesRegex(ValueError, 'Not a Girsu'):
+                build.build(path,self.root,root=self.root,update=update)
+            self.assertEqual(checksum(path),before)
+
     def test_view_and_index_changes_are_detected(self):
         with sqlite3.connect(self.path) as db:
             db.execute("DROP VIEW current_target")

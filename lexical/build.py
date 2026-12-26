@@ -67,25 +67,27 @@ def read_only(path):
     return db
 
 
-def metadata(db):
+def require_index(db):
     if db.execute('PRAGMA application_id').fetchone()[0] != APPLICATION_ID:
         raise ValueError('Not a Girsu lexical index')
-    return {k: json.loads(v) for k, v in db.execute('SELECT name,value FROM metadata')}
 
 
 def check_binding(db, root):
-    meta = metadata(db)
-    if meta['binding'] != binding(root):
+    require_index(db)
+    meta = {k: json.loads(v) for k, v in db.execute('SELECT name,value FROM metadata')}
+    if meta.get('binding') != binding(root):
         raise ValueError('Stale lexical index. Run update with the matching release.')
-    if meta.get('schema') != schema_digest(db):
-        raise ValueError('Lexical schema or indexes changed. Run update.')
+    if meta.get('header') != header_digest(db):
+        raise ValueError('Lexical schema, metadata or indexes changed. Run update.')
     return meta
 
 
-def schema_digest(db):
-    rows = db.execute("""SELECT type,name,sql FROM sqlite_master
-                         WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name""")
-    return hashlib.sha256(compact(list(rows)).encode()).hexdigest()
+def header_digest(db):
+    """Bind schema, credits, archive provenance and table checksums at open."""
+    schema = db.execute("""SELECT type,name,sql FROM sqlite_master
+                           WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name""")
+    meta = db.execute("SELECT name,value FROM metadata WHERE name!='header' ORDER BY name")
+    return hashlib.sha256(compact([list(schema), list(meta)]).encode()).hexdigest()
 
 
 def fingerprints(db):
@@ -192,9 +194,9 @@ def populate(db, root, data, expected, progress):
     progress('Building indexes')
     db.executescript((HERE/'indexes.sql').read_text())
     db.execute('ANALYZE')
-    db.execute("INSERT INTO metadata VALUES ('schema',?)", (compact(schema_digest(db)),))
     progress('Fingerprinting logical rows')
     db.execute("INSERT INTO metadata VALUES ('tables',?)", (compact(fingerprints(db)),))
+    db.execute("INSERT INTO metadata VALUES ('header',?)", (compact(header_digest(db)),))
     db.commit()
 
 
@@ -202,7 +204,7 @@ def verify(path, root=ROOT):
     with closing(read_only(path)) as db:
         meta = check_binding(db, root)
         snapshot.inputs(root, verify=True)
-        if fingerprints(db) != meta['tables']:
+        if fingerprints(db) != meta.get('tables'):
             raise ValueError('Lexical rows changed. Rebuild the index.')
         check_tables(db)
         for sid, sha, text in db.execute('SELECT source, original, witness FROM document'):
@@ -217,8 +219,8 @@ def build(path, data, *, root=ROOT, update=False, progress=lambda s: None):
     expected = binding(root)
     if path.exists():
         with closing(read_only(path)) as db:
-            previous = metadata(db)
-        if update and previous['binding'] == expected:
+            require_index(db)
+        if update:
             try:
                 return verify(path, root)
             except ValueError:

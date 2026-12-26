@@ -11,24 +11,7 @@ import zipfile
 
 from girsu import Graph
 
-REFS = Path(__file__).with_name("refs")
-# No live calls during a build. See SOURCES.md for attribution and formats.
-DOWNLOADS = {
-    "bdtns": (
-        "https://raw.githubusercontent.com/niekveldhuis/sumnet/"
-        "5a574dfed8d58d8c339af6cd62c3175968d40d44/QUERY_catalogue.txt",
-        "c02f7e0ecc01582cfd571edef566f17459825f8467f906e8599e46fbbd3daf7d",
-    ),
-    "cdli": (
-        "https://media.githubusercontent.com/media/cdli-gh/data/"
-        "f90ba9d295c1266bde300c0ea8ea4442a8158d3d/cdli_cat.csv",
-        "2e3232f75325b61c4d1e788d4d8c074c6230a947aed422110f9f35a6e353d09c",
-    ),
-    "oracc": (
-        "https://oracc.museum.upenn.edu/json/epsd2-admin-ur3.zip",
-        "b220f3ee0707912d3c9c7dd5532b00a55248ba5f7b9c81ff5df121c53da69d92",
-    ),
-}
+from .catalogues import DOWNLOADS, HEADER
 
 
 def records(name, path):
@@ -54,8 +37,6 @@ FIELDS = {
     "cdli": ("date_of_origin", "provenience", "external_id", "dates_referenced",
              "date_remarks", "alternative_years", "accounting_period", "date_updated"),
 }
-HEADER = ("source_id", "locator", "date", "provenience", "external_id",
-          "dates_referenced", "date_remarks", "alternative_years", "accounting_period", "date_updated")
 
 
 def extract(name, path, ids, output):

@@ -5,9 +5,33 @@ import gzip
 import re
 from collections import defaultdict
 from typing import NamedTuple
+from pathlib import Path
 
-from .extract import DOWNLOADS, REFS
 from .regnal import POSITIONS, REIGNS
+
+REFS = Path(__file__).with_name("refs")
+# No live calls during a build. See SOURCES.md for attribution and formats.
+DOWNLOADS = {
+    "bdtns": (
+        "https://raw.githubusercontent.com/niekveldhuis/sumnet/"
+        "5a574dfed8d58d8c339af6cd62c3175968d40d44/QUERY_catalogue.txt",
+        "c02f7e0ecc01582cfd571edef566f17459825f8467f906e8599e46fbbd3daf7d",
+    ),
+    "cdli": (
+        "https://media.githubusercontent.com/media/cdli-gh/data/"
+        "f90ba9d295c1266bde300c0ea8ea4442a8158d3d/cdli_cat.csv",
+        "2e3232f75325b61c4d1e788d4d8c074c6230a947aed422110f9f35a6e353d09c",
+    ),
+    "oracc": (
+        "https://oracc.museum.upenn.edu/json/epsd2-admin-ur3.zip",
+        "b220f3ee0707912d3c9c7dd5532b00a55248ba5f7b9c81ff5df121c53da69d92",
+    ),
+}
+
+
+HEADER = ("source_id", "locator", "date", "provenience", "external_id",
+          "dates_referenced", "date_remarks", "alternative_years", "accounting_period", "date_updated")
+
 
 RULERS = {name.casefold(): code for code, (name, _) in REIGNS.items()}
 RULERS.update({"shulgi": "SH", "shu-suen": "SS", "šū-sîn": "SS", "ur-nammu": "UN",
@@ -67,6 +91,12 @@ def _parts(scope, raw, ruler, year, month, day, annotations):
         flags.append("year:unplaced")
         y = None
     m = unmark(month, "month")
+    if m == "010":
+        flags.append("month:010")
+        m = "10"
+    if m.endswith("D"):
+        flags.append("month:D")
+        m = m.lower()
     suffix = re.fullmatch(r"([0-9]{1,2})([abdm])", m)
     if suffix:
         m = suffix[1]
@@ -98,6 +128,9 @@ def parse(raw, scope="origin"):
         # us2 identifies the designation of an already numbered year.
         # An account marked intercalated need not end in a leap month.
         body, *notes = re.split(r"\s+(?=[(?])", chunk)
+        if notes and body.endswith(","):
+            body = body[:-1]
+            flags.append("irregular_separator")
         flags.extend(notes)
         if scope == "alternative":
             code = re.sub(r"^Shulgi ", "SH", body).replace(".", "")
@@ -107,7 +140,12 @@ def parse(raw, scope="origin"):
             else:
                 yield Attribution(scope, chunk, flags=("unparsed",))
             continue
-        dotted = body.removeprefix("Ur III.").split(".")
+        dotted = body.removeprefix("Ur III.").removesuffix(".").split(".")
+        if len(dotted) == 3 and " " in dotted[0]:
+            name, number = dotted[0].rsplit(" ", 1)
+            if name.casefold() in RULERS and number.isdigit():
+                dotted[:1] = [name, number]
+                flags.append("irregular_separator")
         if len(dotted) in (2, 3) and dotted[0].casefold() in RULERS:
             dotted.extend([""] * (4 - len(dotted)))
             flags.append("short_date")
@@ -145,7 +183,7 @@ def attributions(row):
     if alternatives:
         for value in re.split(r",?\s+(?=(?:UN|SH|AS|SS|IS)\s*\d)", alternatives):
             yield from parse(value, "alternative")
-    for value in (row.get("dates_referenced") or "").split(","):
+    for value in re.split(r",\s*(?!\s*\()", row.get("dates_referenced") or ""):
         yield from parse(value.strip(), "referenced")
     period = row.get("accounting_period")
     if period:

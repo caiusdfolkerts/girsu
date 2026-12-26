@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 if find_spec("jsonschema_rs"):
     from maintenance.storage import encode
     from maintenance.validator.labels import repair_labels
+    from maintenance.validator.search import repair_search, search_warnings
     from maintenance.validator import (
         extract_evidence, line_tokens, native_term_id, source_lines, validate,
         written_coefficient,
@@ -330,6 +331,59 @@ class LabelTests(unittest.TestCase):
             {"target": {"record_id": "rel", "field": "/native_label"}, "value": "udu"},
         ]}]}
         self.assertEqual(repair_labels(self.record, ORIGINAL), [])
+
+
+@unittest.skipUnless(find_spec("jsonschema_rs"), "maintenance dependency jsonschema-rs")
+class SearchKeyTests(unittest.TestCase):
+    def setUp(self):
+        self.record = minimal()
+        self.mention = self.record["mentions"][0]
+        self.mention["search_form"] = "[lu2]"
+        qualify(self.record, "a", "/search_form")
+        self.q = self.record["qualifications"][0]
+        self.q.pop("null_reason")
+        self.q["support"] = "well_supported"
+
+    def test_exact_key_only(self):
+        self.assertEqual(search_warnings(self.record), ["/mentions/0/search_form"])
+        expected = deepcopy(self.record)
+        expected["mentions"][0]["search_form"] = "lu2"
+        changes = repair_search(self.record, ORIGINAL)
+        self.assertEqual(changes[0][:3], ("/mentions/0/search_form", "[lu2]", "lu2"))
+        self.assertEqual(self.record, expected)
+        self.assertEqual(search_warnings(self.record), [])
+        self.assertEqual(repair_search(self.record, ORIGINAL), [])
+
+    def test_preserve_authored_segmentation(self):
+        self.record["document"]["evidence"][3] = anchor("name", 4, 0, 1)
+        self.mention["literal"] = "[lu2]-ta"
+        for old, expected in [("[lu2]", "lu2"), ("[lu2]-ta", "lu2-ta"), ("[lu]", "[lu]")]:
+            self.mention["search_form"] = old
+            repair_search(self.record, ORIGINAL)
+            self.assertEqual(self.mention["search_form"], expected)
+
+    def test_keep_disputed_or_unassessed_readings(self):
+        self.q["support"] = "ambiguous"
+        self.assertEqual(repair_search(self.record, ORIGINAL), [])
+        self.q["support"] = "well_supported"
+        self.q["alternatives"] = {"options": [{"assignments": [
+            {"target": {"record_id": "a", "field": "/search_form"}, "value": "lu2"},
+        ]}]}
+        self.assertEqual(repair_search(self.record, ORIGINAL), [])
+        self.record["qualifications"].clear()
+        self.assertEqual(repair_search(self.record, ORIGINAL), [])
+
+    def test_no_silent_deletion_or_misattribution(self):
+        with self.assertRaises(ValueError):
+            repair_search(self.record, ORIGINAL + b" ")
+        self.mention["literal"] = "lu2"
+        with self.assertRaises(ValueError):
+            repair_search(self.record, ORIGINAL)
+        deleted = ORIGINAL.replace(b"[lu2]", b"<<u>>")
+        self.record["document"]["source_version"] = version(deleted)
+        self.mention.update(literal="<<u>>", search_form="<<u>>")
+        self.assertEqual(repair_search(self.record, deleted), [])
+        self.assertTrue(search_warnings(self.record))
 
 
 if __name__ == "__main__":

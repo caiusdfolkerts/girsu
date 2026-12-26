@@ -62,3 +62,9 @@ The [quality instructions](../prompts/QUALITY_OUTPUT.md) distinguish source-lang
 * The helper skips the runtime `metrological_standard` label, incomplete matches, obvious usage restrictions and qualifications or candidate assignments that could be contradicted by the change. It does not derive a gloss, classify a role or infer meaning from an adjacent name.
 
 This is a bounded recovery operation. Some labels are noncontiguous native selections or combine an interpretation with source wording that cannot be separated mechanically. A skipped case requires an individual reading before a change. It does not constitute a finding about the underlying assertion.
+
+## Checking inherited mention keys
+
+The [identity conventions](schema/IDENTITY_CONVENTIONS_V1.md) distinguish the source literal from the normalized search key. `maintenance.validator.search.search_warnings(record)` returns the paths of search keys with editorial marks, unsupported deletion notation or noncanonical spacing. An alert requests inspection of the reading. It never authorizes a spelling change.
+
+For a proposed successor, `maintenance.validator.search.repair_search(record, original)` checks the evidence against the exact original and normalizes only the previously selected spelling. Every assessment of that key must be well supported and no candidate may assign the key. Its normalized form must agree with the entire selected literal, allowing a final `-ta`, `-sze3` or `-me` only if already separated by the author. An unsegmented occurrence keeps its ending. Deletion or overstrike requires individual review. Preserve the returned changes in version history and validate the successor. The helper leaves source evidence, literal, uncertainty and entity classification untouched.

@@ -59,6 +59,7 @@ class Resolver:
         size = len(field.pieces)
         hits = []
         covered = set()
+        phrases = set()
         conflicts = {i for pos, i in selected.items()
                      if pos in self.links and self.links[pos].match == 'conflict'}
         incomplete = {i for pos, i in selected.items() if self.links.get(pos) in self.incomplete}
@@ -75,7 +76,11 @@ class Resolver:
             for reading in self.readings.get(link, ()):
                 if not all(map(complete, reading.links)):
                     continue
-                indices = sorted(selected[p] for part in reading.links for p in positions(part))
+                indices = [selected[p] for part in reading.links for p in positions(part)]
+                # All members must occur in the annotated order. A PSU may
+                # be discontinuous, even when its endpoints enclose a phrase.
+                if len(reading.links) > 1 and indices != sorted(indices):
+                    continue
                 first, stop = indices[0], indices[-1] + 1
                 whole = len(indices) == size and reading.kind != 'member'
                 marked = bool(marks.intersection(indices))
@@ -88,6 +93,8 @@ class Resolver:
                     route = 'variant' if reading.analysis in self.variants else 'conflict'
                 else:
                     covered.update(indices)
+                    if len(indices) > 1 and len(indices) == stop-first:
+                        phrases.add((first, stop))
                     route = 'context'
                 hits.append(Match(reading.analysis, route, 'whole' if whole else 'part',
                                   first, stop, marked))
@@ -100,12 +107,13 @@ class Resolver:
         ambiguous = set()
         # Exact dictionary phrases may supplement a series of independent
         # word annotations. Never bridge gaps, restoration losses or lines.
-        phrases = {(h.first, h.stop) for h in hits if h.route == 'context' and h.stop-h.first > 1}
         for i, (line, token, _, _) in enumerate(field.pieces):
             words = []
             for j in range(i, min(size, i+self.forms.longest)):
                 row, col, a, b = field.pieces[j]
                 if (row, col) != (line, token+j-i) or (row, col) in self.deleted:
+                    break
+                if j > i and (a or field.pieces[j-1][3] != len(self.tokens[row, col-1])):
                     break
                 spelling = self.tokens[row, col][a:b]
                 if not readable(spelling):
@@ -120,6 +128,9 @@ class Resolver:
                 route = 'ambiguous' if len(choices) > 1 else 'dictionary'
                 if conflicts.intersection(indices):
                     route = 'conflict'
+                # Keep every phrase hit. Summarize coverage using a whole
+                # expression or individual components, without inferring
+                # a segmentation from potentially overlapping phrases.
                 if i == j or len(words) == size:
                     (ambiguous if len(choices) > 1 else candidates).update(indices)
                 for analysis in choices:

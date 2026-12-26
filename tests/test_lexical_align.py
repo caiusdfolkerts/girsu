@@ -99,6 +99,30 @@ class Occurrence(unittest.TestCase):
                          [(0,1,0,2,'segmented'),(1,3,2,3,'segmented')])
         self.assertEqual(list(_groups(['siki-gi'],['siki'])), [(0,1,0,1,'conflict')])
 
+    def test_phrase_requires_adjacent_characters_at_each_boundary(self):
+        forms = Forms({'siki mug': (1,)})
+        pieces = ((1,0,0,4),(1,1,0,3))
+        for src, selection in [('siki-gi mug',pieces), ('siki a-mug',((1,0,0,4),(1,1,2,5)))]:
+            resolver = Resolver(tokenize('1. '+src), {}, forms, set(), set())
+            f = Field('/item','i','item',None,None,'siki mug',(),selection,'exact')
+            self.assertFalse(resolver.resolve(f)[2])
+
+    def test_compound_members_keep_order_and_leave_intervening_words_available(self):
+        tokens = tokenize('1. a b c')
+        first = Link(1,0,1,0,0,1,'run','exact',False)
+        last = Link(1,2,3,0,2,3,'run','exact',False)
+        resolver = Resolver(tokens, {first:1,last:2}, Forms({'a b c': (4,)}), set(), set())
+        resolver.add(Reading(3,(first,last),'psu'))
+
+        def hits(order):
+            selection = tuple((1,i,0,1) for i in order)
+            f = Field('/item','i','item',None,None,None,(),selection,'exact')
+            return [(h.analysis,h.scope) for h in resolver.resolve(f)[2]]
+
+        self.assertEqual(hits([0,2]), [(3,'whole')])
+        self.assertFalse(hits([2,0]))
+        self.assertEqual(hits([0,1,2]), [(3,'part'),(4,'whole')])
+
     def test_cross_token_damage_and_deletion(self):
         for word,kind in [('[siki mug gu4]', 'exact'),('<<siki mug gu4>>', 'lost')]:
             links = align('1. '+word+'\n2. itI',edition(('1','siki mug gu₄'),('2','itI')))

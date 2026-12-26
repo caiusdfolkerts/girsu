@@ -278,6 +278,12 @@ class Lifecycle(unittest.TestCase):
                 self.rebuild(update=True)
                 self.assertEqual(checksum(self.path), before)
 
+    def test_logical_checksums_do_not_depend_on_the_scan_plan(self):
+        with Index(self.path, root=self.root) as index:
+            db = index.db
+            db.execute('PRAGMA reverse_unordered_selects=ON')
+            self.assertEqual(build.fingerprints(db), index.metadata['tables'])
+
     def test_never_replace_an_unrelated_file(self):
         path = self.root/'unrelated.db'
         with sqlite3.connect(path) as db:

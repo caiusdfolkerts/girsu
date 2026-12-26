@@ -106,15 +106,20 @@ def header_digest(db):
 
 
 def fingerprints(db):
-    """Portable logical checksums. Natural primary-key order on all exported tables."""
+    """Portable logical checksums in declared primary-key order."""
     tables = [t for t, in db.execute("""SELECT name FROM sqlite_master WHERE type='table'
               AND name!='metadata' AND name NOT LIKE 'sqlite_%' ORDER BY name""")]
     result = {}
     for table in tables:
-        # Rowid tables use the integer PK or insertion order. WITHOUT ROWID
-        # tables are scanned in PK order. Do not let a covering index reorder rows.
+        # A WITHOUT ROWID table can use a covering secondary index even
+        # with NOT INDEXED. Order explicitly, including every composite key.
+        columns = db.execute("""SELECT cid+1 FROM pragma_table_info(?)
+                                WHERE pk>0 ORDER BY pk""", (table,))
+        order = ','.join(str(i) for i, in columns)
+        if not order:
+            raise ValueError(f'No primary key for {table}')
         name = table.replace('"', '""')
-        cursor = db.execute(f'SELECT * FROM "{name}" NOT INDEXED')
+        cursor = db.execute(f'SELECT * FROM "{name}" ORDER BY {order}')
         h, count = hashlib.sha256(), 0
         while batch := cursor.fetchmany(512):
             h.update(json.dumps(batch, separators=(',', ':')).encode('ascii'))

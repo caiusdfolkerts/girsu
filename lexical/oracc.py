@@ -235,9 +235,9 @@ def _glossary(stream):
 
 
 _SCHEMA = """
-CREATE TABLE lex_glossary(lang TEXT PRIMARY KEY, metadata_json TEXT NOT NULL);
+CREATE TABLE lex_glossary(namespace TEXT PRIMARY KEY, metadata_json TEXT NOT NULL);
 CREATE TABLE lex_entry(
-    entry_id TEXT PRIMARY KEY, lang TEXT NOT NULL REFERENCES lex_glossary,
+    entry_id TEXT PRIMARY KEY, namespace TEXT NOT NULL REFERENCES lex_glossary,
     source_id TEXT NOT NULL, oid TEXT, headword TEXT NOT NULL,
     cf TEXT, gw TEXT, pos TEXT, raw_json TEXT NOT NULL);
 CREATE TABLE lex_sense(
@@ -277,18 +277,27 @@ class Lexicon:
         self._spellings = defaultdict(list)
         self._headwords = defaultdict(list)
 
-    def load(self, stream, lang: str, normalize: Callable[[str], str]):
+    def load_master(self, path, normalize):
+        """Supplement form searches only. Never change the corpus annotation join."""
+        with ZipFile(path) as archive, archive.open('epsd2/gloss-sux.json') as gloss:
+            self.load(gloss, 'sux', normalize, master=True)
+
+    def load(self, stream, lang: str, normalize: Callable[[str], str], *, master=False):
         entries = _glossary(stream)
         metadata = next(entries)
-        if metadata["project"] != PROJECT or metadata["lang"] != lang:
+        project = "epsd2" if master else PROJECT
+        if metadata["project"] != project or metadata["lang"] != lang:
             raise ValueError(f"unexpected ORACC glossary identity for {lang}")
+        # Namespaces separate project-local IDs even when OIDs coincide.
+        lang = "epsd2" if master else lang
         self._rows["glossary"].append((lang, _json(metadata)))
         for entry in entries:
             eid = f"{lang}:{entry['id']}"
             self._rows["entry"].append((
                 eid, lang, entry["id"], entry.get("oid"), entry["headword"],
                 entry.get("cf"), entry.get("gw"), entry.get("pos"), _json(entry)))
-            self._headwords[entry["headword"]].append(Hit(eid, None, None))
+            if not master:
+                self._headwords[entry["headword"]].append(Hit(eid, None, None))
             forms = {}
             covered = set()
             for f in entry["forms"]:
@@ -301,19 +310,22 @@ class Lexicon:
                 self._rows["sense"].append((
                     sid, eid, s["id"], s["n"], s.get("mng"), s.get("pos"), s.get("oid")))
                 hit = Hit(eid, sid, None)
-                self._titles[s["n"]].append(hit)
-                for sig in s.get("sigs", ()):
+                if not master:
+                    self._titles[s["n"]].append(hit)
+                for sig in (() if master else s.get("sigs", ())):
                     self._signatures[sig["sig"]].append(hit)
                 for sf in s.get("forms", ()):
                     fid, form, key = forms[sf["ref"]]
                     covered.add(fid)
                     self._rows["sense_form"].append((sid, fid))
+                    if master:
+                        continue
                     form_hit = Hit(eid, sid, fid)
                     self._spellings[sid, form].append(form_hit)
                     if key:
                         self._forms[key].append(form_hit)
             for fid, form, key in forms.values():
-                if fid not in covered and key:
+                if not master and fid not in covered and key:
                     self._forms[key].append(Hit(eid, None, fid))
 
     def write(self, db: sqlite3.Connection):

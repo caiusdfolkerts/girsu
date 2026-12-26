@@ -262,3 +262,33 @@ class TinyRelease(unittest.TestCase):
         self.publish()
         with self.assertRaises(ValueError):
             self.graph.resolve_record_pointer(version, include_history=True)
+
+    def test_scoped_caption_and_version_review(self):
+        version = self.selected['version_hash']
+        path = '/relations/1/native_label'
+        label = reader.resolve_pointer(self.default['record'], path)
+        maintenance = {'previous_version_hash': 'a' * 64, 'reviewers': ['fresh'],
+                       'captions': [[path, 'old editorial label', label, 'native wording']]}
+        ledger = {'maintenance': maintenance, 'current_decision': {'version_hash': 'a' * 64},
+                  'audit': {'anchor_hash': version, 'status': 'paused_unverified'},
+                  'partition_hold_all_rows': [{'version_hash': version}, {'version_hash': 'a' * 64}]}
+        source = {'source_id': SOURCE, 'current_version_hash': version,
+                  'canonical_state': 'accepted', 'ledger': ledger}
+        self.source('sources', source)
+        self.publish()
+        for pointer in ('', '/relations', '/relations/1', path):
+            field = self.graph.research_value(SOURCE, pointer)
+            self.assertEqual(field['historical_captions'][0]['historical_value'], 'old editorial label')
+        self.assertEqual(self.graph.research_value(SOURCE, '/relations/0')['historical_captions'], [])
+        self.assertEqual(self.graph.pointer(SOURCE, path), label)
+        self.assertFalse(self.graph.search(SOURCE, 'old editorial label'))
+        review = self.graph.ledger_handle(SOURCE)['review']
+        self.assertEqual(review['reviewers'], ['fresh'])
+        self.assertEqual(review['audit_status'], 'paused_unverified')
+        self.assertEqual(review['partition_hold_count'], 1)
+        self.assertIsNone(review['legacy_decision'])
+        maintenance['captions'][0][2] = 'incorrect'
+        self.source('sources', source)
+        self.publish()
+        with self.assertRaisesRegex(ValueError, 'caption binding'):
+            self.graph.research_value(SOURCE, path)

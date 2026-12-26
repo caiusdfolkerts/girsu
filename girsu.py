@@ -553,7 +553,27 @@ class Graph:
         """Serialized research record; original hashes apply only to evidence bytes."""
         return json.dumps(self.record(source_id, current_only), ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
 
-    def _research_context(self, source_id, current_only):
+    def _historical_captions(self, context, evidence):
+        """Validate editorial history against the selected canonical fields."""
+        if not context['current'] or 'data/sources/index.json' not in self._manifest():
+            return []
+        sid = context['source_id']
+        source = next(self._source_rows('sources', self._index('sources'), sid), None)
+        if source is None or source['current_version_hash'] != context['version_hash']:
+            raise ValueError(f'Ledger version binding mismatch: {sid}')
+        maintenance = source['ledger'].get('maintenance') or {}
+        previous = maintenance.get('previous_version_hash')
+        captions = []
+        for pointer, old, new, rationale in maintenance.get('captions', []):
+            if ((previous is not None and not _is_sha256(previous)) or previous == context['version_hash']
+                    or not isinstance(pointer, str) or not pointer
+                    or resolve_pointer(evidence, pointer) != new or old == new):
+                raise ValueError(f'Historical caption binding mismatch: {sid} {pointer}')
+            captions.append({'pointer': pointer, 'historical_value': old, 'current_value': new,
+                             'previous_version_hash': previous, 'rationale': rationale})
+        return captions
+
+    def _research_context(self, source_id, current_only, *, captions=False):
         working, context = self._default(source_id, current_only)
         evidence = self.evidence_record(source_id, current_only)
         ids = {}
@@ -566,6 +586,8 @@ class Graph:
             dict(q, evidence_pointer=f'/qualifications/{i}',
                  resolved_targets=[ids[t['record_id']] + t['field'] for t in q['targets']])
             for i, q in enumerate(working.get('qualifications', []))]
+        if captions:
+            context['historical_captions'] = self._historical_captions(context, evidence)
         return working, context, evidence
 
     def _scope(self, context, pointer, *, evidence_only=False):
@@ -577,10 +599,13 @@ class Graph:
         scoped = dict(context)
         scoped['branches'] = applies(context['branches'], 'targets')
         scoped['qualifications'] = applies(context['qualifications'], 'resolved_targets')
+        scoped['historical_captions'] = [
+            item for item in context.get('historical_captions', [])
+            if self._overlaps(pointer, item['pointer'])]
         return self._ambiguity_metadata(scoped, scoped)
 
     def research_value(self, source_id, pointer='', current_only=True):
-        working, context, evidence = self._research_context(source_id, current_only)
+        working, context, evidence = self._research_context(source_id, current_only, captions=True)
         ancestor_pointer = None
         try:
             value = resolve_pointer(working, pointer)
@@ -614,7 +639,7 @@ class Graph:
             result = self.research_value(source_id, pointer, current_only)
             result['default_pointer_exists'] = result['ancestor_pointer'] is None
         except (KeyError, IndexError):
-            _, context, evidence = self._research_context(source_id, current_only)
+            _, context, evidence = self._research_context(source_id, current_only, captions=True)
             value = resolve_pointer(evidence, pointer)
             return dict(self._scope(context, pointer, evidence_only=True),
                         value=None, json_pointer=pointer, default_pointer_exists=False,
@@ -884,7 +909,7 @@ class Graph:
             if current_only and not envelope['current']:
                 continue
             source = envelope['source_id']
-            record, context, _ = self._research_context(source, current_only)
+            record, context, _ = self._research_context(source, current_only, captions=True)
             for i, relation in enumerate(record.get('relations', []) or []):
                 if not isinstance(relation, dict) or (relation_type is not None and relation.get('type') != relation_type):
                     continue
@@ -1041,9 +1066,31 @@ class Graph:
             value = row.get('binding', {}).get('ledger_lookup')
             if value is not None and value not in historical:
                 historical.append(value)
+        ledger = source['ledger']
+        version = source['current_version_hash']
+        decision = ledger.get('current_decision') or {}
+        delivery = ledger.get('current_delivery') or {}
+        audit = ledger.get('audit') or {}
+        recovery = ledger.get('recovery_hold') or {}
+        resolution = ledger.get('recovery_hold_resolution') or {}
+        maintenance = ledger.get('maintenance') or {}
+        review = {
+            'version_hash': version, 'canonical_state': source['canonical_state'],
+            'reviewers': maintenance.get('reviewers', []) if version else [],
+            'legacy_decision': ({k: decision[k] for k in ('id', 'reviewer', 'verdict', 'version_hash')}
+                                if version and decision.get('version_hash') == version else None),
+            'delivery_state': delivery.get('state') if version and delivery.get('version_hash') == version else None,
+            'audit_status': audit.get('status') if version and audit.get('anchor_hash') == version else None,
+            'partition_hold_count': sum(r.get('version_hash') == version for r in ledger.get('partition_hold_all_rows', []))
+                                    if version else 0,
+            'recovery_hold': bool(version and recovery.get('version_hash') == version
+                                  and resolution.get('held_version_hash') != version),
+            'reviews_dataset': 'reviews' if 'data/reviews/index.json' in self._manifest() else None,
+        }
         return {'resolution': 'shipped_source_ledger',
                 'target': {'dataset': 'sources', 'source_id': source_id, 'pointer': '/ledger'},
                 'ledger_original_sha256': source.get('ledger_original_sha256'),
+                'review': review,
                 'historical_locators': historical,
                 'historical_locator_is_runtime_dependency': False,
                 'scientific_authority_upgrade': False}

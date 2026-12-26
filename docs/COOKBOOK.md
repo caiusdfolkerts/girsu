@@ -87,4 +87,8 @@ if link['resolution'] == 'exact_historical_version':
 
 By default, `resolve_record_pointer` searches only selected payloads. `include_history=True` allows an exact recovered revision. A predecessor may still be unavailable. The historical lookup preserves the revision's status and leaves the ordinary default reading untouched.
 
+For a field or its parent relation, `g.research_value(source_id, pointer)['historical_captions']` lists overlapping editorial replacements. Each item preserves the earlier wording, current canonical wording, rationale and previous version hash when available. The earlier label is historical metadata outside scalar search.
+
+`g.ledger_handle(source_id)['review']` gives the current version binding, its maintenance reviewers, any exact legacy decision, delivery and audit states, and matching holds. A null version means the registry has no current version. When the review dataset is present, `g.rows('reviews', source_id, version_hash)` retrieves the exact-version assessments, including adverse findings.
+
 For general scalar search use `Graph.search_page`. An empty page can precede later matches. Pass its exact `next_cursor` and check `exhausted`. A limited page gives a prefix of matching scalar locations. The [README](../README.md) and [semantics](SEMANTICS.md) explain the broader interface.

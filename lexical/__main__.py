@@ -51,7 +51,7 @@ def arguments():
     p.add_argument('--passage', action='store_true', help='search cited context, not designations')
     p.add_argument('--also-lemma', action='append', default=[])
     out = p.add_mutually_exclusive_group()
-    out.add_argument('--count', choices=('field','object','source','span'))
+    out.add_argument('--count', choices=('field','object','accounting','source','span'))
     out.add_argument('--accounting', action='store_true', help='group matching fields by enclosing object')
     p.add_argument('--limit', type=int)
     return vars(parser.parse_args())

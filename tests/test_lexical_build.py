@@ -125,6 +125,8 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual(db.count(expression='siki mug',by='span'),1)
             self.assertEqual(db.count(by='source'),3)
             self.assertEqual(db.count(by='object'),9)
+            self.assertEqual(db.count(by='accounting'),3)
+            self.assertEqual(db.count(kind='item',by='accounting'),len(list(db.accounting(kind='item'))))
             with self.assertRaises(ValueError):
                 db.count(identifier='o1.0')
             with self.assertRaises(ValueError):

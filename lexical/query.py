@@ -210,6 +210,7 @@ class Index:
             snapshot.inputs(self.graph.root, verify=True)
             self.db.create_function('technical', 1, lambda s: technical(s or ''))
             self.db.create_function('fold', 1, lambda s: (s or '').casefold())
+            self.db.create_function('accounting_pointer', 1, _context)
         except BaseException:
             self.db.close()
             raise
@@ -239,13 +240,14 @@ class Index:
             yield row
 
     def count(self, *, by='field', **filters):
-        """Count fields, local objects, sources or distinct exact evidence selections."""
+        """Count fields, owners, enclosing records, sources or physical selections."""
         table, where, args, _ = _selection(**filters)
         sql = f' FROM {table} WHERE {where}'
         if by == 'field':
             query = 'SELECT count(*)' + sql
-        elif by in ('object', 'source'):
-            grouping = 't.source,t.owner' if by == 'object' else 't.source'
+        elif by in ('object', 'source', 'accounting'):
+            grouping = {'object': 't.source,t.owner', 'source': 't.source',
+                        'accounting': 't.source,accounting_pointer(t.pointer)'}[by]
             query = f'SELECT count(*) FROM (SELECT DISTINCT {grouping}' + sql + ')'
         elif by == 'span':
             query = (f"SELECT count(*) FROM (SELECT DISTINCT t.source, {SPAN_SQL} AS coords"

@@ -1,0 +1,186 @@
+"""Reproducible, fail-closed and atomic builds of the derived SQLite database."""
+from contextlib import closing
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+import urllib.request
+
+from . import snapshot
+from .align import key
+from .oracc import OraccArchive, PROJECT
+from .store import compact, dictionary, store_document, HERE
+from .variants import sign_index
+
+ROOT = HERE.parent
+ARCHIVES = {
+    'epsd2-admin-ur3.zip': 'b220f3ee0707912d3c9c7dd5532b00a55248ba5f7b9c81ff5df121c53da69d92',
+    'epsd2.zip': '0fe44861550a63029cb44d7081e5412b153bd57ef51497455f053a641eb5e90a',
+    'ogsl.zip': '46d8a29c11c351baa922c912c4472d6fb7ec7f79e76d4d473f29d58d4caf860f',
+}
+BASE_URL = 'https://oracc.museum.upenn.edu/json/'
+APPLICATION_ID = 0x4749524C  # GIRL (Girsu lexical index)
+
+
+def resources(directory, *, download=False):
+    for name, sha in ARCHIVES.items():
+        path = directory / name
+        if not path.exists() and download:
+            directory.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=directory, delete=False) as tmp:
+                try:
+                    with urllib.request.urlopen(BASE_URL + name, timeout=120) as src:
+                        while block := src.read(1024 * 1024):
+                            tmp.write(block)
+                    tmp.close()
+                    if snapshot.checksum(Path(tmp.name)) != sha:
+                        raise ValueError(f'ORACC release has changed: {name}')
+                    os.replace(tmp.name, path)
+                finally:
+                    Path(tmp.name).unlink(missing_ok=True)
+        if snapshot.checksum(path) != sha:
+            raise ValueError(f'Wrong archive: {name}')
+
+
+def binding(root):
+    modules = ['align.py', 'build.py', 'fields.py', 'oracc.py', 'resolve.py', 'snapshot.py',
+               'store.py', 'variants.py', 'schema.sql', 'indexes.sql']
+    return {'inputs': snapshot.inputs(root), 'archives': ARCHIVES, 'project': PROJECT,
+            'builder': {k: snapshot.checksum(HERE/k) for k in modules},
+            'reader': snapshot.checksum(root/'girsu.py')}
+
+
+def read_only(path):
+    return sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
+
+
+def metadata(db):
+    if db.execute('PRAGMA application_id').fetchone()[0] != APPLICATION_ID:
+        raise ValueError('Not a Girsu lexical index')
+    return {k: json.loads(v) for k, v in db.execute('SELECT name,value FROM metadata')}
+
+
+def check_binding(db, root):
+    meta = metadata(db)
+    if meta['binding'] != binding(root):
+        raise ValueError('Stale lexical index. Run update with the matching release.')
+    return meta
+
+
+def fingerprints(db):
+    """Portable logical checksums. Natural primary-key order on all exported tables."""
+    tables = [t for t, in db.execute("""SELECT name FROM sqlite_master WHERE type='table'
+              AND name!='metadata' AND name NOT LIKE 'sqlite_%' ORDER BY name""")]
+    result = {}
+    for table in tables:
+        # Rowid tables use the integer PK or insertion order. WITHOUT ROWID
+        # tables are scanned in PK order. Do not let a covering index reorder rows.
+        name = table.replace('"', '""')
+        cursor = db.execute(f'SELECT * FROM "{name}" NOT INDEXED')
+        h, count = hashlib.sha256(), 0
+        while batch := cursor.fetchmany(512):
+            h.update(json.dumps(batch, separators=(',', ':')).encode('ascii'))
+            count += len(batch)
+        result[table] = {'rows': count, 'sha256': h.hexdigest()}
+    return result
+
+
+def check_tables(db):
+    if db.execute('PRAGMA quick_check').fetchone() != ('ok',):
+        raise ValueError('SQLite integrity check failed')
+    fk = db.execute('PRAGMA foreign_key_check').fetchone()
+    if fk:
+        raise ValueError(f'Dangling reference: {fk}')
+    for label, sql in {
+        'cross-source hit': '''SELECT 1 FROM hit h JOIN analysis a ON a.id=h.analysis
+            JOIN target t ON t.id=h.target WHERE a.source!=t.source''',
+        'unsupported hit': '''SELECT 1 FROM hit h JOIN target t ON t.id=h.target
+            WHERE t.location NOT IN ('exact','localized') OR first<0 OR stop<=first''',
+        'bad contextual link': '''SELECT 1 FROM hit h JOIN analysis a ON a.id=h.analysis
+            LEFT JOIN word w ON a.word=w.id LEFT JOIN alignment l ON l.id=w.alignment
+            WHERE h.route='context' AND (a.source IS NULL OR (a.kind='word'
+            AND (l.id IS NULL OR l.match NOT IN ('exact','segmented') OR a.cf='')))''',
+        'duplicate occurrence': '''SELECT 1 FROM alignment
+            GROUP BY source,line,start HAVING count(*)>1''',
+        'wrong form': '''SELECT 1 FROM analysis a JOIN lex_form f USING(form_id)
+            WHERE f.entry_id!=a.entry_id''',
+        'wrong sense': '''SELECT 1 FROM analysis a JOIN lex_sense s USING(sense_id)
+            WHERE s.entry_id!=a.entry_id''',
+    }.items():
+        if db.execute(sql+' LIMIT 1').fetchone():
+            raise ValueError(label)
+
+
+def populate(db, root, data, expected, progress):
+    db.executescript(f"""
+        PRAGMA application_id={APPLICATION_ID};
+        PRAGMA journal_mode=OFF;
+        PRAGMA synchronous=OFF;
+        PRAGMA cache_size=-160000;
+    """ + (HERE/'schema.sql').read_text())
+    signs, sign_meta = sign_index(data/'ogsl.zip')
+    with OraccArchive(data/'epsd2-admin-ur3.zip') as archive:
+        lexicon = archive.lexicon(key)
+        lexicon.load_master(data/'epsd2.zip', key)
+        lexicon.write(db)
+        forms = dictionary(db)
+        meta = {'binding': expected, 'catalogue': archive.catalogue_metadata, 'ogsl': sign_meta}
+        db.executemany('INSERT INTO metadata VALUES (?,?)', [(k, compact(v)) for k,v in meta.items()])
+        for n, doc in enumerate(snapshot.documents(root), 1):
+            store_document(db, doc, archive, lexicon, forms, signs)
+            if n % 1000 == 0:
+                progress(f'{n} documents')
+    progress('Building indexes')
+    db.executescript((HERE/'indexes.sql').read_text())
+    db.execute('ANALYZE')
+    progress('Fingerprinting logical rows')
+    db.execute("INSERT INTO metadata VALUES ('tables',?)", (compact(fingerprints(db)),))
+    db.commit()
+
+
+def verify(path, root=ROOT):
+    with closing(read_only(path)) as db:
+        meta = check_binding(db, root)
+        snapshot.inputs(root, verify=True)
+        if fingerprints(db) != meta['tables']:
+            raise ValueError('Lexical rows changed. Rebuild the index.')
+        check_tables(db)
+        for sid, sha, text in db.execute('SELECT source, original, witness FROM document'):
+            if hashlib.sha256(text.encode()).hexdigest() != sha:
+                raise ValueError(f'Bad stored witness: {sid}')
+        return {k: v['rows'] for k, v in meta['tables'].items()}
+
+
+def build(path, data, *, root=ROOT, update=False, progress=lambda s: None):
+    if path.is_symlink() or path.resolve().is_relative_to((root/'data').resolve()):
+        raise ValueError('Choose a separate lexical database outside the source data')
+    expected = binding(root)
+    if path.exists():
+        with closing(read_only(path)) as db:
+            previous = metadata(db)
+        if update and previous['binding'] == expected:
+            try:
+                return verify(path, root)
+            except ValueError:
+                progress('Stale or damaged derived rows. Rebuilding')
+    resources(data)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        pending = Path(tmp.name)
+    try:
+        with closing(sqlite3.connect(pending)) as db:
+            populate(db, root, data, expected, progress)
+        progress('Checking bindings and integrity')
+        with closing(read_only(pending)) as db:
+            meta = check_binding(db, root)
+            snapshot.inputs(root, verify=True)
+            check_tables(db)
+            counts = {k: v['rows'] for k, v in meta['tables'].items()}
+        with pending.open('rb') as f:
+            os.fsync(f.fileno())
+        os.replace(pending, path)
+        return counts
+    finally:
+        pending.unlink(missing_ok=True)

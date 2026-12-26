@@ -61,6 +61,40 @@ class Corpus(unittest.TestCase):
                         self.assertIn(rule["reviewed_form"], forms)
                         self.assertIn("OR22." + sid, rule["source"])
 
+    def test_individual_editions(self):
+        for sid, key, month, external_id in (
+            ("P106978", "date1", 3, "032290"), ("P112881", "date1", 6, "013646"),
+            ("P116688", "date1", 2, "024798"), ("P127286", "date1", 2, "002118"),
+            ("P127824", "date26", 4, "012661"), ("P132759", "date5", 2, "043937"),
+            ("P406415", "date1", 12, "174541"),
+        ):
+            row = self.obj(sid, key, month=month, month_status="possible")
+            self.assertIn("BD26." + external_id, row["readings"][0]["month_source"])
+            self.assertEqual(row["readings"][0]["certainty"], "possible")
+        self.obj("P116575", "date1", month=None)
+        disputed = self.obj("P202862", "date1", ruler="SH", year=42, certainty="possible")
+        self.assertIn("Ozaki", disputed["readings"][0]["year_source"])
+        origin, = self.index.attributed(source_id="P202862", authority="cdli", ruler="AS", year=2)
+        self.assertIn("Ozaki", origin["assignments"][0]["date_remarks"])
+        self.assertFalse(list(self.index.dates(source_id="P202862", ruler="AS")))
+
+    def test_all_interval_gaps(self):
+        from collections import Counter
+        from fractions import Fraction
+
+        counts = Counter()
+        for row in self.index.dates(kind="interval"):
+            result = self.index.interval(row["source_id"], row["date_id"])
+            gap = result["gap"]
+            if gap:
+                counts[gap["basis"]] += 1
+                self.assertGreaterEqual(Fraction(gap["value"]), 0)
+                if not gap["qualified"]:
+                    for item in (result["interval"], result["start"], result["end"]):
+                        self.assertTrue(all(r["certainty"] == "definite" for r in item["readings"]))
+        self.assertEqual(counts, {"regnal_positions": 47, "shared_month_ordinals": 20,
+                                  "written_month_ordinals": 14, "relative": 1})
+
     def test_query_cli(self):
         def run(*options):
             return subprocess.run([sys.executable, "-m", "chronology", "query", "--db", str(self.path),

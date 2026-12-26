@@ -54,7 +54,7 @@ Nanna-Gaesh	SH36>MSH37		mu {d}nanna ga-esz{ki} e2-ba-a ba-ku4|nanna ga-esz e2-a-
 land-wall	SH37b>SH38>SH39*		mu bad3 ma-da ba-du3|bad3 ma-da|lugal-e bad3 ma-da mu-du3|nanna u3 szul-gi lugal-e bad3 ma-da mu-du3
 Puzrish-Dagan	SH39>SH40>SH41>SH42*		mu e2 puzur4-isz-{d}da-gan ba-du3|e2 puzur4-isz-da-gan|e2 puzur4-isz-da-gan e2 szul-gi-ra mu-du3|puzur4-isz-da-gan ba-du3|puzur4-isz-da-gan|puzur4-isz-da-gan e2 szul-gi ba-du3|puzur4-isz-da-gan e2 szul-gi-ra ba-du3|e2 puzur4-isz-da-gan e2 szul-gi ba-du3|e2 puzur4-isz-da-gan szul-gi-ra ba-du3|e2 puzur4|e2 puzur4 e2 szul-gi ba-du3|e2 puzur4-isz-da-gan szul-gi ba-du3|e2 puzur4-isz-da-gan an-na ba-du3
 Shashrum	SH42,AS06>SH43*,AS07*	AMB-07a	mu sza-asz-ru-um{ki} ba-hul|sza-asz-ru-um|sza-asz-ru-um hul
-Shashrum-king	SH42>SH43*		mu lugal-e sza-asz-ru-um{ki} mu-hul
+Shashrum-king	?SH42>?SH43*	cf. CAT22.55844 (Ozaki disputes the local attribution)	mu lugal-e sza-asz-ru-um{ki} mu-hul
 Enuburzianna	SH43>SH44*		mu en-ubur-zi-an-na en-{d}nanna masz-e i3-pa3|en-ubur-zi-an-na masz-e i3-pa3
 Simurrum-Lullubum	SH44>SH45*		mu si-mu-ru-um{ki} u3 lu-lu-bu-um{ki} a-ra2 1(u) la2 1(disz)-kam-asz ba-hul|si-mu-ru-um lu-lu-bu-um ba-hul|si-mu-ru-um lu-lu-bu-um|si-mu-ru-um a-ra2 9-kam ba-hul|lu-lu-bu-um a-ra2 9-kam ba-hul|lu-lu-bu-um ba-hul|si-mu-ru-um a-ra2 10-la2-1-kam ba-hul|si-mu-ru-um lu-lu-bu a-ra2 10-la2-1-kam|lu-lu-bu a-ra2 10-la2-1-kam ba-hul|si-mu-ru-um a-ra2 10-la2-1-kam|si-mu-ru-um lu-lu a-ra2 10-la2-1-kam ba-hul|si-mu-ru-um a-ra2 9-kam|si-mu-ru-um lu-lu a-ra2 10-la2-1-kam
 ninth-short	SH44,?SH45b>SH45*	cf. Firth 2013 n. 17	mu si-mu-ru-um{ki} lu-lu-bu{ki} a-ra2 9-kam ba-hul
@@ -109,7 +109,7 @@ Inanna-priest	AS05,IS04>AS06*,MIS05	AMB-10b	mu en {d}inanna ba-hun|en inanna unu
 royal-daughter	SH30a,IS05>MSH31,IS06*	AMB-05a	mu dumu-munus lugal|dumu lugal
 Ninlil-chariot	?MSH03,UNo		mu {gesz}gigir {d}nin-lil2 ba-dim2-ma
 Nintu-canal	?MSH14,UNi		mu i7 a-{d}nin-tu ba-al|id2 a-nin-tu ba-al|i7 a-nin-tu ba-ba-al-la|i7 nin-tu ba-ba-al|i7 a-nin-tu
-Lugal-Bagara	?MSH22,?CSH12,UNp>?MSH23,UNq	cf. Molina 2023 p. 268 (AO 29700)	mu {d}lugal-ba-gara2 e2-a ba-ku4|lugal-ba-gara2 e2-a ku4-ra|lugal-ba-gara2|lugal-ba-gara2 e2-a-na ku4-ra|nin-gir2-su e2-ba-gara2 ku4-ra
+Lugal-Bagara	?MSH22,?CSH12,UNp>?MSH23,UNq	cf. Molina 2023 p. 268 (AO 29700)	mu {d}lugal-ba-gara2 e2-a ba-ku4|lugal-ba-gara2 e2-a ku4-ra|lugal-ba-gara2|lugal-ba-gara2 e2-a-na ku4-ra
 wall	SH37b,SS04>SH38,SS05>SH39*,SS06*	AMB-06a	mu bad3 ba-du3
 Nanna	MSH43,MAS04,MAS09	AMB-08a	mu en {d}nanna
 Inanna	MAS05,MIS02,MIS04>?MAS06,?MIS03,?MIS05	AMB-10a	mu en {d}inanna|en inanna unu|en inanna unug-ga
@@ -128,3 +128,4 @@ Shulgi-temple	?MSH39>MSH40		mu e2 {d}szul-gi-ra ba-du3
 roads-short	?SH06,MUNa	BM 28770 (P202579)	mu lugal-e giri3 si bi-sa2-a
 Nippur-journey	?MSH06,?LSH02	RTC 272 (P128426)	mu lugal-e {d}nibru{ki}-ta
 Enamgalanna-choice	?IS02,?IS04	cf. Michalowski 2006 p. 148, Tummal 28–29	mu en-am-gal-an-na en {d}inanna masz-e i3-pa3
+Bagara-Ningirsu	?MSH22,?CSH12	cf. Molina 2023 p. 268 (AO 29700), CAT22 P200585	mu {d}nin-gir2-su e2-ba-gara2 ku4-ra

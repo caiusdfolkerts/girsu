@@ -130,6 +130,15 @@ Three boundaries matter in particular.
   Literature* (2006), p. 148, argues for IS04 and reports the case for IS02.
   Both remain possible. Neither changes the ordinary installation rule.
 
+A direct concordance can still be disputed locally. In [P202862](https://cdli.earth/artifacts/202862)
+the royal-agent Šašrum formula corresponds to T6K2 42. The CDLI catalogue
+(`CAT22.55844`) records Ozaki's specific objection to this use at Girsu.
+The rule is marked possible. The catalogue's AS02 remains a separate
+attribution. Similarly the Ningirsu wording in [AO 29700](https://cdli.earth/artifacts/200585)
+has its own possible SH22 and SH12 parallels, discussed by Molina on p. 268.
+The broader unplaced T6K1 p alternative is confined to the Lugal-Bagara
+wording.
+
 ## Sources
 
 * [Sigrist and Damerow, CDLI year names](https://cdli-gh.github.io/year-names/).

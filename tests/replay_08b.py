@@ -1,0 +1,113 @@
+"""Independently replay the pinned membership trial on local Girsu release files.
+
+Usage: python3 check.py REPOSITORY [--audit path/to/econ-membership.csv]
+A zero for identical native vectors records an identity even outside trial units.
+This tests target minus sum of adopted operands, without interpreting recipes.
+"""
+import argparse
+import csv
+import gzip
+import hashlib
+import json
+from collections import Counter, defaultdict
+from fractions import Fraction
+from pathlib import Path
+
+WEIGHTS = {
+    'capacity': {'gur': 300, 'barig': 60, 'ban2': 10, 'sila3': 1},
+    'mass': {'gu2': 3600, 'ma-na': 60, 'gin2': 1},
+    'count': {'count': 1},
+}
+
+
+def rows(directory):
+    for path in sorted(directory.glob('part-*.jsonl.gz')):
+        with gzip.open(path) as stream:
+            yield from map(json.loads, stream)
+
+
+def trial(quantities):
+    if any(not q.get('dimension') or not q.get('components')
+           or None in q['components'].values() for q in quantities):
+        return 'missing_quantity', '', ''
+    dim = quantities[0]['dimension']
+    if any(q['dimension'] != dim for q in quantities):
+        return 'mixed_dimensions', '', ''
+    labels = {(q.get('standard_ref'), (q.get('native_standard') or {}).get('native_term_id'))
+              for q in quantities}
+    if len(labels) != 1:
+        return 'different_standard_labels', dim, ''
+    residual = defaultdict(Fraction)
+    for i, q in enumerate(quantities):
+        for unit, number in q['components'].items():
+            residual[unit] += Fraction(number) * (-1 if i else 1)
+    if not any(residual.values()):
+        return 'equal_native_vector', dim, '0'
+    weights = WEIGHTS.get(dim, {})
+    if not residual.keys() <= weights.keys():
+        return 'unequal_native_vector', dim, ''
+    delta = sum(n * weights[u] for u, n in residual.items())
+    return ('conditional_difference' if delta else 'conditional_equality'), dim, str(delta)
+
+
+def census(data):
+    complete = {}
+    versions = {}
+    for row in rows(data / 'default_records'):
+        if not row['current']:
+            continue
+        sid = row['source_id']
+        versions[sid] = row['version_hash']
+        entries = row['record'].get('entries') or []
+        quantities = {m['id']: m.get('adopted') or {} for e in entries for m in (e.get('measurements') or [])}
+        for i, entry in enumerate(entries):
+            group = entry.get('membership') or {}
+            if group.get('state') == 'complete':
+                ids = [group['target_measurement_ref'], *group['member_measurement_ids']]
+                complete[sid, f'/entries/{i}/membership'] = trial([quantities[m] for m in ids])
+    discrepancies = set()
+    for row in rows(data / 'graph' / 'accounting_accounts'):
+        sid = row['binding']['source_id']
+        if versions.get(sid) != row['binding']['version_hash']:
+            continue
+        for item in row['residuals']:
+            if item.get('reason') == 'adopted_value_differs_from_encoded_equation':
+                key = sid, item['object']['json_pointer']
+                if key in discrepancies:
+                    raise ValueError(f'Duplicate discrepancy at {key}')
+                discrepancies.add(key)
+    return complete, discrepancies
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('repository', type=Path)
+    parser.add_argument('--audit', type=Path, help='Path to econ-membership.csv')
+    args = parser.parse_args()
+    complete, discrepancies = census(args.repository / 'data')
+    print('Complete memberships:', len(complete), dict(sorted(Counter(v[0] for v in complete.values()).items())))
+    print('Preserved discrepancies:', len(discrepancies))
+    for (test, dim), count in sorted(Counter(complete[k][:2] for k in discrepancies).items()):
+        print(f'  {test} {dim or "unknown"} {count}')
+    matches = {k for k, v in complete.items() if v[0] == 'conditional_equality'}
+    payload = ''.join(f'{s}\t{p}\n' for s, p in sorted(matches)).encode()
+    digest = hashlib.sha256(payload).hexdigest()
+    print('Conditional matches:', len(matches), 'SHA-256:', digest)
+    if (len(complete), len(discrepancies), len(matches)) != (2495, 848, 521) or matches - discrepancies:
+        raise SystemExit('Unexpected trial population')
+    if digest != '591dc0e2f9e79bb91860e52d8ac10c977f1e67998b2b0955bd54b110407d3732':
+        raise SystemExit('Conditional matches differ from pinned reference')
+    if args.audit:
+        with args.audit.open(encoding='utf-8', newline='') as stream:
+            expected = {(r['source_id'], r['pointer']): (r['test'], r['dimension'], r['conditional_delta'])
+                        for r in csv.DictReader(stream) if r['state'] == 'complete'}
+        diff = [k for k in sorted(complete.keys() | expected.keys()) if complete.get(k) != expected.get(k)]
+        for k in diff[:10]:
+            print(k, complete.get(k), expected.get(k))
+        if diff:
+            raise SystemExit(f'{len(diff)} mismatches')
+        print('All complete memberships agree.')
+
+
+if __name__ == '__main__':
+    main()

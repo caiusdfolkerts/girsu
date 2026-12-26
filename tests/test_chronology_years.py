@@ -1,6 +1,8 @@
 """Isolated year-name regressions. None of the expected dates come from a join."""
 import csv
+import gzip
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -120,6 +122,17 @@ class YearNames(unittest.TestCase):
                         sources.add(h.source)
                 raw = "mu us2-sa " + event if n == 0 else raw + " mu us2-sa-bi"
         self.assertEqual(len(sources), 24)
+
+        # A check on the corpus of marked codes. Never infer extra
+        # alternatives or an interval from '+' itself.
+        groups = [set(stage.split()) for _, *stages in rows for stage in stages]
+        with gzip.open(REFERENCE.with_name("oracc.csv.gz"), "rt", encoding="utf-8") as stream:
+            tokens = [r["date"].split(" - ")[0] for r in csv.DictReader(stream)]
+        marked = [t for t in tokens if "+" in t]
+        self.assertEqual((len(marked), len(set(marked))), (1649, 58))
+        for token in set(marked):
+            codes = set(re.findall(r"(?:SH|AS|SS|IS)\d\d", token))
+            self.assertTrue(codes and any(codes <= group for group in groups), token)
 
     def test_explicit_ruler_restricts_match(self):
         raw = "mu {d}amar-{d}en.zu lugal-e ur-bi2-lum{ki} mu-hul"

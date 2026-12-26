@@ -148,7 +148,8 @@ class Chronology:
     def attributed(self, *, scope="origin", **filters):
         """One result per source with matching external assignments and raw records."""
         columns = {k: "a." + k for k in _COMMON + ["source_id", "authority", "scope", "raw"]}
-        columns.update(external_id="c.external_id", date="c.date", provenience="c.provenience")
+        for field in ("external_id", "date", "provenience", "original_id", "match_by", "link_ref"):
+            columns[field] = "c." + field
         if scope is not None:
             filters["scope"] = scope
         tests, args = _where(filters, columns, "a")

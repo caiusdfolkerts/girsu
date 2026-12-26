@@ -200,8 +200,8 @@ class Corpus(unittest.TestCase):
         origin, = self.index.attributed(source_id="P361899", authority="oracc_extra")
         item, = origin["assignments"]
         self.assertEqual((item["ruler"], item["year"], item["external_id"]), ("AS", 1, "204757"))
-        self.assertFalse(list(self.index.attributed(source_id="P361899", authority="oracc")))
-        group, = self.index.attributed(source_id="P362236")
+        self.assertFalse(list(self.index.attributed(source_id="P361899", authority="oracc", match_by="direct")))
+        group, = self.index.attributed(source_id="P362236", authority="oracc_extra")
         self.assertEqual({(a["ruler"], a["year"]) for a in group["assignments"]},
                          {("SH", 44), ("IS", 3)})
         self.assertTrue(all(a["raw"] == "SH44//IS03+ - 00 - 00" for a in group["assignments"]))
@@ -212,6 +212,64 @@ class Corpus(unittest.TestCase):
         self.assertFalse(list(self.index.dates(source_id="P499198", month=11)))
         group, = self.index.attributed(source_id="P499198", month=11)
         self.assertEqual({a["authority"] for a in group["assignments"]}, {"cdli", "bdtns"})
+
+    def test_all_indirect_entry_searches(self):
+        # Reconstruct the expected paths from the raw default objects.
+        db = self.index.db
+        dates = {(s, k): json.loads(raw) for s, k, raw in db.execute(
+            "SELECT source_id,date_id,raw FROM temporal JOIN document USING(source_id) WHERE current")}
+        links = list(db.execute("SELECT source_id,entry_id,date_id FROM attachment "
+                                "JOIN document USING(source_id) WHERE current"))
+        for via, count in (("start", 5035), ("end", 4724), ("base", 1663)):
+            expected = set()
+            for sid, entry, key in links:
+                target = dates.get((sid, key), {}).get(via + "_ref")
+                if (sid, target) in dates:
+                    expected.add((sid, entry))
+            hits = [(r["source_id"], r["entry_id"]) for r in self.index.entries(via=via)]
+            self.assertEqual(len(hits), count)
+            self.assertEqual(hits, sorted(expected))
+
+    def test_indirect_identifiers(self):
+        previous, = self.index.attributed(original_id="P518044", match_by="publication",
+                                          link_ref="Nisaba 33, 0869", ruler="AS", year=1)
+        self.assertEqual(previous["source_id"], "P361899")
+        self.assertEqual({a["authority"] for a in previous["assignments"]}, {"cdli", "bdtns", "oracc"})
+        self.assertFalse(list(self.index.attributed(source_id="P361899", authority="bdtns",
+                                                    match_by="direct", year=1)))
+        # A newer blank origin cannot erase older proposals.
+        options, = self.index.attributed(source_id="P361961", match_by="publication", authority="bdtns")
+        self.assertEqual({a["year"] for a in options["assignments"]}, {26, 31})
+        self.assertFalse(list(self.index.attributed(source_id="P361961", authority="oracc_extra")))
+        for sid in ("P361799", "P362379"):
+            group, = self.index.attributed(source_id=sid)
+            self.assertTrue(all("id_conflict:CDLI-109343" in a["flags"] for a in group["assignments"]))
+        self.assertFalse(list(self.index.attributed(source_id="P362379", year=47)))
+        identifier, = self.index.attributed(source_id="P498572", match_by="identifier", year=10)
+        self.assertEqual(identifier["assignments"][0]["original_id"], "")
+        self.assertEqual(identifier["assignments"][0]["link_ref"], "cdli:320342")
+        equality, = self.index.attributed(source_id="P127678", scope="equivalence", year=3)
+        self.assertEqual(equality["assignments"][0]["original_id"], "P127678 = P275200")
+        self.assertFalse(list(self.index.attributed(source_id="P275200", year=3)))
+        self.assertIsNone(equality["assignments"][0]["dates_referenced"])
+        raw, = self.index.attributed(source_id="P362259", authority="bdtns", match_by="publication")
+        self.assertIsNone(raw["assignments"][0]["day"])
+        self.assertIn("day:unparsed", raw["assignments"][0]["flags"])
+
+    def test_conflicting_catalogue_identifiers(self):
+        readings, = self.index.attributed(source_id="P499305", authority="bdtns", match_by="identifier")
+        self.assertEqual({(r["ruler"], r["year"], r["month"]) for r in readings["assignments"]},
+                         {("SH", 45, 11), ("AS", 2, 10)})
+        self.assertFalse(list(self.index.attributed(source_id="P499305", authority="bdtns",
+                                                    ruler="AS", month=11)))
+        for n in range(4):
+            rows = self.index.catalogues(f"P{499308 + n}")
+            self.assertEqual([r["external_id"] for r in rows if r["authority"] == "bdtns"],
+                             [str(195019 + n)])
+            self.assertEqual([r["external_id"] for r in rows if r["authority"] == "cdli"],
+                             [f"bdtns:{194519 + n}"])
+        matched, = self.index.attributed(source_id="P377959", external_id="173098", day=27)
+        self.assertEqual(matched["assignments"][0]["link_ref"], "cdli:213395")
 
     def test_multi_month_account(self):
         rows = list(self.index.dates(source_id="P320461"))

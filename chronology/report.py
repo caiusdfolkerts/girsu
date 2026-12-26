@@ -45,15 +45,25 @@ def coverage(index):
     external = defaultdict(set)
     origin_months, origin_days = defaultdict(set), defaultdict(set)
     oracc = {}
-    for sid, name, raw in db.execute("""
-            SELECT source_id,authority,date FROM catalogue JOIN document USING(source_id)
+    linked = defaultdict(set)
+    linked_years = set()
+    for sid, name, raw, method in db.execute("""
+            SELECT source_id,authority,date,match_by FROM catalogue JOIN document USING(source_id)
             WHERE current"""):
+        if method != "direct":
+            linked[method].add(sid)
+            continue
         catalogues[name].add(sid)
         if name == "oracc":
             oracc[sid] = raw.split(" - ")[0]
-    for sid, name, ruler, year, month, leap, day in db.execute("""
-            SELECT source_id,authority,ruler,year,month,intercalary,day
-            FROM attribution JOIN document USING(source_id) WHERE current AND scope='origin'"""):
+    for sid, name, ruler, year, month, leap, day, method in db.execute("""
+            SELECT source_id,authority,ruler,year,month,intercalary,day,match_by
+            FROM attribution JOIN catalogue USING(source_id,authority,locator)
+            JOIN document USING(source_id) WHERE current AND scope='origin'"""):
+        if method != "direct":
+            if year:
+                linked_years.add(sid)
+            continue
         if year:
             external[name, sid].add(f"{ruler}{year:02}")
         if month and leap is not None:
@@ -147,7 +157,8 @@ def coverage(index):
             day_comparable=len(day_docs),
             day_disjoint=sum(days_by_source[s].isdisjoint(origin_days[name, s]) for s in day_docs),
         )
-    any_external = {s for _, s in external}
+    direct_external = {s for _, s in external}
+    any_external = direct_external | linked_years
     return dict(
         current=len(current), object_certainty=dict(qualifications),
         with_definite_document_reading=len(clear_sources), simple_oracc_gaps=dict(gaps),
@@ -161,6 +172,9 @@ def coverage(index):
         without_simple_but_matched=len(matched - simple),
         external_only_on_formula_sources=len((formula_docs - matched) & any_external),
         no_year_candidate=len(formula_docs - matched - any_external),
+        linked_catalogue_sources={method: len(ids) for method, ids in linked.items()},
+        linked_origin_year=len(linked_years),
+        linked_origin_year_only=len(linked_years - direct_external),
         audit=dict(audit), catalogues=overlap,
         day_ordinals=db.execute("SELECT count(*) FROM temporal JOIN document USING(source_id) "
                                 "WHERE current AND day IS NOT NULL").fetchone()[0],

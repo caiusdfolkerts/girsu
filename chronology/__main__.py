@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from .build import DATABASE, build
-from .catalogues import DOWNLOADS
+from .catalogues import DOWNLOADS, MATCHES
 from .query import VIA, Chronology
 from .report import coverage
 from .verify import verify
@@ -40,10 +40,12 @@ def parser():
         filters.add_argument("--" + key, type=int)
     filters.add_argument("--intercalary", action=argparse.BooleanOptionalAction)
     external = search.add_argument_group("catalogue filters for attributed")
-    for key in ("external-id", "provenience", "date", "raw"):
+    for key in ("external-id", "provenience", "date", "raw", "original-id", "link-ref"):
         external.add_argument("--" + key)
     external.add_argument("--authority", choices=tuple(DOWNLOADS))
-    external.add_argument("--scope", choices=("origin", "alternative", "referenced", "start", "end", "period"))
+    external.add_argument("--match-by", choices=MATCHES)
+    external.add_argument("--scope", choices=("origin", "alternative", "referenced", "start",
+                                             "end", "period", "equivalence"))
     return cli
 
 

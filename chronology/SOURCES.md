@@ -9,11 +9,11 @@ The tablet [P204239](https://cdli.earth/artifacts/204239) illustrates why the ca
 * [ePSD2, Ur III administrative texts](https://oracc.museum.upenn.edu/epsd2/admin/ur3/), [Oracc JSON archive](https://oracc.museum.upenn.edu/json/epsd2-admin-ur3.zip), member `epsd2/admin/ur3/catalogue.json`. Its UTC timestamp is 2022-12-07T11:48:26. The file declares [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and contains 80,181 members. The download URL can change in place. Verify its digest before rebuilding. The [project history](https://oracc.museum.upenn.edu/epsd2/news/index.html) documents imports from CDLI and BDTNS. A project link in a record does not establish who assigned each date.
 * [ePSD2 joint catalogue](https://oracc.museum.upenn.edu/json/epsd2-catalogue.zip), member `epsd2/catalogue/catalogue.json`, 2023-01-19T23:12:39 UTC, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The 157,930 members cover many projects. Across the two registry populations below, all 18,488 IDs shared with the 2022 specialist export agree in every extracted field. Keep the 2022 series intact as `oracc` and take only the additional 11,526 IDs as `oracc_extra`. The latter locator combines the record's project and member key, for example `cdli:P362236`. The project label does not date the underlying record.
 
-The download hashes are in [catalogues.py](catalogues.py) and the extraction fields in [extract.py](extract.py). Match BDTNS `CDLI_no`, CDLI `id_text` as a six-digit P-number, and the ePSD2 member key. The CDLI column named `id` is an internal row key. The tabular locator counts CSV records with header 1. Preserve leading zeros, split identifications, blank dates and differing proveniences. No new links were inferred from museum numbers.
+The [source definitions](catalogues.py) give the download hashes and fields. The [extractor](extract.py) matches BDTNS `CDLI_no`, CDLI `id_text` as a six-digit P-number, and the ePSD2 member key. The CDLI column named `id` is an internal row key. The tabular locator counts CSV records with header 1. Preserve leading zeros, split identifications, blank dates and differing proveniences. No links were inferred from museum numbers.
 
 ## Scope of the comparison
 
-The release contains 19,208 registered sources and 11,048 additional catalogue-only IDs. The two sets are disjoint. The table counts matching rows and distinct P-numbers. A nonempty date can consist entirely of placeholders.
+The release contains 19,208 registered sources and 11,048 additional catalogue-only IDs. The two sets are disjoint. The table counts rows and distinct P-numbers matched **directly**. A nonempty date can consist entirely of placeholders.
 
 | Snapshot | Registered rows | Registered IDs | Registered rows with nonempty origin | Catalogue-only IDs |
 | --- | ---: | ---: | ---: | ---: |
@@ -22,13 +22,28 @@ The release contains 19,208 registered sources and 11,048 additional catalogue-o
 | ePSD2 2022 | 18,430 | 18,430 | 16,467 | 60 |
 | ePSD2 2023 supplement | 629 | 629 | 485 | 10,897 |
 
-Of the 601 additional **current** records, 462 have a nonempty origin. For 240 there is a numerical origin year where the other exports have none. In [P361899](https://cdli.earth/artifacts/361899) the supplementary AS01 agrees with the closing year. In [P499198](https://cdli.earth/artifacts/499198) the supplement has SH47 VII, matching the written Šulgi festival. Both earlier catalogues have XI.
-
-Identifiers can change between editions. For [Nisaba 33, 459](https://cdli.earth/artifacts/362236) the early catalogues link P362236 to BDTNS 164965. The supplement has BDTNS 204348 and `SH44//IS03+`. [Földi and Molina, CDLB 2023/3 §4](https://cdli.earth/articles/cdlb/2023-3) identify no. 459 as PUL Ex 781. CDLI now lists P517634 as retired on P362236, gives IS03 under dates referenced and links to 164965. Preserve each ID with its own snapshot. No date or entry is copied from a second P-number.
+Of the 601 additional **current** records, 462 have a nonempty origin. For 240 there is a numerical origin year where the other exports have none under that P-number. In [P361899](https://cdli.earth/artifacts/361899) the supplementary AS01 agrees with the closing year. In [P499198](https://cdli.earth/artifacts/499198) the supplement has SH47 VII, matching the written Šulgi festival. Both earlier catalogues have XI.
 
 Four P-numbers have two BDTNS assignments apiece in the 2021 file. P120218, P134254 and P248978 each have differing raw dates. P135253 has identical dates but two BDTNS numbers. Among registered sources with matching P and BDTNS identifiers, the BDTNS and ePSD2 strings differ 3,224 times. That figure includes changes in notation. It cannot be used as a count of historical disagreements.
 
 For 842 registered P-numbers CDLI `date_of_origin` differs from `dates_referenced`. Another field, `alternative_years`, is populated in 522 registered records. Keep these fields, the accounting period and date remarks distinct. In P100856 the same year, IS03, occurs as the origin and among the alternatives. Repetition adds no support.
+
+## Indirect references
+
+The [linked rows](refs/linked.csv.gz) keep `original_id`, the earlier P-number field, and `link_ref`, the basis for the match. These rows supply external attributions only. Only directly matched records enter the calendar preference and the individual catalogue comparisons.
+
+**Publication.** [Földi and Molina, CDLB 2023/3 §§1, 4](https://cdli.earth/articles/cdlb/2023-3) identify the collections of the anonymous Nisaba 33 editions. The joint catalogue links P362236 to [BDTNS 204348](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204348), no. 459, PUL Ex 781, with `SH44//IS03+`. The 2021 export had that edition under P517634 with IS03. [CDLI](https://cdli.earth/artifacts/362236) lists P517634 as retired, cites IS03 and still links P362236 to the early collection entry 164965.
+
+Require a single supplement identification, an exact edition number and one shared earlier P-number in all three older catalogues. The BDTNS number must agree. Check the publication again on the first line of the bound witness. This yields 331 current texts. All 331 earlier ePSD2 origins equal their CDLI counterparts. In [P361899](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204757), no. 869, the earlier ID is P518044. [BDTNS 204817](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204817) leaves no. 929 undated, as does the supplement. P361961 retains the earlier SH26 or SH31 proposals under P518104.
+
+The attributions on two sources carry `id_conflict:CDLI-109343` because the [June 2023 metadata update](https://cdli.earth/update-events/109343) differs from the text headers.
+
+* [P361799](https://cdli.earth/artifacts/361799) has the 49-gur text no. 779, as in [BDTNS 204667](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204667). The update lists no. 780.
+* [P362379](https://cdli.earth/artifacts/362379) displays the text with the sheep, Mekigal festival and wall formula, but labels it no. 584. The Girsu header and supplement identify no. 585. [BDTNS 204474](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204474) has 585 under P362380, Puzriš-Dagān, SH38 XI. [BDTNS 204473](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204473) gives a different text, 584, SH47 VI. Retain the registered edition. Its present P-number cannot import the other tablet's date.
+
+**Identifier.** When the BDTNS P-number is blank, require a unique source explicitly citing the BDTNS number in CDLI or ePSD2. Where their numbers differ, also require a matching publication title. For P499308–P499311 this rejects four CDLI pointers to gallery listings. Compare [194519](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=194519) with [195019](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=195019), CTPSM 1, 033. For P377959 the title PPAC 5, 0723 agrees with [173098](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=173098), whose note corrects a museum number. All original pointers remain available.
+
+**Equivalence.** Some earlier BDTNS rows equate two P-numbers. Their dates have the separate scope `equivalence`. For example, 006071 formerly combined P127678 and P275200. Compare today's [006071](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=006071) and [211094](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=211094), which distinguish these two. A source search can find either end of the historical equation. Count the external row once by `(authority, locator)`.
 
 ## Reading the notation
 
@@ -44,16 +59,19 @@ A catalogue date can be evidence for comparison even when an entry, seal, interv
 
 ## Irregular separators and checked spellings
 
-The parser keeps the original code in `catalogue.date`. For five 2021 BDTNS strings the record number and original spelling together identify a later, more explicit spelling checked on 26 December 2026. A `BD26` flag records this comparison on the attribution. It affects no textual reading.
+The parser keeps the original code in `catalogue.date`. For six 2021 BDTNS strings the record number and original spelling together identify a later, more explicit spelling checked on 26 December 2026. A `BD26` flag records this comparison on the attribution. It affects no textual reading.
 
 | BDTNS | 2021 code | Checked spelling |
 | --- | --- | --- |
 | [054588](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=054588) | `IS02 - 07?] 19` | `IS02 - 07?] - 19` |
 | [188299](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=188299) | `SH23 08 - 00` | `SH23 - 08 - 00` |
 | [196882](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=196882) | `0000 . 08 - 28` | `0000 - 08 - 28` |
+| [171503](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=171503) | `0000 . 01 - 12` | `0000 - 01 - 12` |
 | [066288](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=066288) | `SH48 - XIbis - 00` | `SH48 - 11d - 00` |
 | [036190](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=036190) | `SH46 - 11, - 00` | `SH46 - 11 - 00` |
 
 In the last case, P131553, the Girsu reading contains `diri`. Both versions of the catalogue string and the textual evidence are available for comparison. [BDTNS 063114](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=063114) gives an additional period in the 2021 export with the explicit separator `to`. P315645 lines on the obverse specify X.10 and XI.20. Both endpoints retain their separate scopes.
+
+The 2021 code `SS09 - 12d - XI` in [BDTNS 204361](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204361) has an unparsed day. The later catalogue reads `SS09 - 12d - 00`. Neither supplies an eleventh day.
 
 CDLI values with an extra stop after `00.00` or a missing stop between the placeholder year and a two-digit month receive the flag `irregular_separator`. The two governors' expressions `Ur-Ninmar ensi2` and `Ur-Ninsun ensi2` remain intact and unplaced. Search the raw codes for other uninterpreted expressions.

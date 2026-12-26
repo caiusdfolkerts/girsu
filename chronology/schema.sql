@@ -45,6 +45,7 @@ CREATE TABLE ordering(
 -- Catalogues have no entry or date_id foreign key. Multiple IDs can cite one tablet.
 CREATE TABLE catalogue(
     source_id TEXT REFERENCES document, authority TEXT, locator TEXT,
+    original_id TEXT NOT NULL, match_by TEXT NOT NULL, link_ref TEXT,
     date TEXT, provenience TEXT, external_id TEXT, dates_referenced TEXT, date_remarks TEXT,
     alternative_years TEXT, accounting_period TEXT, date_updated TEXT,
     PRIMARY KEY(source_id,authority,locator)

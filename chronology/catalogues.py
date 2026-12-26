@@ -35,6 +35,15 @@ DOWNLOADS = {
 
 HEADER = ("source_id", "locator", "date", "provenience", "external_id",
           "dates_referenced", "date_remarks", "alternative_years", "accounting_period", "date_updated")
+ORACC_FIELDS = ("date_of_origin", "provenience", "bdtns_id", "dates_referenced", "date_remarks")
+FIELDS = {
+    "bdtns": ("Date", "Provenience", "BDTNS_no"),
+    "oracc": ORACC_FIELDS,
+    "oracc_extra": ORACC_FIELDS,
+    "cdli": ("date_of_origin", "provenience", "external_id", "dates_referenced",
+             "date_remarks", "alternative_years", "accounting_period", "date_updated"),
+}
+MATCHES = ("direct", "publication", "identifier", "equivalence")
 
 
 RULERS = {name.casefold(): code for code, (name, _) in REIGNS.items()}
@@ -50,6 +59,7 @@ REVIEWED = {
     ("054588", "IS02 - 07?] 19"): "IS02 - 07?] - 19",
     ("188299", "SH23 08 - 00"): "SH23 - 08 - 00",
     ("196882", "0000 . 08 - 28"): "0000 - 08 - 28",
+    ("171503", "0000 . 01 - 12"): "0000 - 01 - 12",
     ("066288", "SH48 - XIbis - 00"): "SH48 - 11d - 00",
     ("036190", "SH46 - 11, - 00"): "SH46 - 11 - 00",
 }
@@ -68,11 +78,58 @@ class Attribution(NamedTuple):
 
 def load_catalogues():
     rows = defaultdict(list)
-    for name in DOWNLOADS:
+    for name in (*DOWNLOADS, "linked"):
         with gzip.open(REFS / f"{name}.csv.gz", "rt", encoding="utf-8", newline="") as stream:
             for row in csv.DictReader(stream):
-                rows[row.pop("source_id")].append((name, row))
+                sid = row.pop("source_id")
+                if name == "linked":
+                    authority = row.pop("authority")
+                    # The rectangular linked file pads fields absent from
+                    # an authority. Preserve the difference from a blank.
+                    for field in HEADER[2 + len(FIELDS[authority]):]:
+                        del row[field]
+                    rows[sid].append((authority, row))
+                else:
+                    row.update(original_id=sid, match_by="direct", link_ref=None)
+                    rows[sid].append((name, row))
     return rows
+
+
+def bound_catalogues(rows, sid, header):
+    """Verify indirect references before admitting them for the bound witness."""
+    direct = [(n, r) for n, r in rows if r["match_by"] == "direct"]
+    if len(direct) == len(rows):
+        return rows
+    result = direct.copy()
+    editions = []
+    for name, row in rows:
+        method, ref, number = row["match_by"], row["link_ref"], row["external_id"]
+        if method == "direct":
+            continue
+        if method == "publication":
+            editions.append((name, row))
+            continue
+        if method == "identifier":
+            valid = not row["original_id"] and any(
+                f"{n}:{r['locator']}" == ref and r["external_id"] == ("bdtns:" if n == "cdli" else "") + number
+                for n, r in direct if n != "bdtns")
+        else:
+            valid = (method == "equivalence" and ref == row["original_id"] and sid in ref.split(" = "))
+        if not valid or name != "bdtns":
+            raise ValueError(f"Unbound catalogue identifier: {sid}/{ref}")
+        result.append((name, row))
+    if not editions:
+        return result
+    links = {(r["original_id"], r["link_ref"]) for _, r in editions}
+    by_name = dict(editions)
+    if (len(links) != 1 or len(editions) != 3 or set(by_name) != {"cdli", "bdtns", "oracc"}
+            or not any(n == "oracc_extra" and r["external_id"] == by_name["bdtns"]["external_id"]
+                       for n, r in direct)):
+        raise ValueError(f"Unbound catalogue publication: {sid}")
+    identifier, _, title = header.partition("=")
+    if identifier.strip() == "&" + sid and title.strip() == by_name["bdtns"]["link_ref"]:
+        result.extend(editions)
+    return result
 
 
 def _number(token, component, flags):
@@ -205,7 +262,10 @@ def attributions(row, authority=None):
     """Separate catalogue origin, alternative years, mentions and accounting endpoints."""
     raw = row["date"]
     reviewed = REVIEWED.get((row.get("external_id"), raw)) if authority == "bdtns" else None
-    for item in parse(reviewed or raw):
+    # A historical equation between two P-numbers may itself be disputed.
+    # It is available for comparison, never a separate origin for both.
+    scope = "equivalence" if row.get("match_by") == "equivalence" else "origin"
+    for item in parse(reviewed or raw, scope):
         if reviewed:
             item = item._replace(raw=raw, flags=(*item.flags, "BD26." + row["external_id"]))
         yield item

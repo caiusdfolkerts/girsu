@@ -11,7 +11,7 @@ import tempfile
 
 from girsu import Graph
 from .arithmetic import compare
-from .catalogues import DOWNLOADS, HEADER, attributions, load_catalogues
+from .catalogues import DOWNLOADS, HEADER, attributions, bound_catalogues, load_catalogues
 from .normalize import cautions, preferred_calendar, readings
 from .regnal import POSITIONS
 from .relations import constraints, signed_offset
@@ -51,23 +51,29 @@ def inputs(root):
 def add_catalogues(db, sid, rows):
     for authority, row in rows:
         key = sid, authority, row["locator"]
-        db.execute("INSERT INTO catalogue VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                   (*key, *(row.get(k) for k in HEADER[2:])))
+        db.execute("INSERT INTO catalogue VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                   (*key, row["original_id"], row["match_by"], row["link_ref"],
+                    *(row.get(k) for k in HEADER[2:])))
+        # The June 2023 CDLI metadata update and the editions disagree
+        # on two publication numbers. See SOURCES.md for the witness check.
+        conflict = ("id_conflict:CDLI-109343",) if sid in {"P361799", "P362379"} else ()
         for i, a in enumerate(attributions(row, authority)):
             db.execute("INSERT INTO attribution VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                 *key, i, a.scope, a.raw, a.ruler, a.year, POSITIONS.get((a.ruler, a.year)),
-                a.month, a.intercalary, a.day, encode(a.flags)))
+                a.month, a.intercalary, a.day, encode(a.flags + conflict)))
 
 
 def add_document(db, row, witness, catalogues, canonical):
     sid = row["source_id"]
     record = row["record"]
-    preferred = preferred_calendar(catalogues)
+    lines = witness.decode("utf-8").split("\n")
+    catalogues = bound_catalogues(catalogues, sid, lines[0])
+    preferred = preferred_calendar([(n, r) for n, r in catalogues if r["match_by"] == "direct"])
     db.execute("INSERT INTO document VALUES (?,?,?,?,?,?)", (
         sid, row["current"], row["version_hash"], row["default_record_sha256"],
         row["original_hash"], preferred))
     add_catalogues(db, sid, catalogues)
-    check = cautions(record, witness.decode("utf-8").split("\n"))
+    check = cautions(record, lines)
     entries = record.get("entries") or []
     measures = {m["id"]: (f"/entries/{i}/measurements/{j}", m)
                 for i, e in enumerate(entries) for j, m in enumerate(e.get("measurements") or [])}

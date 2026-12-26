@@ -1,6 +1,7 @@
 import unittest
 
-from chronology.catalogues import parse, attributions, load_catalogues
+from chronology.catalogues import attributions, bound_catalogues, load_catalogues, parse
+from chronology.extract import related_editions
 from chronology.regnal import YEARS, position, year_difference
 
 
@@ -83,7 +84,7 @@ class CatalogueTests(unittest.TestCase):
         for eid, code, year, month, day in (
             ("054588", "IS02 - 07?] 19", 2, 7, 19), ("188299", "SH23 08 - 00", 23, 8, None),
             ("196882", "0000 . 08 - 28", None, 8, 28), ("066288", "SH48 - XIbis - 00", 48, 11, None),
-            ("036190", "SH46 - 11, - 00", 46, 11, None),
+            ("036190", "SH46 - 11, - 00", 46, 11, None), ("171503", "0000 . 01 - 12", None, 1, 12),
         ):
             row = dict(external_id=eid, date=code)
             item, = attributions(row, "bdtns")
@@ -101,9 +102,42 @@ class CatalogueTests(unittest.TestCase):
                          ["IS01 - 11 - 00", "Amar-Suen.01.11.00", "IS01 - 11 - 00"])
         self.assertEqual(dict(rows["P204239"])["oracc"]["external_id"], "055101")
         self.assertEqual(sum(name == "bdtns" for name, _ in rows["P248978"]), 2)
-        self.assertFalse(any({"oracc", "oracc_extra"} <= dict(group).keys() for group in rows.values()))
-        self.assertEqual(sum("oracc_extra" in dict(group) for group in rows.values()), 11526)
-        supplement = dict(rows["P362236"])["oracc_extra"]
+        direct = {sid: {name: r for name, r in group if r["match_by"] == "direct"}
+                  for sid, group in rows.items()}
+        self.assertFalse(any({"oracc", "oracc_extra"} <= group.keys() for group in direct.values()))
+        self.assertEqual(sum("oracc_extra" in group for group in direct.values()), 11526)
+        supplement = direct["P362236"]["oracc_extra"]
         self.assertEqual(supplement["locator"], "cdli:P362236")
         self.assertEqual(supplement["external_id"], "204348")
-        self.assertEqual(dict(rows["P362236"])["bdtns"]["external_id"], "164965")
+        self.assertEqual(direct["P362236"]["bdtns"]["external_id"], "164965")
+
+    def test_publication_requires_a_unique_chain_and_bound_header(self):
+        title = "Nisaba 33, 0459"
+        targets = {title: [("P362236", "204348")]}
+        records = [("bdtns", "P517634", {"BDTNS_no": "204348"}),
+                   ("oracc", "P517634", {}), ("cdli", "P517634", {})]
+        self.assertEqual(len(list(related_editions({title: records}, targets))), 3)
+        for bad in (records[:2], records + records[:1],
+                    records[:2] + [("cdli", "P517635", {})],
+                    [("bdtns", "P517634", {"BDTNS_no": "164965"}), *records[1:]]):
+            self.assertFalse(list(related_editions({title: bad}, targets)))
+        direct = [("oracc_extra", dict(match_by="direct", link_ref=None, external_id="204348"))]
+        linked = direct + [(name, dict(match_by="publication", original_id=old, link_ref=title,
+                                     external_id=r.get("BDTNS_no", ""))) for name, old, r in records]
+        correct = "&P362236 =  Nisaba 33, 0459"
+        self.assertEqual(bound_catalogues(linked, "P362236", correct), linked)
+        for header in ("", "&P362236 =  Nisaba 33, 0458", "&P362237 =  Nisaba 33, 0459"):
+            self.assertEqual(bound_catalogues(linked, "P362236", header), direct)
+        for stale in (linked[1:], linked[:-1]):
+            with self.assertRaisesRegex(ValueError, "publication"):
+                bound_catalogues(stale, "P362236", correct)
+
+    def test_external_keys_must_still_resolve(self):
+        cdli = ("cdli", dict(match_by="direct", link_ref=None, locator="123", external_id="bdtns:000456"))
+        row = dict(match_by="identifier", link_ref="cdli:123", original_id="", external_id="000456")
+        rows = [cdli, ("bdtns", row)]
+        self.assertEqual(bound_catalogues(rows, "P100000", ""), rows)
+        for bad in (dict(row, link_ref="cdli:124"), dict(row, external_id="000457"),
+                    dict(row, original_id="P100002"), dict(row, match_by="unknown")):
+            with self.assertRaisesRegex(ValueError, "identifier"):
+                bound_catalogues([cdli, ("bdtns", bad)], "P100000", "")

@@ -1,0 +1,88 @@
+"""Contrived counterexamples and physical-copy regressions."""
+import os
+import unittest
+
+from girsu import Graph
+from lexical.align import align, technical, key, readable, _groups
+from lexical.oracc import Text, Word, Line, OraccArchive
+from lexical.variants import correspondence
+
+
+def edition(*rows):
+    return Text('P', {}, tuple(
+        Line('ref', label, label.split()[-1], tuple(
+            Word(str(i), key(w), w, ()) for i, w in enumerate(words.split())))
+        for label, words in rows), ())
+
+
+class Encoding(unittest.TestCase):
+    def test_strict_and_mark_tolerant(self):
+        self.assertEqual(technical("2(gešʾu) ŠE₂ ṣ ṭ kuₓ(DU)"), "2(gesz'u) SZE2 s, t, kux(DU)")
+        self.assertNotEqual(technical('siki#-bi'), technical('siki-bi'))
+        self.assertEqual(key('siki#-bi'), key('⸢siki⸣-bi'))
+        self.assertNotEqual(key('GAN₂'), key('gan2'))
+        self.assertNotEqual(key('siki-gi'), key('siki gi'))
+        self.assertNotEqual(key('{d}utu'), key('utu'))
+        self.assertNotEqual(key('še-bi'), key('še'))
+        self.assertTrue(readable('kuₓ(DU)'))
+        for lost in ('[x]', '[...]', 'ur-x', 'n(bur3)', '<<du>>'):
+            self.assertFalse(readable(lost))
+
+    def test_sign_value_not_semantic_equivalence(self):
+        signs = {'ninda': 'GAR', 'nindan': 'GAR', 'inanna': 'MUŠ₃', 'inana': 'MUŠ₃'}
+        self.assertEqual(correspondence(signs, '{d}inanna', '{d}inana'),
+                         (('inanna', 'inana', 'MUŠ₃'),))
+        self.assertFalse(correspondence(signs, '{d}inanna', 'inana'))
+        self.assertFalse(correspondence(signs, 'saga', 'sag₁₀'))
+
+
+class Occurrence(unittest.TestCase):
+    def test_several_lines_are_better_than_single_words(self):
+        self.assertFalse(align('1. udu', edition(('1','udu'))))
+        self.assertFalse(align('1. udu\n2. siki', edition(('1','udu'),('2','gu₄'))))
+        self.assertFalse(align('# 1. udu\n$ udu', edition(('1','udu'))))
+
+    def test_renumbering_headers_and_insertion(self):
+        src = '@tablet\n1. sze-bi\n#tr.en: note\n2. ki lu2\n3. gur'
+        text = edition(('10','še-bi'),('11','ki lu₂'),('12','gur'))
+        self.assertEqual([(a.line,a.external) for a in align(src,text)], [(2,0),(4,1),(4,1),(5,2)])
+        later = edition(('10','še-bi'),('11','zi-ga'),('12','ki lu₂'),('13','gur'))
+        self.assertEqual([a.external for a in align(src,later)], [0,2,2,3])
+
+    def test_adjacent_duplicate_even_when_one_long_run_is_unique(self):
+        for name in ['ur-gi7#','mu','gu4-gal']:
+            result = list(_groups([name,name,'lugal'],[key(name),'lugal']))
+            self.assertEqual([r for r in result if r[-1]=='exact'], [(2,3,1,2,'exact')])
+
+    def test_differing_segments_and_rejected_subword(self):
+        self.assertEqual(list(_groups(['pisan-dub-ba','zi','ga'],['pisan','dub-ba','zi-ga'])),
+                         [(0,1,0,2,'segmented'),(1,3,2,3,'segmented')])
+        self.assertEqual(list(_groups(['siki-gi'],['siki'])), [(0,1,0,1,'conflict')])
+
+    def test_cross_token_damage_and_deletion(self):
+        for word,kind in [('[siki mug gu4]', 'exact'),('<<siki mug gu4>>', 'lost')]:
+            links = align('1. '+word+'\n2. itI',edition(('1','siki mug gu₄'),('2','itI')))
+            self.assertEqual((links[1].marked,links[1].match), (True,kind))
+
+    def test_explicit_copies_and_seals(self):
+        src = '@tablet\n1. udu\n2. gu4\n@envelope\n1. udu\n2. gu4'
+        text = edition(('env o 1','udu'),('env o 2','gu₄'),('o 1','udu'),('o 2','gu₄'))
+        self.assertFalse(align(src,text))
+        self.assertFalse(align('@seal 1\n1. ur\n2. lu2',edition(('seal 2 1','ur'),('seal 2 2','lu₂'))))
+
+    def test_displaced_lines_defeat_matching_number(self):
+        src = '1. 1(disz) udu\n2. 2(disz) udu\n3. 1(disz) gu4\n4. ezem\n5. en\n6. ur'
+        text = edition(('1','2(diš) udu'),('2','1(diš) gu₄'),('3','3(diš) gu₄'),
+                       ('4','ezem'),('5','en'),('6','ur'))
+        self.assertNotIn((1,0), [(l.line,l.external) for l in align(src,text)])
+
+    @unittest.skipUnless(os.getenv('GIRSU_ORACC_ZIP'), 'real export required')
+    def test_envelope_only_and_physical_order(self):
+        g = Graph()
+        with OraccArchive(os.environ['GIRSU_ORACC_ZIP']) as src:
+            text = src.text('P105740')
+            witness = g._source_original(g.record('P105740')).decode()
+            links = align(witness,text)
+            self.assertTrue(all(l.line>=17 for l in links))
+            self.assertIn((19,1), [(l.line,l.external) for l in links])
+            self.assertTrue(any(l.line==36 and l.marked for l in links))

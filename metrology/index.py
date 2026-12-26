@@ -6,6 +6,8 @@ import sqlite3
 
 import girsu
 from . import accounts, exact, VERSION
+from .arithmetic import NativeVector
+from .normalize import MODES
 
 _APPLICATION = 0x4749524D  # GIRM
 
@@ -57,13 +59,19 @@ def _insert(db, book):
             db.executemany("INSERT INTO term VALUES (?,?,?,?)",
                            ((field, name, r.source, r.id) for name in sorted(names)))
     for c in book.checks():
+        residual = unit = None
+        if isinstance(c.residual, NativeVector):
+            residual = json.dumps({u: str(n) for u, n in c.residual.components})
+        elif c.residual is not None:
+            residual, unit = str(c.residual.number), c.residual.scale.unit
         db.execute("INSERT INTO equation VALUES (?,?,?,?,?,?,?)", (
-            c.source, c.pointer, c.target, c.operation, c.status,
-            str(c.residual.number) if c.residual else None, c.residual.scale.unit if c.residual else None))
+            c.source, c.pointer, c.target, c.operation, c.status, residual, unit))
 
 
 def build(graph, path, mode="strict", *, messenger_oil=False):
     """Build or transactionally refresh an index owned by this package."""
+    if mode not in MODES or (messenger_oil and mode != "conventional"):
+        raise ValueError("invalid mode or convention")
     db = _connect(path)
     try:
         with db:
@@ -144,6 +152,8 @@ class Index:
             if not (filters.get("dimension") and filters.get("unit")
                     and filters.get("function") in {"amount", "relative_work", "duration"}):
                 raise ValueError("specify function, dimension and unit for numerical queries")
+            if self.mode != "conventional" and filters["dimension"] != "count" and not filters.get("standard"):
+                raise ValueError("specify the exact standard in native or strict mode")
             filters.setdefault("standard", "ur-iii")
         terms = [f"{k} IS ?" for k in filters]
         args = list(filters.values())
@@ -162,3 +172,14 @@ class Index:
 
     def checks(self, status="different"):
         return self.db.execute("SELECT * FROM equation WHERE status=? ORDER BY source,pointer", (status,))
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=build.__doc__)
+    parser.add_argument("path", type=Path)
+    parser.add_argument("mode", choices=MODES)
+    parser.add_argument("--messenger-oil", action="store_true")
+    args = parser.parse_args()
+    build(girsu.Graph(), args.path, args.mode, messenger_oil=args.messenger_oil)

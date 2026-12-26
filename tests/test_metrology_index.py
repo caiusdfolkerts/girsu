@@ -87,3 +87,13 @@ class QuantitativeIndex(unittest.TestCase):
         (self.graph.root / "MANIFEST.json").write_text("{}")
         with self.assertRaisesRegex(ValueError, "rebuild"):
             Index(self.graph, self.path)
+
+    def test_native_snapshot(self):
+        self.graph.sources = ("P100856",)
+        build(self.graph, self.path, "native")
+        with Index(self.graph, self.path) as index:
+            row = next(index.checks("different vector"))
+            self.assertEqual(row["residual"], '{"ban2": "-5", "barig": "1", "sila3": "-10"}')
+            self.assertIsNone(row["unit"])
+            with self.assertRaises(ValueError):
+                index.search(function="amount", dimension="capacity", unit="sila3", ordered=True)

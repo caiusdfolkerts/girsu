@@ -139,6 +139,9 @@ class Accounting(unittest.TestCase):
         a = ledger(pop, rate, product)
         self.assertEqual(a["r"].value.number, Fraction(3, 2))
         self.assertEqual(a["z"].value.number, 9)
+        repeated = ledger(pop, rate, product, posting("w", 9, "multiply", "p", "r"))
+        with self.assertRaises(Incompatible):
+            repeated.aggregate(["w", "z"])
         for ref in (None, "iq"):
             m["adopted"]["population_ref"] = ref
             b = ledger(pop, posting("q", 6, unit="count"), rate, product)

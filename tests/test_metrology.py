@@ -233,3 +233,15 @@ class Corpus(unittest.TestCase):
         counts = residuals("P100904")
         self.assertEqual([counts[f"/entries/{i}/membership"] for i in (23, 24, 30)], [59, -60, 0])
         self.assertEqual(residuals("P116098")["/entries/8/membership"], -300)
+
+    def test_native_disagreement_is_not_a_scalar_discrepancy(self):
+        native = self.book("P100856", "native")
+        c = next(native.checks())
+        self.assertEqual(c.status, "different vector")
+        self.assertEqual(dict(c.residual.components), {"ban2": -5, "barig": 1, "sila3": -10})
+        converted = next(self.book("P100856").checks())
+        self.assertEqual(converted.status, "equal")
+        self.assertEqual(converted.operands, c.operands)
+        b = self.book("P100163", "native")
+        total = b.aggregate(b.readings, reviewed={"q4", "q6"})
+        self.assertEqual(total, sum((r.native_vector() for r in list(b)[1:]), b["measure1"].native_vector()))

@@ -2,7 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass, replace
 
-from .arithmetic import Incompatible, Scale, Value
+from .arithmetic import Incompatible, NativeVector, Scale, Value
 from .evidence import Context
 from .normalize import MODES, normalize
 
@@ -14,8 +14,8 @@ class Check:
     target: str
     operands: tuple
     operation: str
-    expected: Value | None
-    residual: Value | None
+    expected: Value | NativeVector | None
+    residual: Value | NativeVector | None
     reason: str | None
     version: str
     default_hash: str
@@ -26,6 +26,8 @@ class Check:
     def status(self):
         if self.reason:
             return self.reason
+        if isinstance(self.residual, NativeVector):
+            return "different vector" if self.residual.components else "same vector"
         return "equal" if self.residual.number == 0 else "different"
 
 
@@ -184,20 +186,28 @@ class Account:
                 operation = self.recipes.get(key, {}).get("operation")
                 if not contributions or operation not in {"multiply", "divide"}:
                     pending.extend(self._edges.get(key, ()))
+                else:
+                    # Two copies of the same product are still one result.
+                    args = tuple(min(self._repeat.get(x, {x})) for x in self[key].dependencies)
+                    seen.add((operation, tuple(sorted(args)) if operation == "multiply" else args))
                 pending.extend(self._repeat.get(key, ()))
         return seen
 
-    def independent(self, ids):
+    def independent(self, ids, *, native=False):
         """Collapse supported copies and reject dependent or conflicting contributions."""
         used, chosen, excluded, premises = set(), set(), set(), set()
+
+        def magnitude(r):
+            return r.native_vector() if native else r.value
+
         for mid in ids:
             r = self.readings.get(mid)
-            if not r or not r.value:
+            if not r or magnitude(r) is None:
                 raise Incompatible("unavailable operand")
             copies = self._repeat.get(mid, {mid})
             if len(copies) > 1 or mid in self._unsafe:
                 if copies & self._unsafe or any(
-                        self[k].function != r.function or self[k].value != r.value
+                        self[k].function != r.function or magnitude(self[k]) != magnitude(r)
                         or self.context.uncertain(k, target="/subject_ref")
                         or self.context.uncertain(self[k].item.get("id"))
                         or self[k].measurement.get("geometric_axis") != r.measurement.get("geometric_axis")
@@ -239,29 +249,37 @@ class Account:
                 raise Incompatible("invalid operand list")
             if any(target in self._scope(key) for key in ids) and operation == "sum_members":
                 raise Incompatible("dependent membership")
-            if operation in ("sum_members", "add"):
-                inputs = list(self.independent(ids))
+            if self.mode == "native" and group is rule:
+                # Formal disagreement may disappear on carrying. It is
+                # never reported as a scalar discrepancy.
+                expected = _sum([r.native_vector() for r in self.independent(ids, native=True)])
+                if target not in self.readings:
+                    raise Incompatible("unavailable target")
+                residual = self[target].native_vector() - expected
             else:
-                inputs = [self.readings.get(k) for k in ids]
-                if not all(r and r.value for r in inputs):
-                    raise Incompatible("unavailable operand")
-            expected = _calculate(operation, inputs, self.context, notes)
-            if target not in self.readings or not self[target].value:
-                raise Incompatible("unavailable target")
-            result = self[target].value
-            # The convention can compare independent witnesses with different
-            # labels. A recipe still cannot silently change its input standard.
-            if rule is not group and any(
-                    r.value.scale.dimension == result.scale.dimension
-                    and _designation(r) != _designation(self[target]) for r in inputs):
-                raise Incompatible("changed recipe standard")
-            if operation == "copy" and result.per and not expected.per:
-                # A copy can supply the numerator only. The adopted rate owns
-                # its own independently supported one-period denominator.
-                den = self[target].native["denominator"]["components"]
-                if result.per.dimension == "time" and list(den.values()) == ["1"]:
-                    expected = replace(expected, per=result.per, basis=result.basis)
-            residual = result - expected
+                if operation in ("sum_members", "add"):
+                    inputs = list(self.independent(ids))
+                else:
+                    inputs = [self.readings.get(k) for k in ids]
+                    if not all(r and r.value for r in inputs):
+                        raise Incompatible("unavailable operand")
+                expected = _calculate(operation, inputs, self.context, notes)
+                if target not in self.readings or not self[target].value:
+                    raise Incompatible("unavailable target")
+                result = self[target].value
+                # The convention can compare independent witnesses with different
+                # labels. A recipe still cannot silently change its input standard.
+                if rule is not group and any(
+                        r.value.scale.dimension == result.scale.dimension
+                        and _designation(r) != _designation(self[target]) for r in inputs):
+                    raise Incompatible("changed recipe standard")
+                if operation == "copy" and result.per and not expected.per:
+                    # A copy can supply the numerator only. The adopted rate owns
+                    # its own independently supported one-period denominator.
+                    den = self[target].native["denominator"]["components"]
+                    if result.per.dimension == "time" and list(den.values()) == ["1"]:
+                        expected = replace(expected, per=result.per, basis=result.basis)
+                residual = result - expected
         except (Incompatible, ZeroDivisionError) as error:
             reason = str(error) or "division by zero"
         return Check(self.row["source_id"], pointer, target, ids, operation, expected, residual,
@@ -323,7 +341,7 @@ class Account:
         ids = tuple(ids)
         if not ids:
             raise Incompatible("empty selection")
-        rows = list(self.independent(ids))
+        rows = list(self.independent(ids, native=self.mode == "native"))
         first = rows[0]
         if not first.item or not first.item.get("type_id") or not first.item.get("native_term_id"):
             raise Incompatible("unclassified subject")
@@ -345,4 +363,4 @@ class Account:
                 raise Incompatible("different or uncertain posting cohorts")
         if restrictions.difference(reviewed):
             raise Incompatible(f"review permitted use: {sorted(restrictions.difference(reviewed))}")
-        return _sum([r.value for r in rows])
+        return _sum([r.native_vector() if self.mode == "native" else r.value for r in rows])

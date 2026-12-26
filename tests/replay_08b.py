@@ -80,7 +80,7 @@ def census(data):
     return complete, discrepancies
 
 
-def compare_index(path, complete):
+def compare_index(path, complete, discrepancies, export=None):
     """Cross-check every comparable trial delta against the actual query layer."""
     db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
     try:
@@ -93,15 +93,23 @@ def compare_index(path, complete):
     finally:
         db.close()
     counts = Counter()
+    details = []
     bases = {'count': 'count', 'mass': 'gin2', 'capacity': 'sila3'}
-    for key, (test, dim, trial_delta) in complete.items():
+    for key, (test, dim, trial_delta) in sorted(complete.items()):
         status, delta, unit = actual[key]
         counts[test, status] += 1
+        details.append((*key, key in discrepancies, dim, test, trial_delta, status, delta, unit))
         if test.startswith('conditional_') and status in {'equal', 'different'}:
             if (unit, delta) != (bases[dim], trial_delta) or (status == 'equal') != (delta == '0'):
                 raise SystemExit(f'Unexpected residual for {key}: {actual[key]} vs {complete[key]}')
     for (test, status), count in sorted(counts.items()):
         print(f'  {test} -> {status}: {count}')
+    if export:
+        with export.open('w', encoding='utf-8', newline='') as fp:
+            writer = csv.writer(fp)
+            writer.writerow(('source_id', 'pointer', 'preserved_discrepancy', 'dimension',
+                             'trial', 'trial_delta', 'conventional', 'delta', 'unit'))
+            writer.writerows(details)
 
 
 def main():
@@ -109,7 +117,10 @@ def main():
     parser.add_argument('repository', type=Path)
     parser.add_argument('--audit', type=Path, help='Path to econ-membership.csv')
     parser.add_argument('--index', type=Path, help='Full conventional metrology index')
+    parser.add_argument('--export', type=Path, help='Write all complete comparisons with --index')
     args = parser.parse_args()
+    if args.export and not args.index:
+        parser.error('--export requires --index')
     complete, discrepancies = census(args.repository / 'data')
     print('Complete memberships:', len(complete), dict(sorted(Counter(v[0] for v in complete.values()).items())))
     print('Preserved discrepancies:', len(discrepancies))
@@ -123,8 +134,6 @@ def main():
         raise SystemExit('Unexpected trial population')
     if digest != '591dc0e2f9e79bb91860e52d8ac10c977f1e67998b2b0955bd54b110407d3732':
         raise SystemExit('Conditional matches differ from pinned reference')
-    if args.index:
-        compare_index(args.index, complete)
     if args.audit:
         with args.audit.open(encoding='utf-8', newline='') as stream:
             expected = {(r['source_id'], r['pointer']): (r['test'], r['dimension'], r['conditional_delta'])
@@ -135,6 +144,8 @@ def main():
         if diff:
             raise SystemExit(f'{len(diff)} mismatches')
         print('All complete memberships agree.')
+    if args.index:
+        compare_index(args.index, complete, discrepancies, args.export)
 
 
 if __name__ == '__main__':

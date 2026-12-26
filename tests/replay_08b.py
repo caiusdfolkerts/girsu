@@ -1,6 +1,6 @@
 """Independently replay the pinned membership trial on local Girsu release files.
 
-Usage: python3 check.py REPOSITORY [--audit path/to/econ-membership.csv]
+Usage: python3 tests/replay_08b.py REPOSITORY [--audit econ-membership.csv] [--index db]
 A zero for identical native vectors records an identity even outside trial units.
 This tests target minus sum of adopted operands, without interpreting recipes.
 """
@@ -9,6 +9,7 @@ import csv
 import gzip
 import hashlib
 import json
+import sqlite3
 from collections import Counter, defaultdict
 from fractions import Fraction
 from pathlib import Path
@@ -79,10 +80,35 @@ def census(data):
     return complete, discrepancies
 
 
+def compare_index(path, complete):
+    """Cross-check every comparable trial delta against the actual query layer."""
+    db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
+    try:
+        db.execute('BEGIN')
+        if db.execute('SELECT mode, messenger_oil FROM metrology').fetchone() != ('conventional', 0):
+            raise SystemExit('Use the ordinary conventional index')
+        rows = db.execute("SELECT source, pointer, status, residual, unit FROM equation "
+                          "WHERE pointer LIKE '%/membership'")
+        actual = {(s, p): (status, delta, unit) for s, p, status, delta, unit in rows}
+    finally:
+        db.close()
+    counts = Counter()
+    bases = {'count': 'count', 'mass': 'gin2', 'capacity': 'sila3'}
+    for key, (test, dim, trial_delta) in complete.items():
+        status, delta, unit = actual[key]
+        counts[test, status] += 1
+        if test.startswith('conditional_') and status in {'equal', 'different'}:
+            if (unit, delta) != (bases[dim], trial_delta) or (status == 'equal') != (delta == '0'):
+                raise SystemExit(f'Unexpected residual for {key}: {actual[key]} vs {complete[key]}')
+    for (test, status), count in sorted(counts.items()):
+        print(f'  {test} -> {status}: {count}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('repository', type=Path)
     parser.add_argument('--audit', type=Path, help='Path to econ-membership.csv')
+    parser.add_argument('--index', type=Path, help='Full conventional metrology index')
     args = parser.parse_args()
     complete, discrepancies = census(args.repository / 'data')
     print('Complete memberships:', len(complete), dict(sorted(Counter(v[0] for v in complete.values()).items())))
@@ -97,6 +123,8 @@ def main():
         raise SystemExit('Unexpected trial population')
     if digest != '591dc0e2f9e79bb91860e52d8ac10c977f1e67998b2b0955bd54b110407d3732':
         raise SystemExit('Conditional matches differ from pinned reference')
+    if args.index:
+        compare_index(args.index, complete)
     if args.audit:
         with args.audit.open(encoding='utf-8', newline='') as stream:
             expected = {(r['source_id'], r['pointer']): (r['test'], r['dimension'], r['conditional_delta'])

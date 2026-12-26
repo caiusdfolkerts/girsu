@@ -62,8 +62,11 @@ class Evidence:
     royal: bool
     problem: str | None
     work_sar: bool = False
+    work_coefficient: bool = False
 
     def rule(self, dimension, unit):
+        if self.work_coefficient:
+            return Rule(unit, Fraction(1), "Girsu V1 §4, local work basis", "local")
         # A counted package has an identity, regardless of its contents.
         if dimension == "count" and unit.startswith("atf:"):
             return RULES.get((dimension, unit)) or Rule(unit, Fraction(1), "Girsu V1 §3", "local")
@@ -356,5 +359,14 @@ class Context:
             keys.extend(m["adopted"].get(ref) for ref in ("population_ref", "time_basis_ref"))
         qids = [q["id"] for key in keys for _, q in self.targets.get(key, ())]
         work_sar = self._irrigation(entry, m, a, anchors)
+        # A rate can state a labor coefficient without a day conversion.
+        # Keep its own basis, including the ten work gin₂ per worker in P111573.
+        work_coefficient = False
+        if (d == "relative_work" and m.get("function") == "rate"
+                and self.supported(m["id"], "/adopted")):
+            units = (a.get("components") or {}).keys()
+            den = m["adopted"].get("denominator") or {}
+            work_coefficient = ((units == {"atf:gurusz"} and not self.workday(m, "gurusz"))
+                                or (units == {"atf:gin2"} and den.get("dimension") == "count"))
         return Evidence(tuple(dict.fromkeys(labels)), tuple(dict.fromkeys(rel_ids)), tuple(dict.fromkeys(qids)),
-                        tuple(dict.fromkeys(anchors)), bool(royal), problem, work_sar)
+                        tuple(dict.fromkeys(anchors)), bool(royal), problem, work_sar, work_coefficient)

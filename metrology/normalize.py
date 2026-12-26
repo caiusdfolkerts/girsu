@@ -155,7 +155,7 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
         elif rule.condition == "workday component":
             if not any(RULES.get((dim, u)) and RULES[dim, u].condition in ("ordinary", "explicit day")
                        for u in components):
-                raise ValueError("no accompanying workday")
+                raise ValueError("unresolved work gin2 basis")
         elif rule.condition == "encoded two-thirds":
             if abs(number) != Fraction(2, 3):
                 raise ValueError("unconfirmed fraction sign")
@@ -197,6 +197,29 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
     return Value(total, Scale(dim, base, standard))
 
 
+def _measured_basis(context, item, m, num, den):
+    """Distinguish a written reduction, increment or work norm from an exchange."""
+    pop = m["adopted"].get("population_ref")
+    basis = context.items.get(pop, {})
+    kind = item.get("type_id")
+    if (not item or context.uncertain(item["id"]) or context.uncertain(m["id"], target="/subject_ref")
+            or not any(context.supported(m["id"], f) for f in ("/adopted", "/function"))):
+        return False
+    words = {w for k in m.get("evidence") or () for w in context.literal(k).split()}
+    if num.scale.dimension == "count" and kind == "wooden_object":
+        return pop == item["id"] and den.scale.dimension == "mass" and "gu2-na" in words
+    if num.scale.dimension != den.scale.dimension:
+        return False
+    if words & {"masz", "masz2", "masz-bi", "ga2-ga2-dam"}:
+        return kind in ("silver", "barley") and (not pop or basis.get("type_id") == kind)
+    if den.scale.dimension == "capacity":
+        if "im-tur" in words and pop == item["id"]:
+            return True
+        return (kind == "barley" and basis.get("type_id") == "service"
+                and basis.get("native_term_id") == "atf:a2" and "a2" in words)
+    return False
+
+
 def _rate(context, entry, item, m, num, den, assumptions):
     a = m["adopted"]
     dim = den.scale.dimension
@@ -208,7 +231,13 @@ def _rate(context, entry, item, m, num, den, assumptions):
     term = item.get("native_term_id") or ""
     silver = item.get("type_id") == "silver" or term.startswith("atf:ku3")
     predicate = (entry.get("action") or {}).get("native_label") or ""
-    if dim in ("capacity", "mass") or "sa10" in predicate:
+    measured = dim in ("capacity", "mass")
+    if "sa10" in predicate:
+        raise ValueError("commodity or price basis")
+    if measured and not _measured_basis(context, item, m, num, den):
+        if (dim == num.scale.dimension == "capacity" and "gur" in a["denominator"]["components"]
+                and "sila3" in a["numerator"]["components"]):
+            raise ValueError("native sila-per-gur clause")
         raise ValueError("commodity or price basis")
     if dim == "count" and num.scale.dimension == "mass":
         basis = context.items.get(pop, {})
@@ -219,8 +248,9 @@ def _rate(context, entry, item, m, num, den, assumptions):
         if (silver and not labor) or (animal and not term) or term == "atf:dug-kam":
             raise ValueError("commodity or price basis")
     if not pop:
-        temporal = dim == "time" and context.supported(m["id"], "/adopted/population_ref", missing=True)
-        if dim not in ("area", "length", "volume") and not temporal:
+        unwritten = (dim == "time" or measured) and context.supported(
+            m["id"], "/adopted/population_ref", missing=True)
+        if dim not in ("area", "length", "volume") and not unwritten:
             raise ValueError("unresolved population")
     elif pop not in context.populations:
         # A count measurement can itself identify the population. Never
@@ -260,11 +290,6 @@ def normalize(row, context, entry, item, m, pointer, mode):
         function = m.get("function")
         if not function or (function == "rate") != (len(quantities) == 2):
             raise ValueError("unresolved function")
-        if (function == "rate" and quantities[0].get("dimension") == "capacity"
-                and quantities[1].get("dimension") == "capacity"
-                and "gur" in (quantities[1].get("components") or {})
-                and "sila3" in (quantities[0].get("components") or {})):
-            raise ValueError("native sila-per-gur clause")
         if m.get("expression"):
             reconstruction = context.reconstruction(m)
             check_expression(m["expression"], quantities[0].get("components"), reconstruction)

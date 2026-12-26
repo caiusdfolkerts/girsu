@@ -76,7 +76,8 @@ def _rules():
           (1, "worker-day atf:gurusz%20u4%201%28disz%29-sze3 atf:geme2%20u4%201%28disz%29-sze3 "
            "atf:geme2%20gurusz%20u4%201%28disz%29-sze3 atf:u4%201%28disz%29-sze3 "
            "atf:%5Bgeme2%20u4%201%28disz%29-sze3 atf:%5Bgeme2%20u4%201%28disz%29-sze3%5D "
-           "atf:geme2%20u4%201%28disz%29-%5Bsze3%5D atf:%5Bu4%201%28disz%29-sze3%5D"),
+           "atf:geme2%20u4%201%28disz%29-%5Bsze3%5D atf:%5Bu4%201%28disz%29-sze3%5D "
+           "atf:gurusz%20u4%201%28disz%29-sze3%23"),
           (1, "atf:gurusz%20u4 atf:geme2%20u4 atf:gurusz atf:geme2", "explicit day"),
           ("1/60", "atf:gin2 atf:gin2%5D", "workday component"))
     # Period names are separate scales. No implied month or year length.
@@ -98,12 +99,14 @@ def _rules():
         ("relative_work", "P135588 q35, Englund 2010 p. 106", "%7Bgesz%7Dgaba-tab"),
         ("relative_work", "P203111 q1, P102514 q1–12", "erin2 sza3-gu4 ug3-IL2"),
         ("relative_work", "P102539 q17, P102623 q38–39", "dam-gar3%20ku3-la2 lu2%20sar"),
+        ("relative_work", "P109950 q59, P114679 q1", "u4%20tusz-a gurusz%205%28disz%29%20gin2%20u4%201%28disz%29-sze3"),
         ("relative_work", "P105733 q9, P102682 q3, P110578 q1",
          "gu4-gesz-ur3%20u4%201%28disz%29-sze3 gu4%20u4 gu4%20apin"),
         ("area", "P113953 q19, P135219 q1", "GAN2"),
         ("area", "P102527 q105, q123, q147, P210016 q138", "asz ban2 barig"),
         ("length", "P206139 q1–2", "gin2"),
         ("length", "P108412 q2", "mer kur"),
+        ("length", "P208476 q9, q22, q38", "NIG2 NIG2%23"),
         ("length", "P202603 q50", "kusz3-tur %5Bkusz3-tur"),
         ("time", "P110974 measure2", "iti%20diri"),
     ):

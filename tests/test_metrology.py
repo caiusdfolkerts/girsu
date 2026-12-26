@@ -129,6 +129,19 @@ class Corpus(unittest.TestCase):
         self.assertEqual(b["measure13"].value, amount(Fraction(19771, 6)))
         self.assertEqual([c.status for c in b.checks()], ["equal", "unresolved"])
 
+    def test_bm_19027_ouyang_tables_1_2_and_4(self):
+        b = self.book("P108470")
+        # Compare written recaps directly. No exchange rate or missing gin
+        # is needed to check the published arithmetic.
+        self.assertEqual(b["measure9"].value.number, 535595)
+        balance = b["measure9"].value - b["measure10"].value
+        self.assertEqual(balance.number, 153*300 + 4*60 + 2*10 + 9 + Fraction(10, 60))
+        self.assertIsNone(b["measure11"].native)
+        self.assertIsNone(b["measure21"].native)
+        millers = next(c for c in b.checks() if c.target == "measure20")
+        self.assertEqual(millers.residual.to("atf:gin2").number, -5)
+        self.assertEqual(b["measure76"].native["components"]["gur"], "293")
+
     def test_multiple_dimensions(self):
         for sid, mid, n, unit in [
                 ("P129998", 1, 7365, "ma-na"), ("P132750", 4, 16, "atf:kusz3"),
@@ -215,6 +228,7 @@ class Corpus(unittest.TestCase):
         survey = self.book("P102516")
         for mid in ("measure33", "measure43"):
             self.assertIsNone(survey[mid].value)
+            self.assertEqual(survey[mid].reason, "unresolved work gin2 basis")
             self.assertEqual(survey[mid].native["components"], {"atf:gin2": "10"})
         self.assertEqual(survey["measure7"].value.number, Fraction(97, 3) + Fraction(59, 360))
         self.assertEqual(next(c for c in survey.checks() if c.target == "measure117").residual.number,
@@ -369,6 +383,34 @@ class Corpus(unittest.TestCase):
                             ("P130377", "measure118"), ("P113326", "measure16")):
             self.assertEqual(self.book(source)[mid].reason, "commodity or price basis")
 
+    def test_measured_denominators_without_exchange(self):
+        salt = self.book("P101918", "strict")["measure7"].value
+        self.assertEqual(salt.per_unit("barig").number, 6)
+        self.assertEqual(self.book("P128559")["measure2"].value.per_unit("gur").number, 90)
+        self.assertEqual(self.book("P463986")["measure35"].value.per_unit("gu2").number, 120)
+        for sid, denom in (("P206629", 3), ("P127271", 3), ("P204095", 6), ("P321086", 3),
+                           ("P203954", 5), ("P129801", 10)):
+            self.assertEqual(self.book(sid)["measure2"].value.number, Fraction(1, denom))
+        # A named increment can use either 60 + 40 sila or 1 barig + 4 ban.
+        # A bare per-gur clause does not establish an interest rate.
+        self.assertEqual(self.book("P127271", "strict")["measure2"].value.number, 100)
+        self.assertIsNone(self.book("P114608")["measure2"].value)
+        self.assertIsNone(self.book("P340539")["measure23"].value)
+        for sid, mid in (("P108561", "measure10"), ("P203032", "measure35"), ("P203430", "measure38")):
+            self.assertEqual(self.book(sid)[mid].reason, "commodity or price basis")
+
+    def test_work_rates_keep_their_own_basis(self):
+        r = self.book("P317042")["measure65"].value
+        self.assertEqual(r.number, Fraction(1, 2))
+        with self.assertRaises(Incompatible):
+            r.to("worker-day")
+        q = self.book("P114768")["measure12"].value
+        self.assertEqual(q.to("sar").number, 20)
+        with self.assertRaises(Incompatible):
+            q.per_unit("worker-day")
+        self.assertEqual(self.book("P111573")["measure2"].value.number, 10)
+        self.assertEqual(self.book("P113425")["measure7"].value.number, 3890)
+
     def test_population_and_period_are_references_not_coefficients(self):
         for source, mid, n in [("P102090", 1, 30), ("P141846", 2, 240),
                                ("P132753", 7, 10), ("P111125", 1, 2)]:
@@ -381,6 +423,14 @@ class Corpus(unittest.TestCase):
             r = self.book(source)[f"measure{mid}"]
             self.assertIsNotNone(r.native)
             self.assertIsNone(r.value)
+
+    def test_nypl_346_keeps_tablet_and_envelope_totals_separate(self):
+        b = self.book("P122884")
+        self.assertEqual({c.target: c.residual.number for c in b.checks()},
+                         {"measure6": -5, "measure12": 0})
+        for ids in (["measure6"], ["measure12"], ["measure6", "measure12"]):
+            with self.assertRaisesRegex(Incompatible, "unresolved repetition"):
+                b.aggregate(ids)
 
     def test_written_discrepancies(self):
         def residuals(source):

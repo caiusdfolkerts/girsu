@@ -1,0 +1,114 @@
+rule	years	source	formulas
+Ur-Namma	UN01		mu ur-{d}namma lugal
+Shulgi	SH01		mu szul-gi lugal
+Ningublaga	?SH02		mu usz e2-{d}nin-gublaga ki ba-a-gar|usz e2 nin-gubalag ba-a-gar|usz e2 nin-gublaga ba-gar
+lapis-throne	SH03,?MSH02		mu szul-gi lugal uri5{ki}-ma-ke4 {gesz}gu-za za-gin3 {d}en-lil2-ra i-na-ku4-ra|gu-za za-gin3 en-lil2-ra i3-na-ku4-ra
+Ninurta	SH04>MSH05		mu usz e2-{d}nin-urta ki ba-a-gar|usz e2 nin-urta
+Eanna	SH05		mu bad3 gal e2-an-na ba-du3-a
+Nippur-road	SH06,MSH05		mu lugal-e gir3 nibru{ki} si bi2-sa2-a|gir3 nibru si bi2-sa2-a
+royal-journey	SH07,MSH06		mu lugal-e uri5{ki}-ta nibru{ki}-sze3 szu in-nigin2|lugal-e in-nigin2|lugal-e szu in-nigin2|lugal-e uri5-ta nibru szu in-nigin2|lugal-e uri5-ta|lugal-e uri5-ta nibru-sze3 i3-nigin2|lugal-e szu i3-nigin2|lugal szu in-nigin2
+Ninlil-boat	SH08,MSH07>SH09*,MSH08		mu ma2 {d}nin-lil2-la2 ba-ab-du8|ma2-gur8 nin-lil2-la2 ba-ab-du8|ma2 nin-lil2|ma2 nin-lil2-la2-ke4
+Nanna-Karzida	SH09,MSH08,SH36L>MSH37		mu {d}nanna kar-zi-da{ki} e2-a-na ba-an-ku4|nanna kar-zi-da e2-a-ni ku4|nanna kar-zi-da e2-a ku4|nanna kar-zi-da e2-a ba-ku4|nanna kar-zi-da|nanna kar-zi-da e2-a i3-ku4|nanna kar-zi-da e2-a-na ku4|nanna kar-zi-da e2-na ba-ku4|nanna kar-zi-da e2-a ku4-ra|nanna kar-zi-da e2-a-na i3-ku4|nanna kar-zi-da e2 ba-ku4
+Ehursag	SH10,MSH09		mu e2-hur-sag lugal ba-du3|e2-hur-sag ba-du3
+Ishtaran	SH11,MSH10>MSH11		mu {d}isztaran bad3-an{ki} e2-a-na ba-ku4|isztaran der e2-a-na ba-ku4|isztaran e2-a-na ba-ku4|isztaran bad3-an e2-a ba-ku4|isztaran bad3-an e2-a ku4|isztaran bad3-an iri-a-na ba-ku4|isztaran bad3-an|isztaran
+Numushda	SH12,MSH11		mu {d}nu-musz-da ka-zal-lu{ki} e2-a-na ba-ku4|nu-musz-da e2-a-na ba-ku4|nu-musz-da e2-a ba-ku4-ra|nu-musz-da e2-a ba-ku4|nu-musz-da e2-a ku4-ra
+Ehalbi	SH13,MSH12		mu e2-hal-bi lugal ba-du3|e2-hal-bi ba-du3
+Nanna-Nippur	SH14,MSH13		mu {d}nanna nibru{ki} e2-a ba-ku4
+Ennirsianna-choice	SH15,MSH14		mu en-nir-si2-an-na en-{d}nanna masz2-e i3-pa3|en-nir-si2-an-na masz-e i3-pa3
+Ninlil-bed	SH16,MSH15>SH17*,MSH16		mu {gesz}na2 {d}nin-lil2-la2 ba-dim2|na2 nin-lil2-la2
+Ennirsianna	SH17,MSH16		mu en-nir-si2-an-na en-{d}nanna ba-hun|en-nir-si2-an-na ba-hun
+Marhashi	SH18,MSH17		mu li2-wir-mi-ta2-szu dumu-munus lugal nam-nin mar-ha-szi{ki} ba-il2|dumu-munus lugal nam-nin mar-ha-szi ba-il2|dumu lugal mar-ha-szi ba-du-a|dumu lugal mar-ha-szi ba-il2
+Durum	SH19,MSH18		mu bad3{ki} ki-be2 ba-ab-gi4|bad3 ki-bi gi4-a|kisig ki-bi ba-ab-gi4
+Enutur	SH20a,MSH19		mu {d}nin-hur-sag e2-nu-tur e2-a-na ba-an-ku4|nin-hur-sag-ga2 nu-tur e2-a-na ba-an-ku4
+spearmen	SH20b,MSH19		mu dumu uri5{ki}-ma lu2 {gesz}gid2-sze3 ka ba-ab-keszda2
+fields	SH21a,MSH20>SH22a,MSH21		mu {d}nin-urta ensi2 gal {d}en-lil2-la2-ke4 esz-bar kin ba-an-du11-ga a-sza3 ni3-ka9 {d}en-lil2 {d}nin-lil2-ra si bi2-in-sa2-sa2-a|e2 en-lil2-la2 si sa2-a|e2 en-lil2-la2-ke4 si sa2-a|e2 en-lil2-la2 si sa2
+Der	SH21c>SH22b		mu bad3-an{ki} ba-hul|der ba-hul
+hoes	?FSH21,MSH20>?FSH22,MSH21>SH23*,MSH22>?FSH24,MSH23>?FSH25,MSH24		mu nig2-ka9 ak al-la-ka|ni3-ka9 ak al-la-ka|nig2-kas7-aka-al-la-ka|nig2-kas7-aka-al-la-ke4
+Enlil-strength	SH23		mu {d}szul-gi lugal-e a2 mah {d}en-lil2 sum-ma-ni|lugal a2 mah|lugal-ra a2 mah szum2-ma|lugal a2 mah szum2-ma|{d}szul-gi a2 mah sum-ma|{d}szul-gi-ra a2 mah sum-ma
+Karahar	SH24,MSH31,MSH33>SH25*,MSH32,MSH34	AMB-01a	mu kar2-har{ki} ba-hul|kar2-har
+Simurrum	SH25,MSH32,MSH44,IS03>SH26*,SH33*,SH45*,IS04*	AMB-02a	mu si-mu-ru-um{ki} ba-hul|si-mu-ru-um
+Simurrum-II	SH26>SH27*		mu si-mu-ru-um{ki} a-ra2 2(disz)-kam-asz ba-hul|si-mu-ru-um a-ra2 2-kam
+Harshi	SH27,SH48c>?MSH28,MAS01	AMB-03a	mu ha-ar-szi{ki} ba-hul|ha-ar-szi
+Ennamshita-Shulgi	SH28a>SH29		mu en-nam-szita4-{d}szul-gi-ra-ke4 ba-gub ba-hun|en-nam-szita4-szul-gi-ke4 ba-gub ba-hun|en eridu szita4 szul-gi-ke4 ba-hun|en-nam-szita-szul-gi ba-hun
+Ennamshita	SH28a,IS11b		mu en-nam-szita4 en eridu{ki} ba-hun
+Anshan-marriage	SH30a>MSH31		mu dumu-munus lugal ensi2 an-sza-an{ki}-ke4 ba-an-tuk|dumu-munus lugal ensi2 an-sza-an-ke4 ba-an-du|dumu-munus lugal an-sza-an|dumu-munus lugal ensi2 an-sza-an ba-tuku|dumu lugal ensi2 an-sza-an-ke4 ba-tuku|dumu lugal ensi2 an-sza-ke4 ba-tuku|dumu lugal ensi2 an-sza ba-tuku|dumu lugal nin an-sza-an-sze3 ba-gen|dumu-munus lugal ensi2 an-sza-an-ke4 ba-du
+Karahar-II	SH31>MSH32		mu kar2-har{ki} a-ra2 2(disz)-kam-asz ba-hul|kar2-har a-ra2 2-kam
+Simurrum-III	SH32>SH33*>SH34**		mu si-mu-ru-um{ki} a-ra2 3(disz)-kam-asz ba-hul|si-mu-ru-um a-ra2 3-kam
+Karahar-III	SH33>SH34*		mu kar2-har{ki} a-ra2 3(disz)-kam-asz ba-hul|kar2-har a-ra2 3-kam
+Anshan	SH34>SH35>SH36*		mu an-sza-an{ki} ba-hul|an-sza-an|an-sza ba-hul
+Nanna-Karzida-II	SH36D>SH37*		mu {d}nanna kar-zi-da{ki} a-ra2 2(disz)-kam-asz e2-a-na ba-an-ku4|nanna kar-zi-da a-ra2 2-kam|nanna kar-zi-da a-ra2 2-kam e2-a ba-ku4
+Nanna-Gaesh	SH36>MSH37		mu {d}nanna ga-esz{ki} e2-ba-a ba-ku4|nanna ga-esz e2-a-na ba-ku4|nanna ga-esz e2-a ba-ku4|nanna e2-a ga-esz ba-ku4|nanna ga-esz e2-na ba-ku4
+land-wall	SH37b>SH38>SH39*		mu bad3 ma-da ba-du3|bad3 ma-da|lugal-e bad3 ma-da mu-du3
+Puzrish-Dagan	SH39>SH40>SH41>SH42*		mu e2 puzur4-isz-{d}da-gan ba-du3|e2 puzur4-isz-da-gan|e2 puzur4-isz-da-gan e2 szul-gi-ra mu-du3|puzur4-isz-da-gan ba-du3|puzur4-isz-da-gan|puzur4-isz-da-gan e2 szul-gi ba-du3|puzur4-isz-da-gan e2 szul-gi-ra ba-du3|e2 puzur4-isz-da-gan e2 szul-gi ba-du3|e2 puzur4-isz-da-gan szul-gi-ra ba-du3|e2 puzur4|e2 puzur4 e2 szul-gi ba-du3|e2 puzur4-isz-da-gan szul-gi ba-du3|e2 puzur4-isz-da-gan an-na ba-du3
+Shashrum	SH42,AS06>SH43*,AS07*	AMB-07a	mu sza-asz-ru-um{ki} ba-hul|sza-asz-ru-um
+Shashrum-king	SH42>SH43*		mu lugal-e sza-asz-ru-um{ki} mu-hul
+Enuburzianna	SH43>SH44*		mu en-ubur-zi-an-na en-{d}nanna masz-e i3-pa3|en-ubur-zi-an-na masz-e i3-pa3
+Simurrum-Lullubum	SH44>SH45*		mu si-mu-ru-um{ki} u3 lu-lu-bu-um{ki} a-ra2 1(u) la2 1(disz)-kam-asz ba-hul|si-mu-ru-um lu-lu-bu-um ba-hul|si-mu-ru-um lu-lu-bu-um|si-mu-ru-um a-ra2 9-kam ba-hul|lu-lu-bu-um a-ra2 9-kam ba-hul|lu-lu-bu-um ba-hul|si-mu-ru-um a-ra2 10-la2-1-kam ba-hul|si-mu-ru-um lu-lu-bu a-ra2 10-la2-1-kam|lu-lu-bu a-ra2 10-la2-1-kam ba-hul|si-mu-ru-um a-ra2 10-la2-1-kam|si-mu-ru-um lu-lu a-ra2 10-la2-1-kam ba-hul
+ninth-short	SH44,?SH45b>SH45*		mu si-mu-ru-um{ki} lu-lu-bu{ki} a-ra2 9-kam ba-hul
+four-cities	SH45a		mu ur-bi2-lum{ki} si-mu-ru-um{ki} lu-lu-bu{ki} u3 kar2-har{ki} 1-sze3 sag-du-bi szu-bur2-a bi2-ra-a|ur-bi2-lum si-mu-ru-um lu-lu-bu kar2-har 1-sze3 sag-du-bi szu-bur2-a im-mi-ra|ur-bi2-lum lu-lu-bu si-mu-ru-um kar2-har asz-sze3 sagdu-bi tibir-ra bi2-ra|ur-bi2-lum lu-lu-bu si-mu-ru-um kar2-har 1-sze3 sagdu-bi szu-bur2-a bi2-ra-a|ur-bi2-lum si-mu-ru-um lu-lu-bu kar2-har-ra 1-esz-sze3 sagdu-bi szu-bur2-ra im-mi-ra|ur-bi2-lum si-mu-ru-um lu-lu-bu kar2-har 1-esz sagdu-bi szu-bur2-a im-mi-ra|ur-bi2-lum si-mu-ru-um lu-lu-bu kar2-har asz-sze3 sag-bi tag ba-ra|ur-bi2-lum si-mu-ru-um lu-lu-bu kar2-har sag-du-bi szu-bur2-ra im-mi-ra
+Urbilum	SH45a,AS02>SH46*,AS03*	AMB-09a	mu ur-bi2-lum{ki} ba-hul|ur-bi2-lum
+Kimash	SH46>SH47a>SH48*		mu ki-masz{ki} ba-hul|ki-masz|ki-masz hu-ur5-ti ba-hul|ki-masz hu-ur5-ti|ki-masz hu-ur5-ti ma-da-bi u4 1-a mu-hul|ki-masz hu-ur5-ti ma-da-bi ba-hul|ki-masz hu-ur5-ti u4 1-a ba-hul
+Harshi-Kimash	SH48a>AS01*		mu ha-ar-szi{ki} ki-masz{ki} hu-ur5-ti{ki} ba-hul|ha-ar-szi ki-masz hu-ur5-ti ma-da-bi u4 1-bi ba-hul|ha-ar-szi ki-masz ba-hul|ha-ar-szi hu-ur5-ti ba-hul|ha-ar-szi hu-ur5-ti|ha-ar-szi ki-masz|ha-ar-szi ki-masz hu-ur5-ti ma-da-bi ba-hul|ha-ar-szi ki-masz hu-ur5-ti u4 1-a ba-hul|hu-ur5-ti ba-hul|hu-ur5-ti ha-ar-szi ba-hul|ha-ar-szi hu-ur5-ti ma-da-bi u4 1-a ba-hul|ha-ar-szi ki-masz hu-ur5-ti
+Kimash-II	SH48b		mu ki-masz{ki} a-ra2 2-kam ba-hul
+Harshi-II	SH48c		mu a-ra2 2-kam ha-ar-szi{ki} ba-hul
+Amar-Suen	AS01>AS02*		mu {d}amar-{d}suen lugal
+Amar-Urbilum	AS02>AS03*		mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul
+Enlil-throne	AS03>AS04*		mu {gesz}gu-za {d}en-lil2-la2 ba-dim2|gu-za mah en-lil2-la2 ba-dim2|gu-za mah en-lil2-la2 sza3 hul2-la in-dim2|gu-za mah ba-dim2|gu-za mah en-lil2-la2|gu-za en-lil2-la2|gu-za en-lil2 ba-dim2|ku3 gu-za en-lil2-la2 ba-dim2|gu-za sza3 hul2-la en-lil2-la2 ba-dim2|gu-za-a en-lil2-la2 ba-dim2|gu-za-mah en-lil2 ba-dim2|gu-za ku3 en-lil2-la2 ba-dim2|gu-za ku3 ba-dim2|ku3 gu-za ba-dim2
+Enmahgalanna	AS04a>AS05*		mu en-mah-gal-an-na en {d}nanna ba-hun|en-mah-gal-an-na ba-hun|en-mah-gal-an-na|en-mah-gal en nanna ba-hun|en-mah-an-na en nanna ba-hun|en-mah-gal|en-gal-mah-an-na en nanna ba-hun|en-mah-gal nanna ba-hun|en-mah-gal-an-na nanna ba-hun|en-mah-gal-an-na en nanna|en-mah-gal-an|en-mah-an-na ba-hun|en-mah-an-na nanna ba-hun|en-mah-gal-an-na nanna|en-mah-gal ba-hun|en-mah-gal en nanna hun|en-mah-gal nanna hun|en-mah en nanna ba-hun
+Enmahgalanna-choice	AS04b		mu en-mah-gal-an-na en {d}nanna masz2-e i3-pa3|en nanna amar-suen-ra-ki-ag2-an-na masz2-e i3-pa3|en-mah-an-na en nanna masz-e i3-pa3|en-mah-gal-an-na masz-e i3-pa3
+Enunugalanna	AS05>AS06*		mu en-unu6-gal-an-na en {d}inanna unug{ki}-ga ba-hun|en-unu6-gal-an-na en inanna ba-hun|en-unu6-gal-an-na inanna ba-hun|en-unu6-gal-an-na ba-hun|en-unu6-gal-an-na|en-unu6-gal en inanna ba-hun|en-unu6-gal inanna ba-hun|en-unu6-gal inanna|en-unu6-gal en inanna|en-unu6-gal ba-hun|en-unu6-gal|en-unu6-gal-an-na en inanna unug ba-hun|en-unu6 inanna ba-hun|en-unu6-gal inanna unu ba-hun|en-unu6-gal-an-na en inanna|en-unu6-an-na inanna ba-hun|en-unu6 inanna
+Shashrum-II	AS06>AS07*		mu {d}amar-{d}suen lugal-e sza-asz-ru-um{ki} a-ra2 2-kam u3 szu-ru-ud-hu-um{ki} mu-hul|sza-asz-ru-um a-ra2 2-kam ba-hul|sza-asz-ru-um szu-ru-ud-hu-um ba-hul|sza-asz-ru-um a-ra2 2-kam
+Huhnuri	AS07>AS08*		mu hu-hu-nu-ri{ki} ba-hul|hu-hu-nu-ri|bi2-tum-ra-bi2-um i3-ab-ru ma-da ma-da-bi hu-hu-nu-ri mu-hul|bi2-tum-ra-bi2-um ba-hul
+Ennungalanna	AS08a>AS09a*		mu en-nun-gal-an-na en eridu{ki} ba-hun|en-nun-e-amar-suen-ra-ki-ag2 en eridu ba-hun|en-nun-e-amar-suen ki-ag2 en eridu ba-hun|en-nun-ne2-ki-ag2|en-nun-gal-an-na|en-nun-gal|en-nun-e en eridu ba-hun|en-nun-e-amar-suen-ra-ki-ag2 ba-hun|en-nun-gal-amar-suen-ra-ki-ag2 ba-hun|en-nun-ne2-ki-ag2 ba-hun|en-nun-gal-an-na ki-ag2 amar-suen en eridu ba-hun|en-nun-e-ki-ag2 ba-hun|en-nun-e-amar-suen-ra-ki-ag2 eridu ba-hun|en-nun-e-amar-suen-ki-ag2|en-nun-e-amar-suen-ki-ag2 ba-hun|en-nun-ne2 en eridu ba-hun|en-nun-e amar-suen-ra-ki-ag2|en-nun-e amar-suen-ra-ki-ag2 en eridu|en-nun-e amar-suen lugal ki-ag2 en eridu ba-hun|en-nun-e ki-ag2 en eridu ba-hun|en-nun-gal amar-suen ki-ag2 en eridu ba-hun|en-nun-gal amar-suen-ra-ki-ag2 en eridu ba-hun|en-nun-gal-an-na amar-suen-ra-ki-ag2 ba-hun|en-nun-gal ba-hun|en-nun-gal en eridu ba-hun|en-nun-gal-an-na en-ki ba-hun|en-nun-ne2 ki-ag2 amar-suen eridu ba-hun|en-nun-e ki-ag2
+Eridu	SH28a,AS08a>SH29,AS09b*	AMB-04a	mu en eridu{ki} ba-hun|en en-ki eridu ba-hun|en en-ki ba-hun|en eridu
+Karzida-priest	AS09>SS01*		mu en {d}nanna kar-zi-da ba-hun|en nanna kar-zi-da|en ga-esz ba-hun|en ga-esz|en nanna ga-esz ba-hun|en nanna kar-zi-da-ka ba-hun|en nanna amar-suen ki-ag2-ra en nanna kar-zi-da-ka a-ra2 3-kam ba-hun|en nanna amar-suen-ra-ki-ag2-an-na ba-hun|nanna kar-zi-da ba-hun|en kar-zi-da
+Shu-Suen	SS01>SS02*		mu {d}szu-{d}suen lugal
+Dara-abzu	SS02>SS03*		mu ma2-dara3-abzu ba-ab-du8|ma2 dara3 abzu en-ki ba-ab-du8|ma2 dara3 abzu en-ki ba-dim2|ma2 dara3 abzu ba-dim2|ma2 dara3 abzu|ma2 dara3|ma2 dara3 ba-ab-du8|ma2 en-ki ba-ab-du8|ma2 en-ki|ma2 en-ki ba-dim2|ma2-gur8 en-ki ba-du8|ma2 dara3 abzu en-ki bi2-in-du8|ma2 dara3 abzu en-ki eridu ba-du8
+Simanum	SS03>SS04*		mu si-ma-num2{ki} ba-hul|si-ma-num2
+Amorite-wall	SS04>SS05>SS06*		mu bad3 mar-tu ba-du3|bad3 mar-tu mu-ri-iq-ti-id-ni-im mu-du3|bad3 mar-tu|bad3 mar-tu mu-ri-iq ba-du3|bad3 mar-tu mu-ri-iq it-ti-ni ba-du3
+great-stele	SS06>SS07*		mu na-ru2-a-mah ba-du3|na-ru2-a-mah en-lil2 nin-lil2-ra mu-ne-du3|na-ru2-a-mah|na-mah ba-du3|na-ru2-a-mah ba-ru2|na-ru2-a-mah en-lil2-la2 ba-du3|na-mah en-lil2-la2 ba-du3|na-ru2-a-mah en-lil2 nin-lil2 ba-du3|na-ru2-a en-lil2 nin-lil2-ra mu-ne-du3|na-ru2-a en-lil2 nin-lil2 mu-ne-du3|na-ru2-a ba-du3|na-mah en-lil2-la2 nin-lil2 mu-na-du3|na-ru2-a-mah ba-dim2|na-ru2-a-mah en-lil2 nin-lil2-ra mu-ne-dim2|na-ru2-a-mah en-lil2 nin-lil2|na-ru2-a-mah nin-lil2 mu-na-du3|na-mah en-lil2 nin-lil2-ra mu-ne-du3|en-lil2 nin-lil2-ra na-ru2-a-mah mu-ne-du3|en-lil2 nin-lil2-ra na-ru2-a mu-na-du3|en-lil2 nin-lil2-ra na-mah mu-na-du3|en-lil2 nin-lil2 na-mah mu-na-du3
+Zabshali	SS07>SS08*		mu ma-da za-ab-sza-li{ki} ba-hul|za-ab-sza-li ba-hul|ma-da za-ab-sza-li|za-ab-sza-li
+great-barge	SS08>SS09*		mu ma2-gur8-mah ba-dim2|ma2-gur8-mah en-lil2 nin-lil2-ra mu-ne-dim2|ma2-gur8-mah en-lil2-la2 ba-dim2|ma2-gur8-mah ba-ab-du8|ma2-gur8-mah|ma2-gur8-mah en-lil2 nin-lil2 mu-ne-dim2|ma2-gur8-mah ba-du3|ma2-gur8-mah en-lil2 nin-lil2 ba-du8|ma2-gur8-mah en-lil2 nin-lil2-ra ba-du8|ma2-gur8-mah en-lil2 nin-lil2-ra mu-ne-du3|ma2-gur8-mah en-lil2 ba-dim2|ma2-gur8-mah en-lil2-la2 ba-du8|ma2-gur8-mah en-lil2-ra mu-na-dim2|en-lil2 nin-lil2-ra ma2-gur8-mah mu-ne-dim2|en-lil2 nin-lil2 ma2-gur8-mah ba-dim2|en-lil2 nin-lil2 ma2-gur8-mah bi2-dim2|ma2-gur8 en-lil2-la2 ba-dim2
+Shara-temple	SS09>MIS01		mu e2 {d}szara2 ba-du3|e2 szara2 umma-ka mu-du3|e2 szara2 umma ba-du3|e2 szara2
+Ibbi-Shara	IS01*		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 e2-{d}szara2 umma{ki} mu-du3
+Ibbi-Suen	IS01>IS02*		mu {d}i-bi2-{d}suen lugal
+Inanna-choice	IS02>IS03*		mu en {d}inanna unug{ki} masz-e i3-pa3|en inanna unug-ga masz-e i3-pa3|en inanna masz-e i3-pa3|en inanna masz-e pa3|en inanna masz-e pa3-da|en inanna i3-pa3
+Ibbi-Simurrum	IS03>IS04*		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 si-mu-ru-um{ki} mu-hul
+Enamgalanna	IS04>MIS05		mu en-am-gal-an-na en {d}inanna ba-hun|en-am-gal-an-na ba-hun|en-am-gal-an-na|en-am-gal en inanna ba-hun|en-am-gal inanna ba-hun|en-am-gal-an-na en inanna unug-ga ba-hun|en-am-gal-an-na en inanna unug ba-hun|en-am-gal-an-na inanna ba-hun|en-am-gal ba-hun
+Zabshali-marriage	IS05>IS06*		mu dumu-munus lugal ensi2 za-ab-sza-li{ki}-ke4 ba-an-tuk|tu-ki-in-hatytyi-mi-ig-ri2-sza dumu-munus lugal ensi2 za-ab-sza-li-ke4 ba-an-tuk|dumu-munus lugal ensi2 za-ab-sza-li ba-tuku|tu-ki-in-pa-mi-ig-ri-sza dumu-munus lugal ensi2 za-ab-sza-li ba-tuku
+Nippur-wall	IS06>IS07>IS08		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 nibru{ki} uri5{ki}-ma-ke4 bad3 gal-bi mu-du3|bad3 gal nibru ba-du3|bad3 gal ba-du3
+Huhnuri-Anshan	IS09		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 hu-uh2-nu-ri{ki} sag-kul ma-da an-sza-an{ki}-sze3
+Inanna-Ennir	IS10		mu en-nir-si3-an-na en-{d}inanna masz2-e in-pa3
+Ennamshita-Ibbi	IS11a		mu en-nam-szita4 {d}i-bi2-{d}suen-sze3 szud3-sag en-{d}en-ki eridu{ki}-ga masz-e in-pa3
+Nanna-throne	IS12>IS13		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 gu-za an {d}nanna-ra mu-na-dim2
+Susa	IS14		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 szuszan{ki} a-dam-dun{ki} a-wa-an{ki} u4-gim ka bi-in-gi4 u4 1-a mu-un-gur2 en-bi lu2-a mi-ni-in-dab5-ba-a
+Nanna-favour	IS15		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra {d}nanna-a sza3 ki-ag2-ga2-ni dalla mu-un-na-an-e3-a
+Nunmetea	IS16		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra {d}nanna-ar {d}nun-me-te-an-na mu-na-dim2
+Amorites	IS17		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra mar-tu a2 im.u19-ul-ta uru{ki} nu zu gu2 im-ma-an-ga2-ar
+storehouse	IS18>IS19		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nin-lil2 u3 {d}inanna e2-szutum2 ku3 mu-ne-du3
+Enlil-radiance	IS20		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}en-lil2-le2 me-lam2-ma-ni kur-kur-ra bi2-in-dul4
+Inanna-balag	IS21		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nin-igi-zi-bar-ra balag {d}inanna-ra mu-na-dim2
+flood	IS22		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 a-ma-ru ni3-du11-ga dingir-re-ne-ke4 zag an-ki im-suh3-suh3-a uri5{ki} uruXud{ki} tab-ba bi2-in-gi-en
+mountain	IS23		mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra ugu-dul5-bi dugud kur-be2 mu-na-e-ra
+Nanna-choice	MSH43>SH44*		mu en {d}nanna masz-e i3-pa3|en nanna masz-e pa3|en nanna i3-pa3|en nanna masz i3-pa3
+Nanna-priest	AS04a,AS09>AS05*,SS01*	AMB-08b	mu en {d}nanna ba-hun
+Inanna-priest	AS05,IS04>AS06*,MIS05	AMB-10b	mu en {d}inanna ba-hun|en inanna unug ba-hun|en inanna unug-ga ba-hun
+royal-daughter	SH30a,IS05>MSH31,IS06*	AMB-05a	mu dumu-munus lugal|dumu lugal
+Ninlil-chariot	?MSH03		mu {gesz}gigir {d}nin-lil2 ba-dim2-ma
+Nintu-canal	?MSH14		mu i7 a-{d}nin-tu ba-al|id2 a-nin-tu ba-al|i7 a-nin-tu ba-ba-al-la|i7 nin-tu ba-ba-al
+Lugal-Bagara	?MSH22,?CSH12>?MSH23		mu {d}lugal-ba-gara2 e2-a ba-ku4|lugal-ba-gara2 e2-a ku4-ra|lugal-ba-gara2
+wall	SH37b,SS04>SH38,SS05>SH39*,SS06*	AMB-06a	mu bad3 ba-du3
+Nanna	MSH43,MAS04,MAS09	AMB-08a	mu en {d}nanna
+Inanna	MAS05,MIS02,MIS04	AMB-10a	mu en {d}inanna|en inanna unu|en inanna unug-ga
+following-only	MSH41,MSH48,MSS06	AMB-11a	mu us2-sa mu us2-sa-a-bi
+throne	?AS03>?AS04*		mu gu-za ba-dim2|gu-za
+Enmah-short	?AS04a>?AS05*		mu en-mah
+stele-short	?SS06>?SS07*		mu na ba-du3|na-ru2-a
+barge-short	?SS08>?SS09*		mu ma2-mah ba-du8
+Amar-Shashrum	MAS06>MAS07		mu {d}amar-{d}suen lugal-e sza-asz-ru-um{ki} mu-hul
+royal-wall	MSH37		mu lugal-e bad3 mu-du3
+Dara-short	?SS02		mu ma2-dara3-abzu ba-ab-du
+Enmemahgalanna	?AS04a		mu en-me-mah-gal-an-na en {d}nanna ba-hun-a
+Enunugalanna-Nanna	?AS05		mu en-unu6-gal-an-na en {d}nanna ba-hun
+Enlil-throne-build	?AS03>?AS04*		mu gu-za {d}en-lil2-la2 ba-du3|gu-za en-lil2 ba-du3
+Shulgi-temple	?MSH39>MSH40		mu e2 {d}szul-gi-ra ba-du3

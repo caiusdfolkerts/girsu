@@ -1,0 +1,126 @@
+# Ur III year names, version 1
+
+[The concordance](year-names-v1.tsv) and [matcher](../years.py) assign candidates
+to a single written formula. A tablet may contain several such formulas. A candidate
+makes no claim that its date applies to the whole tablet or any particular posting.
+
+For example, `mu ur-bi2-lum{ki} ba-hul` can denote Šulgi 45 or Amar-Suen 2.
+Adding `us2-sa` immediately after `mu` gives Šulgi 46 or Amar-Suen 3.
+The fuller `mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul` names the ruler,
+leaving Amar-Suen 2. See [Molina 2016, pp. 7–8](https://journals.openedition.org/comptabilites/pdf/1980#page=8)
+and Molina 2023, AMB-09a/b. Catalogue assignments, frequency and ordering of
+entries play no part in choosing between these candidates.
+
+## Reading the table
+
+* `rule` identifies an event or abbreviation. A suffix such as `+2` in a
+  result indicates two following-year markers.
+* `years` lists the direct assignments first. Commas separate alternatives,
+  and `>` introduces the next **attested** following-year designation. For
+  instance `SH46>SH47a>SH48*` covers the Ki-maš event and its two successors.
+  An empty result means that the matcher found no listed assignment. A year
+  can have several names, including a temporary name and a later one.
+* Two letters and two digits give a ruler and one-based regnal year.
+  Suffixes such as `a`, `L` or `*` locate a CDLI variant within that year.
+  A leading `?` flags a tentative assignment or very short cue. The prefixes
+  `M`, `F` and `C` identify Molina, Firth and Carroué as described below.
+* `source` gives the first of Molina's ambiguity codes where applicable.
+  Each additional stage advances one letter. These 24 sets retain potentially
+  relevant years, including rare or disputed candidates such as SH32 for bare
+  Simurrum and SH28 for the year following Ḫarši. Molina discusses their low
+  likelihood on pp. 285–86. The returned source names the specific entry.
+* `formulas` separates representative spellings and shorter cues with `|`.
+  These are search forms assembled from Girsu spellings and the cited lists.
+  The source locates the historical association. It need not use the exact
+  graphemic rendering or abbreviation in this table.
+
+`FORMULAS[hit.rule]` gives a normalized family label. Following labels use
+a uniform prefixed `us2-sa` and any additional `mu us2-sa-bi` suffixes, even
+when the witness uses a postposed marker. Always retain the original reading.
+`STANDARD[(ruler, year)]` is a convenience index into the first unstarred
+CDLI entry for each represented year. A reverse lookup can be ambiguous, so
+use the matched rule to identify which event occurred in a particular formula.
+
+## Evidence and limits
+
+The matcher uses whole-form equality after folding ATF/Unicode spellings,
+selected determinatives, sign variants, line and word boundaries, number
+notations and endpoint case endings. It retains a named ruler as a constraint.
+For a first year following a change of king, the event can name the preceding
+king. A repetition introduced by `a-ra2` counts an event. In P100163 the
+writing `1(u) la2 1(disz)` gives the ninth defeat, a cue for SH44. It does
+not supply a regnal ordinal.
+
+The matcher marks alternatives, editorial restorations, uncertain signs and
+tentative assignments as `possible`. A sole terminal `mu us2-sa-bi` also
+receives this flag except in the two listed single-marker parallels, SH27*
+and SH47b. In P132827 its literal single following points to SS05, while the
+catalogues assign SS06. The catalogue disagreement should remain visible.
+An `established` match indicates a unique unmarked association under these
+rules. The upstream edition, scope and interpretation still need evaluation.
+
+No gaps are filled with guessed signs. An isolated royal name can be the
+start of any of several formulas. A lone `us2-sa` also lacks an event.
+The specific double formula `mu us2-sa mu us2-sa-a-bi` has the published
+candidate set SH41, SH48, SS06 (AMB-11a).
+
+## Review of Girsu variants
+
+The second review grouped 812 unmatched occurrences by spelling and inspected
+the frequent and shortest accepted cues in each family. It recovered 247
+occurrences without changing any earlier candidate set. The tests exercise
+every listed spelling at each listed stage, check for duplicate normalized
+spellings within a row and check that each candidate appears only once.
+
+* In [P110861](https://cdli.earth/artifacts/110861), `ma` belongs to `ma-da`
+  after `lugal uri5{ki}`. Consuming it as part of the title hides the SS07
+  event. Other systematic variations include `mu-ri2-iq` for `mu-ri-iq`
+  in the wall name and `an-sza-na` for `an-sza-an` in the marriage name.
+* Molina 2023, p. 264, lists [RTC 280](https://cdli.earth/artifacts/128434)
+  under SH06. The short `lugal-e uri5{ki}-ta` retains both SH06 and the
+  competing T6K2 year SH07. An isolated royal title lacks that evidence.
+* In [P506871](https://cdli.earth/artifacts/506871), the editor's
+  `za-ab-sza-<<li>>-li` contributes one final `li` to the comparison key.
+  The original spelling remains intact. This SS07 match and the restored
+  four-city name in [P101742](https://cdli.earth/artifacts/101742) are possible.
+* Three narrow rules retain a named parallel with a warning. The priest in
+  [P204796](https://cdli.earth/artifacts/204796) suggests AS05, but the
+  deity is Nanna where T6K3 has Inanna. [P116009](https://cdli.earth/artifacts/116009)
+  has the same divergence with damaged signs. [P100916](https://cdli.earth/artifacts/100916)
+  has an extra `me` against AS04a. [P100310](https://cdli.earth/artifacts/100310)
+  has a queried final `du` where SS02 has `du8`. All three rules return
+  `possible` even if an upstream transcription omits the editorial marks.
+  None licenses a general substitution between deities, names or final signs.
+
+## Sources
+
+* [Sigrist and Damerow, CDLI year names](https://cdli-gh.github.io/year-names/).
+  The five tables are [Ur-Namma, T6K1](https://cdli-gh.github.io/year-names/HTML/T6K1.htm),
+  [Šulgi, T6K2](https://cdli-gh.github.io/year-names/HTML/T6K2.htm),
+  [Amar-Suen, T6K3](https://cdli-gh.github.io/year-names/HTML/T6K3.htm),
+  [Šū-Suen, T6K4](https://cdli-gh.github.io/year-names/HTML/T6K4.htm) and
+  [Ibbi-Suen, T6K5](https://cdli-gh.github.io/year-names/HTML/T6K5.htm).
+  The lettered Ur-Namma names have no secure numerical positions here.
+  The fragment at IS24 lacks an identifying cue. Neither receives a new
+  number. Several early names have competing assignments to Šulgi. The
+  relevant source note records the unplaced alternative.
+* Manuel Molina, [“I nomi di anno”](https://www.academia.edu/115342260/_I_nomi_di_anno_in_F_Pomponio_ed_Il_regno_della_Terza_Dinastia_di_Ur_Studi_Semitici_NS_25_Roma_2023_pp_259_298),
+  in F. Pomponio (ed.), *Il regno della Terza Dinastia di Ur* (2023),
+  pp. 259–298. The early Šulgi sequence on pp. 262–69 differs from T6K2.
+  Ninlil's boat, for example, falls in SH07 or SH08 depending on the list.
+  The entry for Lugal-Bagara on pp. 268–69 also reports Carroué's SH12
+  proposal. Pages 270–76 document short, regional and following forms,
+  including the specific SH43 choice formula in n. 8. Pages 277–81 discuss
+  uncertainty after IS08. All IS09–23 assignments are marked possible.
+  Pages 281–89 give the AMB families and discuss archive and personal-name
+  evidence that may resolve an individual case.
+* Richard Firth, [“Notes on Year Names of the Early Ur III Period: Šulgi 20–30”](https://cdli.earth/articles/cdlj/2013-1),
+  *CDLJ* 2013/1, §§3.2 and 4.4–6. See especially §3.2.9 on Eridu,
+  n. 17 on the disputed T6K2 45b, and the alternative dating of the hoe
+  accounts. The table keeps 45b as possible alongside SH44 for the short
+  nine-count writing. Firth distinguishes the administrative use of a
+  temporary name from the date of the named event.
+* A. R. George, [*CUSAS* 17 (2011), no. 101, MS 1915](https://soas-repository.worktribe.com/OutputFile/451868#page=9),
+  pp. 207–8, provides a contemporary sequence of short forms from AS01
+  through IS03. [Sumerian Networks III](https://niekveldhuis.github.io/sumnet/PartIII-HarmonizingYearNameFormulaeandProcessingDates.html)
+  supplies the one-based regnal sequence and the separate catalogue formats.

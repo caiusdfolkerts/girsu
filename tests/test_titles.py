@@ -47,6 +47,14 @@ class TitleRepairTests(unittest.TestCase):
             ("nu-banda3-gu4", "overseer"), ("ensi2", "governor"),
             ("gudu4", "gudu_priest"), ("szabra", "administrator"),
             ("muhaldim", "cook"), ("aszgab", "leatherworker"),
+            ("lu2 kas4", "messenger"), ("lu2-kas4", "messenger"),
+            ("lu2 kin-gi4-a", "messenger"), ("lu2 kin-gi4-a lugal", "messenger"),
+            ("sukkal kas4", "messenger"), ("ugula kikken", "overseer"),
+            ("ugula kikken2", "overseer"), ("ugula usz-bar", "overseer"),
+            ("ugula-me", "overseer"), ("nu-banda3-ta", "overseer"),
+            ("nu-banda3-gu4-me", "overseer"), ("dub-sar lugal", "scribe"),
+            ("szabra-e2", "administrator"), ("szabra-ta", "administrator"),
+            ("szabra-ne", "administrator"),
         ]:
             with self.subTest(office=office):
                 record, raw = fixture(office)
@@ -60,7 +68,8 @@ class TitleRepairTests(unittest.TestCase):
                 self.unchanged(record, raw)
 
     def test_open_or_qualified_terms(self):
-        for term in ("sanga", "sukkal", "sukkal-mah", "ra2-gaba", "lu2 kas4",
+        for term in ("sanga", "sukkal", "sukkal-mah", "ra2-gaba", "ra-gaba",
+                     "sukkal lugal", "kas4", "lu2 kas4#",
                      "ugula kas4", "engar-ta", "dub-sar#", "[sagi]", "ensi2?"):
             self.unchanged(*fixture(term))
         for written in ("[engar]", "engar#", "engar?", "engar-ta", "lu2-engar", "engar engar"):
@@ -69,6 +78,29 @@ class TitleRepairTests(unittest.TestCase):
         record["document"]["evidence"][0]["spans"][0].update(
             token_start=1, character_start=4, character_end=9)
         self.unchanged(record, raw)
+
+    def test_phrase_must_be_contiguous_and_unique_in_evidence(self):
+        for written in ("lu2 x kas4", "lu2 kas4?", "lu2 kas4 lu2 kas4", "lu2-kas4"):
+            self.unchanged(*fixture("lu2 kas4", written))
+        record, raw = fixture("lu2 kas4")
+        record["document"]["evidence"][0]["spans"][0]["token_end"] = 2
+        self.unchanged(record, raw)
+
+    def test_existing_discussion_outside_title_targets(self):
+        for term, text in (
+            ("lu2 kas4", "Preserve the native LU2-KAS4 title without a controlled gloss."),
+            ("nu-banda3", "The nu-banda3 office is outside the coarse categories."),
+            ("nu-banda3-gu4", "The nu-banda office is retained in its native scope."),
+            ("szabra-ne", "The SHABRA title remains native."),
+            ("ugula kikken", "The ugula here is an unresolved office."),
+            ("dub-sar", "The DUBSAR is a specific office in this proceeding."),
+        ):
+            record, raw = fixture(term)
+            record["reasoning"] = [{"id": "r1", "text": text, "evidence_refs": ["ev1"]}]
+            self.unchanged(record, raw)
+        record, raw = fixture("lu2 kas4")
+        record["reasoning"] = [{"id": "r1", "text": "The last month is damaged."}]
+        self.assertEqual(len(repair_titles(record, raw)), 1)
 
     def test_existing_decisions_and_targets(self):
         for code in (None, "administrator", "governor"):

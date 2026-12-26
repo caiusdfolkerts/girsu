@@ -1,5 +1,7 @@
 """Narrow V1 lexical corrections on already adopted, unguarded title relations."""
 
+import re
+
 from . import _witness
 from .common import line_tokens
 
@@ -8,16 +10,31 @@ from .common import line_tokens
 # containing an office sign equivalent to that office, or settle its bearer.
 TITLE_CODES = {
     "dub-sar": "scribe",
+    "dub-sar lugal": "scribe",
     "sagi": "cupbearer",
     "engar": "farmer",
     "ugula": "overseer",
+    "ugula-me": "overseer",
+    "ugula kikken": "overseer",
+    "ugula kikken2": "overseer",
+    "ugula usz-bar": "overseer",
     "nu-banda3": "overseer",
+    "nu-banda3-ta": "overseer",
     "nu-banda3-gu4": "overseer",
+    "nu-banda3-gu4-me": "overseer",
     "ensi2": "governor",
     "gudu4": "gudu_priest",
     "szabra": "administrator",
+    "szabra-e2": "administrator",
+    "szabra-ta": "administrator",
+    "szabra-ne": "administrator",
     "muhaldim": "cook",
     "aszgab": "leatherworker",
+    "lu2 kas4": "messenger",
+    "lu2-kas4": "messenger",
+    "lu2 kin-gi4-a": "messenger",
+    "lu2 kin-gi4-a lugal": "messenger",
+    "sukkal kas4": "messenger",
 }
 
 
@@ -31,6 +48,36 @@ def _guarded(record):
             if target["field"] != "/search_form":
                 protected.add(target["record_id"])
     return protected
+
+
+def _mentioned_in_reasons(record, words):
+    """Reserve native terms discussed in reasons outside formal title targets.
+
+    Earlier records sometimes discuss the whole posting rather than the title
+    field. An exact native reference is enough to defer. Do not select a
+    meaning by parsing the author's prose.
+    """
+    def compact(text):
+        return re.sub(r"[^a-z0-9]", "", text.lower()).replace("sz", "sh")
+
+    reasons = [compact(reason["text"]) for reason in record.get("reasoning", ())]
+    # A discussion can use the stem alone, or omit the sign index in prose.
+    # These spelling variants are exclusion tests only.
+    stems = {
+        "nu-banda3": "nubanda",
+        "nu-banda3-ta": "nubanda",
+        "nu-banda3-gu4": "nubanda",
+        "nu-banda3-gu4-me": "nubanda",
+        "szabra-e2": "shabra",
+        "szabra-ta": "shabra",
+        "szabra-ne": "shabra",
+        "ugula-me": "ugula",
+        "lu2 kas4": "lu2kas4",
+        "lu2 kin-gi4-a": "lu2kingi4a",
+        "lu2 kin-gi4-a lugal": "lu2kingi4a",
+    }
+    return {word for word in words
+            if any(stems.get(word, compact(word.split()[0])) in text for text in reasons)}
 
 
 def repair_titles(record, original: bytes) -> list[tuple[str, str, str, str]]:
@@ -54,6 +101,7 @@ def repair_titles(record, original: bytes) -> list[tuple[str, str, str, str]]:
     subjects = {m["id"] for m in record["mentions"]
                 if m["kind"] in {"person", "unnamed_role_holder", "collective"}}
     protected = _guarded(record)
+    discussed = _mentioned_in_reasons(record, {rel["value"]["native_term"] for _, rel in candidates})
     changes = []
     for i, relation in candidates:
         subject = relation["subject_id"]
@@ -61,6 +109,9 @@ def repair_titles(record, original: bytes) -> list[tuple[str, str, str, str]]:
             continue
         value = relation["value"]
         word = value["native_term"]
+        if word in discussed:
+            continue
+        phrase = word.split()
         matches = set()
         for key in relation["evidence"]:
             for span in anchors[key]:
@@ -68,8 +119,9 @@ def repair_titles(record, original: bytes) -> list[tuple[str, str, str, str]]:
                     continue
                 line = span["line"]
                 tokens = line_tokens(lines[line - 1])
-                for pos in range(span["token_start"], span["token_end"]):
-                    if tokens[pos] == word:
+                stop = span["token_end"] - len(phrase) + 1
+                for pos in range(span["token_start"], stop):
+                    if tokens[pos:pos + len(phrase)] == phrase:
                         matches.add((line, pos))
         if len(matches) != 1:
             continue

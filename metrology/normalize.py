@@ -58,7 +58,8 @@ class Reading:
 
     def _components(self):
         if self.function == "rate" or self.reason not in (
-                None, "native vector", "no attested standard", "partial standard scope"):
+                None, "native vector", "no attested standard", "partial standard scope",
+                "incommensurable units"):
             raise Incompatible("no supported native amount")
         a = self.native
         ev = self.evidence[0]

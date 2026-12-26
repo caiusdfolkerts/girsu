@@ -74,7 +74,9 @@ def _rules():
           ("1/10800", "atf:sze-ta"))
     table("relative_work", "Englund pp. 124–127, 172–173",
           (1, "worker-day atf:gurusz%20u4%201%28disz%29-sze3 atf:geme2%20u4%201%28disz%29-sze3 "
-           "atf:geme2%20gurusz%20u4%201%28disz%29-sze3 atf:u4%201%28disz%29-sze3"),
+           "atf:geme2%20gurusz%20u4%201%28disz%29-sze3 atf:u4%201%28disz%29-sze3 "
+           "atf:%5Bgeme2%20u4%201%28disz%29-sze3 atf:%5Bgeme2%20u4%201%28disz%29-sze3%5D "
+           "atf:geme2%20u4%201%28disz%29-%5Bsze3%5D atf:%5Bu4%201%28disz%29-sze3%5D"),
           (1, "atf:gurusz%20u4 atf:geme2%20u4 atf:gurusz atf:geme2", "explicit day"),
           ("1/60", "atf:gin2 atf:gin2%5D", "workday component"))
     # Period names are separate scales. No implied month or year length.
@@ -87,12 +89,27 @@ def _rules():
     for unit in ("atf:igi%201%28u%29%205%28disz%29-gal2-bi",
                  "atf:igi%201%28u%29%205%28disz%29-gal2", "atf:igi-5%28disz%29-gal2"):
         rules["ratio", unit] = Rule("ratio", Fraction(1), "P204523 q48–53", "written reciprocal")
-    rules["relative_work", "atf:a2"] = Rule("atf:a2", Fraction(1), "Girsu V1 §3, P131513 q34", "local")
     for unit in ("atf:%5Bgurdub", "atf:gurdub%5D"):
         rules["count", unit] = Rule("atf:gurdub", Fraction(1), "P204092 q1, P340546", "local")
-    rules["relative_work", "atf:erin2"] = Rule("atf:erin2", Fraction(1), "P203111 q1", "local")
-    rules["length", "atf:gin2"] = Rule("atf:gin2", Fraction(1), "P206139 q1–2", "local")
-    rules["time", "atf:iti%20diri"] = Rule("atf:iti%20diri", Fraction(1), "P110974 measure2", "local")
+    # Each spelling is a separate, source-local coefficient. No equivalences.
+    for dim, reference, names in (
+        ("relative_work", "P131513 q34, P123184 q12", "a2 a2%23 a2%21 a2%5D"),
+        ("relative_work", "P114487 q1, P380202 q1", "asz asz%40c disz"),
+        ("relative_work", "P135588 q35, Englund 2010 p. 106", "%7Bgesz%7Dgaba-tab"),
+        ("relative_work", "P203111 q1, P102514 q1–12", "erin2 sza3-gu4 ug3-IL2"),
+        ("relative_work", "P102539 q17, P102623 q38–39", "dam-gar3%20ku3-la2 lu2%20sar"),
+        ("relative_work", "P105733 q9, P102682 q3, P110578 q1",
+         "gu4-gesz-ur3%20u4%201%28disz%29-sze3 gu4%20u4 gu4%20apin"),
+        ("area", "P113953 q19, P135219 q1", "GAN2"),
+        ("area", "P102527 q105, q123, q147, P210016 q138", "asz ban2 barig"),
+        ("length", "P206139 q1–2", "gin2"),
+        ("length", "P108412 q2", "mer kur"),
+        ("length", "P202603 q50", "kusz3-tur %5Bkusz3-tur"),
+        ("time", "P110974 measure2", "iti%20diri"),
+    ):
+        for name in names.split():
+            unit = "atf:" + name
+            rules[dim, unit] = Rule(unit, Fraction(1), reference, "local")
     return MappingProxyType(rules)
 
 

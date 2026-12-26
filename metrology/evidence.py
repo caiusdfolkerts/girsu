@@ -199,7 +199,8 @@ class Context:
                 line = self.lines[span["line"] - 1]
                 tokens = re.findall(r"[^ \t]+", _PREFIX.sub("", line.rstrip("\r")))
                 for i in range(span["token_start"], span["token_end"]):
-                    if tokens[i:i+3] == [role, "u4", "1(disz)-sze3"]:
+                    if (tokens[i:i+2] == [role, "u4"] and i + 2 < len(tokens)
+                            and tokens[i+2] in {"1(disz)-sze3", "1(disz)-[sze3]", "<1(disz)>-sze3"}):
                         return True
         return False
 

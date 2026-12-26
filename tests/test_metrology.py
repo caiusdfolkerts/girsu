@@ -262,6 +262,33 @@ class Corpus(unittest.TestCase):
         with self.assertRaises(Incompatible):
             third + half
 
+    def test_sowing_norm_and_native_survey_axes(self):
+        b = self.book("P135588")
+        work, rate = b["measure61"].value, b["measure62"].value
+        self.assertEqual(work.scale, rate.per)
+        self.assertEqual(work.number * rate.number, b["measure63"].value.number)
+        self.assertEqual(b["measure63"].value.number, 735)
+        self.assertIsNone(b["measure295"].value)
+        with self.assertRaises(Incompatible):
+            work.to("worker-day")
+        survey = self.book("P102527")
+        self.assertEqual(survey["measure115"].value.scale.dimension, "area")
+        self.assertIsNone(survey["measure139"].value)
+        with self.assertRaises(Incompatible):
+            survey["measure115"].value.to("iku")
+        roster = self.book("P114487")
+        with self.assertRaises(Incompatible):
+            roster["measure1"].value + roster["measure2"].value
+
+    def test_adopted_day_formula_does_not_convert_calendar_periods(self):
+        b = self.book("P205657")
+        self.assertEqual(b["measure8"].value.number, Fraction(195991, 10))
+        self.assertIsNone(b["measure1"].value)
+        self.assertEqual(dict(b["measure1"].native_vector().components), {"month": 24, "u4": 23})
+        work = self.book("P111567")
+        self.assertEqual(work["measure3"].value.number, 62580)
+        self.assertIsNone(work["measure1"].value)
+
     def test_local_units_and_linked_time(self):
         b = self.book("P205142")
         recap = next(c for c in b.checks() if c.target == "measure34")

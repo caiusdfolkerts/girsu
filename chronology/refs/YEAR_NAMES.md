@@ -22,6 +22,12 @@ entries play no part in choosing between these candidates.
   can have several names, including a temporary name and a later one.
 * Two letters and two digits give a ruler and one-based regnal year.
   Suffixes such as `a`, `L` or `*` locate a CDLI variant within that year.
+  For an unplaced Ur-Namma name, a letter **in place of both digits**
+  identifies the name in the specified list. For example, [P128418](https://cdli.earth/artifacts/128418)
+  has the road formula, Molina UNa and CDLI T6K1 b. The result has
+  `ruler="UN"`, `year=None`, status `unplaced`, and both locators. A competing
+  unplaced reading also prevents a unique numerical result. Letters from
+  different lists cannot be compared as ordinals.
   A leading `?` flags a tentative assignment or very short cue. The prefixes
   `M`, `F` and `C` identify Molina, Firth and Carroué as described below.
 * `source` gives the first of Molina's ambiguity codes where applicable.
@@ -103,7 +109,7 @@ spellings within a row and check that each candidate appears only once.
   The lettered Ur-Namma names have no secure numerical positions here.
   The fragment at IS24 lacks an identifying cue. Neither receives a new
   number. Several early names have competing assignments to Šulgi. The
-  relevant source note records the unplaced alternative.
+  corresponding rules return the unplaced alternative separately.
 * Manuel Molina, [“I nomi di anno”](https://www.academia.edu/115342260/_I_nomi_di_anno_in_F_Pomponio_ed_Il_regno_della_Terza_Dinastia_di_Ur_Studi_Semitici_NS_25_Roma_2023_pp_259_298),
   in F. Pomponio (ed.), *Il regno della Terza Dinastia di Ur* (2023),
   pp. 259–298. The early Šulgi sequence on pp. 262–69 differs from T6K2.

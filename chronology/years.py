@@ -16,7 +16,7 @@ FORMULAS: dict[str, str] = {}  # The matching event family, including following 
 
 class YearMatch(NamedTuple):
     ruler: str
-    year: int
+    year: int | None
     rule: str
     quality: str
     source: str
@@ -179,6 +179,10 @@ def _candidate(code: str, rule: str, ref: str, n: int) -> YearMatch:
     else:
         king = ("UN", "SH", "AS", "SS", "IS").index(label[:2]) + 1
         source = f"CDLI T6K{king} {label[2:].lstrip('0')}"
+    if label.startswith("UN") and label[2].isalpha():
+        if ref.startswith("T6K1 "):
+            source += ", CDLI " + ref
+        return YearMatch("UN", None, rule + (f"+{n}" if n else ""), "unplaced", source)
     ruler, year = label[:2], int(label[2:4])
     if ref.startswith("AMB-"):
         source = "Molina 2023 " + ref[:-1] + chr(ord(ref[-1]) + n)
@@ -188,8 +192,6 @@ def _candidate(code: str, rule: str, ref: str, n: int) -> YearMatch:
         source += "/b"
     elif rule == "Enmahgalanna-choice":
         source += "/c"
-    elif rule == "Ningublaga":
-        source += ", cf. Molina 2023 UNg* (unplaced)"
     elif rule == "Enunugalanna-Nanna":
         source += ", cf. P204796 (Nanna differs)"
     elif rule == "Dara-short":
@@ -200,10 +202,6 @@ def _candidate(code: str, rule: str, ref: str, n: int) -> YearMatch:
         source += ", cf. Firth 2013 n. 17"
     elif rule == "Ennamshita":
         source += ", cf. Firth 2013 §3.2.9"
-    elif rule in ("Ninlil-chariot", "Nintu-canal", "Lugal-Bagara"):
-        # CDLI also gives a lettered Ur-Namma year, with no established ordinal.
-        letter = {"Ninlil-chariot": "o", "Nintu-canal": "i", "Lugal-Bagara": "q" if n else "p"}
-        source += f", cf. CDLI T6K1 {letter[rule]} (unplaced)"
     if ruler == "IS" and year > 8:
         source += ", cf. Molina 2023 pp. 277–81"
     quality = "possible" if code.startswith("?") or (ruler == "IS" and year > 8) else "established"
@@ -225,7 +223,7 @@ def _load() -> None:
                 for code in group.split(","):
                     hit = _candidate(code, row["rule"], row["source"], n)
                     FORMULAS[hit.rule] = label
-                    if code.lstrip("?").startswith(hit.ruler) and "*" not in code:
+                    if hit.year and code.lstrip("?").startswith(hit.ruler) and "*" not in code:
                         STANDARD.setdefault((hit.ruler, hit.year), label)
                     # A following year may commemorate the preceding ruler's act.
                     king = previous.get(hit.ruler) if n and hit.year == 1 else hit.ruler
@@ -258,5 +256,5 @@ def match_year(raw: str | None) -> tuple[YearMatch, ...]:
         and re.search(r"-mu-us2-sa(?:-a)?-bi$", _spelling(raw))
     )
     if len(hits) > 1 or _EDITORIAL.search(raw) or postposed:
-        return tuple(h._replace(quality="possible") for h in hits.values())
+        return tuple(h._replace(quality="possible") if h.year else h for h in hits.values())
     return tuple(hits.values())

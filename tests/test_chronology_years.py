@@ -9,7 +9,7 @@ from chronology.years import FORMULAS, REFERENCE, STANDARD, _key, match_year
 
 
 def labels(raw):
-    return {f"{h.ruler}{h.year:02}" for h in match_year(raw)}
+    return {f"{h.ruler}{h.year:02}" if h.year else h.ruler for h in match_year(raw)}
 
 
 class YearNames(unittest.TestCase):
@@ -146,6 +146,13 @@ class YearNames(unittest.TestCase):
                     "mu ki-masz{ki} ba-hul / mu an-sza-an{ki} ba-hul", "lugal"):
             self.assertFalse(match_year(raw), raw)
 
+    def test_unplaced_ur_namma(self):
+        hit, = match_year("mu ur-{d}namma lugal-e sig-ta igi-nim-sze3 giri3 si bi2-sa2-a")
+        self.assertEqual((hit.ruler, hit.year, hit.quality), ("UN", None, "unplaced"))
+        self.assertEqual(hit.source, "Molina 2023 UNa, CDLI T6K1 b")
+        self.assertEqual(labels("mu {d}lugal-ba-gara2"), {"UN", "SH22", "SH12"})
+        self.assertEqual(labels("mu us2 e2 {d}nin-gubalag ki ba-a-gar"), {"UN", "SH02"})
+
     def test_reference_round_trips(self):
         for (ruler, year), raw in STANDARD.items():
             self.assertIn(f"{ruler}{year:02}", labels(raw), raw)
@@ -156,7 +163,8 @@ class YearNames(unittest.TestCase):
                 forms = row["formulas"].split("|")
                 self.assertEqual(len({_key(f) for f in forms}), len(forms), row["rule"])
                 for n, stage in enumerate(row["years"].split(">")):
-                    expected = {c.lstrip("?MFC")[:4] for c in stage.split(",")}
+                    codes = (c.lstrip("?MFC") for c in stage.split(","))
+                    expected = {c[:4] if c[2].isdigit() else c[:2] for c in codes}
                     for s in forms:
                         raw = "mu " + ("us2-sa " if n else "") + s.removeprefix("mu ")
                         raw += " mu us2-sa-bi" * max(0, n-1)

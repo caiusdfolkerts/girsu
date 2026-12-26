@@ -1,7 +1,20 @@
 rule	years	source	formulas
 Ur-Namma	UN01		mu ur-{d}namma lugal
+Ur-Namma-roads	MUNa	T6K1 b	mu ur-{d}namma lugal-e sig-ta igi-nim-sze3 giri3 si bi2-sa2-a|ur-{d}namma lugal-e sig-ta igi-nim-sze3 giri3 si bi-sa2-a|ur-{d}namma lugal-e sig-ta igi-nim-sze3 gir3 si bi2-sa2-a
+Ur-Namma-justice	UNc		mu ur-{d}namma ni3-si-sa2 kalam-ma mu-ni-gar
+Ur-Namma-Inanna	MUNb	T6K1 d	mu en {d}inanna unu{ki}-a dumu ur-{d}namma lugal-a masz-e ba-pa3-da|en-inanna unug-a dumu ur-namma lugal-a masz-e ba-pad3-da
+Ur-wall	MUNe	T6K1 e	mu bad3 uri5{ki} ba-du3-a
+Nippur-kingship	UNf		mu lugal-e nibru{ki}-ta nam-lugal szu ba-ti-a
+Nanna-temple	UNg		mu e2-{d}nanna ba-du3-a
+Nanna-choice-unplaced	UNh		mu en-{d}nanna masz-e ba-pad3-da
+Ishkur-choice	MUNf	T6K1 j	mu eresz-dingir {d}iszkur masz-e pa3-da|nin-dingir-iszkur masz-e pad3-da
+Gutium	UNk		mu gu-ti-um{ki} ba-hul
+Ninsun-temple	MUNc	T6K1 l	mu e2 {d}nin-sun2 uri5{ki}-ma ba-du3-a|e2 nin-sun2 uri5-a ba-du3-a|e2 nin-sumun uri5-ma ba-du3-a
+Enlil-temple	UNm		mu e2-{d}en-lil2-la2 ba-du3-a
+Ur-Namma-canal	MUNd	T6K1 n	mu i7 en-sig-nun ur-{d}namma lugal-e mu-ba-al-la|i7 en-sig-nun ba-ba-al|id2-en-erin2-nun ba-ba-al-la
+Lamma-choice	MUNh		mu eresz-dingir {d}lamma masz-e pa3-da
 Shulgi	SH01		mu szul-gi lugal
-Ningublaga	?SH02		mu usz e2-{d}nin-gublaga ki ba-a-gar|usz e2 nin-gubalag ba-a-gar|usz e2 nin-gublaga ba-gar
+Ningublaga	?SH02,?MUNg*		mu usz e2-{d}nin-gublaga ki ba-a-gar|usz e2 nin-gubalag ba-a-gar|usz e2 nin-gublaga ba-gar
 lapis-throne	SH03,?MSH02		mu szul-gi lugal uri5{ki}-ma-ke4 {gesz}gu-za za-gin3 {d}en-lil2-ra i-na-ku4-ra|gu-za za-gin3 en-lil2-ra i3-na-ku4-ra
 Ninurta	SH04>MSH05		mu usz e2-{d}nin-urta ki ba-a-gar|usz e2 nin-urta
 Eanna	SH05		mu bad3 gal e2-an-na ba-du3-a
@@ -94,9 +107,9 @@ Nanna-choice	MSH43>SH44*		mu en {d}nanna masz-e i3-pa3|en nanna masz-e pa3|en na
 Nanna-priest	AS04a,AS09>AS05*,SS01*	AMB-08b	mu en {d}nanna ba-hun
 Inanna-priest	AS05,IS04>AS06*,MIS05	AMB-10b	mu en {d}inanna ba-hun|en inanna unug ba-hun|en inanna unug-ga ba-hun
 royal-daughter	SH30a,IS05>MSH31,IS06*	AMB-05a	mu dumu-munus lugal|dumu lugal
-Ninlil-chariot	?MSH03		mu {gesz}gigir {d}nin-lil2 ba-dim2-ma
-Nintu-canal	?MSH14		mu i7 a-{d}nin-tu ba-al|id2 a-nin-tu ba-al|i7 a-nin-tu ba-ba-al-la|i7 nin-tu ba-ba-al
-Lugal-Bagara	?MSH22,?CSH12>?MSH23		mu {d}lugal-ba-gara2 e2-a ba-ku4|lugal-ba-gara2 e2-a ku4-ra|lugal-ba-gara2
+Ninlil-chariot	?MSH03,UNo		mu {gesz}gigir {d}nin-lil2 ba-dim2-ma
+Nintu-canal	?MSH14,UNi		mu i7 a-{d}nin-tu ba-al|id2 a-nin-tu ba-al|i7 a-nin-tu ba-ba-al-la|i7 nin-tu ba-ba-al
+Lugal-Bagara	?MSH22,?CSH12,UNp>?MSH23,UNq		mu {d}lugal-ba-gara2 e2-a ba-ku4|lugal-ba-gara2 e2-a ku4-ra|lugal-ba-gara2
 wall	SH37b,SS04>SH38,SS05>SH39*,SS06*	AMB-06a	mu bad3 ba-du3
 Nanna	MSH43,MAS04,MAS09	AMB-08a	mu en {d}nanna
 Inanna	MAS05,MIS02,MIS04	AMB-10a	mu en {d}inanna|en inanna unu|en inanna unug-ga

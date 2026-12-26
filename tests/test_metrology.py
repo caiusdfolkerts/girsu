@@ -292,6 +292,33 @@ class Corpus(unittest.TestCase):
         self.assertIn("q2", r.evidence[0].qualifications)
         self.assertIn("reconstructed amount, written coefficient unknown", r.assumptions)
         self.assertIn("dependent membership", {c.status for c in b.checks()})
+        group = b.memberships["membership4"][1]
+        original = self.graph._source_original(b.row["record"])
+        group["state"] = "partial"
+        changed = Account(b.row, original, "conventional")
+        self.assertIsNone(changed["measure1"].value)
+        self.assertEqual(changed["measure22"].value, b["measure22"].value)
+        self.assertEqual(changed["measure2"].value.number, 480)
+        group["state"] = "complete"
+        group["member_measurement_ids"].remove("measure11")
+        self.assertIsNone(Account(b.row, original, "conventional")["measure1"].value)
+
+    def test_reconstruction_cannot_contradict_written_terms(self):
+        b = self.book("P141890")
+        self.assertEqual(b["measure2"].value.number, 9960)
+        terms = b["measure2"].measurement["expression"]["terms"]
+        original = self.graph._source_original(b.row["record"])
+        for i, n in [(0, "3"), (1, "47")]:
+            old = terms[i]["number"]
+            terms[i]["number"] = n
+            for mode in ("native", "strict", "conventional"):
+                r = Account(b.row, original, mode)["measure2"]
+                self.assertEqual(r.reason, "expression mismatch")
+                with self.assertRaises(Incompatible):
+                    r.native_vector()
+            terms[i]["number"] = old
+        self.assertIsNone(terms[2]["number"])
+        self.assertEqual(self.book("P132759")["measure7"].value.number, 3)
 
     def test_royal_caption_is_not_a_literal_standard(self):
         self.assertIsNone(self.book("P114361", "strict")["measure2"].value)

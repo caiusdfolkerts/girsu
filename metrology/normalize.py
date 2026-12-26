@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 import re
 
-from .arithmetic import Incompatible, NativeVector, Scale, Value, replay, vector
+from .arithmetic import Incompatible, NativeVector, Scale, Value, check_expression, vector
 from .evidence import Evidence, parts
 from .units import GUR_LADDER, RULES, VERSION
 
@@ -264,13 +264,11 @@ def normalize(row, context, entry, item, m, pointer, mode):
                 and "gur" in (quantities[1].get("components") or {})
                 and "sila3" in (quantities[0].get("components") or {})):
             raise ValueError("native sila-per-gur clause")
-        if context.reconstruction(m):
-            assumptions.append("reconstructed amount, written coefficient unknown")
-        elif m.get("expression"):
-            written = replay(m["expression"])
-            adopted = vector(quantities[0].get("components"))
-            if any(written.get(u, 0) != adopted.get(u, 0) for u in written.keys() | adopted.keys()):
-                raise ValueError("expression mismatch")
+        if m.get("expression"):
+            reconstruction = context.reconstruction(m)
+            check_expression(m["expression"], quantities[0].get("components"), reconstruction)
+            if reconstruction:
+                assumptions.append("reconstructed amount, written coefficient unknown")
         elif not m.get("derivation"):
             raise ValueError("missing expression")
         values = [_scalar(q, ev, mode, context, entry, item, m, assumptions)

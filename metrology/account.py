@@ -264,6 +264,31 @@ class Account:
         first = self[ids[0]].native_vector()
         return first if operation == "copy" else first - self[ids[1]].native_vector()
 
+    def _check_reconstruction(self, target, total, known):
+        """The minuend's independent membership must justify exactly this subtraction."""
+        groups = [g for _, g in self.memberships.values() if g.get("target_measurement_ref") == total]
+        if (len(groups) != 1 or groups[0].get("state") != "complete"
+                or self.context.uncertain(groups[0]["id"])):
+            raise Incompatible("unsupported reconstruction membership")
+        members = groups[0].get("member_measurement_ids") or ()
+        remaining = set(members)
+        if target not in remaining or len(remaining) != len(members):
+            raise Incompatible("invalid reconstruction membership")
+        remaining.remove(target)
+        # A known subtotal may collect members through several additions.
+        pending, seen = [known], set()
+        while pending:
+            mid = pending.pop()
+            if mid in remaining:
+                remaining.remove(mid)
+            elif mid not in seen and self.recipes.get(mid, {}).get("operation") in ("add", "sum_members"):
+                pending.extend(self[mid].dependencies)
+            else:
+                raise Incompatible("reconstruction operand mismatch")
+            seen.add(mid)
+        if remaining:
+            raise Incompatible("reconstruction operand mismatch")
+
     def _compare(self, pointer, target, ids, operation, rule, group=None):
         expected = residual = reason = None
         notes = [note for k in (target, *ids) if k in self.readings for note in self[k].assumptions]
@@ -281,7 +306,9 @@ class Account:
                 raise Incompatible("invalid operand list")
             if operation != "sum_members" and len(ids) != (1 if operation == "copy" else 2):
                 raise Incompatible("invalid arity")
-            if any(target in self._scope(key) for key in ids) and operation == "sum_members":
+            if rule.get("mode") == "reconstruct" and operation == "subtract":
+                self._check_reconstruction(target, *ids)
+            if operation == "sum_members" and any(target in self._scope(key) for key in ids):
                 raise Incompatible("dependent membership")
             if (self.mode == "native" and operation in {"copy", "add", "subtract", "sum_members"}
                     and target in self.readings and self[target].function != "rate"):

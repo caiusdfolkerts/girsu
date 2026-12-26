@@ -66,6 +66,20 @@ class Accounting(unittest.TestCase):
         self.assertTrue(all(r.value is None for r in a))
         self.assertTrue(all(c.status != "equal" for c in a.checks()))
 
+    def test_subtraction_needs_independent_membership_only_for_reconstruction(self):
+        x, y = posting("x", 5), posting("y", 3)
+        z = posting("z", 2, "subtract", "x", "y")
+        self.assertEqual(ledger(x, y, z)["z"].value.number, 2)
+        z["measurements"][0]["derivation"]["mode"] = "reconstruct"
+        self.assertIsNone(ledger(x, y, z)["z"].value)
+        x["membership"] = dict(id="g", state="complete", target_measurement_ref="x",
+                               member_measurement_ids=["z", "y"])
+        self.assertEqual(ledger(x, y, z)["z"].value.number, 2)
+        row = ledger(x, y, z).row
+        row["record"]["qualifications"] = [dict(id="q1", impact=["permitted_use"],
+            support="ambiguous", targets=[dict(record_id="g", field="/member_measurement_ids")])]
+        self.assertIsNone(Account(row, b"", "conventional")["z"].value)
+
     def test_withheld_recipe_has_no_native_arithmetic_escape(self):
         z = posting("z", 4, "copy", "x")
         z["measurements"][0]["adopted"]["components"]["ban2"] = "1"

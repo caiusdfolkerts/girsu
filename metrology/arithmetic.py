@@ -103,12 +103,11 @@ def vector(components):
     return {unit: exact(n) for unit, n in components.items()}
 
 
-def replay(expression):
-    """Return the signed written vector, independently of any conversions."""
+def _replay(expression, reconstruction):
     rule = expression["rule"]
     if rule not in ("native_vector", "entity_count"):
         raise ValueError("unresolved expression")
-    result = {}
+    result, gaps = {}, set()
     for term in expression["terms"]:
         if term.get("deleted"):
             continue
@@ -117,11 +116,29 @@ def replay(expression):
         unit = "count" if rule == "entity_count" else term.get("unit")
         if not unit:
             raise ValueError("missing native unit")
-        n = exact(term["number"])
-        result[unit] = result.get(unit, 0) + (n if term["op"] == "add" else -n)
-    if not result:
+        sign = 1 if term["op"] == "add" else -1
+        if reconstruction and term["number"] is None:
+            gaps.add((unit, sign))
+            continue
+        result[unit] = result.get(unit, 0) + sign * exact(term["number"])
+    if not result and not gaps:
         raise ValueError("no operative terms")
-    return result
+    return result, gaps
+
+
+def replay(expression):
+    """Return the signed written vector, independently of any conversions."""
+    return _replay(expression, False)[0]
+
+
+def check_expression(expression, components, reconstruction):
+    """A lost coefficient cannot change a different unit or reverse its sign."""
+    written, gaps = _replay(expression, reconstruction)
+    adopted = vector(components)
+    for unit in written.keys() | adopted.keys():
+        delta = adopted.get(unit, 0) - written.get(unit, 0)
+        if delta and (unit, 1 if delta > 0 else -1) not in gaps:
+            raise ValueError("expression mismatch")
 
 
 @dataclass(frozen=True)

@@ -8,6 +8,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import io
 import json
 import sqlite3
 from collections import Counter, defaultdict
@@ -104,12 +105,18 @@ def compare_index(path, complete, discrepancies, export=None):
                 raise SystemExit(f'Unexpected residual for {key}: {actual[key]} vs {complete[key]}')
     for (test, status), count in sorted(counts.items()):
         print(f'  {test} -> {status}: {count}')
+    # Pin every result and hold, including the individual identities of the
+    # seven trial equalities that are insufficient for a production check.
+    output = io.StringIO(newline='')
+    writer = csv.writer(output)
+    writer.writerow(('source_id', 'pointer', 'preserved_discrepancy', 'dimension',
+                     'trial', 'trial_delta', 'conventional', 'delta', 'unit'))
+    writer.writerows(details)
+    data = output.getvalue().encode('utf-8')
+    if hashlib.sha256(data).hexdigest() != 'eb857de4a30134d4f8251129caf2b024f91755d3f7471696e6996f0f9ca44f91':
+        raise SystemExit('Conventional results differ from the pinned reconciliation')
     if export:
-        with export.open('w', encoding='utf-8', newline='') as fp:
-            writer = csv.writer(fp)
-            writer.writerow(('source_id', 'pointer', 'preserved_discrepancy', 'dimension',
-                             'trial', 'trial_delta', 'conventional', 'delta', 'unit'))
-            writer.writerows(details)
+        export.write_bytes(data)
 
 
 def main():

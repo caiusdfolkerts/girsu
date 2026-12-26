@@ -11,6 +11,8 @@ MODES = ("native", "strict", "conventional")
 
 
 def _designation(a, evidence):
+    if evidence.work_sar:
+        return "irrigation work"
     return (a.get("standard_ref") or (a.get("native_standard") or {}).get("native_term_id")
             or ("scoped " + " / ".join(evidence.labels) if evidence.royal else None))
 
@@ -66,8 +68,9 @@ class Reading:
 
     @property
     def rules(self):
-        return tuple((a.get("dimension"), u, RULES.get((a.get("dimension"), u)))
-                     for a in parts(self.native) for u in a.get("components") or {})
+        return tuple((a.get("dimension"), u, ev.rule(a.get("dimension"), u))
+                     for ev, a in zip(self.evidence, parts(self.native))
+                     for u in a.get("components") or {})
 
 
 def _oil(context, entry, item):
@@ -105,15 +108,19 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
     # its scale local prevents back-door conversion or cross-source pooling.
     tag = _designation(a, ev)
     unit = next(iter(components))
-    first = RULES.get((dim, unit))
+    first = ev.rule(dim, unit)
     if first and first.condition == "local" and len(components) == 1:
         return Value(components[unit], Scale(dim, unit, f"local:{context.local}"))
     if dim not in ("count", "ratio") and (mode == "native" or (mode == "strict" and not ev.royal)):
         if len(components) != 1:
             raise ValueError("native vector" if mode == "native" else "no attested standard")
-        if not first or first.condition != "ordinary":
+        if not first or first.condition not in ("ordinary", "irrigation work"):
             raise ValueError("unsupported unit")
         return Value(components[unit], Scale(dim, unit, f"local:{context.local}:{tag or '-'}"))
+    if ev.work_sar:
+        assumptions.append("irrigation work, 60 gin₂ per sar")
+        n = sum(number * ev.rule(dim, u).factor for u, number in components.items())
+        return Value(n, Scale(dim, "sar", f"work-sar:{context.local}"))
     total, base = Fraction(0), None
     for unit, number in components.items():
         rule = RULES.get((dim, unit))

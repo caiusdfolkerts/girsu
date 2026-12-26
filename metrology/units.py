@@ -95,3 +95,10 @@ def _rules():
 
 
 RULES = _rules()
+
+# Both the worker-day and the irrigation sar occur under relative_work.
+# Only a local work schedule can disambiguate their identically written gin₂.
+WORK_SAR = MappingProxyType({
+    unit: Rule("sar", Fraction(1, divisor), "Rost pp. 185–186", "irrigation work")
+    for unit, divisor in (("sar", 1), ("atf:sar", 1), ("atf:gin2", 60))
+})

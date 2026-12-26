@@ -6,6 +6,8 @@ from urllib.parse import unquote
 
 from girsu import walk
 
+from .units import RULES, WORK_SAR
+
 # Only these labels assert a metrological role. Other unclassified relations
 # can e.g. refer to a king, an official, or royal property.
 _STANDARD = {
@@ -57,6 +59,10 @@ class Evidence:
     anchors: tuple
     royal: bool
     problem: str | None
+    work_sar: bool = False
+
+    def rule(self, dimension, unit):
+        return WORK_SAR.get(unit) if self.work_sar else RULES.get((dimension, unit))
 
 
 class Context:
@@ -193,6 +199,32 @@ class Context:
                     return True
         return False
 
+    def _irrigation(self, entry, m, a, anchors):
+        """Distinguish a work sar schedule from a worker-day without solving the account."""
+        if self.source not in {"P102516", "P102542"} or a.get("dimension") != "relative_work":
+            return False
+        units = (a.get("components") or {}).keys()
+        if not units or not units <= WORK_SAR.keys():
+            return False
+        if units & {"sar", "atf:sar"}:
+            return True
+        # A standalone gin needs an explicit sar counterpart in this entry.
+        # The two attested uses are an adjustment and a rate per ninda.
+        if self.source == "P102542":
+            den = (m.get("adopted") or {}).get("denominator") or {}
+            if den.get("dimension") != "length" or den.get("components") != {"atf:ninda": "1"}:
+                return False
+        elif m.get("function") != "amount":
+            return False
+        for other in entry.get("measurements") or ():
+            amount = (other or {}).get("adopted") or {}
+            if (amount.get("dimension") == "relative_work" and other.get("function") == "amount"
+                    and {"sar", "atf:sar"} & (amount.get("components") or {}).keys()
+                    and not self.uncertain(other["id"])):
+                anchors.extend(other.get("evidence") or ())
+                return True
+        return False
+
     def resolve(self, entry, m, a, path):
         d = a.get("dimension")
         native = a.get("native_standard") or {}
@@ -285,5 +317,6 @@ class Context:
         if path == "/denominator":
             keys.extend(m["adopted"].get(ref) for ref in ("population_ref", "time_basis_ref"))
         qids = [q["id"] for key in keys for _, q in self.targets.get(key, ())]
+        work_sar = self._irrigation(entry, m, a, anchors)
         return Evidence(tuple(dict.fromkeys(labels)), tuple(rel_ids), tuple(dict.fromkeys(qids)),
-                        tuple(dict.fromkeys(anchors)), bool(royal), problem)
+                        tuple(dict.fromkeys(anchors)), bool(royal), problem, work_sar)

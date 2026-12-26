@@ -202,6 +202,31 @@ class Corpus(unittest.TestCase):
         with self.assertRaises(Incompatible):
             axes["measure2"].value.to("atf:kusz3")
 
+    def test_work_sar_is_separate_from_days_and_volume(self):
+        canal = self.book("P102542")
+        rate = canal["measure5"].value.per_unit("atf:ninda")
+        self.assertEqual(rate.number, Fraction(15, 60))
+        self.assertEqual(rate.number * 430, canal["measure6"].value.number)
+        self.assertEqual(canal["measure82"].value.number, 574 + Fraction(10, 60))
+        self.assertEqual(next(c for c in canal.checks() if c.target == "measure82").status, "equal")
+        self.assertIn("ev16", canal["measure5"].evidence[0].anchors)
+        survey = self.book("P102516")
+        self.assertEqual(survey["measure33"].value.number, Fraction(1, 6))
+        self.assertEqual(survey["measure7"].value.number, Fraction(97, 3) + Fraction(59, 360))
+        self.assertEqual(next(c for c in survey.checks() if c.target == "measure117").residual.number,
+                         Fraction(1, 3))
+        for other in (amount(1, "relative_work", "worker-day"), amount(1, "volume", "sar"),
+                      amount(1, "area", "sar"), survey["measure7"].value):
+            with self.assertRaises(Incompatible):
+                canal["measure6"].value + other
+        # A detached correction removes the sar counterpart for this gin.
+        original = self.graph._source_original(canal.row["record"])
+        canal["measure6"].measurement["adopted"] = None
+        b = Account(canal.row, original, "conventional")
+        self.assertFalse(b["measure5"].evidence[0].work_sar)
+        self.assertIsNone(b["measure5"].value)
+        self.assertIsNotNone(b["measure11"].value)
+
     def test_fractions_are_applied_once(self):
         silver = self.book("P102654")
         self.assertEqual(silver["measure9"].value.number, Fraction(271, 6))

@@ -15,6 +15,11 @@ from metrology.index import Index
 def amount(arm, scale):
     dim = arm["dimension"]
     assert scale.dimension == dim
+    if scale.standard.startswith("work-sar:"):
+        assert dim == "relative_work" and scale.unit == "sar"
+        assert arm["components"].keys() <= {"atf:sar", "sar", "atf:gin2"}
+        return sum(Fraction(n) / (60 if u == "atf:gin2" else 1)
+                   for u, n in arm["components"].items())
     if scale.standard.startswith("local:"):
         assert list(arm["components"]) == [scale.unit]
         return Fraction(arm["components"][scale.unit])

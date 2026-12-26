@@ -12,7 +12,7 @@ class SelectionTests(unittest.TestCase):
         self.atf = b'&P123456 = Test\n1. sanga {d}nanna\n'
         self.h = digest(self.atf)
         self.doc = dict(source_id=self.sid, source_version=dict(
-            bytes=len(self.atf), sha256=self.h, encoding='utf-8'), revision=1, supersedes=None,
+            bytes=len(self.atf), sha256=self.h, encoding='utf-8'), revision=1, supersedes=None, dates=[],
             evidence=[dict(id='ev' + str(i), spans=[dict(line=2, token_start=i, token_end=i+1)])
                       for i in range(2)])
         self.raw = encode(dict(document=self.doc, entries=[], qualifications=[], reasoning=[],

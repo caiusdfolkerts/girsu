@@ -135,7 +135,7 @@ def drafts(root):
     from .storage import decode
 
     blocked = {s: row for s, row in coverage.baseline().items()
-               if row["scope"] in {"blocked", "missing_evidence"}}
+               if row["scope"] in {"blocked", "missing_evidence"} and s not in coverage.SURFACES}
     path = root / "maintenance/evidence/reviews/drafts.jsonl"
     items = list(map(decode, path.read_bytes().splitlines()))
     require(Counter(x["source_id"] for x in items) == Counter(blocked.keys()),

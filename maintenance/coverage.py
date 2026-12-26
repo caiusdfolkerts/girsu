@@ -15,6 +15,38 @@ EVIDENCE = Path(__file__).with_name("evidence") / "coverage.jsonl"
 SCOPES = {"documentary": 282, "archival": 3, "alias": 1, "blocked": 161,
           "missing_evidence": 21, "research": 331}
 
+# The source itself marks a text-bearing surface. Three unsubmitted attempts
+# left its V1 kind null. Preserve those exact attempts in the version chain.
+SURFACES = {
+    "P226953": (3, None),
+    "P226956": (3, None),
+    "P226980": (18, None),
+    "P432365": (3, "2024ab1f576f119d9b04ef8803e4b25cc1e38af9a2d414150f47978d1e5faca1"),
+    "P472746": (3, "71bd031ff33c4c55ef2bd0e94c844cf7eb286a140568344f479475bf42117eb6"),
+    "P498052": (3, "26fd8e94c8da63a6a569331f24ace86c3ca1f9c8f9380e21721d45aa4ff4804c"),
+}
+
+
+def first_selection(observation, doc, original):
+    """Constrain new selections without changing historical workflow states."""
+    sid = observation["source_id"]
+    _require(doc["source_id"] == sid and hashlib.sha256(original).hexdigest()
+             == observation["original_sha256"], sid, "first selection witness mismatch")
+    if observation["scope"] == "research":
+        return
+    _require(observation["scope"] == "blocked" and sid in SURFACES,
+             sid, "outside selection scope")
+    line, predecessor = SURFACES[sid]
+    lines = original.decode().splitlines()
+    _require(len(lines) > line and lines[line - 1].startswith("@object ") and
+             lines[line].startswith("@surface ") and
+             doc["coverage"]["status"] == "complete" and
+             (doc["supersedes"] or {}).get("sha256") == predecessor,
+             sid, "missing inscription evidence or predecessor")
+    _require(any(part["kind"] == "block" and any(
+        r["start"] <= line and line + 1 < r["end"] for r in part["line_ranges"]
+    ) for part in doc["parts"]), sid, "missing physical surface")
+
 
 def _require(condition, sid, detail):
     if not condition:

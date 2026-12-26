@@ -45,7 +45,7 @@ class CorpusTests(unittest.TestCase):
         with patch.object(release.coverage, "reconcile", return_value=bad):
             with self.assertRaisesRegex(ValueError, "excluded"):
                 release.population(Path.cwd())
-            bad.update(now_current_by_scope=dict(research=331), current=18739)
+            bad.update(now_current_by_scope=dict(research=331, blocked=6), current=18739)
             with self.assertRaisesRegex(ValueError, "registered"):
                 release.population(Path.cwd())
 

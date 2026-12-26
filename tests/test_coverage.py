@@ -31,6 +31,22 @@ class TestCoverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "witness"):
             coverage._check_original(row, dict(witness, original_bytes_b64=base64.b64encode(raw.strip())))
 
+    def test_surface_cannot_release_an_unrelated_hold(self):
+        original = b"&P472746\n#atf: lang sux\n@object composite text\n@surface a\n"
+        obs = dict(source_id="P472746", scope="blocked",
+                   original_sha256=hashlib.sha256(original).hexdigest())
+        part = dict(kind="block", line_ranges=[dict(start=3, end=5)])
+        doc = dict(source_id="P472746", coverage=dict(status="complete"), parts=[part],
+                   supersedes=dict(sha256=coverage.SURFACES["P472746"][1]))
+        coverage.first_selection(obs, doc, original)
+        for changed in (dict(parts=[dict(part, kind="tablet")]), dict(supersedes=None),
+                        dict(coverage=dict(status="partial"))):
+            with self.assertRaises(ValueError):
+                coverage.first_selection(obs, dict(doc, **changed), original)
+        with self.assertRaisesRegex(ValueError, "outside"):
+            coverage.first_selection(dict(obs, source_id="P132359"),
+                                     dict(doc, source_id="P132359"), original)
+
     def test_documentary_does_not_count_as_scientific(self):
         row = coverage.baseline()["P105787"]
         source = dict(current_version_hash=None, canonical_state=None)

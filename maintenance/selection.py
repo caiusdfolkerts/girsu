@@ -112,6 +112,7 @@ def validate(root):
         decisions[r["version_hash"]].append(r)
     witnesses, _ = registry.originals(root)
     sources = registry.unique(rows(root, "sources"), "source_id")
+    observations = coverage.baseline()
     versions = registry.unique(rows(root, "history"), "version_hash")
     counts = Counter()
     for row in rows(root, "records"):
@@ -124,6 +125,11 @@ def validate(root):
         steps = source["ledger"].get("maintenance", {}).get("steps", [])
         versions[v] = row
         before = baseline["current_version_hash"]
+        if before is None:
+            require(steps and steps[0]["kind"] == "research", f"{sid}: missing first selection")
+            first = versions[steps[0]["version_hash"]]
+            coverage.first_selection(observations[sid], canonical(first["record_json"].encode())["document"],
+                                     witnesses[sid, first["original_hash"]])
         if steps:
             if before is not None:
                 require(versions[before]["record_no"] == row["record_no"], f"{sid}: record renumbered")
@@ -200,7 +206,9 @@ class Inventory:
             self.archive[old["version_hash"]] = dict(old, current=False)
             number = old["record_no"]
         else:
-            require(self.observations[sid]["scope"] == "research", f"{sid}: outside selection scope")
+            require(kind == "research", f"{sid}: missing first selection")
+            coverage.first_selection(self.observations[sid], canonical(row["record_json"].encode())["document"],
+                                     self.witness(row))
             number = self.next_record
             self.next_record += 1
         self.archive.pop(v, None)

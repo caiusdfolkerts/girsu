@@ -38,7 +38,8 @@ def physical(root):
 
 def population(root):
     counts = coverage.reconcile(Graph(root))
-    require(counts["now_current_by_scope"] == {"research": coverage.SCOPES["research"]},
+    expected = {"research": coverage.SCOPES["research"], "blocked": len(coverage.SURFACES)}
+    require(counts["now_current_by_scope"] == expected,
             "admitted an excluded source or missed an eligible one")
     require(counts["current"] + counts["without_current"] == counts["registered"],
             "inconsistent registered population")

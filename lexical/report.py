@@ -32,12 +32,33 @@ def report(db):
     def one(sql):
         return next(rows(db, sql))
 
+    # Keep padded catalogue identifiers as strings. BDTNS contributes a
+    # cross-reference here, never a second transcription or sense.
+    bdtns = sum(bool(json.loads(raw).get('bdtns_id')) for raw, in
+                db.execute('SELECT catalogue FROM document WHERE catalogue IS NOT NULL'))
     result = {
         'projects': dict(Counter(json.loads(r[0])['project'] for r in
                                  db.execute('SELECT oracc FROM document WHERE oracc IS NOT NULL'))),
         'documents': one("""SELECT count(*) AS current, count(catalogue) AS catalogue,
             count(oracc) AS oracc, sum(EXISTS(SELECT 1 FROM word w WHERE w.source=d.source))
-            AS with_words FROM document d"""),
+            AS with_words FROM document d""") | {'with_bdtns_id': bdtns},
+        'words': one("""SELECT count(*) AS total, count(alignment) AS paired,
+            sum(alignment IS NULL) AS unpaired,
+            sum(CASE WHEN l.match IN ('exact','segmented') THEN 1 ELSE 0 END) AS aligned
+            FROM word w LEFT JOIN alignment l ON l.id=w.alignment"""),
+        'mtaac': list(rows(db, """
+            SELECT CASE WHEN path LIKE '%/external/%' THEN 'mtaac_projected'
+                        ELSE 'mtaac_manual' END AS route,
+                count(*) AS words, count(DISTINCT path) AS sources,
+                sum(CASE WHEN match IN ('exact','segmented') THEN 1 ELSE 0 END) AS aligned,
+                count(DISTINCT CASE WHEN d.catalogue IS NULL THEN a.source END) AS outside_catalogue
+            FROM mtaac m JOIN analysis a ON a.id=m.analysis JOIN document d USING(source)
+            GROUP BY route ORDER BY route""")),
+        'mtaac_links': list(rows(db, """
+            SELECT route, count(*) AS links, count(DISTINCT target) AS fields,
+                count(DISTINCT source) AS sources, count(DISTINCT analysis) AS annotated_words
+            FROM hit h JOIN current_target t ON t.id=h.target
+            WHERE h.route IN ('mtaac_manual','mtaac_projected') GROUP BY route ORDER BY route""")),
         'dictionary': list(rows(db, """SELECT namespace, count(*) AS entries, count(oid) AS oids
             FROM lex_entry GROUP BY namespace ORDER BY namespace""")),
         'alignments': list(rows(db, """SELECT match, count(*) AS groups, sum(end-start) AS local_tokens,
@@ -45,6 +66,13 @@ def report(db):
             FROM alignment GROUP BY match ORDER BY match""")),
         'annotations': list(rows(db, """SELECT kind, count(*) AS nodes, count(entry_id) AS defined,
             count(form_id) AS linked_forms FROM analysis WHERE source IS NOT NULL GROUP BY kind ORDER BY kind""")),
+        'locations': list(rows(db, """SELECT location, count(*) AS fields
+            FROM current_target GROUP BY location ORDER BY location""")),
+        'item_status': list(rows(db, f"""SELECT resolution, count(*) AS fields,
+            sum(marked) AS marked, count(DISTINCT source || '/' || {SPAN_SQL}) AS spans,
+            count(DISTINCT expression) AS expressions
+            FROM current_target t WHERE kind='item' AND expression IS NOT NULL
+            GROUP BY resolution ORDER BY resolution""")),
         'by_field': list(rows(db, """SELECT kind, location, resolution, count(*) AS fields, sum(marked) AS marked,
             count(DISTINCT expression) AS expressions FROM current_target
             GROUP BY kind, location, resolution ORDER BY kind, location, resolution""")),

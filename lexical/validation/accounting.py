@@ -5,6 +5,7 @@ This checks references and transcription. It cannot adjudicate a reading.
 """
 import argparse
 from collections import defaultdict
+from contextlib import ExitStack
 import csv
 from hashlib import sha256
 import json
@@ -16,7 +17,7 @@ from zipfile import ZipFile
 
 from girsu import Graph, resolve_pointer
 from lexical.align import key
-from lexical.build import ARCHIVES
+from lexical.build import ARCHIVES, PROJECTS
 from lexical.query import Index
 from lexical.snapshot import checksum
 
@@ -44,6 +45,17 @@ def draw(db):
             raise ValueError(f'Too few examples for {group}')
         for _, sid, pointer in ranked[:12]:
             chosen[sid] = group, pointer
+    # Also exercise at least one contextual field from each of the ten
+    # supplementary ePSD2 texts, without duplicating any sampled source.
+    for sid, meta in db.execute('SELECT source,oracc FROM document WHERE oracc IS NOT NULL'):
+        project = json.loads(meta)['project']
+        if project == 'epsd2/admin/ur3' or sid in chosen:
+            continue
+        row = db.execute("""SELECT pointer FROM current_target t
+            WHERE source=? AND EXISTS (SELECT 1 FROM hit h WHERE h.target=t.id AND h.route='context')
+            ORDER BY pointer LIMIT 1""", (sid,)).fetchone()
+        if row:
+            chosen[sid] = project, row[0]
     return chosen
 
 
@@ -53,7 +65,7 @@ def nodes(root):
         yield from nodes(child)
 
 
-def audit(index, graph, archive, sid, pointer, group):
+def audit(index, graph, archives, sid, pointer, group):
     def require(ok, message):
         if not ok:
             raise ValueError(f'{sid} {pointer} {message}')
@@ -85,8 +97,9 @@ def audit(index, graph, archive, sid, pointer, group):
     decoded = unquote(value[4:]) if value.startswith('atf:') else value
     require(' '.join(decoded.split()) == ' '.join(spellings), 'expression')
 
-    doc = json.loads(archive.read(f'epsd2/admin/ur3/corpusjson/{sid}.json'))
-    require(doc['textid'] == sid, 'CDL id')
+    project = detail['oracc']['project']
+    doc = json.loads(archives[project].read(f'{project}/corpusjson/{sid}.json'))
+    require(doc['textid'] == sid and doc['project']==project, 'CDL id')
     words = {n['id']: n for n in nodes(doc) if n.get('node') == 'l'}
     phrases = {l['id']: l for n in nodes(doc) for l in n.get('linkbase', [])}
     refs, senses = [], []
@@ -133,16 +146,20 @@ def audit(index, graph, archive, sid, pointer, group):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db', type=Path, required=True)
-    parser.add_argument('--archive', type=Path, required=True)
+    parser.add_argument('--resources', type=Path, required=True)
     args = parser.parse_args()
-    if checksum(args.archive) != ARCHIVES['epsd2-admin-ur3.zip']:
-        raise ValueError('Wrong ORACC release')
     writer = csv.writer(sys.stdout, lineterminator='\n')
     writer.writerow('stratum source pointer expression location resolution marked refs senses'.split())
-    with Index(args.db) as index, ZipFile(args.archive) as archive:
+    with Index(args.db) as index, ExitStack() as stack:
+        archives = {}
+        for name, project in PROJECTS.items():
+            path = args.resources / name
+            if checksum(path) != ARCHIVES[name]:
+                raise ValueError(f'Wrong release for {project}')
+            archives[project] = stack.enter_context(ZipFile(path))
         graph = Graph()
         for sid, (group, pointer) in sorted(draw(index.db).items()):
-            writer.writerow(audit(index, graph, archive, sid, pointer, group))
+            writer.writerow(audit(index, graph, archives, sid, pointer, group))
 
 
 if __name__ == '__main__':

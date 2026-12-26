@@ -99,6 +99,16 @@ class Targets(unittest.TestCase):
         self.assertEqual(found.status, 'localized')
         self.assertEqual(found.pieces, ((1, 1, 0, 8), (2, 0, 0, 8)))
 
+    def test_only_a_face_turn_can_intervene_between_continuous_words(self):
+        r = record(anchor('a', (1, 0, 1)), anchor('b', (3, 0, 1)))
+        r['relations'] = [dict(id='r', type='unclassified', evidence=['a', 'b'],
+                               native_label='la2-ia3-am3 libir-am3')]
+        for divider in ('@reverse', '@reverse damaged', '@seal 1', '@envelope',
+                        '@tablet', '$ broken', '', '2. x'):
+            with self.subTest(divider=divider):
+                found, = extract(r, tokenize(f'12. la2-ia3-am3\n{divider}\n1. libir-am3'))
+                self.assertEqual(found.status, 'localized' if divider == '@reverse' else 'nonliteral')
+
     def test_context_is_bounded_and_repetitions_do_not_choose_a_word(self):
         r = record(anchor('all', (1, 0, 4)), anchor('one', (1, 2, 3)),
                    anchor('gap', (1, 0, 1), (1, 3, 4)))

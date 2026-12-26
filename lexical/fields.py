@@ -129,9 +129,11 @@ def _locate(text: str, spans: list[tuple[Piece, ...]], tokens: Tokens,
                 break
             i += 1
             if mode == 'context' and (line, i) not in tokens:
-                # Ordinary spaces can also occur at a physical line break.
-                # Require the next token, with no intervening line or word.
+                # Require the next word. An isolated @reverse marks the
+                # turn of the same tablet. Never skip a seal, note or gap.
                 line, i = line + 1, 0
+                if tokens.get((line, 0)) == '@reverse' and (line, 1) not in tokens:
+                    line += 1
             piece = (line, i, 0, len(word))
             if piece not in selected or read(piece) != word:
                 break

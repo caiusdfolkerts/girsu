@@ -104,6 +104,28 @@ class Release(unittest.TestCase):
                 choice, _ = proposed(self.index.db,*addr)
                 self.assertEqual(choice,tuple(int(row[k]) for k in ('line','first','last')),addr)
 
+    def test_blind_multiline_selections_and_external_ranges(self):
+        path = Path(__file__).resolve().parents[1]/'lexical'/'validation'/'multiline-review.csv'
+        with path.open(encoding='utf-8') as f:
+            cases = list(csv.DictReader(f))
+        self.assertEqual(len(cases), 30)
+        for r in cases:
+            source, case = r['source'], r['case']
+            target, = self.index.search(source=source, pointer=r['pointer'])
+            pieces = list(self.index.db.execute(
+                'SELECT line,token FROM piece WHERE target=? ORDER BY position', (target['id'],)))
+            expected, external = [], []
+            if r['reviewed_selection'] != '-':
+                for span in r['reviewed_selection'].split(';'):
+                    line, first, last = map(int, re.split('[:-]', span))
+                    expected.extend((line, i) for i in range(first - 1, last))
+                    (n, i, j), _ = proposed(self.index.db, source, line, first - 1, last)
+                    external.append(f'{n}:{i}-{j}' if n else '-')
+            self.assertEqual(pieces, expected, case)
+            # M27 has aligned positions but conflicting har/HAR readings.
+            complete = '-;-' if case == 'M27' else r['reviewed_external']
+            self.assertEqual(';'.join(external) or '-', complete, case)
+
     def test_published_item_coverage_and_uncertainty_partition(self):
         counts = dict(self.index.db.execute("""SELECT resolution,count(*) FROM current_target
             WHERE kind='item' AND expression IS NOT NULL GROUP BY resolution"""))

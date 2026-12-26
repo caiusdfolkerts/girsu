@@ -1,7 +1,12 @@
 """Conservative cleanup of previously selected V1 mention search keys."""
 
+from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+
+from ..storage import digest, encode
 from . import _witness
-from .common import conservative_search_form
+from .common import conservative_search_form, local_index
 
 
 def _marked(record):
@@ -63,4 +68,73 @@ def repair_search(record, original: bytes) -> list[tuple[str, str, str, str]]:
                "search key. Preserve the literal, lexical selection and its qualification.")
         changes.append((path, mention["search_form"], new, why))
         mention["search_form"] = new
+    return changes
+
+
+@lru_cache(maxsize=1)
+def _screened():
+    """Load the bounded set of previously inspected reading proposals."""
+    screened = defaultdict(dict)
+    path = Path(__file__).parents[1] / "evidence" / "search.tsv"
+    with path.open(encoding="utf-8") as rows:
+        for line in rows:
+            source, mention, qualification, spelling, fingerprint = line.rstrip("\n").split("\t")
+            if mention in screened[source]:
+                raise ValueError(f"{source}/{mention}: duplicate search disposition")
+            screened[source][mention] = qualification, spelling, fingerprint
+    return dict(screened)
+
+
+def _reading_binding(document, index, mention, q):
+    reason = index[q["reasoning_ref"]]
+    anchors = sorted(set(mention["evidence"] + reason["evidence_refs"]))
+    return digest(encode([document["source_version"], mention, q, reason,
+                          [index[key] for key in anchors]]))
+
+
+def repair_ambiguous_search(record, original: bytes) -> list[tuple[str, str, None, str]]:
+    """Withhold individually screened spelling proposals in a new revision.
+
+    Restrict edits to unchanged source readings and single-target ambiguous
+    assessments without existing alternatives. Never decide from prose.
+    """
+    document = record["document"]
+    screened = _screened().get(document["source_id"])
+    if not screened:
+        return []
+    evidence, _ = _witness(document, original)
+    index = local_index(record)
+    assessments = defaultdict(list)
+    for q in record["qualifications"]:
+        for target in q["targets"]:
+            if target["field"] == "/search_form":
+                assessments[target["record_id"]].append(q)
+
+    changes = []
+    for i, mention in enumerate(record["mentions"]):
+        key = mention["id"]
+        old = mention["search_form"]
+        if not old or key not in screened or len(assessments[key]) != 1:
+            continue
+        q = assessments[key][0]
+        if (len(q["targets"]) != 1 or q["support"] != "ambiguous" or "alternatives" in q
+                or q.get("null_reason", "unresolved") != "unresolved"):
+            continue
+        if screened[key] != (q["id"], old, _reading_binding(document, index, mention, q)):
+            continue
+        literal = "\n".join(evidence[ref] for ref in mention["evidence"])
+        full = conservative_search_form(literal)
+        if (literal != mention["literal"] or literal == full or conservative_search_form(old) != old
+                or full not in {old, old + "-ta", old + "-sze3", old + "-me"}):
+            raise ValueError(f"{key}: screened spelling disagrees with original")
+        option = "spelling_" + key
+        if option in index:
+            raise ValueError(f"{option}: existing local ID")
+        assignment = dict(target=q["targets"][0].copy(), value=old)
+        q["alternatives"] = dict(exhaustive=False, options=[dict(id=option, assignments=[assignment])])
+        q["null_reason"] = "unresolved"
+        mention["search_form"] = None
+        why = (f"Keep the marked reading from {q['id']} as a candidate. The existing "
+               "assessment leaves the search spelling ambiguous.")
+        changes.append((f"/mentions/{i}/search_form", old, None, why))
     return changes

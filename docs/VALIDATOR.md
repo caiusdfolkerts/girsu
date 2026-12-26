@@ -68,3 +68,17 @@ This is a bounded recovery operation. Some labels are noncontiguous native selec
 The [identity conventions](schema/IDENTITY_CONVENTIONS_V1.md) distinguish the source literal from the normalized search key. `maintenance.validator.search.search_warnings(record)` returns the paths of search keys with editorial marks, unsupported deletion notation or noncanonical spacing. An alert requests inspection of the reading. It never authorizes a spelling change.
 
 For a proposed successor, `maintenance.validator.search.repair_search(record, original)` checks the evidence against the exact original and normalizes only the previously selected spelling. Every assessment of that key must be well supported and no candidate may assign the key. Its normalized form must agree with the entire selected literal, allowing a final `-ta`, `-sze3` or `-me` only if already separated by the author. An unsegmented occurrence keeps its ending. Deletion or overstrike requires individual review. Preserve the returned changes in version history and validate the successor. The helper leaves source evidence, literal, uncertainty and entity classification untouched.
+
+### Ambiguous spellings
+
+The [qualification conventions](schema/QUALIFICATION_REVIEW_CONVENTIONS_V1.md) distinguish an active spelling from a proposed reading. Some inherited records put a complete spelling in the active field even though their only assessment of that precise field is ambiguous. For a successor, `maintenance.validator.search.repair_ambiguous_search(record, original)` moves a screened spelling to one nonexhaustive candidate on the same qualification. Its active key becomes null with reason `unresolved`. The earlier reasoning, literal, kind, reading marks and all role links remain unchanged. The change log gives the affected pointer and qualification. Recheck that the generated default holds that candidate.
+
+[The screening table](../maintenance/evidence/search.tsv) lists only inspected lexical proposals. Each row has five tab-separated fields in order.
+
+1. Source ID
+2. Mention ID
+3. Qualification ID
+4. Existing spelling
+5. SHA-256 of the canonical JSON array containing the source version binding, mention, qualification, reasoning record and the array of evidence anchors cited by the mention or reasoning, sorted by distinct evidence ID.
+
+The helper rechecks the exact binding, original, spelling and target structure. No prose pattern can authorize a change. Lexical screening alone establishes neither identity nor whole-source acceptance. A qualification may concern a fragment, a grammatical ending or identity alone. Existing options and qualifications shared with other fields can carry dependencies. Those cases require separate assessment. Absence from the table implies no decision.

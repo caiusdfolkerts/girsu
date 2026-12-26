@@ -6,13 +6,18 @@ from importlib.util import find_spec
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 if find_spec("jsonschema_rs"):
     from maintenance.storage import encode
     from maintenance.validator.labels import repair_labels
-    from maintenance.validator.search import repair_search, search_warnings
+    from maintenance.defaults import materialize
+    from maintenance.validator.common import local_index
+    from maintenance.validator.search import (
+        _reading_binding, repair_ambiguous_search, repair_search, search_warnings,
+    )
     from maintenance.validator import (
         extract_evidence, line_tokens, native_term_id, source_lines, validate,
         written_coefficient,
@@ -384,6 +389,62 @@ class SearchKeyTests(unittest.TestCase):
         self.mention.update(literal="<<u>>", search_form="<<u>>")
         self.assertEqual(repair_search(self.record, deleted), [])
         self.assertTrue(search_warnings(self.record))
+
+
+@unittest.skipUnless(find_spec("jsonschema_rs"), "maintenance dependency jsonschema-rs")
+class AmbiguousSearchTests(unittest.TestCase):
+    def setUp(self):
+        self.record = minimal()
+        m = self.record["mentions"][0]
+        qualify(self.record, "a", "/search_form")
+        q = self.record["qualifications"][0]
+        q.update(support="ambiguous", reading_marks=[dict(condition="restored", evidence_ref="name")])
+        q.pop("null_reason")
+        self.record["reasoning"][0].update(text="The printed name is supplied. Its spelling "
+                                               "is only a proposal.", evidence_refs=["name"])
+        fingerprint = _reading_binding(self.record["document"], local_index(self.record), m, q)
+        self.screened = {"P000001": {"a": ("q", "lu2", fingerprint)}}
+
+    def apply(self, record, original=ORIGINAL):
+        with patch("maintenance.validator.search._screened", return_value=self.screened):
+            return repair_ambiguous_search(record, original)
+
+    def test_preserve_spelling_only_as_one_open_candidate(self):
+        changes = self.apply(self.record)
+        self.assertEqual(changes[0][:3], ("/mentions/0/search_form", "lu2", None))
+        self.assertEqual(self.apply(self.record), [])
+        self.assertEqual(validate(self.record, ORIGINAL), [])
+        q = self.record["qualifications"][0]
+        self.assertEqual(q["support"], "ambiguous")
+        self.assertEqual(q["null_reason"], "unresolved")
+        self.assertEqual(q["alternatives"], {
+            "exhaustive": False, "options": [{"id": "spelling_a", "assignments": [
+                {"target": {"record_id": "a", "field": "/search_form"}, "value": "lu2"},
+            ]}],
+        })
+        raw = encode(self.record)
+        envelope = dict(source_id="P000001", record_json=raw.decode(), current=True,
+                        version_hash=sha256(raw).hexdigest(), original_hash=sha256(ORIGINAL).hexdigest())
+        row = materialize(envelope, ORIGINAL)
+        self.assertEqual(row["branches"][0]["status"], "held")
+        self.assertIsNone(row["record"]["mentions"][0]["search_form"])
+
+    def test_screened_only_and_never_split_assignments(self):
+        self.assertEqual(repair_ambiguous_search(self.record, ORIGINAL), [])
+        with self.assertRaises(ValueError):
+            self.apply(self.record, ORIGINAL + b" ")
+        for update in (
+            lambda r: r["mentions"][0].update(kind="place"),
+            lambda r: r["document"]["evidence"][3]["spans"][0].update(character_end=4),
+            lambda r: r["reasoning"][0].update(text="A different assessment."),
+            lambda r: r["qualifications"][0].update(support="well_supported"),
+            lambda r: r["qualifications"][0].update(alternatives={"options": []}),
+            lambda r: r["qualifications"][0]["targets"].append({"record_id": "a", "field": "/kind"}),
+            lambda r: r["qualifications"].append(dict(r["qualifications"][0], id="q2")),
+        ):
+            record = deepcopy(self.record)
+            update(record)
+            self.assertEqual(self.apply(record), [])
 
 
 if __name__ == "__main__":

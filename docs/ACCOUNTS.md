@@ -42,7 +42,9 @@ A rate expression evaluates the numerator. The denominator, population and time 
 
 Addition and subtraction require the same dimension and standard identity. A quotient requires scalar operands on the same axis and a nonzero denominator. Multiplication requires an explicit ratio or a compatible rate and population. A duration can supply the basis of a time rate whose population is absent. A recipe with a conversion standard fails because V1 defines no conversion factors.
 
-A membership can establish documentary scope without authorizing a numerical sum. P123004's four personnel and ration classes contribute count and rate operands to the written grain recap. Their membership supplies no calculation. P110517 retains the first saga recap as written, even though its detail terms differ. The validator checks separately written values against their own expressions and calculated values against their recipes.
+Complete membership names an additive scope. Known dimensions of the target and its members must agree. An unknown dimension stays open. A rate is not an additive member. For a periodic subtotal the target may be a rate whose numerator is the subtotal. The rate must have a time denominator and a matching service-period link on the entry that owns the target measurement. In P205733, four and three ban2 form the seven-ban2 monthly numerator. Its thirteen-month counterpart is a separate written amount.
+
+Nonadditive associations, such as a product block containing jar counts and grain quantities, use scoped relations and explicit use restrictions. A partial membership cannot authorize a complete sum. P110517 retains the first saga recap as written, even though its detail terms differ. The validator checks separately written values against their own expressions and calculated values against their recipes.
 
 ## Repetition and overlap
 

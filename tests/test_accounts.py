@@ -142,6 +142,36 @@ class AccountingTests(unittest.TestCase):
         self.assertIn("member_order membership1", errors)
         self.assertIn("term_order measure1", errors)
 
+    def test_complete_membership_dimensions(self):
+        record, evidence, index = self.source("P110517")
+        membership = index["membership1"]
+        member = membership["member_measurement_ids"][0]
+        index[member]["adopted"]["dimension"] = "length"
+        errors = validate_accounting(record, evidence)
+        self.assertTrue(any(error.startswith(f"membership_dimension membership1: {member}")
+                            for error in errors))
+        membership["state"] = "partial"
+        self.assertFalse(any(error.startswith("membership_dimension")
+                             for error in validate_accounting(record, evidence)))
+
+    def test_monthly_subtotal_is_rate_numerator(self):
+        for sid, mid in (("P205733", "measure9"), ("P361789", "measure6"),
+                         ("P378064", "measure13")):
+            with self.subTest(sid=sid):
+                record, evidence, index = self.source(sid)
+                self.assertEqual(validate_accounting(record, evidence), [])
+                rate = index[mid]["adopted"]
+                self.assertEqual(rate["denominator"]["components"], {"month": "1"})
+                rate["time_basis_ref"] = "date1"
+                errors = validate_accounting(record, evidence)
+                self.assertTrue(any(error.startswith("membership_rate_basis") for error in errors))
+
+    def test_complete_membership_rejects_rate_as_addend(self):
+        record, evidence, index = self.source("P205733")
+        index["membership2"]["member_measurement_ids"] = ["measure9"]
+        errors = validate_accounting(record, evidence)
+        self.assertIn("membership_rate_member membership2: measure9", errors)
+
     def test_avoid_double_counting_nested_recaps(self):
         record, evidence, index = self.source("P132999")
         self.assertEqual(validate_accounting(record, evidence), [])

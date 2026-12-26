@@ -461,6 +461,42 @@ def _check_scope(measurements, memberships, relations, dependencies, errors):
             used.update(branch)
 
 
+def _check_membership_axes(entries, measurements, errors):
+    """Check additive scope without comparing the source's numerical results."""
+    owners = {m["id"]: entry for entry in entries for m in entry.get("measurements") or []}
+    for entry in entries:
+        membership = entry.get("membership")
+        if not membership or membership["state"] != "complete":
+            continue
+        key = membership["id"]
+        target = measurements[membership["target_measurement_ref"]]
+        value = target["adopted"] or {}
+        if target["function"] == "rate" and value:
+            # A monthly subtotal can be the numerator of a periodic rate.
+            periods = owners[target["id"]].get("dates") or []
+            if (value["denominator"]["dimension"] != "time"
+                    or value["population_ref"] is not None
+                    or not any(link["role"] == "service_period"
+                               and link["ref"] is not None
+                               and link["ref"] == value.get("time_basis_ref")
+                               for link in periods)):
+                errors.append(f"membership_rate_basis {key}: {target['id']}")
+            value = value["numerator"]
+        dimension = value.get("dimension")
+        for mid in membership["member_measurement_ids"]:
+            member = measurements[mid]
+            if member["function"] == "rate":
+                errors.append(f"membership_rate_member {key}: {mid}")
+                continue
+            component = (member["adopted"] or {}).get("dimension")
+            if component is None:
+                continue
+            if dimension is None:
+                dimension = component
+            elif component != dimension:
+                errors.append(f"membership_dimension {key}: {mid} {component} vs {dimension}")
+
+
 def _check_order(record, measurements, memberships, errors):
     """Compare operand positions, ignoring secondary anchors for shared units."""
     starts = {}
@@ -523,6 +559,7 @@ def validate_accounting(record, evidence_text):
             if measurements[key]["adopted"] is not None:
                 errors.append(f"ambiguous_adopted {key}")
         _check_scope(measurements, memberships, record["relations"], dependencies, errors)
+        _check_membership_axes(entries, measurements, errors)
         _check_order(record, measurements, memberships, errors)
         _check_repetition(record, items, measurements, targets, errors)
     except (ValueError, KeyError, ZeroDivisionError) as exc:

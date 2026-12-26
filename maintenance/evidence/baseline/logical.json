@@ -1,0 +1,31 @@
+{
+  "records": {
+    "rows": 18412,
+    "sha256": "84c792b29ce9f4f8415284b442dbbc4b44c185c73c18b1e96ee6581295ca3012"
+  },
+  "sources": {
+    "rows": 19208,
+    "sha256": "c0c376c261cb650562d0776c6bf42f2e36b61fd99f9d7f6d49fc270fc09e688e"
+  },
+  "admission": {
+    "rows": 2553,
+    "sha256": "56f030031d31f809cf7e05fbf43d253ab6d599a1703a351cf02baca00d6eb1a6"
+  },
+  "availability": {
+    "rows": 282,
+    "sha256": "89fc25c4416c2f824e63f38b56ec539aab447efa0b1b4f662002a6af74feb38f"
+  },
+  "originals": {
+    "rows": 38046,
+    "sha256": "19ab69b249783b89856b639820da6ee711bc145922b72abb31feffe3e8d6ce4d"
+  },
+  "catalogue": {
+    "rows": 11048,
+    "sha256": "b1de975c4413b09d83145bb7d325c44e35f547e6c547bcd60d192f5839566bb5"
+  },
+  "aliases": {
+    "rows": 1,
+    "sha256": "027f89e06f206d5ccdbef4749e54279c504a130f31374d874f5befc36940a582"
+  },
+  "projection_sha256": "6908798aae4bb3c0ca63e58e6d0c3fb792730d2ae7c9db2fd4f553750a3982dd"
+}

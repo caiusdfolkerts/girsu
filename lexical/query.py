@@ -80,8 +80,12 @@ def _reading(filters, passage):
             criteria.append('(a.entry_id=? OR a.sense_id=? OR a.form_id=?)')
             args.extend([ident]*3)
     if 'analysis' in filters:
-        criteria.append('a.kind=?')
-        args.append(filters.pop('analysis'))
+        # Without STAT4 SQLite can assume equally common kinds and scan
+        # every hit to find a handful of compounds or supplemental rows.
+        kind = filters.pop('analysis')
+        rare = kind in ('psu', 'cof', 'mtaac')
+        criteria.append('unlikely(a.kind=?)' if rare else 'a.kind=?')
+        args.append(kind)
     if 'scope' in filters:
         if passage or filters['scope'] not in ('whole', 'part'):
             raise ValueError('scope applies to whole or part of an expression only')

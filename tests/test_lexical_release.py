@@ -294,6 +294,9 @@ class Release(unittest.TestCase):
         self.assertEqual(self.index.count(kind='mention',search_form='szuszin{ki}'),1019)
 
     def test_action_context_is_not_a_lexical_designation(self):
+        self.assertEqual(self.index.count(analysis='psu'), 10593)
+        self.assertEqual(self.index.count(analysis='psu', kind='action'), 268)
+        self.assertEqual(self.index.count(analysis='cof'), 0)
         q = dict(source='P100164',kind='action',code='receipt',state='source_asserts_completed',
                  lemma='šu teŋ',analysis='psu')
         self.assertEqual(self.index.count(**q),0)

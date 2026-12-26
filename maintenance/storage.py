@@ -97,9 +97,18 @@ class Index:
         self.graph = name in GRAPH_DATASETS
         self.locations = [] if self.graph else defaultdict(list)
         self.parts = []
-        self.total = self.current = 0
+        self.total = self.current = self.uncompressed = 0
+        self.sha256 = sha256()
 
-    def add(self, filename, data, records):
+    def stream(self):
+        from .graph.accounting import STREAMS
+        filename = STREAMS.get(self.name)
+        name = "accounting/" + filename if filename else self.name + ".jsonl"
+        return dict(name=name, bytes=self.uncompressed, sha256=self.sha256.hexdigest())
+
+    def add(self, filename, data, records, raw):
+        self.sha256.update(raw)
+        self.uncompressed += len(raw)
         index = len(self.parts)
         path = filename if self.graph else f"data/{self.name}/{filename}"
         info = dict(binding(path, data), rows=len(records))
@@ -137,13 +146,15 @@ def verify_parts(root, name):
         data = path.read_bytes()
         raw = gzip.decompress(data)
         require(raw.endswith(b"\n"), f"missing LF: {path}")
-        index.add(path.name, data, [decode(line) for line in raw.split(b"\n")[:-1]])
+        index.add(path.name, data, [decode(line) for line in raw.split(b"\n")[:-1]], raw)
     if index.graph:
         meta = decode((directory / "manifest.json").read_bytes())
         raw = (directory / "index.json.gz").read_bytes()
         require(meta["dataset"] == name and meta["format"] == "girsu-jsonl-partitions-v1"
-                and meta["rows"] == index.total and meta["parts"] == index.parts
-                and meta["index"] == binding("index.json.gz", raw)
+                and type(meta["rows"]) is int and meta["rows"] == index.total
+                and encode(meta["parts"]) == encode(index.parts)
+                and (not (root / "data/history").is_dir() or encode(meta["sources"]) == encode([index.stream()]))
+                and encode(meta["index"]) == encode(binding("index.json.gz", raw))
                 and encode(decode(gzip.decompress(raw))) == encode(index.locations),
                 f"{name}: graph index or partition mismatch")
     else:
@@ -153,7 +164,7 @@ def verify_parts(root, name):
     return index.total
 
 
-def write_dataset(root, name, records, *, policy=None, sources=None, limit=8 << 20):
+def write_dataset(root, name, records, *, policy=None, limit=8 << 20):
     """Build one dataset off to the side. Call on a staging tree, never live data."""
     directory = folder(root, name)
     directory.parent.mkdir(parents=True, exist_ok=True)
@@ -166,13 +177,13 @@ def write_dataset(root, name, records, *, policy=None, sources=None, limit=8 << 
         def flush():
             filename = f"part-{len(index.parts):05}.jsonl.gz"
             data = compressed(buf)
-            index.add(filename, data, batch)
+            index.add(filename, data, batch, buf)
             (stage / filename).write_bytes(data)
             batch.clear()
             buf.clear()
 
         for row in records:
-            line = encode(row, sort=False)
+            line = encode(row)
             if batch and len(buf) + len(line) > limit:
                 flush()
             buf.extend(line)
@@ -180,11 +191,10 @@ def write_dataset(root, name, records, *, policy=None, sources=None, limit=8 << 
         if batch:
             flush()
         if index.graph:
-            require(sources is not None, f"{name}: missing graph provenance")
             raw = compressed(encode(index.locations, sort=False))
             (stage / "index.json.gz").write_bytes(raw)
             meta = dict(format="girsu-jsonl-partitions-v1", dataset=name, rows=index.total,
-                        parts=index.parts, index=binding("index.json.gz", raw), sources=sources,
+                        parts=index.parts, index=binding("index.json.gz", raw), sources=[index.stream()],
                         line_numbering="zero based; original_line is the logical dataset row")
             (stage / "manifest.json").write_bytes(encode(meta, sort=False))
         else:

@@ -1,7 +1,10 @@
 """Cross-record vocabulary and literal descriptions, never identity links."""
 from collections import Counter
+import gzip
 import json
 
+from ..provenance import BASE
+from ..storage import decode, digest, require
 from .connected import walk, relation_value, escape
 
 
@@ -89,6 +92,15 @@ def key(item):
     if isinstance(value, dict):
         value = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return kind, namespace, value
+
+
+def published_hubs():
+    """Only historical key-to-ID assignments are inputs, never incidence counts."""
+    data = (BASE / "hub_ids.jsonl.gz").read_bytes()
+    require(digest(data) == "1b05849d52270d868d89bbb9b98274aa6f8610876145a741645abb19d318c320",
+            "historical hub assignments changed")
+    for line in gzip.decompress(data).split(b"\n")[:-1]:
+        yield decode(line)
 
 
 class Hubs:

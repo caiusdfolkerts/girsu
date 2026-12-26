@@ -7,7 +7,7 @@ from pathlib import Path
 from .alternatives import alternatives
 from .connected import connected, parse
 from .documentary import documentary
-from .shared import Hubs
+from .shared import Hubs, published_hubs
 from .temporal import temporal
 
 
@@ -117,6 +117,7 @@ def validate(root):
     from girsu import Graph
     graph = Graph(Path(root))
     from .accounting import STREAMS
+    from ..storage import encode
     artifacts = {}
     for name, filename in STREAMS.items():
         accepted = {"accounting/" + filename, "accounting/" + filename + ".gz"}
@@ -125,13 +126,13 @@ def validate(root):
             raise ValueError(f"{name}: ambiguous proof artifact")
         artifacts[name] = matches[0]
     build = rebuild(graph.rows("records"), graph.rows("sources"),
-                    hubs=graph.rows("shared_hubs"), artifacts=artifacts)
+                    hubs=published_hubs(), artifacts=artifacts)
     counts = {}
     missing = object()
     for name in build:
         count = 0
         for i, (actual, expected) in enumerate(zip_longest(graph.rows(name), build[name], fillvalue=missing)):
-            if actual != expected:
+            if actual is missing or expected is missing or encode(actual) != encode(expected):
                 raise ValueError(f"{name} row {i}: stored graph differs from canonical reconstruction")
             count += 1
         counts[name] = count

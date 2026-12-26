@@ -40,3 +40,27 @@ class StorageTests(unittest.TestCase):
             part.write_bytes(compressed(gzip.decompress(part.read_bytes()).replace(b'"v":0', b'"v":4')))
             with self.assertRaisesRegex(ValueError, "mismatch"):
                 verify_parts(root, "history")
+
+    def test_graph_streams_are_bound_to_actual_bytes(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data/history").mkdir(parents=True)
+            data = [{"source_id": "P123456", "record_hash": "d" * 64, "incidences": []}]
+            name = "shared_incidences"
+            a = write_dataset(root, name, data)
+            b = write_dataset(root, name, [dict(reversed(list(data[0].items())))])
+            self.assertEqual(a.parts, b.parts)
+            self.assertEqual(a.stream(), b.stream())
+            self.assertEqual(verify_parts(root, name), 1)
+            path = root / "data/graph" / name / "manifest.json"
+            meta = decode(path.read_bytes())
+            self.assertEqual(meta["sources"], [a.stream()])
+            meta["sources"][0]["bytes"] += 1
+            path.write_bytes(encode(meta))
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                verify_parts(root, name)
+            meta["sources"] = [a.stream()]
+            meta["rows"] = True
+            path.write_bytes(encode(meta))
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                verify_parts(root, name)

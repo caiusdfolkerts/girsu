@@ -16,7 +16,7 @@ class Release(unittest.TestCase):
     def test_audit_denominators(self):
         db = self.index.db
         self.assertEqual(db.execute('SELECT count(*),count(catalogue) FROM document').fetchone(),
-                         (18409,17774))
+                         (18409,17784))
         for table in ('current_target', 'canonical_target'):
             row = db.execute(f"""SELECT count(*), count(expression), count(DISTINCT expression),
                 sum(location='exact') FROM {table} WHERE kind='item'""").fetchone()
@@ -31,14 +31,25 @@ class Release(unittest.TestCase):
             SELECT count(*), count(a.form_id),
                    sum(s.title=CASE WHEN a.kind='psu' THEN a.inst ELSE
                        a.cf||'['||a.gw||'//'||a.sense||']'||a.pos||char(39)||a.epos END),
-                   sum(e.namespace IN ('sux','qpn'))
+                   sum(e.namespace!='epsd2')
             FROM analysis a LEFT JOIN lex_sense s USING(sense_id)
             LEFT JOIN lex_entry e ON a.entry_id=e.entry_id
             WHERE (a.kind='word' AND a.cf!='') OR a.kind='psu'
         """).fetchone()
-        self.assertEqual(row, (638990+12454,)*4)
+        self.assertEqual(row, (638990+12454+270+7,)*4)
         self.assertEqual(self.index.db.execute(
             "SELECT count(*) FROM analysis WHERE aform IS NOT NULL").fetchone()[0],474)
+
+    def test_supplementary_project_glossaries_remain_distinct(self):
+        for source, project in [('P200447','oakk'), ('P114559','lagash2')]:
+            expected = f'epsd2/admin/{project}'
+            target = next(self.index.search(source=source, kind='item', level='context', marked=True))
+            detail = self.index.inspect(source, target['pointer'])
+            self.assertEqual(detail['oracc']['project'], expected)
+            for hit in detail['readings']:
+                if hit['route'] == 'context':
+                    self.assertTrue(hit['entry_id'].startswith(expected + '/'))
+        self.assertEqual(self.index.count(source='P517013', level='context', marked=True),0)
 
     def test_inflected_barley_sense_and_namespace(self):
         query = dict(source='P100166', pointer='/entries/43/items/0/native_term_id')
@@ -69,7 +80,11 @@ class Release(unittest.TestCase):
         self.assertEqual(self.index.count(**q, lemma='siki',also=[dict(lemma='mug')]),57)
         self.assertEqual(self.index.count(**q, scope='whole',lemma='siki mug'),0)
         self.assertEqual(self.index.count(**q, scope='whole',identifier='o0037915',
-                                          route='dictionary'),57)
+                                          route='dictionary'),56)
+        # Source-order concatenation does not establish a contiguous phrase.
+        split = self.index.inspect('P133008','/entries/2/items/0/native_term_id')
+        self.assertEqual([p['line'] for p in split['pieces']], [7,9])
+        self.assertEqual([r['scope'] for r in split['readings']], ['part','part'])
         data = self.index.inspect('P100965','/entries/0/items/0/native_term_id')
         self.assertEqual(data['catalogue']['bdtns_id'],'012544')
         self.assertEqual([r['route'] for r in data['readings']],['context','dictionary','context'])

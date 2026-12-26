@@ -1,4 +1,6 @@
 """Reproducible coverage counts. The unit is a field unless otherwise indicated."""
+from collections import Counter
+import json
 from .query import LAYERS, SPAN_SQL, rows
 
 EXAMPLES = ('sze-bi','siki#-bi','siki-gi','siki mug','udu','GAN2')
@@ -31,6 +33,8 @@ def report(db):
         return next(rows(db, sql))
 
     result = {
+        'projects': dict(Counter(json.loads(r[0])['project'] for r in
+                                 db.execute('SELECT oracc FROM document WHERE oracc IS NOT NULL'))),
         'documents': one("""SELECT count(*) AS current, count(catalogue) AS catalogue,
             count(oracc) AS oracc, sum(EXISTS(SELECT 1 FROM word w WHERE w.source=d.source))
             AS with_words FROM document d"""),

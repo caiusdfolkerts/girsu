@@ -138,9 +138,10 @@ def parse_text(document: dict) -> Text:
 
 class OraccArchive:
     """The corpus and both matching glossaries come from the same ZIP."""
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, project=PROJECT):
+        self.project = project
         self._zip = ZipFile(path)
-        prefix = f"{PROJECT}/corpusjson/"
+        prefix = f"{project}/corpusjson/"
         self.text_ids = frozenset(name[len(prefix):-5] for name in self._zip.namelist()
                                   if name.startswith(prefix) and name.endswith(".json"))
 
@@ -152,8 +153,8 @@ class OraccArchive:
 
     @cached_property
     def _catalogue(self) -> dict:
-        data = json.loads(self._zip.read(f"{PROJECT}/catalogue.json"))
-        if data["project"] != PROJECT:
+        data = json.loads(self._zip.read(f"{self.project}/catalogue.json"))
+        if data["project"] != self.project:
             raise ValueError("unexpected ORACC catalogue project")
         return data
 
@@ -168,15 +169,15 @@ class OraccArchive:
     def text(self, text_id: str) -> Text | None:
         if text_id not in self.text_ids:
             return None
-        doc = json.loads(self._zip.read(f"{PROJECT}/corpusjson/{text_id}.json"))
-        if doc["textid"] != text_id or doc["project"] != PROJECT:
+        doc = json.loads(self._zip.read(f"{self.project}/corpusjson/{text_id}.json"))
+        if doc["textid"] != text_id or doc["project"] != self.project:
             raise ValueError(f"unexpected ORACC text identity for {text_id}")
         return parse_text(doc)
 
     def lexicon(self, normalize: Callable[[str], str]) -> Lexicon:
-        lexicon = Lexicon()
+        lexicon = Lexicon(self.project)
         for lang in ("sux", "qpn"):
-            with self._zip.open(f"{PROJECT}/gloss-{lang}.json") as member:
+            with self._zip.open(f"{self.project}/gloss-{lang}.json") as member:
                 lexicon.load(member, lang, normalize)
         return lexicon
 
@@ -269,7 +270,8 @@ class Lexicon:
     candidate index uses the caller's transliteration key. A spelling never
     licenses all senses or all forms of its entry.
     """
-    def __init__(self):
+    def __init__(self, project=PROJECT):
+        self.project = project
         self._rows = {k: [] for k in ("glossary", "entry", "sense", "form", "sense_form")}
         self._forms = defaultdict(list)
         self._titles = defaultdict(list)
@@ -285,11 +287,14 @@ class Lexicon:
     def load(self, stream, lang: str, normalize: Callable[[str], str], *, master=False):
         entries = _glossary(stream)
         metadata = next(entries)
-        project = "epsd2" if master else PROJECT
+        project = "epsd2" if master else self.project
         if metadata["project"] != project or metadata["lang"] != lang:
             raise ValueError(f"unexpected ORACC glossary identity for {lang}")
         # Namespaces separate project-local IDs even when OIDs coincide.
-        lang = "epsd2" if master else lang
+        if master:
+            lang = "epsd2"
+        elif self.project != PROJECT:
+            lang = f"{self.project}/{lang}"
         self._rows["glossary"].append((lang, _json(metadata)))
         for entry in entries:
             eid = f"{lang}:{entry['id']}"
@@ -328,11 +333,12 @@ class Lexicon:
                 if not master and fid not in covered and key:
                     self._forms[key].append(Hit(eid, None, fid))
 
-    def write(self, db: sqlite3.Connection):
+    def write(self, db: sqlite3.Connection, *, initialize=True):
         """Install the dictionary inside the caller's transaction."""
-        for statement in _SCHEMA.split(";"):
-            if statement.strip():
-                db.execute(statement)
+        if initialize:
+            for statement in _SCHEMA.split(";"):
+                if statement.strip():
+                    db.execute(statement)
         for table, rows in self._rows.items():
             if rows:
                 params = ",".join("?" for _ in rows[0])

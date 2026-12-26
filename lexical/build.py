@@ -1,5 +1,5 @@
 """Reproducible, fail-closed and atomic builds of the derived SQLite database."""
-from contextlib import closing
+from contextlib import closing, ExitStack
 import hashlib
 import json
 import os
@@ -17,10 +17,17 @@ from .variants import sign_index
 ROOT = HERE.parent
 ARCHIVES = {
     'epsd2-admin-ur3.zip': 'b220f3ee0707912d3c9c7dd5532b00a55248ba5f7b9c81ff5df121c53da69d92',
+    'epsd2-admin-lagash2.zip': 'f4b3f06763b72ba6d3691c06d3e58be4d529adcce707eb7b8744c4b1966a87c4',
+    'epsd2-admin-oakk.zip': '4d4eaf78ba1fa6d91af070c3931154bcfe9f5a2f2af21c392ef8a38d12e99c63',
     'epsd2.zip': '0fe44861550a63029cb44d7081e5412b153bd57ef51497455f053a641eb5e90a',
     'ogsl.zip': '46d8a29c11c351baa922c912c4472d6fb7ec7f79e76d4d473f29d58d4caf860f',
 }
 BASE_URL = 'https://oracc.museum.upenn.edu/json/'
+PROJECTS = {
+    'epsd2-admin-ur3.zip': PROJECT,
+    'epsd2-admin-lagash2.zip': 'epsd2/admin/lagash2',
+    'epsd2-admin-oakk.zip': 'epsd2/admin/oakk',
+}
 APPLICATION_ID = 0x4749524C  # GIRL (Girsu lexical index)
 
 
@@ -150,14 +157,26 @@ def populate(db, root, data, expected, progress):
         PRAGMA cache_size=-160000;
     """ + (HERE/'schema.sql').read_text())
     signs, sign_meta = sign_index(data/'ogsl.zip')
-    with OraccArchive(data/'epsd2-admin-ur3.zip') as archive:
-        lexicon = archive.lexicon(key)
-        lexicon.load_master(data/'epsd2.zip', key)
-        lexicon.write(db)
+    with ExitStack() as stack:
+        corpora = []
+        for name, project in PROJECTS.items():
+            if name not in ARCHIVES:
+                continue
+            archive = stack.enter_context(OraccArchive(data/name, project))
+            lexicon = archive.lexicon(key)
+            if project == PROJECT:
+                lexicon.load_master(data/'epsd2.zip', key)
+            lexicon.write(db, initialize=not corpora)
+            corpora.append((archive, lexicon))
         forms = dictionary(db)
-        meta = {'binding': expected, 'catalogue': archive.catalogue_metadata, 'ogsl': sign_meta}
+        meta = {'binding': expected, 'ogsl': sign_meta,
+                'catalogues': {ar.project: ar.catalogue_metadata for ar, _ in corpora}}
         db.executemany('INSERT INTO metadata VALUES (?,?)', [(k, compact(v)) for k,v in meta.items()])
         for n, doc in enumerate(snapshot.documents(root), 1):
+            # One edition per source. Never combine competing text nodes
+            # or dictionary IDs. The Ur III edition has first priority.
+            archive, lexicon = next((pair for pair in corpora if doc.source in pair[0].text_ids),
+                                    corpora[0])
             store_document(db, doc, archive, lexicon, forms, signs)
             if n % 1000 == 0:
                 progress(f'{n} documents')

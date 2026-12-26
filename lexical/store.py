@@ -23,12 +23,17 @@ class Forms(dict):
 
 
 def dictionary(db):
-    """Give each attested form/sense pair a lookup row distinct from any occurrence."""
+    """Use the Ur III and master glossaries for source-independent lookups.
+
+    Other projects supply their own context links only. Adding a local
+    homograph from another project must not change the Ur III fallback.
+    """
     db.execute("""
         INSERT INTO analysis(kind,lang,cf,gw,pos,sense,epos,entry_id,sense_id,form_id)
         SELECT 'form',CASE e.namespace WHEN 'epsd2' THEN 'sux' ELSE e.namespace END,e.cf,e.gw,e.pos,s.meaning,s.pos,e.entry_id,s.sense_id,f.form_id
         FROM lex_form f JOIN lex_entry e USING(entry_id)
         LEFT JOIN lex_sense_form sf USING(form_id) LEFT JOIN lex_sense s USING(sense_id)
+        WHERE e.namespace IN ('sux','qpn','epsd2')
         ORDER BY f.form_id, s.sense_id
     """)
     # The same entry and sense may occur in both glossaries. Count it once
@@ -114,7 +119,7 @@ def import_text(db, text, lexicon, links, resolver, signs):
         # but no extra gloss of its own.
         cid = db.execute("""
             INSERT INTO analysis(source,kind,node,inst,sig,lang,cf,gw,pos,sense,epos,entry_id,sense_id,form_id)
-            SELECT ?,?,?,?,?,CASE e.namespace WHEN 'epsd2' THEN 'sux' ELSE e.namespace END,e.cf,e.gw,e.pos,s.meaning,s.pos,?,?,?
+            SELECT ?,?,?,?,?,substr(e.namespace,-3),e.cf,e.gw,e.pos,s.meaning,s.pos,?,?,?
             FROM (SELECT 1) LEFT JOIN lex_entry e ON e.entry_id=?
             LEFT JOIN lex_sense s ON s.sense_id=?
         """, (text.text_id, c.kind, c.id, c.title, c.sig, entry, sense, form, entry, sense)).lastrowid

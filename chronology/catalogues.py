@@ -194,7 +194,7 @@ def _parts(scope, raw, ruler, year, month, day, annotations):
     if number is not None:
         if suffix and suffix[2] == "d":
             leap = True
-        elif not suffix and number <= 12 and "(intercalated)" not in flags:
+        elif not suffix and number <= 12 and "(intercalated)" not in flags and day != "00d":
             leap = False
     d = _number(unmark(day, "day"), "day", flags)
     if d and d > 30:
@@ -275,14 +275,37 @@ def parse(raw, scope="origin"):
                     yield _parts(scope, chunk, ruler, prefix + match[2] + suffix, month, day, flags)
 
 
+# Four exceptional spellings in both CDLI snapshots. In the first two
+# only the final pair is intelligible. The numbers refer to the 2022 rows.
+CDLI_TOKENS = {
+    ("P119729", "--00.00..--.05.00"): dict(month=5, intercalary=False,
+                                            flags=("unparsed_prefix", "CAT22.28384")),
+    ("P135823", "--.00.00.--.06.13"): dict(month=6, intercalary=False, day=13,
+                                            flags=("unparsed_prefix", "CAT22.44194")),
+    ("P234838", "Šū-Suen.03.,07.00"): dict(ruler="SS", year=3, month=7, intercalary=False,
+                                          flags=("irregular_separator", "day:00", "CAT22.90010")),
+    ("P206300", "00.00.11.00d"): dict(month=11, intercalary=True,
+                                      flags=("misplaced_d", "CAT22.59236:date_remarks")),
+}
+
+
+def _read_token(sid, raw, scope):
+    checked = CDLI_TOKENS.get((sid, raw))
+    if checked:
+        yield Attribution(scope, raw, **checked)
+    else:
+        yield from parse(raw, scope)
+
+
 def attributions(row, authority=None):
     """Separate catalogue origin, alternative years, mentions and accounting endpoints."""
     raw = row.get("date")
+    cdli_id = row.get("original_id") if authority in ("cdli", "cdli_2026") else None
     reviewed = REVIEWED.get((row.get("external_id"), raw)) if authority == "bdtns" else None
     # A historical equation between two P-numbers may itself be disputed.
     # It is available for comparison, never a separate origin for both.
     scope = "equivalence" if row.get("match_by") == "equivalence" else "origin"
-    for item in parse(reviewed or raw, scope):
+    for item in _read_token(cdli_id, reviewed or raw, scope):
         if reviewed:
             item = item._replace(raw=raw, flags=(*item.flags, "BD26." + row["external_id"]))
         yield item
@@ -291,8 +314,11 @@ def attributions(row, authority=None):
         for value in re.split(r",?\s+(?=(?:UN|SH|AS|SS|IS)\s*\d)", alternatives):
             yield from parse(value, "alternative")
     references = row.get("dates_referenced") or ""
-    for value in re.split(r",\s*(?!\s*\()", references):
-        for item in parse(value.strip(), "referenced"):
+    # In P234838 a comma interrupts a single, otherwise complete date.
+    values = ([references] if (cdli_id, references) in CDLI_TOKENS
+              else re.split(r",\s*(?!\s*\()", references))
+    for value in values:
+        for item in _read_token(cdli_id, value.strip(), "referenced"):
             # The three 255-character fields in both CDLI exports break off
             # mid-date or mid-annotation. Retain the tail as supplied.
             if len(references) == 255 and references.endswith(value):

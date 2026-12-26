@@ -95,3 +95,9 @@ In the last case, P131553, the Girsu reading contains `diri`. Both versions of t
 The 2021 code `SS09 - 12d - XI` in [BDTNS 204361](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204361) has an unparsed day. The later catalogue reads `SS09 - 12d - 00`. Neither supplies an eleventh day.
 
 CDLI values with an extra stop after `00.00` or a missing stop between the placeholder year and a two-digit month receive the flag `irregular_separator`. The two governors' expressions `Ur-Ninmar ensi2` and `Ur-Ninsun ensi2` remain intact and unplaced. Search the raw codes for other uninterpreted expressions.
+
+Four further codes shared by both CDLI exports have readings limited to the exact P-number and spelling. A `CAT22` flag identifies the row in the 2022 download.
+
+* [P119729](https://cdli.earth/artifacts/119729) `--00.00..--.05.00` and [P135823](https://cdli.earth/artifacts/135823) `--.00.00.--.06.13` retain the final pairs V and VI 13. Both agree with the text, BDTNS and ePSD2. Leave the prefixes unparsed.
+* In [P234838](https://cdli.earth/artifacts/234838) the reference `Šū-Suen.03.,07.00` gives SS03 VII with an intrusive comma. Compare [BDTNS 167998](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=167998) and ePSD2. The 2022 origin `07.00` stays unparsed, as does the same string at the end of the accounting period.
+* In [P206300](https://cdli.earth/artifacts/206300) CDLI records XI followed by `00.00.11.00d`. The 2022 date remarks explicitly identify both XI and inserted XI. The annotation states that the cataloguer supplied them from a summary covering I through XII. The misplaced suffix offers no general rule for reading a day code.

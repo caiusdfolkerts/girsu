@@ -364,6 +364,19 @@ class Corpus(unittest.TestCase):
         self.assertTrue(list(self.index.dates(source_id="P143202", calendar="Girsu", month=8,
                                              month_status="possible")))
 
+    def test_cdli_reference_exceptions(self):
+        for name in ("cdli", "cdli_2026"):
+            filters = dict(authority=name, scope="referenced")
+            source, = self.index.attributed(source_id="P206300", month=11, **filters)
+            self.assertEqual([(a["raw"], a["intercalary"]) for a in source["assignments"]],
+                             [("00.00.11.00", 0), ("00.00.11.00d", 1)])
+            source, = self.index.attributed(source_id="P234838", **filters)
+            date, = source["assignments"]
+            self.assertEqual((date["ruler"], date["year"], date["month"]), ("SS", 3, 7))
+        origin, = self.index.attributed(source_id="P234838", authority="cdli")
+        date, = origin["assignments"]
+        self.assertEqual((date["raw"], date["year"], date["month"]), ("07.00", None, None))
+
     def test_catalogue_raw_token_and_origin(self):
         filters = dict(source_id="P128430", authority="cdli", scope="referenced")
         group, = self.index.attributed(**filters, date="Šulgi.07.10.00 ?", raw="Šulgi.04.00.00")

@@ -98,6 +98,23 @@ class CatalogueTests(unittest.TestCase):
             self.assertIsNone(other.month)
             self.assertIsNone(next(attributions(row, "oracc")).month)
 
+    def test_scoped_cdli_spellings(self):
+        for sid, value, parts in (
+            ("P119729", "--00.00..--.05.00", (None, None, 5, False, None)),
+            ("P135823", "--.00.00.--.06.13", (None, None, 6, False, 13)),
+            ("P234838", "Šū-Suen.03.,07.00", ("SS", 3, 7, False, None)),
+            ("P206300", "00.00.11.00d", (None, None, 11, True, None)),
+        ):
+            row = dict(original_id=sid, dates_referenced=value)
+            for name in ("cdli", "cdli_2026"):
+                item, = attributions(row, name)
+                self.assertEqual((item.scope, item.raw), ("referenced", value))
+                self.assertEqual(item[2:7], parts)
+                self.assertTrue(any(f.startswith("CAT22.") for f in item.flags))
+                other = dict(row, original_id="P999999")
+                self.assertNotIn(parts, [a[2:7] for a in attributions(other, name)])
+        self.assertIsNone(next(parse("00.00.11.00d")).intercalary)
+
     def test_pinned_crosswalk(self):
         rows = load_catalogues()
         self.assertEqual([r["date"] for n, r in rows["P204239"] if "date" in r],

@@ -31,6 +31,37 @@ def check_files(graph):
     return exceptions
 
 
+def check_objects(index):
+    """Reconcile every submitted date and link, including nulls and undated sources."""
+    db = index.db
+    sources = {r[0]: tuple(r[1:]) for r in db.execute(
+        "SELECT source_id, current, version_hash, default_hash, original_hash FROM document")}
+    count = len(sources)
+    dates = links = 0
+    for _, row in index.graph._iter_default_rows():
+        sid, record = row["source_id"], row["record"]
+        binding = row["current"], row["version_hash"], row["default_record_sha256"], row["original_hash"]
+        if sources.pop(sid, None) != binding:
+            raise ValueError(f"Different source binding for {sid}")
+        expected = {(d["id"], f"/document/dates/{i}", encode(d))
+                    for i, d in enumerate(record["document"].get("dates") or [])}
+        actual = db.execute("SELECT date_id,pointer,raw FROM temporal WHERE source_id=?", (sid,))
+        if set(map(tuple, actual)) != expected:
+            raise ValueError(f"Different temporal objects for {sid}")
+        dates += len(expected)
+        expected = {(e["id"], a["id"], f"/entries/{i}/dates/{j}", a["ref"], a["role"], encode(a))
+                    for i, e in enumerate(record.get("entries") or [])
+                    for j, a in enumerate(e.get("dates") or [])}
+        actual = db.execute("SELECT entry_id,link_id,pointer,date_id,role,raw "
+                            "FROM attachment WHERE source_id=?", (sid,))
+        if set(map(tuple, actual)) != expected:
+            raise ValueError(f"Different temporal associations for {sid}")
+        links += len(expected)
+    if sources:
+        raise ValueError("Unexpected sources in the index")
+    return dict(selected=count, objects=dates, links=links)
+
+
 def compare_deductions(index):
     """Compare by source, version, endpoints and premises. Never use caches to build."""
     historical = set()
@@ -72,6 +103,7 @@ def verify(index, *, pinned=True):
         raise ValueError("Missing temporal object reading")
     result = dict(logical_sha256=digest, inputs=json.loads(meta["inputs"]),
                   upstream_exceptions=check_files(index.graph),
+                  reconciled=check_objects(index),
                   historical_deductions=compare_deductions(index))
     if pinned:
         release = json.loads(RELEASE.read_bytes())

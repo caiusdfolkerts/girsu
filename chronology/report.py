@@ -103,7 +103,7 @@ def coverage(index):
             continue
         year_sources.add(sid)
         codes = {f"{r['ruler']}{r['year']:02}" for r in readings if r["position"]}
-        edition_objects += readings[0]["year_basis"] == "edition"
+        edition_objects += any(r["year_basis"] == "edition" for r in readings)
         status = readings[0]["year_status"]
         if len(codes) > 1:
             status = "multiple"
@@ -113,7 +113,7 @@ def coverage(index):
         if not doc:
             continue
         years_by_source[sid].update(codes)
-        if codes and readings[0]["year_basis"] == "formula":
+        if any(r["position"] and r["year_basis"] == "formula" for r in readings):
             direct_sources.add(sid)
         if codes and readings[0]["certainty"] == "definite" and doc_dates[sid, obj["date_id"]]:
             clear_sources.add(sid)

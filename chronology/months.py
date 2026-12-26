@@ -26,7 +26,7 @@ _DREHEM_INSERTIONS = {
     ("SS", 1): "12d", ("SS", 3): "11d", ("SS", 5): "12d",
     ("SS", 6): "12d",
 }
-_MARKS = re.compile(r"[\[\]<>#!?⸢⸣˹˺]")
+_MARKS = re.compile(r"[\[\]<>#!?⸢⸣⌜⌝⌈⌉˹˺]")
 _CHARS = str.maketrans("₀₁₂₃₄₅₆₇₈₉ḫ", "0123456789h")
 
 

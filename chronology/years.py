@@ -27,7 +27,7 @@ _CHARS = str.maketrans({
     "š": "sz", "ḫ": "h", "ĝ": "g", "ŋ": "g", "ᵈ": "{d}",
     "‑": "-", "–": "-", **dict(zip("₀₁₂₃₄₅₆₇₈₉", "0123456789")),
 })
-_EDITORIAL = re.compile(r"[\[\]#?!<>⸢⸣⌜⌝*]")
+_EDITORIAL = re.compile(r"[\[\]#?!<>⸢⸣⌜⌝⌈⌉˹˺*]")
 _KINGS = {"szul-gi": "SH", "amar-suen": "AS", "szu-suen": "SS",
           "i-bi2-suen": "IS", "ur-namma": "UN"}
 _ROYAL = re.compile(
@@ -279,14 +279,15 @@ def match_year(raw: str | None) -> tuple[YearMatch, ...]:
 
 
 def match_source_year(source_id, version_hash, date):
-    """Consult a second edition only for the exact unmatched passage reviewed."""
+    """Keep the adopted text beside any distinct, passage-bound edition candidates."""
     raw = date.get("year_formula")
     direct = match_year(raw)
-    if direct or not raw:
-        return direct
-    parallel = _EDITIONS.get((source_id, version_hash, date["id"], raw))
+    parallel = _EDITIONS.get((source_id, version_hash, date.get("id"), raw))
     if not parallel:
-        return ()
-    return tuple(hit._replace(quality="possible", basis="edition",
-                              source=hit.source + " + " + parallel["source"])
-                 for hit in match_year(parallel["edition_form"]))
+        return direct
+    # P110080 has two readings of the place name, each a recognizable
+    # formula. Filtering by basis must not turn either into a certainty.
+    adopted = tuple(h._replace(quality="possible") for h in direct)
+    return adopted + tuple(h._replace(quality="possible", basis="edition",
+                                      source=h.source + " + " + parallel["source"])
+                           for h in match_year(parallel["edition_form"]))

@@ -10,7 +10,7 @@ from .regnal import YEARS, POSITIONS
 from .relations import signed_offset
 
 PREFIX = re.compile(r"^[ \t]*[0-9]+[A-Za-z'′?]*\.[ \t]*")
-MARK = re.compile(r"[\[\]#?!<>⸢⸣˹˺]|\.\.\.|(?:^|[- ])x(?:$|[- ])")
+MARK = re.compile(r"[\[\]#?!<>⸢⸣⌜⌝⌈⌉˹˺]|\.\.\.|(?:^|[- ])x(?:$|[- ])")
 
 
 class Reading(NamedTuple):

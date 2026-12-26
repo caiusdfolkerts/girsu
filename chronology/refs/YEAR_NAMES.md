@@ -95,7 +95,8 @@ distinct count of three in P101738 remains unresolved.
 
 ## Comparisons with individual editions
 
-The [edition table](year_editions.tsv) handles 18 unmatched objects. Only
+The [edition table](year_editions.tsv) covers 18 otherwise unmatched objects and one
+conflict between identifiable readings. Only
 the exact source, record version, date ID and adopted spelling qualify.
 These comparisons always have `year_basis="edition"` and status `possible`.
 The original reading is unchanged. The table stores the alternate text,
@@ -123,7 +124,13 @@ which passes through the same concordance as every other formula.
   and Molina supplies `hun` between `ba` and `ta`. Girsu P133462 explicitly
   marks `ba-ta` as written. The comparison yields both SH28 and AS08
   (AMB-04a). The catalogue's AS08 cannot settle the ambiguity.
-  `BD26` dates this edition check to 26 December 2026.
+* In [BDTNS 001078](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=001078),
+  reverse 3, de Maaijer and Jagersma, revised by Molina and Arrojería,
+  read damaged Eridu. The entry also cites Maeda’s collation, ASJ 2,
+  p. 215. The Girsu reading in P110080, physical line 14, and
+  OR22.P110080.12 give Ga’eš. The adopted spelling offers AS09. The other
+  edition offers SH28 or AS08. All three are possible. `BD26` dates the
+  two BDTNS edition checks to 26 December 2026.
 
 In P361941 the adopted text itself gives `mu dumu lugal-ke4 us2-sa`.
 [BDTNS 204798](https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=204798),

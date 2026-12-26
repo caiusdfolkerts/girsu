@@ -2,6 +2,8 @@ calendar	slot	window	name	forms	basis	source
 Girsu	1	*	GAN2-masz	GAN2-masz	list	C26
 Girsu	2	*	gu4-ra2-bi2-mu2-mu2	gu4-ra2-bi2-mu2-mu2	list	C26
 Girsu	2	*	gu4-ra2-bi2-mu2-mu2	gu4-ra2-bi2-mu2	parallel	C26+P113988+P374159
+Girsu	2	*	gu4-ra2-bi2-mu2-mu2	gu4-bi2-mu2-mu2	variant	C26+OR22.P212038.10.2+OR22.P109086.8.2
+Girsu	2	*	gu4-ra2-bi2-mu2-mu2	gu4-izi-DU-DU	variant	C26+OR22.P318887.9.2
 Girsu	2	*	gu4-ra2-bi2-mu2-mu2	gu4-ra-bi2-mu2-mu2	parallel	C26+P100891
 Girsu	2	*	gu4-ra2-bi2-mu2-mu2	gu4-da-bi2-mu2-mu2	variant	C26+P203691
 Girsu	2	*	gu4-ra2-bi2-mu2-mu2	gu4-ra2-izi-mu2	variant	C26+P109373
@@ -17,6 +19,8 @@ Girsu	4	*	szu-numun	szu-numun	list	C26
 Girsu	4	*	szu-numun	sze-numun	candidate	C26+P104957+CAT22
 Girsu	4	*	szu-numun	szu-numun-na|szu-numun-a	variant	C26+P130004+P211374
 Girsu	5	*	munu4-gu7	munu4-gu7	list	C26
+Girsu	5	*	munu4-gu7	munu4-gu4	variant	C26+OR22.P378163.10.2
+Girsu	5	*	munu4-gu7	munu4-ku5-ka	variant	C26+OR22.P110920.21.2
 Girsu	5	*	munu4-gu7	ezem-munu4-gu7	variant	C26+P202585
 Girsu	5	*	munu4-gu7	munu4-ku3	candidate	C26+P114754+P499345+CAT22
 Girsu	6	*	ezem-{d}dumu-zi	ezem-{d}dumu-zi	list	C26
@@ -25,6 +29,7 @@ Girsu	6	*	ezem-{d}dumu-zi	ezem-dumu-zi	variant	C26+P113362
 Girsu	6	*	ezem-{d}dumu-zi	{d}dumu-zi	short	C26+P114725
 Girsu	7	:SH11	UR	UR	list	Gpre
 Girsu	7	SH13:	ezem-{d}szul-gi	ezem-{d}szul-gi	list	Gpost
+Girsu	7	SH13:	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	Gpost+OR22.P375108.12.3
 Girsu	7	SH13:	ezem-{d}szul-gi	ezem-szul-gi	variant	Gpost+P113518
 Girsu	7	SH13:	ezem-{d}szul-gi	{d}szul-gi	short	Gpost+P114725
 Girsu	8	*	ezem-{d}ba-ba6	ezem-{d}ba-ba6	list	C26
@@ -34,6 +39,8 @@ Girsu	9	*	mu-szu-du7	mu-szu-du7	list	C26
 Girsu	9	*	mu-szu-du7	mu-szu-du8	variant	C26+P203719
 Girsu	9	*	mu-szu-du7	mu-szu	short	C26+P114725
 Girsu	10	*	amar-a-a-si	amar-a-a-si	list	C26
+Girsu	10	*	amar-a-a-si	amar-a-a-si-ig	parallel	C26+OR22.P116357.12.2+OR22.P116357.28.2
+Girsu	10	*	amar-a-a-si	amar-a-a-zi	variant	C26+OR22.P275207.35.2
 Girsu	10	*	amar-a-a-si	amar-a-se-ge4	variant	C26+P110973
 Girsu	10	*	amar-a-a-si	amar-a-a-se-ge4	variant	C26+P111503+CAT22
 Girsu	10	*	amar-a-a-si	amar-a-a-si-gi4	candidate	C26+P205398+CAT22
@@ -58,6 +65,7 @@ Girsu	?d	*	diri	diri-a-ka	variant	C26+P380487
 Nippur	1	*	bara2-za3-gar	bara2-za3-gar	list	C26
 Nippur	2	*	gu4-si-su	gu4-si-su	list	C26
 Nippur	3	*	sig4-ga	sig4-ga|sig4-a	list	C26+CG
+Nippur	3	*	sig4-ga	sig4-ba-gar-ra	candidate	S21+OR22.P132992.17.2
 Nippur	4	*	szu-numun	szu-numun|szu-numun-na|szu-numun-a	list	C26+S21
 Nippur	5	*	NE-NE-gar	NE-NE-gar	list	C26
 Nippur	6	*	kin-{d}inanna	kin-{d}inanna	list	C26
@@ -72,12 +80,14 @@ Nippur	12d	*	sze-sag11-ku5 min	sze-sag11-ku5-min|sze-sag11-ku5-min3	list	F16+CG
 Nippur	?d	*	diri	diri	list	C26
 Ur	1	*	sze-sag11-ku5	sze-sag11-ku5|sze-sag-ku5|sze-kin-ku5	list	C26+S21
 Ur	2	*	masz-da3-gu7	masz-da3-gu7|masz-ku3-gu7	list	C26+CG
+Ur	2	*	masz-da3-gu7	masz-gu7-gu7	candidate	C26+OR22.P111152.12.2
 Ur	3	*	ses-da-gu7	ses-da-gu7|szesz-da-gu7	list	C26
 Ur	4	*	u5-bi2-gu7	u5-bi2-gu7|u5-bi2{muszen}-gu7|ub-bi2{muszen}-gu7	list	C26+S21
 Ur	5	*	ki-siki-{d}nin-a-zu	ki-siki-{d}nin-a-zu|ki-sikil-{d}nin-a-zu	list	C26+S21
 Ur	6	*	ezem-{d}nin-a-zu	ezem-{d}nin-a-zu	list	C26
 Ur	7	*	a2-ki-ti	a2-ki-ti	list	C26
 Ur	8	*	ezem-{d}szul-gi	ezem-{d}szul-gi	list	C26
+Ur	8	*	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	C26+OR22.P375108.12.3
 Ur	9	*	szu-esz-sza	szu-esz-sza|szu-esz5-sza	list	C26+CG
 Ur	9	*	ezem-{d}szu-{d}suen	ezem-{d}szu-{d}suen	list	S21
 Ur	10	*	ezem-mah	ezem-mah	list	C26
@@ -87,6 +97,7 @@ Ur	12d	*	diri ezem-me-ki-gal2	diri-ezem-me-ki-gal2|diri-ezem-{d}me-ki-gal2|diri-
 Ur	?d	*	diri	diri	list	C26
 Umma	1	*	sze-sag11-ku5	sze-sag11-ku5|sze-sag-ku5|sze-kin-ku5|sze-gur10-ku5	list	C26+S21+MET
 Umma	2	*	sig4-{gesz}i3-szub-ba-gar	sig4-{gesz}i3-szub-ba-gar|sig4-{gesz}u3-szub-ba-gar	list	C26+CG
+Umma	2	*	sig4-{gesz}i3-szub-ba-gar	sig4-ba-gar-ra	candidate	S21+OR22.P132992.17.2
 Umma	3	*	sze-kar-ra-gal2-la	sze-kar-ra-gal2-la	list	C26
 Umma	4	*	nesag2	nesag2|nesag	list	C26+CG
 Umma	5	*	RI	RI|dal	list	C26
@@ -100,18 +111,21 @@ Umma	9	*	{d}li9-si4	{d}li9-si4	list	C26
 Umma	9	*	{d}li9-si4	ezem-{d}li9-si4	variant	MET+P206569+CAT22
 Umma	10	:SH29	UR	UR	list	C26
 Umma	10	SH30:IS08	ezem-{d}szul-gi	ezem-{d}szul-gi	list	C26
+Umma	10	SH30:IS08	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	C26+OR22.P375108.12.3
 Umma	11	*	pa4-u2-e	pa4-u2-e|pa5-u2-e	list	C26+CG
 Umma	12	*	{d}dumu-zi	{d}dumu-zi	list	C26
 Umma	12	*	{d}dumu-zi	ezem-{d}dumu-zi	variant	MET+P388833+CAT22
 Umma	?d	*	diri	diri	list	C26+F16
 Umma	?d	*	diri sze-sag11-ku5	diri-sze-sag11-ku5|diri-sze-sag-ku5	candidate	CG+F16
 Drehem	1	SH26:SS03	masz-da3-gu7	masz-da3-gu7|masz-ku3-gu7	list	C26+CG
+Drehem	1	SH26:SS03	masz-da3-gu7	masz-gu7-gu7	candidate	C26+OR22.P111152.12.2
 Drehem	2	SH26:SS03	ses-da-gu7	ses-da-gu7|szesz-da-gu7	list	C26
 Drehem	3	SH26:SS03	u5-bi2-gu7	u5-bi2-gu7|u5-bi2{muszen}-gu7	list	C26+CG
 Drehem	4	SH26:SS03	ki-siki-{d}nin-a-zu	ki-siki-{d}nin-a-zu|ki-sikil-{d}nin-a-zu	list	C26+CG
 Drehem	5	SH26:SS03	ezem-{d}nin-a-zu	ezem-{d}nin-a-zu	list	C26
 Drehem	6	SH26:SS03	a2-ki-ti	a2-ki-ti	list	C26
 Drehem	7	SH26:SS03	ezem-{d}szul-gi	ezem-{d}szul-gi	list	C26
+Drehem	7	SH26:SS03	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	C26+OR22.P375108.12.3
 Drehem	8	SH26:SS02	szu-esz-sza	szu-esz-sza|szu-esz5-sza	list	C26+CG
 Drehem	8	SS03:SS03	ezem-{d}szu-{d}suen	ezem-{d}szu-{d}suen	list	C26
 Drehem	8	SS03:SS03	szu-esz-sza	szu-esz-sza|szu-esz5-sza	variant	CG
@@ -125,12 +139,14 @@ Drehem	9d	AS04:AS04	ezem-mah min	ezem-mah-min|ezem-mah-min-kam	list	F16
 Drehem	11d	SS03:SS03	diri ezem-me-ki-gal2	diri-ezem-me-ki-gal2|diri-ezem-{d}me-ki-gal2	list	C26+CG+F16
 Drehem	1	SS04:IS08	sze-sag11-ku5	sze-sag11-ku5|sze-sag-ku5|sze-gur10-ku5|sze-kin-ku5	list	C26+MET+F16
 Drehem	2	SS04:IS08	masz-da3-gu7	masz-da3-gu7|masz-ku3-gu7	list	C26+CG
+Drehem	2	SS04:IS08	masz-da3-gu7	masz-gu7-gu7	candidate	C26+OR22.P111152.12.2
 Drehem	3	SS04:IS08	ses-da-gu7	ses-da-gu7|szesz-da-gu7	list	C26
 Drehem	4	SS04:IS08	u5-bi2-gu7	u5-bi2-gu7|u5-bi2{muszen}-gu7	list	C26+CG
 Drehem	5	SS04:IS08	ki-siki-{d}nin-a-zu	ki-siki-{d}nin-a-zu|ki-sikil-{d}nin-a-zu	list	C26+CG
 Drehem	6	SS04:IS08	ezem-{d}nin-a-zu	ezem-{d}nin-a-zu	list	C26
 Drehem	7	SS04:IS08	a2-ki-ti	a2-ki-ti	list	C26
 Drehem	8	SS04:IS08	ezem-{d}szul-gi	ezem-{d}szul-gi	list	C26
+Drehem	8	SS04:IS08	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	C26+OR22.P375108.12.3
 Drehem	9	IS03:IS03	szu-esz-sza	szu-esz5-sza	candidate	P129969+CAT22
 Drehem	9	SS04:IS08	ezem-{d}szu-{d}suen	ezem-{d}szu-{d}suen	list	C26
 Drehem	10	SS04:IS08	ezem-mah	ezem-mah	list	C26
@@ -142,6 +158,7 @@ Drehem	?d	SH26:SS02	diri	diri	list	C26
 Drehem	?d	SS04:IS08	diri	diri	list	C26
 Irisagrig	4	*	ezem-{d}li9-si4	ezem-{d}li9-si4	list	CG+S21
 Irisagrig	7	*	ezem-{d}szul-gi	ezem-{d}szul-gi	list	CG+S21
+Irisagrig	7	*	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	CG+S21+OR22.P375108.12.3
 Irisagrig	12	*	sze-sag11-ku5	sze-sag11-ku5|sze-sag-ku5|sze-kin-ku5	list	CG+S21
 Irisagrig	12d	*	diri sze-sag11-ku5	diri-sze-sag11-ku5|diri-sze-sag-ku5	list	CG
 Irisagrig	?d	*	diri	diri	list	CG

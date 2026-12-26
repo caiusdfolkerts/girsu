@@ -62,6 +62,8 @@ for _row in _read("months.tsv"):
         _INDEX.setdefault(_fold(_form), []).append(_row)
 
 _CONTEXT = {r["source_id"]: r for r in _read("month_context.tsv")}
+_SEGMENTS = {(r["source_id"], r["version_hash"], r["reviewed_form"]): r
+             for r in _read("month_segments.tsv")}
 CALENDAR_EXCEPTIONS = {k: v["calendar"] or None for k, v in _CONTEXT.items()}
 
 
@@ -137,6 +139,13 @@ def match_source_month(source_id: str, raw: str, year: tuple[str, int] | None = 
                        *, calendar: str | None = "Girsu",
                        version_hash: str | None = None) -> tuple[MonthMatch, ...]:
     """Apply a reviewed source context only for its immutable record version."""
+    segment = _SEGMENTS.get((source_id, version_hash, raw))
+    if segment:
+        # Preserve the uncertainty of a reading taken from a second edition
+        # or of a complete name adjacent to other words in the same field.
+        return tuple(m._replace(rule=m.rule + "." + segment["basis"],
+                                quality="possible", source=m.source + "+" + segment["source"])
+                     for m in match_month(segment["month_form"], year, calendar=calendar))
     context = _CONTEXT.get(source_id)
     if not context:
         return match_month(raw, year, calendar=calendar)

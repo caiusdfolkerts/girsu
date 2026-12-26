@@ -46,6 +46,33 @@ class MonthNames(unittest.TestCase):
             match, = match_month(name)
             self.assertEqual((match.number, match.quality), (11, "possible"))
 
+    def test_lexical_variants(self):
+        for raw, number in (("gu4 bi2-mu2-mu2", 2), ("gu4-izi-DU-DU", 2),
+                            ("munu4-gu4", 5), ("munu4-ku5-ka", 5),
+                            ("ezem-{d}szul-gi-ra", 7), ("amar-a-a-si-ig", 10),
+                            ("amar-a-a-zi", 10)):
+            with self.subTest(raw=raw):
+                hit, = match_month(raw)
+                self.assertEqual((hit.number, hit.quality), (number, "established"))
+                self.assertIn("OR22.P", hit.source)
+        self.assertEqual(match_month("gu4#-bi2-mu2-mu2")[0].quality, "possible")
+
+    def test_nonlocal_lexical_candidates(self):
+        brick = match_month("sig4-ba-gar-ra", ("AS", 7))
+        self.assertEqual(readings(brick), {("Umma", 2, False), ("Nippur", 3, False)})
+        early = match_month("masz-gu7-gu7", ("SH", 44))
+        late = match_month("masz-gu7-gu7", ("IS", 3))
+        self.assertEqual(readings(early), {("Ur", 2, False), ("Drehem", 1, False)})
+        self.assertEqual(readings(late), {("Ur", 2, False), ("Drehem", 2, False)})
+        self.assertTrue(all(m.quality == "possible" for m in brick + early + late))
+
+    def test_no_guess_from_singleton_or_unparsed_signs(self):
+        for raw in ("e-la2-a", "izi-la2-a", "izi la2", "gu4", "gu4-ra2-bi2-NE",
+                    "ezem-{d}szu-en3?", "ezem-{d}su4-an-na", "sze-mu-ku5",
+                    "szu-numun masz", "sze-il2-la-kam!", "sze-il2-la-[...]"):
+            with self.subTest(raw=raw):
+                self.assertEqual(match_month(raw, calendar=None), ())
+
     def test_no_substring_or_arithmetic(self):
         for raw in ("", "[...]", "sze-[...]", "iti 1(u) 3(disz)", "ezem-{d}x",
                     "GAN2-masz gu4-ra2-bi2-mu2-mu2", "diri [...]",
@@ -129,6 +156,32 @@ class SourceContext(unittest.TestCase):
 
     def lookup(self, sid, raw, year=None):
         return match_source_month(sid, raw, year, version_hash=self.contexts[sid]["version_hash"])
+
+    def test_pinned_cross_readings(self):
+        keys = set()
+        for r in rows("month_segments.tsv"):
+            sid, raw, version = r["source_id"], r["reviewed_form"], r["version_hash"]
+            with self.subTest(sid=sid, raw=raw):
+                self.assertNotIn((sid, raw), keys)
+                keys.add((sid, raw))
+                self.assertNotIn(sid, self.contexts)
+                self.assertRegex(version, r"^[0-9a-f]{64}$")
+                self.assertTrue(r["source"].startswith("OR22." + sid + "."))
+                self.assertEqual(match_month(raw), ())
+                for stale in (None, "0" * 64):
+                    self.assertEqual(match_source_month(sid, raw, version_hash=stale), ())
+                self.assertEqual(match_source_month(sid, raw + " ", version_hash=version), ())
+                hit, = match_source_month(sid, raw, version_hash=version)
+                self.assertEqual(hit.quality, "possible")
+                self.assertIn(r["source"], hit.source)
+                self.assertTrue(hit.rule.endswith("." + r["basis"]))
+                self.assertEqual(hit.intercalary, "diri" in raw)
+                if raw == "munu3-gu7":
+                    self.assertEqual(hit.number, 5)
+                if "ba-zal" in raw:
+                    self.assertEqual(hit.number, 2 if sid == "P108999" else 4)
+        self.assertEqual({sid for sid, raw in keys if raw == "munu3-gu7"},
+                         {"P248978", "P330681", "P330686"})
 
     def test_reviewed_nonlocal_contexts(self):
         for sid, raw, year, expected in (

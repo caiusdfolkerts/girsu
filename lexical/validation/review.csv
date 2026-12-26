@@ -72,11 +72,11 @@ id,group,source,line,start,end,witness,oracc_line,first,stop,form,basis,match,ma
 71,bracketed,P102520,36,2,3,1(gesz2),P102520.34,2,3,1(geš₂),bracketed,exact,0,supported,First amount after sze-bi before 2(u) 3(asz) gur.
 72,bracketed,P111386,28,1,2,a-ni-na,P111386.23,1,2,a-ni-na,bracketed,exact,0,supported,"After nam-erim2-am3, before the maszkim line. ORACC continues numbering across sides."
 73,bracketed,P406424,21,1,2,4(bur3),P406424.18,1,2,4(bur₃),bracketed,exact,0,supported,First quantity after a-sza3. Rest of numeric series agrees despite different final sign.
-74,bracketed,P249065,21,1,2,1(u),P249065.19,1,2,1(u),bracketed,exact,0,supported,Reverse opening quantity before 2(disz) gesz hi-a after the blank marker line.
-75,bracketed,P108486,41,7,8,1(asz),P108486.39,7,8,1(aš),bracketed,exact,0,supported,After 3(disz)-kam us2. Next similar ending follows 4(disz)-kam.
-76,bracketed,P132375,7,5,6,1(u),P132375.5,5,6,1(u),bracketed,exact,0,supported,Second 1(u) on this line between ma-na and gin2.
-77,bracketed,P102424,13,7,8,gurusz,P102424.11,5,6,guruš,bracketed,exact,0,supported,Line 6 subdivision d ends in 2(disz) gurusz before ugula line.
-78,bracketed,P110278,150,1,2,1(disz),P110278.147,1,2,1(diš),bracketed,exact,0,supported,"First of two giri3-gub occurrences, with extra final word. Column labels differ."
+74,bracketed,P108486,41,7,8,1(asz),P108486.39,7,8,1(aš),bracketed,exact,0,supported,After 3(disz)-kam us2. Next similar ending follows 4(disz)-kam.
+75,bracketed,P132375,7,5,6,1(u),P132375.5,5,6,1(u),bracketed,exact,0,supported,Second 1(u) on this line between ma-na and gin2.
+76,bracketed,P102424,13,7,8,gurusz,P102424.11,5,6,guruš,bracketed,exact,0,supported,Line 6 subdivision d ends in 2(disz) gurusz before ugula line.
+77,bracketed,P110278,150,1,2,1(disz),P110278.147,1,2,1(diš),bracketed,exact,0,supported,"First of two giri3-gub occurrences, with extra final word. Column labels differ."
+78,bracketed,P128454,18,5,6,tug2,P128454.16,5,6,tug₂,bracketed,exact,1,supported,"After the ba-ti line, between siki and us2 szar3. Next tug2 precedes 3(disz)-kam. ORACC has an open editorial mark."
 79,edge,P517323,12,5,6,ma-na,P517323.9,5,6,ma-na,edge,exact,0,supported,Final word after 5(u) 3(disz) following ki-la2-bi despite divergent first number sign.
 80,edge,P121375,6,0,1,2(u),P121375.4,0,1,2(u),edge,exact,0,supported,Second ab-ba line with 2(disz) 1/2(disz) before e2-gal-sze3.
 81,edge,P210036,5,2,3,2(u),P210036.3,2,3,2(u),edge,exact,0,supported,Opening line between 8(asz) gu2 and 2(disz) 1/2(disz) ma-na.

@@ -1,0 +1,23 @@
+id,group,source,line,start,end,witness,oracc_line,first,stop,form,basis,match,marked,judgment,note
+1,blank,P109151,5,4,5,sze,P109151.3,3,4,še,parallel,exact,0,supported,"Obverse opening after blank, before gur lugal and al-la."
+2,blank,P109151,5,5,6,gur,P109151.3,4,5,gur,parallel,exact,0,supported,Between sze and lugal at obverse opening.
+3,blank,P109151,5,6,7,lugal,P109151.3,5,6,lugal,parallel,exact,0,supported,Line-final after sze gur before al-la.
+4,blank,P109151,6,0,1,al-la,P109151.4,0,1,al-la,parallel,exact,0,supported,Uninterrupted al-la line between sze gur lugal and lu2-igi.
+5,blank,P109151,7,4,5,lu2-igi,P109151.5,3,4,lu₂-igi,parallel,exact,0,supported,Immediately after al-la and before sza13-dub-ba.
+6,blank,P109151,8,4,5,sza13#-dub-ba,P109151.6,3,4,ša₁₃-dub-ba,parallel,exact,1,supported,Marked opening between lu2-igi and la-la.
+7,blank,P109151,9,4,5,la#-la,P109151.7,3,4,la-la,parallel,exact,1,supported,Marked la-la before amar-sun2-zi and after sza13-dub-ba.
+8,blank,P109151,10,4,5,amar#-sun2#-zi,P109151.8,3,4,amar-sun₂-zi,parallel,exact,1,supported,Marked amar-sun2 between la-la and na-ba-sa6.
+9,blank,P109151,11,4,5,na-ba#-sa6,P109151.9,3,4,na-ba-sa₆,parallel,exact,1,supported,Marked ba between amar-sun2-zi and ur-{d}lamma.
+10,blank,P109151,12,4,5,ur-{d}lamma,P109151.10,3,4,ur-{d}lamma,parallel,exact,0,supported,"Before szabra, first of pair after blank at obverse end."
+11,blank,P109151,12,5,6,szabra,P109151.10,4,5,šabra,parallel,exact,0,supported,Final obverse word after ur-{d}lamma.
+12,blank,P109151,14,4,5,ur-nigar{gar},P109151.12,3,4,ur-nigar{gar},parallel,exact,0,supported,First reverse name before dam-gar3.
+13,blank,P109151,14,5,6,dam-gar3,P109151.12,4,5,dam-gar₃,parallel,exact,0,supported,After ur-nigar{gar} and before lu2-{d}ab-u2.
+14,blank,P109151,15,4,5,lu2-{d}ab-u2,P109151.13,3,4,lu₂-{d}ab-u₂,parallel,exact,0,supported,Between dam-gar3 and lu2-kal-la lines.
+15,blank,P109151,16,4,5,lu2-kal-la,P109151.14,3,4,lu₂-kal-la,parallel,exact,0,supported,Final reverse line after lu2-{d}ab-u2 and before nu-banda3.
+16,blank,P109151,16,5,6,nu-banda3,P109151.14,4,5,nu-banda₃,parallel,exact,0,supported,After lu2-kal-la at the end of the reverse.
+17,blank,P109907,31,4,5,geme2-sze-il2-la,P109907.29,3,4,geme₂-še-il₂-la,run,exact,0,supported,First copy after dumu nin-mu-ma-an-szum2 before geme2-bara2-si-ga.
+18,blank,P109907,32,4,5,geme2-bara2-si-ga,P109907.30,3,4,geme₂-bara₂-si-ga,run,exact,0,supported,Between the two geme2-sze-il2-la copies.
+19,blank,P109907,33,4,5,geme2-sze-il2-la,P109907.31,3,4,geme₂-še-il₂-la,run,exact,0,supported,Second copy before geme2-{d}ba-ba6.
+20,blank,P109907,34,4,5,geme2-{d}ba-ba6,P109907.32,3,4,geme₂-{d}ba-ba₆,run,exact,0,supported,After second geme2-sze-il2-la. Next witness line nin-u2-szim-e absent in ORACC.
+21,blank,P109907,37,4,5,nin-ga2-i3-gi,P109907.34,3,4,nin-ga₂-i₃-gi,run,exact,0,supported,"After dumu-ni-me and before a-ru-a lu2-nimgir, one-line label shift."
+22,blank,P110280,93,4,5,2(barig),P110280.91,3,4,2(barig),run,exact,0,supported,Same 21-prime after SIG7-a lu2-{d}ba-ba6. Next three witness lines absent in ORACC.

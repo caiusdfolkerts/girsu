@@ -21,6 +21,7 @@ SURFACES = {
     "P226953": (3, None),
     "P226956": (3, None),
     "P226980": (18, None),
+    "P235689": (3, None),
     "P432365": (3, "2024ab1f576f119d9b04ef8803e4b25cc1e38af9a2d414150f47978d1e5faca1"),
     "P472746": (3, "71bd031ff33c4c55ef2bd0e94c844cf7eb286a140568344f479475bf42117eb6"),
     "P498052": (3, "26fd8e94c8da63a6a569331f24ace86c3ca1f9c8f9380e21721d45aa4ff4804c"),
@@ -43,6 +44,13 @@ def first_selection(observation, doc, original):
              doc["coverage"]["status"] == "complete" and
              (doc["supersedes"] or {}).get("sha256") == predecessor,
              sid, "missing inscription evidence or predecessor")
+    if sid == "P235689":
+        # The photo is incomplete. The ATF itself supplies all eleven lines.
+        _require([s.partition(".")[0] for s in lines[4:15]] == list(map(str, range(1, 12)))
+                 and len(lines) > 15 and lines[15].strip() == "$ (only ll. 4-7 visible in photo)"
+                 and any(span == {"line": 16, "token_start": 0, "token_end": 7}
+                         for entry in doc["evidence"] for span in entry["spans"]),
+                 sid, "missing inscription or photo limitation")
     _require(any(part["kind"] == "block" and any(
         r["start"] <= line and line + 1 < r["end"] for r in part["line_ranges"]
     ) for part in doc["parts"]), sid, "missing physical surface")

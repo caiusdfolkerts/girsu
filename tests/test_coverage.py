@@ -47,6 +47,24 @@ class TestCoverage(unittest.TestCase):
             coverage.first_selection(dict(obs, source_id="P132359"),
                                      dict(doc, source_id="P132359"), original)
 
+    def test_photo_limitation_must_remain_visible(self):
+        head = b"&P235689\n#atf: lang sux\n@object cone\n@surface a\n"
+        text = b"".join(f"{n}. x\n".encode() for n in range(1, 12))
+        original = head + text + b"$ (only ll. 4-7 visible in photo)\n"
+        obs = dict(source_id="P235689", scope="blocked",
+                   original_sha256=hashlib.sha256(original).hexdigest())
+        part = dict(kind="block", line_ranges=[dict(start=3, end=17)])
+        span = dict(line=16, token_start=0, token_end=7)
+        doc = dict(source_id="P235689", coverage=dict(status="complete"), parts=[part],
+                   supersedes=None, evidence=[dict(id="note", spans=[span])])
+        coverage.first_selection(obs, doc, original)
+        with self.assertRaisesRegex(ValueError, "photo"):
+            coverage.first_selection(obs, dict(doc, evidence=[]), original)
+        shortened = original.replace(b"5. x\n", b"")
+        with self.assertRaisesRegex(ValueError, "inscription"):
+            coverage.first_selection(dict(obs, original_sha256=hashlib.sha256(shortened).hexdigest()),
+                                     doc, shortened)
+
     def test_documentary_does_not_count_as_scientific(self):
         row = coverage.baseline()["P105787"]
         source = dict(current_version_hash=None, canonical_state=None)

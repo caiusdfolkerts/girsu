@@ -1,7 +1,12 @@
 """Regression cases for the pinned f22104f corpus. Opt in with GIRSU_LEXICAL_DB."""
+from collections import defaultdict
 import os
+from pathlib import Path
+import re
 import unittest
+from zipfile import ZipFile
 
+from lexical.align import key
 from lexical.query import Index
 from lexical.variants import CDLI_UR3
 
@@ -84,6 +89,42 @@ class Release(unittest.TestCase):
         self.assertEqual(self.index.count(source='P254350',route='mtaac_projected',segm='?'),0)
         self.assertEqual(self.index.db.execute(
             "SELECT count(*) FROM mtaac WHERE segm='?'").fetchone(), (80,))
+
+    @unittest.skipUnless(os.getenv('GIRSU_ORACC_ZIP'), 'requires the six adjacent archives')
+    def test_supplemental_rows_and_selected_groups_against_both_sources(self):
+        db = self.index.db
+        path = Path(os.environ['GIRSU_ORACC_ZIP']).with_name('mtaac-gold.zip')
+        # Re-read by original row ID, without the CoNLL loader or line aligner.
+        with ZipFile(path) as archive:
+            files = list(db.execute('SELECT DISTINCT path FROM mtaac'))
+            self.assertEqual(len(files),138)
+            for name, in files:
+                sid = Path(name).stem
+                rows = [s for s in archive.read(name).decode().splitlines()
+                        if s.strip() and not s.startswith('#')]
+                witness, = db.execute('SELECT witness FROM document WHERE source=?',(sid,)).fetchone()
+                lines = witness.splitlines()
+                groups = defaultdict(list)
+                results = list(db.execute("""SELECT a.node, m.row_text, m.written, m.segm, m.xpos,
+                        m.line, m.start, m.end, m.match FROM mtaac m JOIN analysis a ON a.id=m.analysis
+                        WHERE a.source=? AND m.path=? ORDER BY m.analysis""",(sid,name)))
+                self.assertEqual([r[1] for r in results],rows)
+                for ref,raw,form,segm,xpos,line,start,end,match in results:
+                    self.assertEqual(raw.split('\t')[:4],[ref,form,segm,xpos])
+                    if match in ('exact','segmented'):
+                        groups[line,start,end].append(key(form))
+                for (line,start,end), forms in groups.items():
+                    raw = re.sub(r"^\s*\d+[a-zA-Z'′?]*\.\s*", '', lines[line-1])
+                    self.assertEqual('-'.join(map(key,raw.split()[start:end])), '-'.join(forms),
+                                     (sid,line,start,end))
+        invalid = db.execute("""SELECT h.target FROM hit h JOIN mtaac m ON h.analysis=m.analysis
+            JOIN analysis a ON a.id=h.analysis JOIN target t ON t.id=h.target
+            WHERE a.source!=t.source OR m.segm IN ('','?','_','_[_]') OR
+            h.route!=CASE WHEN m.path LIKE '%/external/%' THEN 'mtaac_projected' ELSE 'mtaac_manual' END OR
+            (SELECT count(*) FROM piece p WHERE p.target=t.id AND p.position>=h.first AND p.position<h.stop
+             AND p.line=m.line AND p.token=m.start+p.position-h.first AND p.start=0
+             AND p.end=length(p.spelling)) != m.end-m.start LIMIT 1""").fetchone()
+        self.assertIsNone(invalid)
 
     def test_marked_spans_are_not_independent_fields(self):
         q = dict(kind='item',value='atf:siki%23-bi',key='siki-bi')

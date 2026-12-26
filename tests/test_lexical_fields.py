@@ -1,0 +1,127 @@
+"""Proofs of location must survive repeated words, damage and held defaults."""
+from copy import deepcopy
+from pathlib import Path
+import unittest
+
+from girsu import Graph, resolve_pointer
+from lexical.fields import extract, lines, tokenize
+
+
+def anchor(name, *spans):
+    return {'id': name, 'spans': [
+        dict(line=n, token_start=i, token_end=j,
+             **(dict(character_start=c[0], character_end=c[1]) if c else {}))
+        for n, i, j, *c in spans
+    ]}
+
+
+def record(*anchors):
+    return dict(document=dict(evidence=list(anchors), dates=[], purposes=[]),
+                mentions=[], entries=[], relations=[])
+
+
+class Witness(unittest.TestCase):
+    def test_physical_coordinates(self):
+        text = "@obverse\r\n\r\n 7a′?.\tsiki#-bi\t a\u00a0b\n$ broken\n7'.udu\n"
+        rows = list(lines(text))
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(rows[1].tokens, ())
+        self.assertEqual(rows[2].label, '7a′?')
+        self.assertEqual(rows[3].label, None)
+        self.assertEqual(rows[4].label, "7'")
+        self.assertEqual(tokenize(text), {(1, 0): '@obverse', (3, 0): 'siki#-bi',
+                                          (3, 1): 'a\u00a0b', (4, 0): '$',
+                                          (4, 1): 'broken', (5, 0): 'udu'})
+
+    def test_invalid_span_rejected_even_when_unused(self):
+        for span in [(0, 0, 1), (1, -1, 1), (1, 0, 0), (1, 0, 3),
+                     (1, 0, 2, 0, 1), (1, 0, 1, 0, 2), (1, 0, 1, 1, 3)]:
+            with self.subTest(span=span), self.assertRaises(ValueError):
+                list(extract(record(anchor('ev', span)), tokenize('1. ša ni')))
+
+    def test_dedicated_slices_preserve_unicode_marks_and_gaps(self):
+        r = record(anchor('ev', (1, 0, 1, 0, 3), (2, 1, 2)))
+        r['entries'] = [dict(items=[dict(id='i', type_id='unclassified',
+            native_term_id='atf:%C5%A1a%23%20BI', designation=['ev'])])]
+        r['mentions'] = [dict(id='m', kind='person', literal='ša#\nBI',
+                              search_form='deliberately different', evidence=['ev'])]
+        tokens = tokenize('1. ša#-ta\n2. x BI')
+        before = deepcopy(r)
+        fields = list(extract(r, tokens))
+        self.assertEqual(before, r)
+        self.assertEqual({f.text for f in fields}, {'ša# BI', 'ša#\nBI'})
+        for f in fields:
+            self.assertEqual(f.status, 'exact')
+            self.assertEqual(f.pieces, ((1, 0, 0, 3), (2, 1, 0, 2)))
+        r['entries'][0]['items'][0]['native_term_id'] = 'atf:%c5%a1a%23%20BI'
+        with self.assertRaisesRegex(ValueError, 'Invalid native term'):
+            list(extract(r, tokens))
+
+
+class Targets(unittest.TestCase):
+    def test_context_is_bounded_and_repetitions_do_not_choose_a_word(self):
+        r = record(anchor('all', (1, 0, 4)), anchor('one', (1, 2, 3)),
+                   anchor('gap', (1, 0, 1), (1, 3, 4)))
+        r['relations'] = [
+            dict(id='r1', type='unclassified', evidence=['all'], native_label='editorial_label',
+                 value={'native_term': 'siki'}),
+            dict(id='r2', type='title', evidence=['one'], value={'native_term': 'siki'}),
+            dict(id='r3', type='unclassified', evidence=['all'], native_label='gi'),
+            dict(id='r4', type='unclassified', evidence=['gap'], native_label='siki mug'),
+            dict(id='r5', type='local_coreference', evidence=['all']),
+        ]
+        fs = list(extract(r, tokenize('1. siki siki-gi siki mug\n2. editorial_label gi')))
+        self.assertEqual([f.status for f in fs], ['nonliteral', 'ambiguous', 'localized',
+                                                  'nonliteral', 'nonliteral', 'code_only'])
+        self.assertEqual(fs[2].pieces, ((1, 2, 0, 4),))
+        self.assertEqual(fs[2].code, 'title')
+        self.assertTrue(all(not f.pieces for f in fs if f.object_id != 'r2'))
+
+    def test_anchors_and_classification_are_independent(self):
+        r = record(anchor('e', (1, 0, 2)))
+        r['entries'] = [dict(id='a',
+            items=[dict(id='i', type_id=None, designation=None, native_term_id=None,
+                        attributes=dict(quality=dict(evidence=['e'], value='atf:mug'),
+                                        age_class=dict(evidence=['e'], value='2'), grade=None))],
+            action=dict(id='act', type='other', native_label='siki mug', evidence=['e']),
+            participants=[dict(id='p', role='unclassified', native_label=None, evidence=['e'])])]
+        r['document']['purposes'] = [dict(id='u', category=None, native_term='siki', evidence=['e'])]
+        r['qualifications'] = [{'alternatives': {'options': [{'native_label': 'ignored'}]}}]
+        fs = {f.kind: f for f in extract(r, tokenize('1. siki mug'))}
+        self.assertEqual(len(fs), 7)
+        self.assertEqual(fs['action'].pieces, ((1, 0, 0, 4), (1, 1, 0, 3)))
+        self.assertEqual(fs['purpose'].pieces, ((1, 0, 0, 4),))
+        self.assertEqual(fs['attribute.quality'].object_id, 'i')
+        self.assertEqual(fs['attribute.quality'].pieces, ((1, 1, 0, 3),))
+        self.assertIsNone(fs['attribute.age_class'].text)
+        for k in ('item', 'attribute.grade', 'participant'):
+            self.assertEqual(fs[k].status, 'missing')
+        for f in fs.values():
+            self.assertEqual(f.value, resolve_pointer(r, f.pointer))
+
+    def test_rate_units_have_separate_evidence_and_no_inferred_location(self):
+        r = record(anchor('number', (1, 0, 1)), anchor('unit', (1, 1, 2)))
+        term = dict(id='t', unit='atf:gur', evidence=['number'], unit_evidence=['unit'])
+        q = dict(components={'atf:gur': '2'}, dimension='capacity',
+                 native_standard=dict(evidence=['unit'], native_term_id='atf:gur'))
+        r['entries'] = [dict(measurements=[dict(id='m', function='rate',
+            adopted={'numerator': q}, expression={'terms': [term]})])]
+        fs = {f.kind: f for f in extract(r, tokenize('1. 2(disz) gur'))}
+        self.assertEqual(fs['unit'].pieces, ((1, 1, 0, 3),))
+        self.assertEqual(fs['native_standard'].object_id, 'm')
+        self.assertEqual(fs['native_component'].pieces, ())
+        self.assertEqual(fs['native_component'].value, 'atf:gur')
+        self.assertEqual(resolve_pointer(r, fs['native_component'].pointer), '2')
+
+    def test_release_default_does_not_restore_suppressed_label(self):
+        graph = Graph(Path(__file__).resolve().parents[1])
+        sid, pointer = 'P340634', '/relations/5/native_label'
+        raw = graph.evidence_record(sid)
+        tokens = tokenize(graph._source_original(raw).decode('utf-8'))
+        def read(r):
+            return next(f for f in extract(r, tokens) if f.pointer == pointer)
+        self.assertIsNotNone(read(raw).value)
+        default = read(graph.record(sid))
+        self.assertEqual(default.status, 'missing')
+        self.assertIsNone(default.text)
+        self.assertFalse(default.pieces)

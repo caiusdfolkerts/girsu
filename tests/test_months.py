@@ -140,6 +140,19 @@ class MonthNames(unittest.TestCase):
                             (("SS", 2), False), (("SS", 3), True)):
             self.assertEqual(bool(match_month("min-esz3", year, calendar="Umma")), valid)
 
+    def test_royal_festivals(self):
+        shulgi = "ezem-{d}szul-gi"
+        self.assertEqual(match_month(shulgi, ("SH", 20))[0].quality, "possible")
+        self.assertEqual(match_month(shulgi, ("SH", 25))[0].quality, "established")
+        self.assertEqual(match_month(shulgi)[0].quality, "established")
+        self.assertFalse(match_month(shulgi, ("SH", 9), calendar=None))
+        for place in ("Ur", "Irisagrig"):
+            self.assertFalse(match_month(shulgi, ("UN", 1), calendar=place))
+        shu_suen = "ezem-{d}szu-{d}suen"
+        self.assertFalse(match_month(shu_suen, ("AS", 5), calendar="Ur"))
+        self.assertEqual(match_month(shu_suen, ("SS", 3), calendar="Ur")[0].number, 9)
+        self.assertEqual(match_month("szu-esz-sza", ("IS", 6), calendar="Ur")[0].number, 9)
+
     def test_all_reference_rows_reachable(self):
         for row in rows("months.tsv"):
             slot = row["slot"]
@@ -216,6 +229,11 @@ class SourceContext(unittest.TestCase):
     def test_conflicts_remain_open(self):
         self.assertEqual(readings(self.lookup("P111462", "UR", ("SH", 11))),
                          {("Girsu", 7, False), ("Umma", 10, False)})
+        for year in (15, 16):
+            hits = self.lookup("P135850", "UR", ("SH", year))
+            self.assertEqual(readings(hits), {("Girsu", 7, False), ("Umma", 10, False)})
+            self.assertTrue(all(m.quality == "possible" for m in hits))
+            self.assertEqual({m.calendar for m in hits if "period-conflict" in m.rule}, {"Girsu"})
         shared = self.lookup("P108975", "szu-numun")
         self.assertEqual({m.number for m in shared}, {4, 6})
         self.assertTrue(all(m.quality == "possible" for m in shared))

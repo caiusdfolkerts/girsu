@@ -28,10 +28,11 @@ Girsu	6	*	ezem-{d}dumu-zi	ezem-{d}dumu-zi-da	variant	C26+P205235
 Girsu	6	*	ezem-{d}dumu-zi	ezem-dumu-zi	variant	C26+P113362
 Girsu	6	*	ezem-{d}dumu-zi	{d}dumu-zi	short	C26+P114725
 Girsu	7	:SH11	UR	UR	list	Gpre
-Girsu	7	SH13:	ezem-{d}szul-gi	ezem-{d}szul-gi	list	Gpost
-Girsu	7	SH13:	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	Gpost+OR22.P375108.12.3
-Girsu	7	SH13:	ezem-{d}szul-gi	ezem-szul-gi	variant	Gpost+P113518
-Girsu	7	SH13:	ezem-{d}szul-gi	{d}szul-gi	short	Gpost+P114725
+Girsu	7	SH25:	ezem-{d}szul-gi	ezem-{d}szul-gi	list	Gpost+Pitts15
+Girsu	7	SH25:	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	Gpost+OR22.P375108.12.3+Pitts15
+Girsu	7	SH25:	ezem-{d}szul-gi	ezem-szul-gi	variant	Gpost+P113518+Pitts15
+Girsu	7	SH25:	ezem-{d}szul-gi	{d}szul-gi	short	Gpost+P114725+Pitts15
+Girsu	7	SH13:SH24	ezem-{d}szul-gi	ezem-{d}szul-gi|ezem-{d}szul-gi-ra|ezem-szul-gi|{d}szul-gi	candidate	Gpost+Pitts15+M23
 Girsu	8	*	ezem-{d}ba-ba6	ezem-{d}ba-ba6	list	C26
 Girsu	8	*	ezem-{d}ba-ba6	ezem-ba-ba6	variant	C26+P102401
 Girsu	8	*	ezem-{d}ba-ba6	{d}ba-ba6	short	C26+P114725
@@ -86,10 +87,10 @@ Ur	4	*	u5-bi2-gu7	u5-bi2-gu7|u5-bi2{muszen}-gu7|ub-bi2{muszen}-gu7	list	C26+S21
 Ur	5	*	ki-siki-{d}nin-a-zu	ki-siki-{d}nin-a-zu|ki-sikil-{d}nin-a-zu	list	C26+S21
 Ur	6	*	ezem-{d}nin-a-zu	ezem-{d}nin-a-zu	list	C26
 Ur	7	*	a2-ki-ti	a2-ki-ti	list	C26
-Ur	8	*	ezem-{d}szul-gi	ezem-{d}szul-gi	list	C26
-Ur	8	*	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	C26+OR22.P375108.12.3
+Ur	8	SH25:	ezem-{d}szul-gi	ezem-{d}szul-gi	list	C26+Pitts15
+Ur	8	SH25:	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	C26+OR22.P375108.12.3+Pitts15
 Ur	9	*	szu-esz-sza	szu-esz-sza|szu-esz5-sza	list	C26+CG
-Ur	9	*	ezem-{d}szu-{d}suen	ezem-{d}szu-{d}suen	list	S21
+Ur	9	SS03:	ezem-{d}szu-{d}suen	ezem-{d}szu-{d}suen	list	S21+Pitts15
 Ur	10	*	ezem-mah	ezem-mah	list	C26
 Ur	11	*	ezem-an-na	ezem-an-na	list	C26
 Ur	12	*	ezem-me-ki-gal2	ezem-me-ki-gal2|ezem-{d}me-ki-gal2|me-ki-gal2|{d}me-ki-gal2	list	C26+CG
@@ -157,8 +158,8 @@ Drehem	12d	SS04:IS08	diri ezem-me-ki-gal2	diri-ezem-me-ki-gal2|diri-ezem-{d}me-k
 Drehem	?d	SH26:SS02	diri	diri	list	C26
 Drehem	?d	SS04:IS08	diri	diri	list	C26
 Irisagrig	4	*	ezem-{d}li9-si4	ezem-{d}li9-si4	list	CG+S21
-Irisagrig	7	*	ezem-{d}szul-gi	ezem-{d}szul-gi	list	CG+S21
-Irisagrig	7	*	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	CG+S21+OR22.P375108.12.3
+Irisagrig	7	SH25:	ezem-{d}szul-gi	ezem-{d}szul-gi	list	CG+S21+Pitts15
+Irisagrig	7	SH25:	ezem-{d}szul-gi	ezem-{d}szul-gi-ra	variant	CG+S21+OR22.P375108.12.3+Pitts15
 Irisagrig	12	*	sze-sag11-ku5	sze-sag11-ku5|sze-sag-ku5|sze-kin-ku5	list	CG+S21
 Irisagrig	12d	*	diri sze-sag11-ku5	diri-sze-sag11-ku5|diri-sze-sag-ku5	list	CG
 Irisagrig	?d	*	diri	diri	list	CG

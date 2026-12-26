@@ -123,14 +123,16 @@ def match_month(raw: str, year: tuple[str, int] | None = None, *,
         k = row["calendar"], row["name"], number, leap
         if k in matches:
             previous = matches[k]
-            matches[k] = previous._replace(rule=previous.rule + "|" + row["window"])
+            sources = dict.fromkeys((previous.source + "+" + row["source"]).split("+"))
+            matches[k] = previous._replace(rule=previous.rule + "|" + row["window"],
+                                           source="+".join(sources))
             continue
         if row["window"] != "*":
             rule.append(row["window"])
         matches[k] = MonthMatch(*k, ".".join(rule), "possible", row["source"])
     if len(matches) == 1 and preferred and not exceptional_insertion and not _MARKS.search(raw):
         only = next(iter(matches.values()))
-        if preferred[0]["basis"] not in {"candidate", "repeat", "short"}:
+        if any(row["basis"] not in {"candidate", "repeat", "short"} for row in preferred):
             return (only._replace(quality="established"),)
     return tuple(matches.values())
 
@@ -158,11 +160,13 @@ def match_source_month(source_id: str, raw: str, year: tuple[str, int] | None = 
     chosen = context["calendar"] or None
     if calendar != "Girsu" and calendar != chosen:
         chosen = None
-    if basis == "UR-conflict":
-        # The catalogue gives X even on early Girsu material. Keep both
-        # readings, including when a proposed year conflicts with the list.
-        year = None
     hits = match_month(raw, year, calendar=chosen)
+    if basis == "UR-conflict":
+        # Retain both interpretations, marking the Girsu reading when the
+        # proposed year is too late for its column (P135850).
+        in_period = {m.calendar for m in hits}
+        hits = tuple(m if m.calendar in in_period else m._replace(rule=m.rule + ".period-conflict")
+                     for m in match_month(raw, calendar=None))
     if basis == "repeat":
         # P205196 and P205469 preserve the repetition outside month_name.
         # Neither the occurrence nor the catalogue question mark licenses

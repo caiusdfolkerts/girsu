@@ -139,44 +139,61 @@ def reviewed(row, external, prefix=''):
     return answer
 
 
+def outcome(answer, prediction):
+    if min(answer)<0:
+        return 'indeterminate'
+    if answer==prediction:
+        return 'agreement' if prediction!=NONE else 'both withheld'
+    return 'miss' if prediction==NONE else 'disagreement'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db',type=Path,required=True)
-    parser.add_argument('--draw',action='store_true',help='show unlabeled cases without answers')
+    selection=parser.add_mutually_exclusive_group()
+    selection.add_argument('--draw',action='store_true',help='show the original cases without answers')
+    selection.add_argument('--redraw',action='store_true',help='sample the current build afresh')
     args=parser.parse_args()
     with Index(args.db) as index:
-        cases=draw(index.db)
-        if args.draw:
-            for case,(address,_) in enumerate(cases,1):
+        if args.redraw:
+            for case,(address,_) in enumerate(draw(index.db),1):
                 print(display(index.db,case,address))
             return
         with (HERE/'blind-review.csv').open(encoding='utf-8') as f:
             review=list(csv.DictReader(f))
-        result, paired = Counter(), Counter()
+        if (Counter(r['group'] for r in review)!=Counter(QUOTAS)
+                or len({r['source'] for r in review})!=len(review)):
+            raise ValueError('Unexpected review sample')
+        initial, result, paired = Counter(), Counter(), Counter()
         writer=csv.writer(sys.stdout,lineterminator='\n')
-        writer.writerow('case group source line start end proposed reviewed result note'.split())
-        for case,((addr,group),r) in enumerate(zip(cases,review,strict=True),1):
-            if case!=int(r['case']) or r['digest']!=sha256(display(index.db,case,addr).encode()).hexdigest():
+        if not args.draw:
+            writer.writerow('case group source line start end initial proposed reviewed original_result result note'.split())
+        for case,r in enumerate(review,1):
+            addr=(r['source'],int(r['physical']),int(r['start']),int(r['end']))
+            group=r['group']
+            shown=display(index.db,case,addr)
+            if case!=int(r['case']) or r['digest']!=sha256(shown.encode()).hexdigest():
                 raise ValueError(f'Blind review case {case} changed')
+            if args.draw:
+                print(shown)
+                continue
+            if addr[1:] not in selections(index.db,addr[0]):
+                raise ValueError(f'Item selection {case} changed')
             external = edition(index.db,addr[0])
             answer = reviewed(r,external)
+            original = reviewed(r,external,'initial_')
             if bool(r['second_line']) != ((case-1)%30<6):
                 raise ValueError(f'Unexpected overlap in case {case}')
             if r['second_line']:
                 second = reviewed(r,external,'second_')
                 paired['agree' if second==answer else 'disagree']+=1
             prediction,_=proposed(index.db,*addr)
-            if min(answer)<0:
-                status='indeterminate'
-            elif answer==prediction:
-                status='agreement' if prediction!=NONE else 'both withheld'
-            elif prediction==NONE:
-                status='miss'
-            else:
-                status='disagreement'
+            before, status = outcome(answer,original), outcome(answer,prediction)
+            initial[group,before]+=1
             result[group,status]+=1
-            writer.writerow([case,group,*addr,prediction,answer,status,r['note']])
-        print(result,paired,file=sys.stderr)
+            writer.writerow([case,group,*addr,original,prediction,answer,before,status,r['note']])
+        if not args.draw:
+            print('Initial',initial,'\nCurrent',result,'\nPaired',paired,file=sys.stderr)
 
 
 if __name__=='__main__':

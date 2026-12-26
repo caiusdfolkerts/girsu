@@ -1,0 +1,98 @@
+"""Regression checks for source-local, atomic candidate validation."""
+
+from copy import deepcopy
+from importlib.util import find_spec
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from girsu import Graph
+
+if find_spec("jsonschema_rs"):
+    from maintenance.alternatives import _project, validate_alternatives
+    from maintenance.validator.common import local_index
+
+
+@unittest.skipUnless(find_spec("jsonschema_rs"), "maintenance dependency jsonschema-rs")
+class Alternatives(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.graph = Graph()
+
+    def record(self, sid):
+        return self.graph.evidence_record(sid)
+
+    def test_symmetric_open_slot(self):
+        record = self.record("P135669")
+        original = deepcopy(record)
+        index = local_index(record)
+        q = index["q72"]
+        pairs = []
+        for option in q["alternatives"]["options"]:
+            clone, _ = _project(record, q, option)
+            relation = local_index(clone)["rel6"]
+            pairs.append((relation["subject_id"], relation["object_id"]))
+        self.assertEqual(pairs, [("m32", "m9"), ("m31", "m32")])
+        self.assertEqual(record, original)
+        self.assertEqual(validate_alternatives(record), [])
+
+    def test_atomic_rate(self):
+        record = self.record("P133012")
+        option = local_index(record)["opt4"]
+        quantity = option["assignments"][2]["value"]
+        quantity["population_ref"] = "m2"
+        problems = validate_alternatives(record)
+        self.assertTrue(any("population_ref" in problem["detail"] for problem in problems))
+        option["assignments"][1]["value"] = "amount"
+        problems = validate_alternatives(record)
+        self.assertTrue(any(problem["reason"] == "candidate_type" for problem in problems))
+
+    def test_assignment_target_and_nonmutation(self):
+        record = self.record("P135669")
+        option = local_index(record)["option1"]
+        option["assignments"].append(deepcopy(option["assignments"][0]))
+        original = deepcopy(record)
+        problems = validate_alternatives(record)
+        self.assertTrue(any("overlapping" in problem["detail"] for problem in problems))
+        self.assertEqual(record, original)
+        option["assignments"][1]["target"]["field"] = "/object_id"
+        self.assertTrue(any("undeclared" in issue["detail"] for issue in validate_alternatives(record)))
+
+    def test_invalid_symmetric_endpoint(self):
+        record = self.record("P135669")
+        option = local_index(record)["option1"]
+        option["assignments"][0]["value"] = "m32"
+        self.assertTrue(any("symmetric order" in issue["detail"] for issue in validate_alternatives(record)))
+        option["assignments"][0]["value"] = "missing"
+        self.assertTrue(any("invalid endpoint" in issue["detail"] for issue in validate_alternatives(record)))
+
+    def test_candidate_expression(self):
+        record = self.record("P113491")
+        option = local_index(record)["option1"]
+        option["assignments"] = [option["assignments"][0]]
+        self.assertTrue(any("components disagree" in issue["detail"] for issue in validate_alternatives(record)))
+        option["assignments"][0]["value"] = "6/2"
+        self.assertTrue(any("nonreduced" in issue["detail"] for issue in validate_alternatives(record)))
+
+    def test_repeated_attachment(self):
+        record = self.record("P283821")
+        party = local_index(record)["link7"]
+        party.update(role="unclassified", native_label="kiszib3")
+        errors = validate_alternatives(record)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(errors[0]["option_id"], "option1")
+        self.assertIn("duplicate attachment", errors[0]["detail"])
+
+    def test_successor_options(self):
+        for sid in ("P100153", "P113491", "P130011", "P132955", "P133012", "P135906",
+                    "P136145", "P201235", "P202664", "P205540", "P207133", "P283821",
+                    "P315663", "P416112"):
+            with self.subTest(sid=sid):
+                record = self.record(sid)
+                if record["document"]["revision"] > 1:
+                    self.assertEqual(validate_alternatives(record), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

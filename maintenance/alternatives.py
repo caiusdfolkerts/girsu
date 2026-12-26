@@ -1,0 +1,119 @@
+"""Check an option's assignments together in a detached source-local record."""
+
+from copy import deepcopy
+
+from .validator import _IMMUTABLE
+from .validator.common import (
+    exact_rational, local_index, reference_errors, resolve_target, schema, walk,
+)
+
+def _assign(index, qualification, option):
+    """Apply one bundle, leaving other decisions at their canonical values."""
+    targets = set()
+    for assignment in option["assignments"]:
+        target = assignment["target"]
+        if target not in qualification["targets"]:
+            raise ValueError(f"undeclared target {target}")
+        owner, field = target["record_id"], target["field"]
+        resolve_target(index, target)
+        if any(part in _IMMUTABLE for part in field.split("/")):
+            raise ValueError(f"immutable target {owner}{field}")
+        for other_owner, other_field in targets:
+            if owner == other_owner and (field == other_field
+                    or field.startswith(other_field + "/")
+                    or other_field.startswith(field + "/")):
+                raise ValueError(f"overlapping assignments at {owner}{field}")
+        targets.add((owner, field))
+        if field == "/number" and assignment["value"] is not None:
+            exact_rational(assignment["value"])
+        parent, key = field.rsplit("/", 1)
+        obj = index[owner] if not parent else resolve_target(
+            index, {"record_id": owner, "field": parent})
+        obj[key.replace("~1", "/").replace("~0", "~")] = deepcopy(assignment["value"])
+    return targets
+
+
+def _project(record, qualification, option):
+    clone = deepcopy(record)
+    # A candidate object carrying an ID becomes local only in this world.
+    # Do not keep a second copy in its original assignment payload.
+    for q in clone["qualifications"]:
+        q.pop("alternatives", None)
+    index = local_index(clone)
+    targets = _assign(index, qualification, option)
+    for relation in clone["relations"]:
+        if relation["type"] not in {"spouse_of", "sibling_of"}:
+            continue
+        key = relation["id"]
+        slots = {name for name in ("subject_id", "object_id") if (key, "/" + name) in targets}
+        if len(slots) != 1:
+            continue
+        left, right = relation["subject_id"], relation["object_id"]
+        # The assignment refers to an open slot. Sort only the completed pair,
+        # without moving the known endpoint in the source or held default.
+        if isinstance(left, str) and isinstance(right, str) and left > right:
+            relation["subject_id"], relation["object_id"] = right, left
+    return clone, targets
+
+
+def _candidate_errors(clone, targets):
+    """Check population endpoints and expression caches of affected measurements."""
+    from .accounts import expression_components
+
+    subjects = {entry["id"] for entry in clone["entries"] if entry["kind"] == "group"}
+    subjects.update(item["id"] for entry in clone["entries"] for item in entry.get("items") or [])
+    owners = {key for key, _ in targets}
+    for entry in clone["entries"]:
+        for measure in entry.get("measurements") or []:
+            key = measure["id"]
+            value = measure["adopted"]
+            expression = measure["expression"]
+            if not value:
+                continue
+            if (key, "/adopted") in targets or (key, "/adopted/population_ref") in targets:
+                population = value.get("population_ref")
+                if population is not None and population not in subjects:
+                    yield f"{key}/adopted/population_ref: expected item or group, got {population!r}"
+            if not owners.intersection(obj["id"] for _, obj in walk(measure) if "id" in obj):
+                continue
+            quantity = value.get("numerator", value)
+            for part in (quantity, value.get("denominator")):
+                if part:
+                    for number in part["components"].values():
+                        exact_rational(number)
+            if expression and "derivation" not in measure:
+                expected = expression_components(expression)
+                if expected is not None and expected != quantity["components"]:
+                    yield f"{key}/adopted: components disagree with the option's expression"
+
+
+def validate_alternatives(record: dict) -> list[dict]:
+    """Return option-local diagnostics for a schema-valid canonical record.
+
+    Each option is applied independently. This tests encodings and references
+    without admitting candidates, choosing a default, or combining readings.
+    """
+    diagnostics = []
+    baseline = None
+    for qi, qualification in enumerate(record["qualifications"]):
+        for oi, option in enumerate(qualification.get("alternatives", {}).get("options", [])):
+            pointer = f"/qualifications/{qi}/alternatives/options/{oi}"
+            details = []
+            try:
+                clone, targets = _project(record, qualification, option)
+                problem = next(schema().iter_errors(clone), None)
+                if problem is not None:
+                    details.append(("candidate_type", problem.message))
+                else:
+                    if baseline is None:
+                        baseline = set(reference_errors(record))
+                    details.extend(("candidate_reference", error) for error in reference_errors(clone)
+                                   if error not in baseline)
+                    details.extend(("candidate_value", error)
+                                   for error in _candidate_errors(clone, targets))
+            except (KeyError, ValueError, TypeError) as exc:
+                details.append(("candidate_target", str(exc)))
+            for reason, detail in details:
+                diagnostics.append({"pointer": pointer, "option_id": option["id"],
+                                    "reason": reason, "detail": detail})
+    return diagnostics

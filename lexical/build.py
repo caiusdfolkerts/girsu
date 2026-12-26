@@ -1,5 +1,6 @@
 """Reproducible, fail-closed and atomic builds of the derived SQLite database."""
 from contextlib import closing, ExitStack
+import gzip
 import hashlib
 import json
 import os
@@ -62,7 +63,21 @@ def binding(root):
 
 
 def read_only(path):
-    db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
+    if path.suffix == '.gz':
+        # A portable distribution can be opened without writing a second
+        # copy to disk. SQLite takes its own copy of the decompressed bytes.
+        if not hasattr(sqlite3.Connection, 'deserialize'):
+            raise ValueError('This SQLite build requires an unpacked database')
+        db = sqlite3.connect(':memory:')
+        try:
+            with gzip.open(path, 'rb') as f:
+                db.deserialize(f.read())
+            db.execute('PRAGMA query_only=ON')
+        except BaseException:
+            db.close()
+            raise
+    else:
+        db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
     db.execute('PRAGMA cache_size=-32768')
     return db
 
@@ -214,6 +229,8 @@ def verify(path, root=ROOT):
 
 
 def build(path, data, *, root=ROOT, update=False, progress=lambda s: None):
+    if path.suffix == '.gz':
+        raise ValueError('Compressed releases are read-only. Choose an unpacked destination.')
     if path.is_symlink() or path.resolve().is_relative_to((root/'data').resolve()):
         raise ValueError('Choose a separate lexical database outside the source data')
     expected = binding(root)

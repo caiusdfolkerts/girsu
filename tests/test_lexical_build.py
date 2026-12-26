@@ -289,6 +289,21 @@ class Lifecycle(unittest.TestCase):
                 build.build(path,self.root,root=self.root,update=update)
             self.assertEqual(checksum(path),before)
 
+    @unittest.skipUnless(hasattr(sqlite3.Connection, 'deserialize'), 'SQLite without deserialize')
+    def test_compressed_release_needs_no_unpacked_copy(self):
+        compressed = self.root/'index.db.gz'
+        compressed.write_bytes(gzip.compress(self.path.read_bytes(),mtime=0))
+        expected = build.verify(self.path,self.root)
+        self.path.unlink()
+        self.assertEqual(build.verify(compressed,self.root),expected)
+        with Index(compressed,root=self.root) as db:
+            self.assertEqual(db.count(kind='item',lemma='siki'),1)
+            with self.assertRaises(sqlite3.OperationalError):
+                db.db.execute('DELETE FROM hit')
+        with self.assertRaisesRegex(ValueError,'read-only'):
+            build.build(compressed,self.root,root=self.root,update=True)
+        self.assertFalse(self.path.exists())
+
     def test_view_and_index_changes_are_detected(self):
         with sqlite3.connect(self.path) as db:
             db.execute("DROP VIEW current_target")

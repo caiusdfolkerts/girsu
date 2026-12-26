@@ -32,6 +32,11 @@ def numbered_lines(original):
 
 
 def cohort(ledger):
+    prior = ledger.get("maintenance", {}).get("prior_fields", {})
+    if prior:
+        if prior["canonical"]["current_hash"] is None:
+            return "added"
+        ledger = dict(ledger, **prior)
     canonical = ledger["canonical"]
     if ledger["reconstruction91_origin"]:
         return "reconstructed"

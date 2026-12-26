@@ -169,7 +169,10 @@ def derived(root, lookup):
 
 
 def validate(root):
-    raw = {row["version_hash"]: row["record_json"] for row in rows(root, "records")}
+    heads, raw = {}, {}
+    for row in rows(root, "records"):
+        heads[row["source_id"]] = row["version_hash"]
+        raw[row["version_hash"]] = row["record_json"]
 
     @lru_cache(maxsize=8)
     def lookup(version):
@@ -183,7 +186,8 @@ def validate(root):
         counts.update(connected(row, record))
         counts["records"] += 1
     return dict(connected=dict(counts), shared=shared(root, lookup),
-                derived=derived(root, lookup), **proofs(root))
+                derived=derived(root, lookup), documentary=documentary(root, lookup, heads),
+                connected_assignments=connections(root, lookup), **proofs(root))
 
 
 def default_policy(root):
@@ -260,3 +264,74 @@ def held_null(record, path):
             return True
         obj = resolve_pointer(obj, "/" + part)
     return obj is None
+
+
+def documentary(root, lookup, heads):
+    """Check exact witness joins and keep unresolved citations in their own population."""
+    missing = {}
+    links = {}
+    for row in rows(root, "cross_record_citations"):
+        version, path = row["from"]
+        support = resolve_pointer(lookup(version), path)
+        cited = row["citation"]
+        target = heads.get(support["source_id"])
+        destination = row["to_record_version"]
+        require(support["id"] == cited["owner_id"] and path == cited["pointer"]
+                and support["source_version"] == cited["source_version"]
+                and support["source_id"] == cited["source_id"]
+                and row["relationship"] == "documentary_support_not_identity",
+                f"citation binding at {version} {path}")
+        if target and lookup(target)["document"]["source_version"] == support["source_version"]:
+            require(target == destination and row["resolution"] == "exact_original_version",
+                    "wrong citation destination")
+            links[version, path] = destination
+        else:
+            require(destination is None, "ineligible documentary join")
+            missing[version, path] = ("source_version_not_identical" if target
+                                      else "no_selected_canonical_record")
+    unresolved = list(rows(root, "unresolved_documentary_citations"))
+    for row in unresolved:
+        key = row["record_version"], row["pointer"]
+        require(missing.pop(key, None) == row["reason"], "unmatched unresolved citation")
+    require(not missing, "lost unresolved citations")
+    bridges = 0
+    for row in rows(root, "documentary_bridges"):
+        origin, target = row["from"], row["to"]
+        version, path = origin["version_hash"], origin["json_pointer"]
+        prefix = path.rsplit("/evidence/", 1)[0]
+        source, other = lookup(version), lookup(target["version_hash"])
+        require(links[version, prefix] == target["version_hash"]
+                and row["premise_pointer"] == prefix + "/source_version"
+                and resolve_pointer(source, row["premise_pointer"]) == row["source_version"]
+                and resolve_pointer(source, path)["spans"]
+                == resolve_pointer(other, target["json_pointer"])["spans"]
+                and row["identity_or_event_equivalence"] is False, "documentary bridge")
+        bridges += 1
+    return dict(exact=len(links), unresolved=len(unresolved), bridges=bridges)
+
+
+def connections(root, lookup):
+    count = 0
+    for row in rows(root, "alternative_connections"):
+        record = lookup(row["version_hash"])
+        for group in row["sets"]:
+            q = resolve_pointer(record, group["pointer"])
+            require(q["id"] == group["id"] and q["alternatives"]["exhaustive"] is group["exhaustive"],
+                    "qualification set mismatch")
+            for option in group["options"]:
+                original = resolve_pointer(record, option["pointer"])
+                require(original["id"] == option["id"] and original in q["alternatives"]["options"],
+                        "option set mismatch")
+                for assignment in option["assignments"]:
+                    stored = resolve_pointer(record, assignment["pointer"])
+                    owner, field = assignment["record_id"], assignment["field"]
+                    path = assignment["target"]
+                    require(stored in original["assignments"]
+                            and stored["target"] == dict(record_id=owner, field=field)
+                            and encode(stored["value"]) == encode(assignment["value"])
+                            and path.endswith(field)
+                            and resolve_pointer(record, path.removesuffix(field))["id"] == owner,
+                            "detached option assignment")
+                    resolve_pointer(record, path)
+                    count += 1
+    return count

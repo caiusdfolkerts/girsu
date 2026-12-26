@@ -32,10 +32,14 @@ def _rules():
 
     table("capacity", "Powell IV.5, Brunke 1.1.2.1",
           (1, "sila3 atf:sila3 atf:%5Bsila3%5D atf:sila3%23"),
-          ("1/60", "atf:gin2 atf:gin2-ta atf:gin2%23 atf:gin2%21 atf:%5Bgin2%5D atf:%5Bgin2 atf:gin2%5D"),
+          ("1/60", "atf:gin2 atf:gin2-ta atf:gin2%23 atf:gin2%21 atf:gin2%21%28KU%29 "
+                   "atf:%5Bgin2%5D atf:%5Bgin2 atf:gin2%5D"),
           (10, "ban2 atf:ban2"), (60, "barig atf:ba-ri2-ga"),
           (300, "gur"), (1080000, "atf:guru7 atf:guru7%23"))
-    for unit in ("atf:id-gur2", "atf:a2-GAM", "atf:i3-id-gur2"):
+    for unit in ("atf:id-gur2", "atf:a2-GAM", "atf:i3-id-gur2", "atf:id-gur2%23",
+                 "atf:id%23-gur2%23", "atf:id%23-gur2", "atf:id-%5Bgur2%5D",
+                 "atf:id%23-%5Bgur2%5D", "atf:id%5D-gur2", "atf:id-%3Cgur2",
+                 "atf:id-%3Cgur2%3E", "atf:%3Cid%3E-gur2%21"):
         rules["capacity", unit] = Rule("sila3", Fraction(1, 30), "Veldhuis 3.2", "messenger oil")
     table("mass", "Powell V, ORACC Weight",
           (1, "gin2 atf:gin2 atf:gin2-ta atf:gin2%23"),
@@ -43,7 +47,9 @@ def _rules():
           (60, "ma-na atf:ma-na atf:ma-na%23 atf:ma-%5Bna%5D atf:ma-%3Cna%3E atf:%3Cma%3E-na"),
           (3600, "gu2 atf:gu2 atf:gu2-na"))
     rules["mass", "atf:%7CNINDA2x%28SZE.2%28ASZ%29%29%7C"] = Rule(
-        "gin2", Fraction(1), "ORACC Weight", "encoded two-thirds")
+        "gin2", Fraction(1), "ORACC numref p. 14", "encoded two-thirds")
+    for unit in ("atf:sza", "atf:%7Bsza%7D", "atf:%7Bsza%23%7D"):
+        rules["mass", unit] = Rule("gin2", Fraction(60), "Jagersma pp. 264–265", "leading mina fraction")
     table("area", "Powell II, ORACC Surface",
           (1, "iku atf:iku"), ("1/100", "sar atf:sar atf:sar%23-ta"),
           ("1/6000", "atf:gin2 atf:gin2-ta atf:gin2%23 atf:%5Bgin2%5D"),
@@ -70,14 +76,20 @@ def _rules():
           (1, "atf:gurusz%20u4 atf:geme2%20u4 atf:gurusz atf:geme2", "explicit day"),
           ("1/60", "atf:gin2 atf:gin2%5D", "workday component"))
     # Period names are separate scales. No implied month or year length.
-    for names in ("u4 atf:u4 atf:u4%23 atf:u4%5D atf:%5Bu4%5D atf:%5Bu4", "month atf:iti atf:iti%23 atf:%5Biti atf:%5Biti%5D atf:iti-bi", "year atf:mu atf:mu%23"):
+    for names in ("u4 atf:u4 atf:u4%23 atf:u4%5D atf:%5Bu4%5D atf:%5Bu4",
+                  "month atf:iti atf:iti%23 atf:%5Biti atf:%5Biti%5D atf:iti-bi",
+                  "year atf:mu atf:mu%23 atf:mu-da atf:mu%23-da", "worker-day"):
         table("time", "Englund pp. 124–127", (1, names))
     for name in ("count", "ratio"):
         table(name, "Girsu V1", (1, name))
+    for unit in ("atf:igi%201%28u%29%205%28disz%29-gal2-bi",
+                 "atf:igi%201%28u%29%205%28disz%29-gal2", "atf:igi-5%28disz%29-gal2"):
+        rules["ratio", unit] = Rule("ratio", Fraction(1), "P204523 q48–53", "written reciprocal")
     # Exact same-unit arithmetic only. A counted package has no fixed contents.
     for unit in ("atf:dug", "atf:sa", "atf:gurdub", "atf:id-gur2", "atf:nigin2"):
         rules["count", unit] = Rule(unit, Fraction(1), "Girsu V1 §3", "local")
     rules["relative_work", "atf:erin2"] = Rule("atf:erin2", Fraction(1), "P203111 q1", "local")
+    rules["length", "atf:gin2"] = Rule("atf:gin2", Fraction(1), "P206139 q1–2", "local")
     return MappingProxyType(rules)
 
 

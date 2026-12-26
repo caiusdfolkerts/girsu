@@ -42,6 +42,28 @@ class Arithmetic(unittest.TestCase):
         self.assertEqual(amount(1, "mass", "gu2"), amount(3600, "mass", "gin2"))
         self.assertEqual(amount(1, "area", "bur3"), amount(1800, "area", "sar"))
 
+    def test_published_examples(self):
+        # Brunke 1.1.2.1, mixed numbers plus small capacity fractions.
+        self.assertEqual(amount("10/3") + amount(9, unit="atf:gin2"), amount("209/60"))
+        # Englund, TRU 374. The increment is separate from the principal.
+        self.assertEqual(amount(240 * 5 * 2).to("gur").number, 8)
+        # ORACC's CDLI ATF surface example, 6 bur, 2 esze and 4 1/4 iku.
+        field = amount(6, "area", "bur3") + amount(2, "area", "esze3")
+        self.assertEqual((field + amount("17/4", "area", "iku")).to("iku").number, Fraction(497, 4))
+
+    def test_rational_rates_and_signed_carries(self):
+        rng = Random(1347)
+        for _ in range(120):
+            x, y = [Fraction(rng.randrange(-999, 1000), rng.randrange(1, 150)) for i in range(2)]
+            u = amount(x, unit="gur")
+            v = amount(y, unit="barig")
+            self.assertEqual(u - v, amount(300*x - 60*y))
+            rate = Value(x, u.scale, Scale("area", "bur3", "ur-iii"), ("cohort",))
+            self.assertEqual(rate.to("sila3").per_unit("iku").number, x * 300 / 18)
+            self.assertEqual(rate.per_unit("sar").to("ban2").per_unit("bur3").to("gur"), rate)
+            if y:
+                self.assertEqual(u.ratio(v), x * 5 / y)
+
     def test_dimensions_standards_and_periods(self):
         x = amount(2)
         for y in (amount(2, "mass", "gin2"), Value(2, Scale("capacity", "sila3", "other"))):
@@ -171,6 +193,25 @@ class Corpus(unittest.TestCase):
                 self.assertEqual(self.book(source)[f"measure{mid}"].value.number, expected)
         self.assertIsNone(self.book("P102514")["measure4"].value)
         self.assertIsNone(self.book("P132664")["measure3"].value)
+        worker = self.book("P123189")["measure17"].value
+        self.assertEqual(worker.number, 64)
+        with self.assertRaises(Incompatible):
+            worker.to("u4")
+        axes = self.book("P206139")
+        self.assertEqual(axes["measure2"].value.ratio(axes["measure3"].value), Fraction(5, 16))
+        with self.assertRaises(Incompatible):
+            axes["measure2"].value.to("atf:kusz3")
+
+    def test_fractions_are_applied_once(self):
+        silver = self.book("P102654")
+        self.assertEqual(silver["measure9"].value.number, Fraction(271, 6))
+        self.assertEqual(silver["measure14"].value.number, Fraction(499, 30))
+        self.assertIsNone(self.book("P110961")["measure2"].value)
+        self.assertEqual(self.book("P499296")["measure2"].value.number, Fraction(118, 3))
+        ratios = self.book("P204523")
+        for mid, n in [(46, 15), (49, 5), (51, 15)]:
+            self.assertEqual(ratios[f"measure{mid}"].value.number, Fraction(1, n))
+        self.assertEqual(self.book("P500292")["measure5"].value.number, Fraction(301, 30))
 
     def test_local_units_and_linked_time(self):
         b = self.book("P205142")

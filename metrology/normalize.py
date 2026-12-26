@@ -65,7 +65,8 @@ def _oil(context, entry, item):
     """The ordinary messenger ladle only, never a count of vessels."""
     if not context.messenger_oil or entry.get("kind") != "detail":
         return False
-    if item.get("native_term_id") not in {"atf:i3", "atf:i3-gesz"}:
+    if item.get("native_term_id") not in {"atf:i3", "atf:i3-gesz", "atf:%3Ci3%3E",
+                                         "atf:i3%5D-gesz", "atf:i3%23", "atf:%5Bi3%5D"}:
         return False
     if item.get("type_id") not in {"oil", "unclassified"} or context.uncertain(item["id"]):
         return False
@@ -124,8 +125,22 @@ def _scalar(a, ev, mode, context, entry, item, m, assumptions):
                        for u in components):
                 raise ValueError("no accompanying workday")
         elif rule.condition == "encoded two-thirds":
-            if abs(number) != Fraction(2, 3) or "gin2" not in components:
+            if abs(number) != Fraction(2, 3):
                 raise ValueError("unconfirmed fraction sign")
+        elif rule.condition == "leading mina fraction":
+            terms = [t for t in (m.get("expression") or {}).get("terms") or ()
+                     if t and not t.get("deleted")]
+            if (number != Fraction(2, 3) or len(terms) < 2 or terms[0]["unit"] != unit
+                    or terms[1]["unit"] != "gin2" or terms[1]["op"] != "add"
+                    or not (item.get("native_term_id") or "").startswith("atf:ku3")):
+                raise ValueError("unconfirmed mina fraction")
+            assumptions.append("leading two-thirds ša before counted shekels as a mina fraction")
+        elif rule.condition == "written reciprocal":
+            denominator = 5 if unit == "atf:igi-5%28disz%29-gal2" else 15
+            if len(components) != 1 or number != Fraction(1, denominator):
+                raise ValueError("unconfirmed reciprocal")
+            if mode != "conventional":
+                return Value(number, Scale(dim, unit, f"local:{context.local}"))
         elif rule.condition == "YOS 1, 24":
             if context.source != "P142063" or not {"atf:ninda", "atf:kusz3"} <= components.keys():
                 raise ValueError("unidentified hand unit")

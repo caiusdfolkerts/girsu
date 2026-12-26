@@ -83,6 +83,7 @@ class StandardScope(unittest.TestCase):
     def test_measurement_copies_collapse_but_entry_links_do_not_pair_values(self):
         copies = self.account("P101981", "conventional")
         self.assertEqual(copies.aggregate(["measure1", "measure3"]).number, 80430)
+        self.assertIn("measure3", {r.id for r in copies.support(["measure1"])})
         entries = self.account("P102112", "conventional")
         self.assertEqual(entries["measure1"].value.number, entries["measure3"].value.number)
         with self.assertRaises(Incompatible):

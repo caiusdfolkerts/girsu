@@ -60,6 +60,18 @@ class QuantitativeIndex(unittest.TestCase):
             build(self.graph, self.path)
         self.assertEqual(writer.execute("SELECT mode FROM metrology").fetchone()[0], "conventional")
 
+    def test_subtotals_preserve_holds_and_scope(self):
+        with Index(self.graph, self.path) as index:
+            hits = list(index.search(source="P100163", item="barley", function="amount"))
+            held, = index.subtotals(hits)
+            self.assertIsNone(held.value)
+            self.assertIn("q4", held.reason)
+            subtotal, = index.subtotals(hits, reviewed={"P100163": {"q4", "q6"}})
+            self.assertEqual(subtotal.value.number, 1283)
+            self.assertEqual(set(subtotal.selected), {r.id for r in subtotal.support})
+            duplicate, = index.subtotals([hits[0], hits[0]])
+            self.assertEqual(duplicate.reason, "duplicate operand")
+
     def test_exact_thresholds_and_stable_order(self):
         with Index(self.graph, self.path) as index:
             kw = dict(dimension="capacity", unit="sila3", function="amount", ordered=True)

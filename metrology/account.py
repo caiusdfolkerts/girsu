@@ -232,6 +232,13 @@ class Account:
             chosen.add(mid)
             yield r
 
+    def support(self, ids):
+        """Return the full source-ordered record of copies and dependencies."""
+        keys = set()
+        for mid in ids:
+            keys.update(self._scope(mid))
+        return tuple(r for r in self if r.id in keys)
+
     def _compare(self, pointer, target, ids, operation, rule, group=None):
         expected = residual = reason = None
         notes = [note for k in (target, *ids) if k in self.readings for note in self[k].assumptions]
@@ -348,7 +355,8 @@ class Account:
         restrictions = set()
         for r in rows:
             if len(rows) > 1:
-                if r.kind != "detail" or r.measurement.get("geometric_axis"):
+                if (r.kind != "detail" or r.measurement.get("geometric_axis")
+                        or not r.action.get("type") or not r.action.get("state")):
                     raise Incompatible("requires explicit additive scope")
                 for key in (r.id, r.entry_id, r.item.get("id"), r.action.get("id")):
                     for field, q in self.context.targets.get(key, ()):

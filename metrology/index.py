@@ -1,11 +1,13 @@
 """Optional local search index. Store rationals as reduced text, never REAL."""
+from collections import defaultdict
+from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
 import sqlite3
 
 import girsu
-from . import accounts, exact, VERSION
+from . import accounts, exact, Incompatible, Reading, Value, VERSION
 from .arithmetic import NativeVector
 from .normalize import MODES
 
@@ -102,6 +104,15 @@ def build(graph, path, mode="strict", *, messenger_oil=False):
         db.close()
 
 
+@dataclass(frozen=True)
+class Subtotal:
+    source: str
+    selected: tuple
+    support: tuple[Reading, ...]
+    value: Value | NativeVector | None
+    reason: str | None
+
+
 class Index:
     """Open one verified release and convention. Use as a context manager."""
 
@@ -172,6 +183,20 @@ class Index:
 
     def checks(self, status="different"):
         return self.db.execute("SELECT * FROM equation WHERE status=? ORDER BY source,pointer", (status,))
+
+    def subtotals(self, hits, *, reviewed=None):
+        """Group an explicit selection by source, reporting every withheld group."""
+        groups = defaultdict(list)
+        for hit in hits:
+            groups[hit["source"]].append(hit)
+        for source, rows in groups.items():
+            book = self.account(source)
+            ids = tuple(self.trace(row).id for row in rows)
+            try:
+                total = book.aggregate(ids, reviewed=(reviewed or {}).get(source, ()))
+                yield Subtotal(source, ids, book.support(ids), total, None)
+            except Incompatible as exc:
+                yield Subtotal(source, ids, book.support(ids), None, str(exc))
 
 
 if __name__ == "__main__":

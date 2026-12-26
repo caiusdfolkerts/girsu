@@ -1,0 +1,125 @@
+{
+  "cohorts": {
+    "conversion": 4893,
+    "fresh": 11626,
+    "pending": 1176,
+    "reconstructed": 91,
+    "self": 623
+  },
+  "documents": 18409,
+  "exact_group_sources": 180,
+  "exact_groups": 54,
+  "excluded": 994,
+  "formula_role_hits": {
+    "custody": 510,
+    "destination": 642,
+    "intermediary": 2900,
+    "origin": 673,
+    "recipient": 543,
+    "source": 6018,
+    "supervisor": 1651
+  },
+  "formulas": {
+    "custody": 970,
+    "destination": 681,
+    "intermediary": 2957,
+    "origin": 720,
+    "recipient": 551,
+    "seal": 3043,
+    "source": 6077,
+    "supervisor": 2090
+  },
+  "item_occurrences": 141196,
+  "item_types": {
+    "None": 1093,
+    "barley": 27128,
+    "beer": 10535,
+    "bread": 8148,
+    "donkey": 2093,
+    "flour": 7892,
+    "goat": 3206,
+    "lamb": 1864,
+    "land": 8419,
+    "oil": 8581,
+    "ox": 4263,
+    "personnel": 14802,
+    "service": 1784,
+    "sheep": 7658,
+    "sheep_skin": 193,
+    "silver": 1839,
+    "textile": 3971,
+    "unclassified": 26185,
+    "wooden_object": 1542
+  },
+  "largest_exact_group": 46,
+  "pair_differences": {
+    "exact": {
+      "actions": 407,
+      "entries": 397,
+      "genre": 29,
+      "items": 69,
+      "relations": 530,
+      "roles": 478
+    },
+    "near": {
+      "actions": 22,
+      "dates": 1,
+      "entries": 16,
+      "functions": 5,
+      "genre": 3,
+      "items": 30,
+      "measurements": 5,
+      "relations": 43,
+      "roles": 32
+    }
+  },
+  "pairs": {
+    "exact": 1184,
+    "near": 52
+  },
+  "scope_sources": {
+    "closing_date": 375,
+    "shared_terms": 49,
+    "unmatched_number_line": 22,
+    "written_calculation": 18
+  },
+  "scopes": {
+    "closing_date": 3139,
+    "shared_terms": 157,
+    "unmatched_number_line": 34,
+    "written_calculation": 36
+  },
+  "strata": {
+    "conversion/long/marked": 625,
+    "conversion/long/plain": 113,
+    "conversion/medium/marked": 1262,
+    "conversion/medium/plain": 848,
+    "conversion/short/marked": 819,
+    "conversion/short/plain": 1160,
+    "fresh/long/marked": 1657,
+    "fresh/long/plain": 247,
+    "fresh/medium/marked": 3049,
+    "fresh/medium/plain": 1875,
+    "fresh/short/marked": 1844,
+    "fresh/short/plain": 2942,
+    "partial": 87,
+    "pending/long/marked": 193,
+    "pending/long/plain": 25,
+    "pending/medium/marked": 286,
+    "pending/medium/plain": 132,
+    "pending/short/marked": 163,
+    "pending/short/plain": 369,
+    "reconstructed/long/marked": 6,
+    "reconstructed/long/plain": 2,
+    "reconstructed/medium/marked": 38,
+    "reconstructed/medium/plain": 24,
+    "reconstructed/short/marked": 4,
+    "reconstructed/short/plain": 17,
+    "self/long/marked": 185,
+    "self/long/plain": 22,
+    "self/medium/marked": 299,
+    "self/medium/plain": 104,
+    "self/short/marked": 7,
+    "self/short/plain": 5
+  }
+}

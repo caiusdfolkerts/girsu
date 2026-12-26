@@ -2,6 +2,8 @@
 import argparse
 from collections import Counter
 from fractions import Fraction
+import hashlib
+import json
 from pathlib import Path
 import sys
 
@@ -10,6 +12,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from girsu import Graph, digest, resolve_pointer
 from metrology import Account, RULES, replay
 from metrology.index import Index
+
+
+def verify_release(graph):
+    """Audit the original manifest, also checking the README-only commit f22104f."""
+    data = (graph.root / "MANIFEST.json").read_bytes()
+    if hashlib.sha256(data).hexdigest() != "34914e88590a3aafded7abc5e00b75868f7a2c91d5dc3cbc56223edf8b4c3345":
+        return graph.verify()
+    files = json.loads(data)["files"]
+    mismatches = {}
+    for item in files:
+        path = graph._path(item["path"])
+        with path.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        if (path.stat().st_size, digest) != (item["bytes"], item["sha256"]):
+            mismatches[item["path"]] = digest
+    if mismatches == {"README.md": "a40375320c6ff66ebd4c46ee8d49d0f19cb2c7133e1e149ba0daf89ca8db9006"}:
+        return {"manifest matches": len(files) - 1, "manifest mismatch": "README.md, verified against f22104f"}
+    if mismatches:
+        raise ValueError(f"Unexpected manifest differences: {mismatches}")
+    return {"manifest matches": len(files)}
 
 
 def amount(arm, scale):
@@ -89,5 +111,6 @@ if __name__ == "__main__":
     parser.add_argument("index", type=Path)
     args = parser.parse_args()
     graph = Graph()
+    print(verify_release(graph))
     with Index(graph, args.index) as index:
         print(verify(graph, index))

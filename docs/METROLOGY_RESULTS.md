@@ -8,6 +8,13 @@ three archival records with two further measurements. They are excluded from the
 The inventory hashes each source ID, version, default and witness in release order. Its population
 SHA-256 is `8f435d0081673d0126721283f1da1436c493b51528b980d16125e1bd93a5754d`.
 
+**Upstream manifest discrepancy.** `python3 girsu.py verify` stops at `README.md` on this base.
+[The pinned commit](https://github.com/caiusdfolkerts/girsu/commit/f22104f3deb148b2a05964afe0cff5b50e683e0d)
+only edited that file. Its parent `1c43732` has the README named by the manifest. Of 592 entries
+591 match in full, including every dataset. The exhaustive test checks the exact pinned manifest
+and README hashes, reports the mismatch, and rejects other discrepancies. For a new manifest it
+uses the original verifier. The published files and reader are unchanged.
+
 ## Capacity
 
 **61,548 / 62,500 (98.48%)** of adopted capacity amounts can be expressed in sila₃ on the

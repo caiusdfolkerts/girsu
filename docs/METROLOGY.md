@@ -147,7 +147,6 @@ rejects an index from a different manifest, reader or metrology implementation. 
 overlay on the canonical record and no saved list of sources to update.
 
 ```sh
-python3 girsu.py verify
 python3 -m unittest discover -s tests
 python3 -m metrology.report > ../metrology-inventory.json
 python3 -m metrology.report --review-standards > ../standard-code-review.csv
@@ -155,7 +154,9 @@ python3 tests/verify_metrology.py ../girsu-conventional.sqlite
 python3 tests/replay_08b.py . --index ../girsu-conventional.sqlite --export ../08b-reconciliation.csv
 ```
 
-The last command checks the [pinned audit population and results](METROLOGY_RESULTS.md).
+The exhaustive check reports the upstream [README manifest mismatch](METROLOGY_RESULTS.md),
+checks that file against the pinned commit and verifies every other file against the original manifest.
+The last command checks the historical audit population and results.
 An optional `--audit PATH/TO/econ-membership.csv` compares all complete memberships with the independent
 audit table. A changed corpus should produce a fresh inventory and an explicitly reviewed baseline.
 The historical replay intentionally checks the original release.

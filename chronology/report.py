@@ -1,0 +1,154 @@
+"""Counts by source or object. Never add up expanded candidate rows."""
+
+from collections import Counter, defaultdict
+import re
+
+from .catalogues import DOWNLOADS
+
+PLAIN = re.compile(r"(?:SH|AS|SS|IS|UN)(?:0[1-9]|[1-9][0-9])")
+CONTROLS = {
+    "{d}amar-{d}suen lugal": "AS01",
+    "{d}szu-{d}suen lugal": "SS01",
+    "{d}i-bi2-{d}suen lugal": "IS01",
+    "{d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul": "AS02",
+}
+
+
+def representation(token):
+    """Explain exclusions from the exact ePSD2 year-code control in audit 08b."""
+    if token is None:
+        return "absent"
+    if not token:
+        return "blank"
+    if "." in token:
+        return "dotted"
+    if "//" in token:
+        return "alternatives"
+    if token.endswith("+"):
+        return "single_plus"
+    if token.startswith("UN") and token[2:3].isalpha() and not token.endswith("XX"):
+        return "lettered"
+    if "XX" in token or token.endswith("00"):
+        return "placeholder"
+    return "other_qualified"
+
+
+def coverage(index):
+    """The audit 07/08b population is current, independent of reader preferences."""
+    db = index.db
+    current = {row[0] for row in db.execute("SELECT source_id FROM document WHERE current")}
+    doc_dates = {(sid, key): clear for sid, key, clear in db.execute("""
+        SELECT source_id,date_id,max(issues='[]') FROM attachment JOIN document USING(source_id)
+        WHERE current AND role='document_date' AND date_id IS NOT NULL GROUP BY source_id,date_id
+    """)}
+    catalogues = defaultdict(set)
+    external = defaultdict(set)
+    origin_months = defaultdict(set)
+    oracc = {}
+    for sid, name, raw in db.execute("""
+            SELECT source_id,authority,date FROM catalogue JOIN document USING(source_id)
+            WHERE current"""):
+        catalogues[name].add(sid)
+        if name == "oracc":
+            oracc[sid] = raw.split(" - ")[0]
+    for sid, name, ruler, year, month, leap in db.execute("""
+            SELECT source_id,authority,ruler,year,month,intercalary
+            FROM attribution JOIN document USING(source_id) WHERE current AND scope='origin'"""):
+        if year:
+            external[name, sid].add(f"{ruler}{year:02}")
+        if month and leap is not None:
+            origin_months[name, sid].add((month, leap))
+    simple = {s for s, token in oracc.items() if PLAIN.fullmatch(token)}
+    kinds, year_counts, months, audit = Counter(), Counter(), Counter(), Counter()
+    years_by_source, named_by_source = defaultdict(set), defaultdict(set)
+    year_sources, clear_sources = set(), set()
+    qualifications = Counter()
+    for obj in index.dates():
+        sid = obj["source_id"]
+        if sid not in current:
+            continue
+        kind, readings = obj["kind"] or "held", obj["readings"]
+        kinds[kind] += 1
+        qualifications[readings[0]["certainty"]] += 1
+        doc = (sid, obj["date_id"]) in doc_dates
+        if obj["month_name"]:
+            slots = {(r["calendar"], r["month"], r["intercalary"]) for r in readings if r["standard_month"]}
+            status = "established" if all(r["month_status"] == "established" for r in readings) else "possible"
+            months[status if slots else "unresolved"] += 1
+            if len(slots) > 1:
+                months["multiple"] += 1
+            if any(slot[2] for slot in slots):
+                months["with_intercalary_candidate"] += 1
+            if doc and status == "established" and len(slots) == 1:
+                _, month, leap = next(iter(slots))
+                if month is not None and leap is not None:
+                    named_by_source[sid].add((month, leap))
+        if not obj["year_formula"]:
+            continue
+        year_sources.add(sid)
+        codes = {f"{r['ruler']}{r['year']:02}" for r in readings if r["position"]}
+        status = readings[0]["year_status"]
+        if len(codes) > 1:
+            status = "multiple"
+        elif codes and any(r["year_status"] == "unplaced" for r in readings):
+            status = "numbered_and_unplaced"
+        year_counts[status] += 1
+        if not doc:
+            continue
+        years_by_source[sid].update(codes)
+        if codes and readings[0]["certainty"] == "definite" and doc_dates[sid, obj["date_id"]]:
+            clear_sources.add(sid)
+        audit["formula_objects"] += 1
+        formula = obj["year_formula"].strip().removeprefix("mu ").strip()
+        if formula in CONTROLS:
+            audit["controls"] += 1
+            if codes == {CONTROLS[formula]}:
+                audit["concordance"] += 1
+            if sid in simple:
+                audit["comparable"] += 1
+                audit["agreement"] += oracc[sid] == CONTROLS[formula]
+        elif formula == "ur-bi2-lum{ki} ba-hul":
+            audit["urbilum"] += 1
+            audit["both_retained"] += codes == {"SH45", "AS02"}
+
+    formula_docs = set(years_by_source)
+    matched = {s for s in formula_docs if years_by_source[s]}
+    gaps = defaultdict(Counter)
+    for sid in formula_docs - simple:
+        group = gaps[representation(oracc.get(sid))]
+        group["sources"] += 1
+        group["with_text_candidate"] += sid in matched
+        group["oracc_numbered"] += (("oracc", sid) in external)
+    overlap = {}
+    for name in DOWNLOADS:
+        available = {sid for n, sid in external if n == name}
+        comparable = available & matched
+        month_docs = {sid for n, sid in origin_months if n == name} & named_by_source.keys()
+        overlap[name] = dict(
+            catalogue=len(catalogues[name]), origin_year=len(available),
+            formula_sources_with_origin=len(available & formula_docs),
+            comparable=len(comparable),
+            disjoint=sum(years_by_source[s].isdisjoint(external[name, s]) for s in comparable),
+            month_comparable=len(month_docs),
+            month_disjoint=sum(named_by_source[s].isdisjoint(origin_months[name, s]) for s in month_docs),
+        )
+    any_external = {s for _, s in external}
+    return dict(
+        current=len(current), object_certainty=dict(qualifications),
+        with_definite_document_reading=len(clear_sources), simple_oracc_gaps=dict(gaps),
+        objects=dict(kinds), formulas=dict(year_counts), named_months=dict(months),
+        formula_sources=len(year_sources), document_formula_sources=len(formula_docs),
+        with_text_candidate=len(matched), simple_oracc=len(simple),
+        document_formula_simple_oracc=len(formula_docs & simple),
+        without_simple_but_matched=len(matched - simple),
+        external_only_on_formula_sources=len((formula_docs - matched) & any_external),
+        no_year_candidate=len(formula_docs - matched - any_external),
+        audit=dict(audit), catalogues=overlap,
+        day_ordinals=db.execute("SELECT count(*) FROM temporal JOIN document USING(source_id) "
+                                "WHERE current AND day IS NOT NULL").fetchone()[0],
+        attachments=dict(db.execute("""
+            SELECT coalesce(role,'held'), count(*) FROM attachment JOIN document USING(source_id)
+            WHERE current AND date_id IS NOT NULL GROUP BY role""").fetchall()),
+        unresolved_links=db.execute("SELECT count(*) FROM attachment JOIN document USING(source_id) "
+                                    "WHERE current AND date_id IS NULL").fetchone()[0],
+    )

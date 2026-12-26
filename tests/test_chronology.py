@@ -1,0 +1,187 @@
+"""Corpus-level checks. A clean checkout builds one temporary index for the suite."""
+
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+
+from chronology import Chronology, compare
+from chronology.build import DATABASE, build
+from chronology.report import coverage
+
+
+class Corpus(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cls.path = DATABASE
+        if not cls.path.exists():
+            cls.path = Path(cls.temp.name) / "index.sqlite"
+            build(cls.path)
+        cls.index = Chronology(cls.path)
+        cls.addClassCleanup(cls.index.close)
+
+    def obj(self, sid, key, **filters):
+        row, = self.index.dates(source_id=sid, date_id=key, **filters)
+        return row
+
+    def test_population(self):
+        counts = coverage(self.index)
+        self.assertEqual(counts["current"], 18409)
+        self.assertEqual(counts["objects"], dict(calendar=20033, relative=577, interval=731,
+                                                duration=1925, held=1))
+        self.assertEqual(counts["document_formula_sources"], 11068)
+        self.assertEqual(counts["simple_oracc"], 9191)
+        self.assertEqual(counts["audit"], dict(formula_objects=12785, controls=1311,
+                                               concordance=1311, comparable=1277,
+                                               agreement=1270, urbilum=162, both_retained=162))
+        self.assertEqual(sum(counts["attachments"].values()), 124114)
+        self.assertEqual(counts["unresolved_links"], 267)
+        self.assertEqual(sum(counts["formulas"].values()), 13814)
+        self.assertEqual(sum(counts["named_months"][s] for s in ("possible", "established", "unresolved")), 13040)
+
+    def test_closing_and_reference(self):
+        sid = "P361899"
+        closing = self.obj(sid, "date1", role="document_date")
+        earlier = self.obj(sid, "date2", role="reference_date")
+        self.assertEqual(compare(earlier, closing), -1)
+        for obj, line, ruler, year in ((closing, 14, "AS", 1), (earlier, 11, "SH", 39)):
+            hit, = obj["readings"]
+            self.assertEqual((hit["ruler"], hit["year"]), (ruler, year))
+            self.assertIsNone(obj["year_number"])
+            result = self.index.inspect(sid, obj["pointer"])
+            self.assertEqual(result["anchors"][0]["spans"][0]["line"], line)
+            self.assertEqual(result["anchors"][0]["text"], obj["year_formula"])
+        self.assertFalse(list(self.index.entries(source_id=sid, role="entry_date")))
+        entries = list(self.index.entries(source_id=sid, role="reference_date", ruler="SH", year=39))
+        self.assertEqual(len(entries), 4)
+        self.assertEqual(self.index.inspect(sid, entries[0]["pointer"])["value"]["id"], entries[0]["entry_id"])
+
+    def test_multi_month_account(self):
+        rows = list(self.index.dates(source_id="P320461"))
+        self.assertEqual(len(rows), 160)
+        self.assertEqual({r["month"] for d in rows for r in d["readings"] if r["year"] == 8},
+                         {2, 3, 7, 8, 9})
+        self.assertEqual(self.obj("P320461", "date1")["readings"][0]["certainty"], "possible")
+        gap = self.index.interval("P320461", "date79")["gap"]
+        self.assertEqual((gap["basis"], gap["value"]), ("shared_month_ordinals", "8"))
+        self.assertEqual(self.index.interval("P131488", "date3")["gap"]["value"], "3")
+        self.assertIsNone(self.index.interval("P102052", "date9")["gap"])
+
+    def test_catalogue_disagreement(self):
+        sid = "P204239"
+        row = self.obj(sid, "date1", ruler="AS", year=1, month=11, certainty="definite")
+        self.assertEqual(row["year_formula"], "mu {d}amar-{d}suen lugal")
+        self.assertFalse(list(self.index.dates(source_id=sid, ruler="IS")))
+        group, = self.index.attributed(source_id=sid)
+        self.assertEqual({r["authority"]: r["ruler"] for r in group["assignments"]},
+                         {"bdtns": "IS", "oracc": "IS", "cdli": "AS"})
+
+    def test_discrete_and_paired(self):
+        sid = "P128474"
+        row = self.obj(sid, "date1")
+        self.assertEqual({(r["ruler"], r["year"], r["month"]) for r in row["readings"]},
+                         {("SH", 38, 10), ("SS", 5, 11)})
+        self.assertFalse(list(self.index.dates(source_id=sid, ruler="SS", month=10)))
+        self.assertFalse(list(self.index.dates(source_id=sid, start="SH39", end="SS04")))
+        selected = self.obj(sid, "date1", start="SS05", end="SS05")
+        self.assertEqual(selected["readings"][0]["certainty"], "possible")
+        self.assertIsNone(compare(selected, selected))
+        self.assertEqual(list(self.index.sources(source_id=sid, start="SH38", end="SS05")), [sid])
+        self.assertNotEqual(len(row["readings"]), len(list(self.index.dates(source_id=sid))))
+        external, = self.index.attributed(source_id="P117638", authority="bdtns")
+        self.assertEqual({(a["ruler"], a["year"]) for a in external["assignments"]},
+                         {("SH", 25), ("SH", 32), ("SH", 44), ("IS", 3)})
+
+    def test_no_double_count(self):
+        sid = "P203222"
+        entries = list(self.index.entries(source_id=sid))
+        self.assertEqual(len(entries), len({e["entry_id"] for e in entries}))
+        self.assertEqual(len(entries), len({a["entry_id"] for a in self.index.attachments(sid)}))
+        d = self.obj(sid, "date1", calendar="Drehem", month=4)
+        self.assertEqual(len(d["readings"]), 2)
+        formula = d["readings"][0]["standard_formula"]
+        self.assertEqual(self.obj(sid, "date1", standard_formula=formula)["raw"], d["raw"])
+
+    def test_ordinal_exceptions(self):
+        for day in (28, 29, 30, 31, 32):
+            d = self.obj("P111300", f"date{day - 26}", role="entry_date", day=day, precision="day")
+            self.assertIsNone(d["readings"][0]["month"])
+            self.assertEqual("exceptional_day" in d["issues"], day > 30)
+        self.assertFalse(list(self.index.dates(source_id="P111300", month=7, day=31)))
+        self.assertIsNone(self.obj("P500263", "date3", month=13)["readings"][0]["intercalary"])
+        self.assertIn("day_one_offset_base", self.obj("P132639", "date1")["issues"])
+        self.assertFalse(list(self.index.dates(source_id="P114895", year_number=1, year=1)))
+
+    def test_default_and_evidence(self):
+        held = self.obj("P128491", "date2", kind=None)
+        self.assertEqual(held["evidence_kind"], "calendar")
+        suppressed = self.obj("P141925", "date1", evidence_formula="mu dumu-lugal an-sza-sze3 ba-du")
+        self.assertIsNone(suppressed["year_formula"])
+        self.assertIsNone(suppressed["readings"][0]["year"])
+        self.assertTrue(self.index.inspect("P141925", suppressed["pointer"])["branches"])
+        self.assertNotIn("year_formula", self.obj("P111300", "date2")["raw"])
+
+    def test_qualified_association(self):
+        filters = dict(source_id="P110296", role="entry_date", entry_id="e3")
+        self.assertFalse(list(self.index.entries(**filters, certainty="definite")))
+        row, = self.index.dates(**filters, certainty="possible")
+        self.assertEqual(row["readings"][0]["match_certainty"], "possible")
+        self.assertIsNone(compare(row, row))
+        self.assertEqual(len(list(self.index.entries(**filters, certainty="possible"))), 1)
+        links = list(self.index.attachments("P110296", entry_id="e3", role="entry_date"))
+        self.assertIn("q121/role", links[0]["issues"])
+        parent = dict(source_id="P205624", role="document_date")
+        self.assertFalse(list(self.index.entries(**parent, certainty="definite")))
+        self.assertEqual(len(list(self.index.entries(**parent, certainty="possible"))), 3)
+        link, = self.index.attachments("P205624", entry_id="e1")
+        self.assertIn("scope:q6/dates", link["issues"])
+
+    def test_roles_and_relative(self):
+        row = self.obj("P132285", "date2", kind="relative", role="service_period")
+        self.assertIsNone(row["readings"][0]["year"])
+        self.assertNotIn("offset", row["raw"])
+        self.obj("P115682", "date2", ruler="AS", year=1, precision="year")
+        self.obj("P116548", "date3", ruler="SH", year=48)
+        self.obj("P283812", "date2", ruler="SH", year=41)
+        self.assertIn("qualified_base:date1", self.obj("P203940", "date2")["issues"])
+        self.assertFalse(list(self.index.orderings("P123118")))
+        self.assertIn(("date3", "date7", "<"), [(r["earlier"], r["later"], r["comparison"])
+                                              for r in self.index.orderings("P108515")])
+
+    def test_offsets_and_duration(self):
+        computed = [r for r in self.index.orderings("P119659") if r["rule"] == "same_unit_offset_closure"]
+        self.assertEqual({r["gap"] for r in computed}, {"8", "23", "15"})
+        self.assertIsNone(self.index.interval("P127824", "date7")["gap"])
+        self.assertIsNone(self.index.interval("P204799", "date4")["end"])
+        self.assertEqual(self.index.interval("P110732", "date3")["gap"]["value"], "1")
+        row = self.obj("P114796", "date10", kind="duration")
+        measure = self.index.inspect("P114796", row["measurement_pointer"])["value"]
+        self.assertEqual(measure["adopted"]["components"], {"month": "4", "u4": "-1"})
+
+    def test_conflicting_order(self):
+        result = self.index.interval("P374211", "date3")
+        self.assertIsNone(result["gap"])
+        self.assertIsNone(compare(result["start"], result["end"]))
+        self.assertIn("coordinate_conflict", result["interval"]["issues"])
+
+    def test_reader_boundaries(self):
+        with self.assertRaises(ValueError):
+            list(self.index.dates(start="IS02", end="SH01"))
+        with self.assertRaises(TypeError):
+            list(self.index.attachments("P111300", start="IS02"))
+        with self.assertRaises(TypeError):
+            list(self.index.dates(typo="SH"))
+        with self.assertRaises(sqlite3.OperationalError):
+            self.index.db.execute("DELETE FROM document")
+        self.assertFalse(list(self.index.catalogues("P110939")))
+        with Chronology(self.path, include_archival=True) as full:
+            self.assertTrue(full.catalogues("P110939"))
+
+    def test_unrelated_destination_survives(self):
+        dest = Path(self.temp.name) / "unrelated"
+        dest.write_text("unrelated file", encoding="utf-8")
+        with self.assertRaises((ValueError, sqlite3.DatabaseError)):
+            build(dest)
+        self.assertEqual(dest.read_text(encoding="utf-8"), "unrelated file")

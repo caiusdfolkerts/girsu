@@ -1,5 +1,6 @@
 """Bounded V1 encoding repairs. Each changed record needs its own revision."""
 
+from .annotations import date_notes, expression_targets
 from .storage import canonical, digest, encode, require
 from .validator import _witness
 from .validator.common import local_index
@@ -107,7 +108,8 @@ def successor(raw, original):
     searches = repair_search(record, original)
     searches.extend(repair_ambiguous_search(record, original))
     edits = dict(connections=connections, captions=captions, searches=searches,
-                 titles=repair_titles(record, original), reasons=royal_notes(record, original))
+                 titles=repair_titles(record, original), targets=expression_targets(record),
+                 reasons=royal_notes(record, original) + date_notes(record, original))
     if not any(edits.values()):
         return None
     d = record["document"]

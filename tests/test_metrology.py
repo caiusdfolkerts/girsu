@@ -1,0 +1,146 @@
+"""Numerical properties plus published and source-bound checks."""
+from fractions import Fraction
+from itertools import product
+from random import Random
+import unittest
+
+from girsu import Graph, digest, resolve_pointer
+from metrology import Account, Incompatible, RULES, Scale, Value, accounts, exact, replay
+
+
+def amount(n, dimension="capacity", unit="sila3"):
+    return Value(n, Scale(dimension, unit, "ur-iii"))
+
+
+class Arithmetic(unittest.TestCase):
+    def test_exact_input(self):
+        for bad in (0.25, 0.1, True, None, "01", " 3", "+2", "1.5", "3/1", "6/4", "-0", "1e2"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                exact(bad)
+        self.assertEqual(exact("-5/6"), Fraction(-5, 6))
+
+    def test_round_trips_and_linearity(self):
+        rng = Random(8802)
+        for (dim, unit), rule in RULES.items():
+            if rule.condition != "ordinary":
+                continue
+            for _ in range(10):
+                a, b = [Fraction(rng.randrange(-10**30, 10**30), rng.randrange(1, 120))
+                        for _ in range(2)]
+                x, y = amount(a, dim, unit), amount(b, dim, rule.base)
+                self.assertEqual(x.to(rule.base).number, a * rule.factor)
+                self.assertEqual(x.to(rule.base).to(unit).number, a)
+                self.assertEqual(x + y - y, x)
+                self.assertEqual((x + y).to(rule.base), x.to(rule.base) + y)
+                self.assertEqual(x < y, a * rule.factor < b)
+                self.assertEqual(x == y, a * rule.factor == b)
+
+    def test_equivalent_decompositions(self):
+        for g, b, t, s in product(range(3), range(5), range(6), range(10)):
+            x = amount(g, unit="gur") + amount(b, unit="barig") + amount(t, unit="ban2")
+            self.assertEqual(x + amount(s), amount(((g * 5 + b) * 6 + t) * 10 + s))
+        self.assertEqual(amount(1, "mass", "gu2"), amount(3600, "mass", "gin2"))
+        self.assertEqual(amount(1, "area", "bur3"), amount(1800, "area", "sar"))
+
+    def test_dimensions_standards_and_periods(self):
+        x = amount(2)
+        for y in (amount(2, "mass", "gin2"), Value(2, Scale("capacity", "sila3", "other"))):
+            for op in (lambda: x + y, lambda: x - y, lambda: x < y, lambda: x.ratio(y)):
+                with self.assertRaises(Incompatible):
+                    op()
+        with self.assertRaises(ZeroDivisionError):
+            x.ratio(amount(0))
+        with self.assertRaises(Incompatible):
+            amount(1, "time", "month").to("u4")
+        with self.assertRaises(Incompatible):
+            x.to("atf:id-gur2")
+        rate = Value(25, x.scale, Scale("area", "iku", "ur-iii"), ("a",))
+        self.assertEqual(rate.per_unit("bur3").number, 450)
+        self.assertEqual(rate.per_unit("bur3"), rate)
+        with self.assertRaises(Incompatible):
+            rate - Value(25, x.scale, rate.per, ("b",))
+
+    def test_written_terms(self):
+        expr = dict(rule="native_vector", terms=[
+            dict(unit="gur", number="2", op="add"),
+            dict(unit="sila3", number=None, deleted=True),
+            dict(unit="gur", number="1/2", op="subtract")])
+        self.assertEqual(replay(expr), {"gur": Fraction(3, 2)})
+        del expr["terms"][1]["deleted"]
+        with self.assertRaises(ValueError):
+            replay(expr)
+
+
+class Corpus(unittest.TestCase):
+    graph = Graph()
+
+    def book(self, source, mode="conventional", **kwargs):
+        return next(accounts(self.graph, mode, sources=source, **kwargs))
+
+    def test_barley_and_provenance(self):
+        row = self.graph.research("P100163")
+        b = Account(row, self.graph._source_original(row["record"]))
+        self.assertEqual([r.value.number for r in b], [689, 262, 282, 50])
+        self.assertEqual(b.aggregate(b.readings, reviewed={"q4", "q6"}), amount(1283))
+        self.assertEqual(row["default_record_sha256"], digest(row["record"]))
+        for r in b:
+            self.assertEqual(resolve_pointer(row["record"], r.pointer), r.measurement)
+            self.assertEqual(r.witness, row["record"]["document"]["source_version"]["sha256"])
+        x, y, *_ = self.book("P100163", "native")
+        self.assertIsNone(x.value)
+        self.assertEqual(dict((x.native_vector() - y.native_vector()).components),
+                         {"gur": 2, "barig": -3, "ban2": 1, "sila3": -3})
+
+    def test_hss_4_24(self):
+        b = self.book("P110297", "strict")
+        self.assertEqual(b["measure3"].value - b["measure12"].value, b["measure13"].value)
+        self.assertEqual(b["measure13"].value, amount(Fraction(19771, 6)))
+        self.assertEqual([c.status for c in b.checks()], ["equal", "unresolved"])
+
+    def test_multiple_dimensions(self):
+        for sid, mid, n, unit in [
+                ("P129998", 1, 7365, "ma-na"), ("P132750", 4, 16, "atf:kusz3"),
+                ("P102273", 1, Fraction(60201, 2), "iku"), ("P107220", 8, Fraction(3, 4), "sar"),
+                ("P132412", 117, Fraction(21625, 18), "worker-day"),
+                ("P102004", 3, 318293000, "sila3"), ("P135575", 7, 25, "sila3")]:
+            with self.subTest(sid=sid):
+                self.assertEqual(self.book(sid)[f"measure{mid}"].value.to(unit).number, n)
+
+    def test_qualifier_is_not_a_new_radix(self):
+        for sid in ("P101954", "P202615"):
+            self.assertIsNone(self.book(sid)["measure1"].value)
+        b = self.book("P102537")
+        self.assertIsNone(b["measure35"].value)
+        self.assertEqual(b["measure1"].value.times(Fraction(2, 60)), b["measure2"].value)
+        b = self.book("P205735", "strict")
+        self.assertEqual(b["measure1"].value, amount(500))
+        self.assertIsNone(b["measure2"].value)
+
+    def test_elective_ladle_does_not_change_counts(self):
+        self.assertIsNone(self.book("P107023")["measure3"].value)
+        self.assertEqual(self.book("P107023", messenger_oil=True)["measure3"].value,
+                         amount(Fraction(1, 15)))
+        self.assertIsNone(self.book("P136050", messenger_oil=True)["measure1"].value)
+        count = self.book("P141935", messenger_oil=True)["measure30"]
+        self.assertEqual(count.native["components"], {"atf:id-gur2": "87"})
+        self.assertIsNone(count.value)
+
+    def test_selected_branch_and_surviving_discrepancy(self):
+        b = self.book("P102673")
+        results = {c.target: c for c in b.checks() if c.pointer.endswith("membership")}
+        self.assertEqual(results["measure6"].expected.number, 177)
+        self.assertIn("selected default q14", results["measure6"].assumptions)
+        self.assertEqual(b["measure5"].value.number, 217)
+        self.assertEqual(results["measure5"].residual.number, -20)
+        self.assertEqual(self.book("P108856", "native")["measure17"].value.number, 3)
+
+    def test_ledger_boundaries(self):
+        with self.assertRaises(ValueError):
+            self.book("P100163", "conventonal")
+        with self.assertRaises(ValueError):
+            self.book("P100163", "strict", messenger_oil=True)
+        b = self.book("P101940", "strict")
+        self.assertEqual(b["measure1"].value, amount(32400))
+        self.assertIsNone(b["measure3"].value)
+        with self.assertRaises(Incompatible):
+            b["measure4"].value.to("sila3")

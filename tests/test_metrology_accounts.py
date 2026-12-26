@@ -1,0 +1,125 @@
+"""Small synthetic accounts isolate the effects of individual accounting decisions."""
+import unittest
+from fractions import Fraction
+
+from metrology import Account, Incompatible
+
+
+def posting(key, n, operation=None, *inputs, unit="sila3"):
+    dim = "count" if unit == "count" else "capacity"
+    item = dict(id="i" + key, type_id="sheep" if dim == "count" else "barley",
+                native_term_id="atf:udu" if dim == "count" else "atf:sze")
+    term = dict(id="t" + key, unit=unit, number=str(n), op="add")
+    m = dict(id=key, subject_ref=item["id"], function="amount", evidence=[],
+             adopted=dict(dimension=dim, components={unit: str(n)}, standard_ref=None),
+             expression=dict(id="x" + key, rule="native_vector", terms=[term]))
+    if operation:
+        recipe = dict(id="r" + key, mode="calculate", operation=operation)
+        if operation == "sum_members":
+            recipe["membership_id"] = inputs[0]
+        else:
+            recipe["input_measurement_ids"] = list(inputs)
+        m.update(expression=None, derivation=recipe)
+    return dict(id="e" + key, kind="detail", items=[item], measurements=[m],
+                action=dict(id="a" + key, type="issue", state="stated"))
+
+
+def ledger(*entries, repeats=()):
+    relations = [dict(id=f"rel{i}", type="repeated_representation", members=list(ids))
+                 for i, ids in enumerate(repeats)]
+    record = dict(document=dict(evidence=[]), entries=entries, relations=relations)
+    row = dict(source_id="test", version_hash="v", default_record_sha256="d",
+               original_hash="o", record=record)
+    return Account(row, b"", mode="conventional")
+
+
+class Accounting(unittest.TestCase):
+    def test_equal_subtotal_does_not_establish_complete_scope(self):
+        target = posting("z", 5)
+        for state, ids, status in (
+                ("complete", ["x", "y"], "equal"),
+                ("partial", ["x", "y"], "partial"),
+                ("unresolved", None, "unresolved"),
+                ("complete", ["x", "missing"], "unavailable operand"),
+                ("complete", ["x", "x"], "invalid operand list"),
+                ("complete", [], "invalid operand list")):
+            with self.subTest(state=state, ids=ids):
+                target["membership"] = dict(id="g", state=state, target_measurement_ref="z",
+                                            member_measurement_ids=ids)
+                a = ledger(posting("x", 2), posting("y", 3), target,
+                           posting("s", 5, "sum_members", "g"))
+                self.assertEqual([c.status for c in a.checks()], [status, status])
+                self.assertEqual(a["z"].value.number, 5)
+                self.assertEqual(a["s"].value is not None, status == "equal")
+
+    def test_stale_result_and_its_dependents_are_withheld(self):
+        a = ledger(posting("w", 2, "copy", "z"), posting("z", 2, "subtract", "x", "y"),
+                   posting("x", 4), posting("y", 3))
+        by_target = {c.target: c for c in a.checks()}
+        self.assertEqual(by_target["z"].residual.number, 1)
+        self.assertEqual(a["z"].native["components"], {"sila3": "2"})
+        self.assertIsNone(a["z"].value)
+        self.assertIsNone(a["w"].value)
+
+    def test_cycle_cannot_validate_itself(self):
+        a = ledger(posting("x", 1, "copy", "y"), posting("y", 1, "copy", "x"))
+        self.assertTrue(all(r.value is None for r in a))
+        self.assertTrue(all(c.status != "equal" for c in a.checks()))
+
+    def test_copied_target_is_not_independent_confirmation(self):
+        target = posting("x", 2)
+        target["membership"] = dict(id="g", state="complete", target_measurement_ref="x",
+                                    member_measurement_ids=["z"])
+        a = ledger(target, posting("z", 2, "copy", "x"))
+        self.assertEqual(next(a.checks()).status, "dependent membership")
+
+    def test_zero_operand_is_distinct_from_missing(self):
+        target = posting("x", 2)
+        target["membership"] = dict(id="g", state="complete", target_measurement_ref="x",
+                                    member_measurement_ids=["y", "z"])
+        zero = posting("z", 0)
+        self.assertEqual(next(ledger(target, posting("y", 2), zero).checks()).status, "equal")
+        zero["measurements"][0]["adopted"] = None
+        check = next(ledger(target, posting("y", 2), zero).checks())
+        self.assertEqual(check.status, "unavailable operand")
+        self.assertIsNone(check.residual)
+
+    def test_nested_overlaps_in_either_order(self):
+        a = ledger(posting("x", 2), posting("y", 3), posting("z", 5, "add", "x", "y"),
+                   posting("w", 5, "copy", "z"), posting("v", 2, "copy", "x"))
+        self.assertEqual(a.aggregate(["v", "y"]).number, 5)
+        for ids in (["x", "w"], ["w", "x"], ["w", "v"], ["x", "x"]):
+            with self.assertRaises(Incompatible):
+                a.aggregate(ids)
+
+    def test_repeated_measurements_and_unpaired_entries(self):
+        rows = [posting(k, 2) for k in "xyz"]
+        a = ledger(*rows, repeats=[("x", "y"), ("y", "z")])
+        self.assertEqual(a.aggregate(["x", "z"]).number, 2)
+        for b in (ledger(*rows, repeats=[("ex", "ey")]),
+                  ledger(rows[0], posting("y", 3), repeats=[("x", "y")])):
+            with self.assertRaises(Incompatible):
+                b.aggregate(["x", "y"])
+
+    def test_rate_denominator_and_population(self):
+        pop = posting("p", 6, unit="count")
+        rate = posting("r", 3)
+        m = rate["measurements"][0]
+        den = dict(dimension="count", components={"count": "2"}, standard_ref=None)
+        m.update(function="rate", adopted=dict(numerator=m["adopted"], denominator=den,
+                                               population_ref="ip"))
+        product = posting("z", 9, "multiply", "r", "p")
+        a = ledger(pop, rate, product)
+        self.assertEqual(a["r"].value.number, Fraction(3, 2))
+        self.assertEqual(a["z"].value.number, 9)
+        for ref in (None, "iq"):
+            m["adopted"]["population_ref"] = ref
+            b = ledger(pop, posting("q", 6, unit="count"), rate, product)
+            self.assertIsNone(b["z"].value)
+        m["adopted"]["population_ref"] = "ip"
+        den["components"]["count"] = "0"
+        self.assertIsNone(ledger(pop, rate, product)["z"].value)
+
+
+if __name__ == "__main__":
+    unittest.main()

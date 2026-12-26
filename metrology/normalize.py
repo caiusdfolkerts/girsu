@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 import re
 
-from .arithmetic import Scale, Value, replay, vector
+from .arithmetic import Incompatible, NativeVector, Scale, Value, replay, vector
 from .evidence import Evidence, parts
 from .units import RULES, VERSION
 
@@ -42,6 +42,18 @@ class Reading:
     def native(self):
         return self.measurement.get("adopted")
 
+    def native_vector(self):
+        if self.function == "rate" or self.reason not in (None, "native vector", "no attested standard"):
+            raise Incompatible("no supported native amount")
+        a = self.native
+        ev = self.evidence[0]
+        if ev.problem or any(not rule for _, _, rule in self.rules):
+            raise Incompatible("unsupported native standard or unit")
+        scope = (self.source, self.default_hash, self.function, a["dimension"],
+                 a.get("standard_ref"), (a.get("native_standard") or {}).get("native_term_id"), ev.royal)
+        components = vector(a["components"])
+        return NativeVector(scope, tuple(sorted((u, n) for u, n in components.items() if n)))
+
     @property
     def rules(self):
         return tuple((a.get("dimension"), u, RULES.get((a.get("dimension"), u)))
@@ -70,7 +82,10 @@ def _scalar(a, ev, mode, source, context, entry, item, assumptions):
     components = vector(a.get("components"))
     if not dim:
         raise ValueError("unresolved dimension")
-    if ev.problem:
+    if (ev.problem == "royal grain designation" and mode == "conventional"
+            and item.get("type_id") == "barley"):
+        assumptions.append("royal grain wording, standard not identified")
+    elif ev.problem:
         raise ValueError(ev.problem)
     # No standard is needed to retain a single native coefficient. Keeping
     # its scale local prevents back-door conversion or cross-source pooling.
@@ -115,7 +130,9 @@ def normalize(row, context, entry, item, m, pointer, mode):
     quantities = parts(a)
     paths = ("",) if len(quantities) == 1 else ("/numerator", "/denominator")
     evidence = tuple(context.resolve(entry, m, q, p) for q, p in zip(quantities, paths))
-    assumptions = []
+    qids = {qid for ev in evidence for qid in ev.qualifications}
+    assumptions = [f"selected default {qid}" for qid in
+                   sorted({q for _, _, q in context.selected} & qids)]
     value = reason = None
     try:
         if not a:
@@ -123,6 +140,11 @@ def normalize(row, context, entry, item, m, pointer, mode):
         function = m.get("function")
         if not function or (function == "rate") != (len(quantities) == 2):
             raise ValueError("unresolved function")
+        if (function == "rate" and quantities[0].get("dimension") == "capacity"
+                and quantities[1].get("dimension") == "capacity"
+                and "gur" in (quantities[1].get("components") or {})
+                and "sila3" in (quantities[0].get("components") or {})):
+            raise ValueError("native sila-per-gur clause")
         if m.get("expression"):
             written = replay(m["expression"])
             adopted = vector(quantities[0].get("components"))
@@ -130,7 +152,7 @@ def normalize(row, context, entry, item, m, pointer, mode):
                 raise ValueError("expression mismatch")
         elif not m.get("derivation"):
             raise ValueError("missing expression")
-        values = [_scalar(q, ev, mode, source, context, entry, item, assumptions)
+        values = [_scalar(q, ev, mode, source + ":" + row["version_hash"], context, entry, item, assumptions)
                   for q, ev in zip(quantities, evidence)]
         if function == "rate":
             num, den = values

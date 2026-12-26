@@ -17,6 +17,10 @@ class Check:
     expected: Value | None
     residual: Value | None
     reason: str | None
+    version: str
+    default_hash: str
+    mode: str
+    assumptions: tuple
 
     @property
     def status(self):
@@ -84,10 +88,11 @@ class Account:
         if mode not in MODES or (messenger_oil and mode != "conventional"):
             raise ValueError("choose native, strict or conventional (optionally with messenger_oil)")
         self.row = row
+        self.mode = mode
         record = row["record"]
-        self.context = Context(record, original, messenger_oil)
+        self.context = Context(row, original, messenger_oil)
         entries = [(i, e) for i, e in enumerate(record["entries"]) if e]
-        items = {x["id"]: x for _, e in entries for x in e.get("items") or [] if x}
+        self.items = {x["id"]: x for _, e in entries for x in e.get("items") or [] if x}
         self.readings = {}
         self.memberships = {}
         self.recipes = {}
@@ -109,7 +114,7 @@ class Account:
                 mid = m["id"]
                 if mid in self.readings:
                     raise ValueError(f"duplicate measurement {mid}")
-                item = items.get(m.get("subject_ref"), {})
+                item = self.items.get(m.get("subject_ref"), {})
                 pointer = f"/entries/{i}/measurements/{j}"
                 self.readings[mid] = normalize(row, self.context, e, item, m, pointer, mode)
                 if m.get("derivation"):
@@ -136,8 +141,10 @@ class Account:
                 continue
             ids = set(rel.get("members") or ())
             if ids and not ids.intersection(self.readings):
+                for key in list(ids):
+                    ids.update(self._entry_copies[key])
                 for key in ids:
-                    self._entry_copies[key].update(ids - {key})
+                    self._entry_copies[key] = ids - {key}
                 continue
             for key in list(ids):
                 ids.update(self._repeat.get(key, ()))
@@ -224,14 +231,15 @@ class Account:
                 # A copy can supply the numerator only. The adopted rate owns
                 # its own independently supported one-period denominator.
                 den = self[target].native["denominator"]["components"]
-                if den == {result.per.unit: "1"} or (
-                        len(den) == 1 and next(iter(den.values())) == "1"
-                        and result.per.dimension == "time"):
+                if result.per.dimension == "time" and list(den.values()) == ["1"]:
                     expected = replace(expected, per=result.per, basis=result.basis)
             residual = result - expected
         except (Incompatible, ZeroDivisionError) as error:
             reason = str(error) or "division by zero"
-        return Check(self.row["source_id"], pointer, target, ids, operation, expected, residual, reason)
+        notes = tuple(dict.fromkeys(note for k in (target, *ids) if k in self.readings
+                                    for note in self[k].assumptions))
+        return Check(self.row["source_id"], pointer, target, ids, operation, expected, residual,
+                     reason, self.row["version_hash"], self.row["default_record_sha256"], self.mode, notes)
 
     def _derive(self, mid):
         if mid in self._checks or mid not in self.recipes:
@@ -268,6 +276,23 @@ class Account:
                                 tuple(group.get("member_measurement_ids") or ()),
                                 "sum_members", group, group)
         yield from self._checks.values()
+
+    def class_rate(self, mid):
+        """Compare allocations by exact descriptions, not by population identity."""
+        r = self[mid]
+        if not r.value or not r.value.per or r.action.get("type") != "allocation":
+            raise Incompatible("requires a supported allocation rate")
+        pop = self.items.get(r.native.get("population_ref"))
+        for item in (pop, r.item):
+            if (not item or not item.get("type_id") or not item.get("native_term_id")
+                    or self.context.uncertain(item["id"])):
+                raise Incompatible("unclassified or uncertain subject")
+        time = r.native.get("time_basis_ref")
+        period = (r.source, r.default_hash, time) if time else None
+        if not r.action.get("state") or self.context.uncertain(r.action.get("id")):
+            raise Incompatible("uncertain allocation")
+        return replace(r.value, basis=("class", _subject(r.item), _subject(pop),
+                                       r.action["state"], period))
 
     def aggregate(self, ids, *, reviewed=()):
         """One posting cohort, one contribution per supported representation group."""

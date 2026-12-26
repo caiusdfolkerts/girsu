@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import re
 from urllib.parse import unquote
 
+from girsu import walk
+
 # Only these labels assert a metrological role. Other unclassified relations
 # can e.g. refer to a king, an official, or royal property.
 _STANDARD = {
@@ -25,6 +27,14 @@ _EXCEPTION = re.compile(
     r"|(?:sila3 )?\d+\((?:gesz2|barig|disz)\)(?: \d+\((?:disz|u)\))* (?:sila3|gin2)(?:-da)?-ta"
     r"|2\(barig\)-ta)|lugal libir-ta|ba-an 5\(disz\) sila3-ta)(?!\S)")
 _WEIGHT = re.compile(r"(?<!\S)(?:na4[ -]mah-ta|ma-na lugal)(?!\S)")
+
+
+def royal_term(text):
+    # Editorial deletion is not restoration. Do not recover deleted material
+    # or strip a question mark in order to manufacture an attestation.
+    if "<<" in text or ">>" in text:
+        return False
+    return text in {"gur-lugal", "ba-an lugal-ta"} or text.translate(_MARKS) in _ROYAL
 
 
 def exceptional(text, dimension):
@@ -49,7 +59,20 @@ class Evidence:
 
 
 class Context:
-    def __init__(self, record, original, messenger_oil=False):
+    def __init__(self, row, original, messenger_oil=False):
+        record = row["record"]
+        # The default may have selected an anchored restoration despite a
+        # preserved qualification. Honor only the exact selected targets.
+        self.selected = set()
+        choices = [b for b in row.get("branches", ()) if b["status"] == "selected"]
+        if choices:
+            paths = {v["id"]: p for p, v in walk(record) if isinstance(v, dict) and "id" in v}
+            targets = {(b["qualification_id"], p) for b in choices for p in b["targets"]}
+            for q in record.get("qualifications") or []:
+                for t in q["targets"]:
+                    key, field = t["record_id"], t.get("field", "")
+                    if key in paths and (q["id"], paths[key] + field) in targets:
+                        self.selected.add((key, field, q["id"]))
         self.messenger_oil = messenger_oil
         self._texts = {}
         self.dates = {d["id"]: d for d in record["document"].get("dates") or [] if d}
@@ -89,8 +112,8 @@ class Context:
         return self._texts[key]
 
     def uncertain(self, *ids):
-        return any(q["support"] != "well_supported" for key in ids
-                   for _, q in self.targets.get(key, ()))
+        return any(q["support"] != "well_supported" and (key, field, q["id"]) not in self.selected
+                   for key in ids for field, q in self.targets.get(key, ()))
 
     def resolve(self, entry, m, a, path):
         d = a.get("dimension")
@@ -111,15 +134,22 @@ class Context:
             problem = "conflicting standards"
         elif code or "native_standard" in a:
             royal = d == "capacity" and (code == "gur_lugal" or (
-                name and name.startswith("atf:") and unquote(name[4:]).translate(_MARKS) in _ROYAL))
+                name and name.startswith("atf:") and royal_term(unquote(name[4:]))))
             if not royal:
                 problem = "unrecognized standard"
+                if d == "capacity" and name in {"atf:sze%20lugal", "atf:sze%20lugal-ta"}:
+                    problem = "royal grain designation"
         for field, q in self.targets.get(m["id"], ()):
             if field.startswith("/adopted" + path + "/") and (
                     "standard_ref" in field or "native_standard" in field):
                 if not (code or name) or q["support"] != "well_supported":
                     problem = "withheld standard"
-        if self.uncertain(*keys):
+        # A missing commodity is not a missing magnitude. It does, however,
+        # preclude a commodity aggregate. Keep the qualification on the reading.
+        if (self.uncertain(*keys[1:]) or any(
+                q["support"] != "well_supported" and field != "/subject_ref"
+                and (m["id"], field, q["id"]) not in self.selected
+                for field, q in self.targets.get(m["id"], ()))):
             problem = "qualified measurement"
         rel_ids = []
         for rel in self.relations.get(entry["id"], []) + self.relations.get(m["id"], []):
@@ -136,10 +166,19 @@ class Context:
             anchors.extend(rel.get("evidence") or [])
             labels.append(term or label)
             if (label not in _STANDARD or self.uncertain(rel["id"])
-                    or exceptional(term, d) or term.translate(_MARKS) not in _ROYAL):
+                    or exceptional(term, d) or not royal_term(term)):
                 problem = "unresolved standard relation"
             elif rel.get("subject_id") == m["id"] or self.counts[entry["id"]][d] == 1:
                 royal = True
+        if d == "capacity" and m.get("function") == "amount":
+            for other in entry.get("measurements") or []:
+                if not other or other.get("function") != "rate" or other.get("adopted"):
+                    continue
+                for key in other.get("evidence") or []:
+                    text = self.literal(key).translate(_MARKS)
+                    if re.search(r"\bgur \d+\(gesz2\) \d+\(disz\) sila3-ta\b", text):
+                        problem = "unresolved gur qualifier"
+                        anchors.append(key)
         if d in ("capacity", "mass"):
             cited = list(m.get("evidence") or []) + anchors
             for t in exp.get("terms") or []:

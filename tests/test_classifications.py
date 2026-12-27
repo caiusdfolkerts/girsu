@@ -31,6 +31,54 @@ class ClassificationTests(unittest.TestCase):
     def apply(self):
         return classifications.repair(self.record, self.changes, self.text)
 
+    def test_account_balance_requires_the_reviewed_line_and_amount(self):
+        self.text = self.text.replace(b"zi-ga", b"la2-ia3 2(disz)")
+        self.record["document"]["source_version"] = dict(sha256=digest(self.text), bytes=len(self.text))
+        spans = [dict(line=3, token_start=1, token_end=2)]
+        self.record["document"]["evidence"].append(dict(id="n", spans=spans))
+        term = dict(number="2", evidence=["n"])
+        self.entry.update(kind="detail", measurements=[
+            dict(function="amount", expression=dict(terms=[term]))])
+        self.changes = [["balance", "detail", "detail", "balance", "L3 la2-ia3",
+                         "The deficit closes the preceding account."]]
+        for context in ("L2 la2-ia3", "L3 diri", "L0 la2-ia3", "L99 la2-ia3"):
+            self.changes[0][4] = context
+            with self.assertRaisesRegex(ValueError, "marked account balance"):
+                self.apply()
+        self.changes[0][4] = "L3 la2-ia3"
+        term["evidence"] = ["e4"]
+        with self.assertRaisesRegex(ValueError, "marked account balance"):
+            self.apply()
+        term["evidence"] = ["n"]
+        before = deepcopy(self.record)
+        self.apply()
+        before["entries"][0]["kind"] = "balance"
+        self.assertEqual(self.record, before)
+
+    def test_scoped_balance_uses_separate_physical_lines(self):
+        self.text = b"&P000001 = Test\n1. la2-ia3 1(asz)\n2. 2(disz)\n3. la2-ia3-am3\n"
+        self.record["document"]["source_version"] = dict(sha256=digest(self.text), bytes=len(self.text))
+        self.entry.update(kind="detail", evidence=["e3"], measurements=[
+            dict(function="amount", expression=dict(terms=[dict(number="2", evidence=["e3"])]))])
+        self.changes = [["balance", "detail", "detail", "balance", "L3 la2-ia3@2",
+                         "The second product shares the opening deficit caption."]]
+        self.apply()
+        self.entry["kind"] = "detail"
+        self.changes[0][4] = "L3 la2-ia3-am3@4"
+        with self.assertRaisesRegex(ValueError, "marked account balance"):
+            self.apply()
+        self.entry["evidence"].append("e4")
+        self.apply()
+        self.assertEqual(self.entry["kind"], "balance")
+        self.entry.update(kind="detail", evidence=["e3"])
+        status = dict(value="atf:diri", evidence=["e4"])
+        self.entry["items"] = [dict(id="i", attributes=dict(status=status))]
+        with self.assertRaisesRegex(ValueError, "marked account balance"):
+            self.apply()
+        status["value"] = "atf:la2-ia3-am3"
+        self.apply()
+        self.assertEqual(self.entry["kind"], "balance")
+
     def test_scoped_updates_and_inference_target(self):
         expected = deepcopy(self.record)
         self.assertEqual(len(self.apply()), 3)

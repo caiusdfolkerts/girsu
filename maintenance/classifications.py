@@ -9,7 +9,7 @@ import re
 from urllib.parse import unquote
 
 from .storage import decisions_for, require
-from .validator import _witness, local_index, native_term_id
+from .validator import _witness, line_tokens, local_index, native_term_id
 from .validator.titles import TITLE_CODES
 
 
@@ -57,9 +57,35 @@ def _role_note(q, index, roles, changes):
     return all((t["record_id"], t["field"]) in related for t in q["targets"])
 
 
+def _balance(entry, context, lines, index):
+    """Check the amount and its local marker, including a shared panel caption."""
+    match = re.fullmatch(r"L([1-9][0-9]*) (la2-ia3(?:-am3)?|la2-i3|diri)(?:@([1-9][0-9]*))?", context)
+    if not match:
+        return False
+    line = int(match[1])
+    marker = int(match[3] or line)
+    words = line_tokens(lines[marker - 1]) if marker <= len(lines) else []
+    if not words or words[0].strip("<>[]!?#") != match[2]:
+        return False
+    if marker > line:
+        refs = set(entry["evidence"])
+        for item in entry.get("items") or ():
+            status = (item.get("attributes") or {}).get("status") or {}
+            if status.get("value") == "atf:" + match[2]:
+                refs.update(status["evidence"])
+        if not any(s["line"] == marker for k in refs for s in index[k]["spans"]):
+            return False
+    if any(not line_tokens(row) for row in lines[min(marker, line) - 1:max(marker, line)]):
+        return False
+    return any(span["line"] == line
+               for m in entry.get("measurements") or () if m["function"] == "amount"
+               for t in (m.get("expression") or {}).get("terms", ()) if not t.get("deleted")
+               for ref in t["evidence"] for span in index[ref]["spans"])
+
+
 def repair(record, changes, original):
     index = local_index(record)
-    evidence, _ = _witness(record["document"], original)
+    evidence, lines = _witness(record["document"], original)
     entries = record["entries"]
     roles = {p["id"]: e for e in entries for p in e.get("participants") or []}
     actions = {e["action"]["id"]: e for e in entries if e.get("action")}
@@ -75,7 +101,7 @@ def repair(record, changes, original):
         obj = index[key]
         field = {"purpose": "category", "state": "state", "role": "role",
                  "title": "value/code", "item": "type_id", "inferred": "type_id",
-                 "wording": "text"}[kind]
+                 "balance": "kind", "wording": "text"}[kind]
         parent, name = (obj["value"], "code") if kind == "title" else (obj, field)
         require(reason.strip() and parent and parent[name] == old and new and old and old != new
                 and (key, field.split("/")[0]) not in protected,
@@ -92,6 +118,10 @@ def repair(record, changes, original):
             if context.startswith("implicit_"):
                 require(new == "supervisor", f"{key}: unexpected inferred role")
                 _extend_role(index, obj, context.removeprefix("implicit_"))
+        elif kind == "balance":
+            require(old == "detail" and new == "balance" and obj in entries
+                    and _balance(obj, context, lines, index),
+                    f"{key}: expected a marked account balance")
         elif kind == "state":
             words = " ".join(evidence[a] for a in obj["evidence"])
             require(obj["type"] == "issue" and old == "source_asserts_completed" and new == "stated"

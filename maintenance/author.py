@@ -295,6 +295,8 @@ class RecordBuilder:
 
     def validate(self, *, predecessor=None):
         """Return the complete mechanical report. No scientific verdict is implied."""
+        from .validator import publication
+
         record = self.refresh()
         if record["document"]["supersedes"] is not None and predecessor is None:
             raise ValueError("A successor requires exact predecessor bytes")
@@ -302,6 +304,8 @@ class RecordBuilder:
                                     predecessor=predecessor)
         if not isinstance(errors, list):
             raise ValueError("Malformed validator response")
+        if not errors:
+            errors.extend(publication.errors(record, self.original))
         return {"valid": not errors, "errors": errors}
 
     def build(self, *, predecessor=None):

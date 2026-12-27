@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 
 from . import coverage, encoding, provenance, registry, review
 from .storage import canonical, digest, encode, require, rows
-from .validator import native
+from .validator import publication
 
 
 def envelope(raw, *, number=None, origin="review_proposal"):
@@ -103,9 +103,9 @@ def check_steps(source, steps, versions, original, decisions, recovery):
     return previous
 
 
-def check_captions(row, original):
+def check_publication(row, original):
     record = canonical(row["record_json"].encode())
-    issue = next(native.errors(record, original), None)
+    issue = next(publication.errors(record, original), None)
     require(issue is None, f"{row['source_id']}: {issue}")
 
 
@@ -128,7 +128,7 @@ def validate(root):
         if not row["current"]:
             require("maintenance" not in source["ledger"], f"{sid}: archival selection changed")
             continue
-        check_captions(row, witnesses[sid, row["original_hash"]])
+        check_publication(row, witnesses[sid, row["original_hash"]])
         baseline = provenance.baseline_source(source)
         steps = source["ledger"].get("maintenance", {}).get("steps", [])
         versions[v] = row

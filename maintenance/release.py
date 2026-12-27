@@ -88,7 +88,7 @@ def apply_changes(store, directory):
         choice = decode(line)
         row = store.archive[choice["version_hash"]]
         require(choice["source_id"] == row["source_id"], "selection source mismatch")
-        selection.check_captions(row, store.witness(row))
+        selection.check_publication(row, store.witness(row))
         store.select(row, choice["author"], choice["reason"])
 
 

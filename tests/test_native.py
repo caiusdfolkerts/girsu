@@ -52,7 +52,7 @@ class NativeTests(unittest.TestCase):
         self.obj["native_label"] = "no act of sealing implied"
         row = dict(source_id="P123456", record_json=encode(self.rec).decode())
         with self.assertRaisesRegex(ValueError, "unbound caption"):
-            selection.check_captions(row, self.original)
+            selection.check_publication(row, self.original)
         before = deepcopy(self.rec)
         changes = native.restore(self.rec, self.original)
         self.assertEqual(self.obj["native_label"], "u3 na-mu")

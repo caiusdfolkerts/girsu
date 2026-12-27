@@ -53,6 +53,10 @@ def _office(index, relation, evidence, term, code):
             and re.search(rf"(?:^|\s){re.escape(term)}(?:-me|-sze3)?(?:$|\s)", words))
 
 
+def _supported(q):
+    return q["support"] == "well_supported" and "alternatives" not in q
+
+
 def repair(record, changes, original):
     index = local_index(record)
     evidence, _ = _witness(record["document"], original)
@@ -63,13 +67,15 @@ def repair(record, changes, original):
     items = {i["id"] for e in entries for i in e.get("items") or []}
     protected = {(t["record_id"], t["field"].split("/")[1])
                  for q in record["qualifications"]
-                 if q["support"] != "well_supported" or "alternatives" in q
+                 if not _supported(q)
                  for t in q["targets"]}
+    revised_items = {key for kind, key, *_ in changes if kind in {"item", "inferred"}}
     edits = []
     for kind, key, old, new, context, reason in changes:
         obj = index[key]
         field = {"purpose": "category", "state": "state", "role": "role",
-                 "title": "value/code", "item": "type_id"}[kind]
+                 "title": "value/code", "item": "type_id", "inferred": "type_id",
+                 "wording": "text"}[kind]
         parent, name = (obj["value"], "code") if kind == "title" else (obj, field)
         require(reason.strip() and parent and parent[name] == old and new and old and old != new
                 and (key, field.split("/")[0]) not in protected,
@@ -101,6 +107,15 @@ def repair(record, changes, original):
                     and obj["native_term_id"] == native_term_id(obj["designation"], evidence)
                     and unquote(obj["native_term_id"][4:]) == context,
                     f"{key}: changed item designation")
+        elif kind == "inferred":
+            q = index[context]
+            require(key in items and obj["designation"] is None and obj["native_term_id"] is None
+                    and _supported(q) and dict(record_id=key, field="/type_id") in q["targets"],
+                    f"{key}: missing positive assessment of the inferred class")
+        elif kind == "wording":
+            q = index[context]
+            require(revised_items and _supported(q) and q["reasoning_ref"] == key,
+                    f"{key}: expected accompanying item assessment")
         else:
             require(key in purposes and old == "other" and new == "travel_provision"
                     and obj["native_term"] in {"kaskal", "kaskal-sze3", "kaskal-sze3#"}

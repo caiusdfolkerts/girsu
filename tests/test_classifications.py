@@ -111,3 +111,21 @@ class ClassificationTests(unittest.TestCase):
         item["designation"] = ["e2"]
         self.apply()
         self.assertEqual(item, dict(id="i", native_term_id="atf:dabin", designation=["e2"], type_id="flour"))
+
+    def test_inferred_mixed_herd_keeps_its_assessment_and_has_no_literal(self):
+        item = dict(id="i", native_term_id=None, designation=None, type_id="ox")
+        self.entry["items"] = [item]
+        self.q["reasoning_ref"] = "note"
+        self.record["reasoning"] = [dict(id="note", text="Ox")]
+        self.changes = [
+            ["inferred", "i", "ox", "unclassified", "q1", "The subtotal includes cows."],
+            ["wording", "note", "Ox", "Mixed cattle", "q1", "Name the actual group."]]
+        with self.assertRaisesRegex(ValueError, "assessment"):
+            self.apply()
+        self.q["targets"] = [dict(record_id="i", field="/type_id")]
+        self.apply()
+        self.assertEqual(item, dict(id="i", native_term_id=None, designation=None, type_id="unclassified"))
+        self.assertEqual(self.record["reasoning"][0]["text"], "Mixed cattle")
+        self.changes = [["wording", "note", "Mixed cattle", "Ox", "q1", "Unrelated rewrite."]]
+        with self.assertRaisesRegex(ValueError, "accompanying"):
+            self.apply()

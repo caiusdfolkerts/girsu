@@ -234,6 +234,18 @@ def written_coefficient(text, unit=None):
     return sum(values[:subtract_at], Fraction()) - sum(values[subtract_at:], Fraction())
 
 
+def _roster(endpoint, entries):
+    """Follow explicit group membership only. Names do not identify people."""
+    seen = set()
+    pending = [endpoint]
+    while pending:
+        key = pending.pop()
+        if key not in seen:
+            seen.add(key)
+            pending.extend(entries.get(key, {}).get("group_members") or [])
+    return seen
+
+
 def reference_errors(record: dict) -> list[str]:
     """Check ID-valued fields on one schema-valid record or projected bundle."""
     doc = record["document"]
@@ -401,6 +413,10 @@ def reference_errors(record: dict) -> list[str]:
             left = right = mentions
         check(key, "subject_id", subject, left)
         check(key, "object_id", obj, right)
+        if kind == "child_of" and subject and obj:
+            shared = _roster(subject, entries) & _roster(obj, entries)
+            if shared:
+                errors.append(f"self-parentage {key}: {', '.join(sorted(shared))}")
         if kind in {"spouse_of", "sibling_of"} and subject and obj and subject >= obj:
             errors.append(f"symmetric order {key}: expected subject_id < object_id")
     return errors

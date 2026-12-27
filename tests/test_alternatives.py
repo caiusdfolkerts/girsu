@@ -11,7 +11,7 @@ from girsu import Graph
 
 if find_spec("jsonschema_rs"):
     from maintenance.alternatives import _project, validate_alternatives
-    from maintenance.validator.common import local_index
+    from maintenance.validator.common import local_index, reference_errors
 
 
 @unittest.skipUnless(find_spec("jsonschema_rs"), "maintenance dependency jsonschema-rs")
@@ -66,6 +66,27 @@ class Alternatives(unittest.TestCase):
         self.assertTrue(any("symmetric order" in issue["detail"] for issue in validate_alternatives(record)))
         option["assignments"][0]["value"] = "missing"
         self.assertTrue(any("invalid endpoint" in issue["detail"] for issue in validate_alternatives(record)))
+
+    def test_parent_cannot_belong_to_child_group(self):
+        record = self.record("P318012")
+        index = local_index(record)
+        family = index["rel35"]
+        roster = index["entry115"]
+        option = index["option7"]
+        parent = next(a for a in option["assignments"] if a["target"]["field"] == "/object_id")
+        parent["value"] = "m21"
+        self.assertTrue(any(d["option_id"] == "option7" and "self-parentage" in d["detail"]
+                            for d in validate_alternatives(record)))
+        self.assertIsNone(family["object_id"])
+        self.assertIsNone(roster["group_members"])
+        family["object_id"] = "m21"
+        roster["group_members"] = ["entry114"]
+        index["entry114"]["group_members"] = ["m21"]
+        self.assertIn("self-parentage rel35: m21", reference_errors(record))
+        family["subject_id"] = "m21"
+        self.assertIn("self-parentage rel35: m21", reference_errors(record))
+        family["object_id"] = "m22"
+        self.assertFalse(any("self-parentage" in e for e in reference_errors(record)))
 
     def test_candidate_expression(self):
         record = self.record("P113491")

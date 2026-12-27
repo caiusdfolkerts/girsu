@@ -4,8 +4,9 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    calendar_keys, case_endings, classifications, correspondence, durations, local_designations,
-    oil, oil_denominations, oil_portions, option_rules, ordinals, receipt_scopes,
+    calendar_keys, case_endings, classifications, correspondence, designations, durations,
+    held_spellings, local_designations, oil, oil_denominations, oil_portions, option_rules,
+    ordinals, receipt_scopes,
 )
 from .storage import canonical, digest, encode, require
 from .validator import _witness, local_index
@@ -72,9 +73,12 @@ def plans():
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
         durations, case_endings, classifications, local_designations, ordinals, calendar_keys,
-        receipt_scopes,
+        receipt_scopes, held_spellings,
     )
-    passes = [("unreadable", _unreadable, _unreadable_plans())]
+    passes = [
+        ("item_labels", designations.apply, designations.decisions("item_labels.jsonl").items()),
+        ("unreadable", _unreadable, _unreadable_plans()),
+    ]
     passes.extend((m.__name__.rsplit(".", 1)[-1], m.repair, m.decisions().items()) for m in modules)
     for kind, repair, rows in passes:
         for sid, (version, plan) in rows:

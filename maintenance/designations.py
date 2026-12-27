@@ -8,9 +8,9 @@ from .validator import _witness, extract_evidence, local_index, native_term_id
 
 
 @cache
-def decisions():
+def decisions(filename="designations.jsonl"):
     pins = {}
-    path = Path(__file__).with_name("evidence") / "designations.jsonl"
+    path = Path(__file__).with_name("evidence") / filename
     with path.open("rb") as stream:
         for raw in stream:
             row = canonical(raw)
@@ -39,19 +39,25 @@ def _select(decision, anchors, literals, lines, index):
 
 
 def repair(record, raw, original):
-    doc = record["document"]
-    sid = doc["source_id"]
-    plan = decisions().get(sid)
+    plan = decisions().get(record["document"]["source_id"])
     if not plan or digest(raw) != plan[0]:
         return []
+    return apply(record, plan[1], original, prior=local_index(canonical(raw)))
+
+
+def apply(record, items, original, *, prior=None):
+    """Apply one selection per item on an already authenticated precursor."""
+    doc = record["document"]
+    sid = doc["source_id"]
     literals, lines = _witness(doc, original)
-    prior = local_index(canonical(raw))
     index = local_index(record)
+    if prior is None:
+        prior = index
     changes = []
     for i, entry in enumerate(record["entries"]):
         for j, item in enumerate(entry.get("items") or []):
             key = item["id"]
-            d = plan[1].get(key)
+            d = items.get(key)
             if not d:
                 continue
             old = item["designation"]
@@ -70,5 +76,5 @@ def repair(record, raw, original):
                 index[note]["text"] = d["text"]
             changes.append(dict(id=key, path=f"/entries/{i}/items/{j}", prior=old, result=selected,
                                 reason=d["reason"], reason_id=d.get("reason_id")))
-    require(len(changes) == len(plan[1]), f"{sid}: missing item decision")
+    require(len(changes) == len(items), f"{sid}: missing item decision")
     return changes

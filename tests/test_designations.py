@@ -57,6 +57,17 @@ class DesignationTests(TestCase):
         with self.assertRaisesRegex(ValueError, "dedicated classification"):
             designations.repair(self.record, self.raw, self.text)
 
+    def test_later_selections_are_exhaustive_and_change_a_literal_once(self):
+        unknown = dict(self.edits["i"], id="absent")
+        with self.assertRaisesRegex(ValueError, "missing item decision"):
+            designations.apply(deepcopy(self.record), {"absent": unknown}, self.text)
+        expected = deepcopy(self.record)
+        designations.repair(expected, self.raw, self.text)
+        designations.apply(self.record, self.edits, self.text)
+        self.assertEqual(self.record, expected)
+        with self.assertRaisesRegex(ValueError, "unchanged designation"):
+            designations.apply(self.record, self.edits, self.text)
+
     def test_existing_anchor_and_id_collision(self):
         self.anchors.append(dict(id="word_i", spans=self.anchors[0]["spans"]))
         with self.assertRaisesRegex(ValueError, "collision"):

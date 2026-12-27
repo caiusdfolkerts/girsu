@@ -62,13 +62,13 @@ class Alternatives(unittest.TestCase):
     def test_overlap_across_parent_and_child_ids(self):
         record = self.record("P111610")
         index = local_index(record)
-        action = index["entry1"]["action"]
+        action = index["entry3"]["action"]
         for field in ("/action/state", "/action"):
-            first = {"record_id": "entry1", "field": field}
+            first = {"record_id": "entry3", "field": field}
             second = {"record_id": action["id"], "field": "/state"}
             q = {"targets": [first, second]}
             assignments = [
-                {"target": first, "value": "stated" if field.endswith("state") else action},
+                {"target": first, "value": action["state"] if field.endswith("state") else action},
                 {"target": second, "value": "referenced"},
             ]
             for bundle in (assignments, assignments[::-1]):

@@ -14,11 +14,11 @@ class NativeTests(unittest.TestCase):
         self.next = dict(line=3, token_start=0, token_end=2)
         doc = dict(source_id="P123456", source_version=dict(
             bytes=len(self.original), sha256=digest(self.original)),
-            evidence=[dict(id="name", spans=[self.next])])
+            purposes=[], evidence=[dict(id="name", spans=[self.next])])
         self.obj = dict(id="p", role="unclassified", native_label="kiszib3",
                         ref="m", evidence=["name"])
         self.rec = dict(document=doc, entries=[dict(id="e", participants=[self.obj])],
-                        relations=[], qualifications=[])
+                        mentions=[], relations=[], qualifications=[])
 
     def test_attestation(self):
         source = ["kiszib3# lu2-{d}utu", "[ib2]-ra"]

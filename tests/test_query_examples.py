@@ -25,22 +25,28 @@ class Queries(unittest.TestCase):
   self.assertEqual(result['original_hash'],self.g.record_envelope('P100144')['original_hash'])
   self.assertEqual(result['research_population'],'current')
  def test_rows_are_detached(self):
-  rows=self.rows('person','ur-{d}nin-a-zu')
+  rows=self.rows('person','ur-{d}')
   rows[0]['value']['id']='mutated'
   self.assertEqual(rows[1]['value']['id'],'m7')
-  self.assertEqual(self.rows('person','ur-{d}nin-a-zu')[0]['value']['id'],'m5')
+  self.assertEqual(self.rows('person','ur-{d}')[0]['value']['id'],'m5')
  def test_null_genre(self):
   r=self.rows('genre','null')[0];self.assertIsNone(r['value']);self.assertEqual([q['id'] for q in r['qualifications']],['q5']);self.assertEqual(r['qualifications'][0]['null_reason'],'unresolved');self.assertFalse(r['has_branches']);self.assertTrue(r['has_ambiguity']);self.assertEqual(r['qualifications'][0]['reasoning_pointer'],'/reasoning/4')
  def test_date_applicability(self):
   r=self.rows('date','suen')[0];self.assertEqual(r['value']['kind'],'calendar');self.assertEqual(r['context']['date_applicability'][0]['value']['role'],'document_date');self.assertEqual(r['evidence'][0]['anchor']['id'],'ev17')
  def test_institution(self):
-  r=self.rows('institution','szabra')[0];self.assertEqual(r['local_id'],'m2');self.assertFalse(r['has_branches']);self.assertTrue(r['has_ambiguity']);self.assertEqual(r['qualifications'][0]['id'],'q2')
+  r=self.rows('institution','szabra')[0];self.assertEqual(r['local_id'],'m2');self.assertTrue(r['has_branches']);self.assertTrue(r['has_ambiguity'])
+  self.assertIsNone(r['value']['search_form'])
+  self.assertEqual([(b['qualification_id'], b['status']) for b in r['branches']], [('q2','held')])
+  self.assertEqual(r['qualifications'][0]['id'],'q2')
  def test_commodity_with_quantity(self):
   r=self.rows('commodity','barley')[0];a=r['context']['measurements'][0]['value']['adopted'];self.assertEqual(a['components'],{'barig':'4','gur':'3'});self.assertEqual(a['standard_ref'],'gur_lugal');self.assertEqual(r['context']['qualifications_by_pointer']['/entries/0/measurements/0'][0]['id'],'q6')
  def test_relation_endpoints(self):
   r=self.rows('relation','metrological_standard')[0];self.assertEqual(r['local_id'],'relation2');self.assertEqual(r['context']['endpoints'][0]['local_id'],'entry1');self.assertEqual(r['qualifications'][0]['id'],'q6')
  def test_name_dedup_occurrences(self):
-  rs=self.rows('person','ur-{d}nin-a-zu');self.assertEqual([r['local_id'] for r in rs],['m5','m7']);self.assertTrue(all(r['context']['count_unit']=='mention_occurrence_not_historical_entity' for r in rs))
+  rs=self.rows('person','ur-{d}');self.assertEqual([r['local_id'] for r in rs],['m5','m7']);self.assertTrue(all(r['context']['count_unit']=='mention_occurrence_not_historical_entity' for r in rs))
+  self.assertIsNone(rs[1]['value']['search_form'])
+  self.assertEqual(rs[1]['value']['literal'],'ur-{d}[nin-a-zu]')
+  self.assertEqual([r['local_id'] for r in self.rows('person','ur-{d}nin-a-zu')],['m5'])
  def test_exact_rational_and_csv_roundtrip(self):
   r=self.rows('commodity','', 'P100151');self.assertTrue(any('"1/2"' in json.dumps(v) for v in r));s=io.StringIO();write_rows(r,s,'csv');s.seek(0);back=[{k:json.loads(v) for k,v in row.items()} for row in csv.DictReader(s)];self.assertEqual(back,r)
  def test_jsonl_bindings(self):

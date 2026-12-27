@@ -15,8 +15,8 @@ class DurationTests(TestCase):
         evidence = [dict(id=key, spans=[dict(line=2, token_start=start, token_end=end)])
                     for key, start, end in (("qty", 0, 1), ("oil", 2, 3), ("phrase", 3, 5),
                                             ("days", 4, 5), ("line", 0, 5))]
-        self.plan = [durations.Binding("e", "period", "extra", "amount", "item",
-                                       "date", "atf:i3", "atf:u4%202%28disz%29-kam", 2, 3)]
+        self.plan = [durations.Binding("e", "period", "extra", ("amount",), ("item",),
+                                       "date", ("atf:i3",), "atf:u4%202%28disz%29-kam", 2, 3)]
         self.entry = dict(
             id="e", kind="detail", participants=[dict(id="link", role="beneficiary", ref="person")],
             dates=[dict(ref="date", role="duration")],
@@ -40,10 +40,10 @@ class DurationTests(TestCase):
 
     def test_pins(self):
         plans = durations.decisions()
-        self.assertEqual(len(plans), 18)
-        self.assertEqual(sum(len(rows) for _, rows in plans.values()), 55)
-        self.assertEqual(sum(p.commodity.startswith("atf:zi3")
-                             for _, rows in plans.values() for p in rows), 13)
+        self.assertEqual(len(plans), 25)
+        self.assertEqual(sum(len(rows) for _, rows in plans.values()), 64)
+        self.assertEqual(sum(p.subject == p.entry
+                             for _, rows in plans.values() for p in rows), 9)
         for version, _ in plans.values():
             self.assertRegex(version, r"^[0-9a-f]{64}$")
 
@@ -57,7 +57,7 @@ class DurationTests(TestCase):
             self.assertIsNone(amendments.successor(encode(self.record), self.text))
             self.entry["participants"][0]["ref"] = "person"
         self.assertEqual(edits["durations"], [
-            dict(id="period", prior="extra", result="item", amount="amount", evidence="phrase")])
+            dict(id="period", prior="extra", result="item", amounts=["amount"], evidence="phrase")])
         self.entry["items"].pop()
         self.entry["measurements"][1].update(subject_ref="item", evidence=["line", "phrase"])
         self.record["document"].update(revision=4, supersedes=dict(
@@ -72,6 +72,31 @@ class DurationTests(TestCase):
         durations.repair(self.record, self.plan)
         self.assertEqual(self.record["entries"][1], other)
         self.assertEqual(self.entry["measurements"][1]["evidence"], ["phrase"])
+
+    def test_existing_joint_posting_is_the_subject(self):
+        plan = [self.plan[0]._replace(amounts=("other", "amount"), provisions=("food", "item"),
+                                      commodities=("atf:zi3", "atf:i3"), line=3)]
+        for evidence in self.record["document"]["evidence"]:
+            evidence["spans"][0]["line"] = 3
+        self.record["document"]["evidence"].extend([
+            dict(id="flour", spans=[dict(line=2, token_start=1, token_end=2)]),
+            dict(id="count", spans=[dict(line=2, token_start=0, token_end=1)])])
+        self.entry["items"].insert(0, dict(id="food", type_id="flour", native_term_id="atf:zi3",
+                                           designation=["flour"]))
+        self.entry["measurements"].insert(0, dict(id="other", subject_ref="food", function="amount",
+                                                  expression=dict(terms=[dict(evidence=["count"])])))
+        for kind in ("subtotal", "group", "balance"):
+            self.entry["kind"] = kind
+            with self.assertRaises(ValueError):
+                durations.repair(self.record, plan)
+        self.entry["kind"] = "detail"
+        prior = deepcopy(self.entry)
+        edits = durations.repair(self.record, plan)
+        self.assertEqual(edits[0]["result"], "e")
+        prior["items"].pop()
+        prior["kind"] = "group"
+        prior["measurements"][-1].update(subject_ref="e", evidence=["line", "phrase"])
+        self.assertEqual(self.record["entries"], [prior])
 
     def test_reject_broader_or_competing_readings(self):
         for mutation in (

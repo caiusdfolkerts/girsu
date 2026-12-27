@@ -10,6 +10,9 @@ from .validator.common import (
 def _assign(index, qualification, option):
     """Apply one bundle, leaving other decisions at their canonical values."""
     targets = set()
+    slots = set()
+    covered = set()
+    writes = []
     for assignment in option["assignments"]:
         target = assignment["target"]
         if target not in qualification["targets"]:
@@ -18,18 +21,25 @@ def _assign(index, qualification, option):
         resolve_target(index, target)
         if any(part in _IMMUTABLE for part in field.split("/")):
             raise ValueError(f"immutable target {owner}{field}")
-        for other_owner, other_field in targets:
-            if owner == other_owner and (field == other_field
-                    or field.startswith(other_field + "/")
-                    or other_field.startswith(field + "/")):
-                raise ValueError(f"overlapping assignments at {owner}{field}")
-        targets.add((owner, field))
-        if field == "/number" and assignment["value"] is not None:
-            exact_rational(assignment["value"])
         parent, key = field.rsplit("/", 1)
         obj = index[owner] if not parent else resolve_target(
             index, {"record_id": owner, "field": parent})
-        obj[key.replace("~1", "/").replace("~0", "~")] = deepcopy(assignment["value"])
+        key = key.replace("~1", "/").replace("~0", "~")
+        # A parent path and an independently named child can address the same
+        # field. Resolve every slot against the untouched candidate world.
+        slot = (id(obj), key)
+        descendants = {id(child) for _, child in walk(obj[key])}
+        if (slot in slots or id(obj) in covered
+                or any(container in descendants for container, _ in slots)):
+            raise ValueError(f"overlapping assignments at {owner}{field}")
+        slots.add(slot)
+        covered.update(descendants)
+        targets.add((owner, field))
+        if field == "/number" and assignment["value"] is not None:
+            exact_rational(assignment["value"])
+        writes.append((obj, key, assignment["value"]))
+    for obj, key, value in writes:
+        obj[key] = deepcopy(value)
     return targets
 
 
@@ -56,10 +66,16 @@ def _project(record, qualification, option):
     return clone, targets
 
 
-def _candidate_errors(clone, targets):
+def _candidate_errors(clone, targets, evidence, qualification):
     """Check population endpoints and expression caches of affected measurements."""
-    from .accounts import expression_components
+    from .accounts import (
+        _check_dimension, _check_ratio, _check_standard, _check_terms, _qualifications,
+        _standard_context, expression_components,
+    )
 
+    index = local_index(clone)
+    assessments = _qualifications(clone)
+    spans = {a["id"]: a["spans"] for a in clone["document"]["evidence"]}
     subjects = {entry["id"] for entry in clone["entries"] if entry["kind"] == "group"}
     subjects.update(item["id"] for entry in clone["entries"] for item in entry.get("items") or [])
     owners = {key for key, _ in targets}
@@ -68,26 +84,49 @@ def _candidate_errors(clone, targets):
             key = measure["id"]
             value = measure["adopted"]
             expression = measure["expression"]
+            if not owners.intersection(obj["id"] for _, obj in walk(measure) if "id" in obj):
+                continue
+            errors = []
+            if evidence is not None and expression:
+                _check_terms(expression, None, evidence, assessments, errors, duplicates_only=True)
+            yield from errors
             if not value:
                 continue
             if (key, "/adopted") in targets or (key, "/adopted/population_ref") in targets:
                 population = value.get("population_ref")
                 if population is not None and population not in subjects:
                     yield f"{key}/adopted/population_ref: expected item or group, got {population!r}"
-            if not owners.intersection(obj["id"] for _, obj in walk(measure) if "id" in obj):
-                continue
             quantity = value.get("numerator", value)
+            errors = []
+            # The option can complete one scalar slot in an otherwise existing
+            # vector. Check the resulting dimension and standard as a whole.
+            affected = any(owner == key and path.startswith("/adopted")
+                           for owner, path in targets)
+            if affected:
+                anchors, qualified = _standard_context(measure, assessments, index, qualification)
+            dimensions = {a["value"] for opt in qualification["alternatives"]["options"]
+                          for a in opt["assignments"]
+                          if a["target"] == {"record_id": key, "field": "/adopted/dimension"}}
+            oil_alternatives = (dimensions == {"mass", "capacity"}
+                                and index.get(measure["subject_ref"], {}).get("type_id") == "oil"
+                                and quantity["components"].keys() == {"gin2"})
             for part in (quantity, value.get("denominator")):
                 if part:
                     for number in part["components"].values():
                         exact_rational(number)
+                    _check_dimension(part, key, errors, oil_alternatives=oil_alternatives and part is quantity)
+                    if affected:
+                        _check_standard(measure, part, evidence, spans, qualified,
+                                        errors, anchors)
+                        _check_ratio(measure, part, assessments, evidence, errors)
+            yield from errors
             if expression and "derivation" not in measure:
                 expected = expression_components(expression)
                 if expected is not None and expected != quantity["components"]:
                     yield f"{key}/adopted: components disagree with the option's expression"
 
 
-def validate_alternatives(record: dict) -> list[dict]:
+def validate_alternatives(record: dict, evidence=None) -> list[dict]:
     """Return option-local diagnostics for a schema-valid canonical record.
 
     Each option is applied independently. This tests encodings and references
@@ -110,7 +149,7 @@ def validate_alternatives(record: dict) -> list[dict]:
                     details.extend(("candidate_reference", error) for error in reference_errors(clone)
                                    if error not in baseline)
                     details.extend(("candidate_value", error)
-                                   for error in _candidate_errors(clone, targets))
+                                   for error in _candidate_errors(clone, targets, evidence, qualification))
             except (KeyError, ValueError, TypeError) as exc:
                 details.append(("candidate_target", str(exc)))
             for reason, detail in details:

@@ -11,7 +11,7 @@ from girsu import Graph
 
 if find_spec("jsonschema_rs"):
     from maintenance.alternatives import _project, validate_alternatives
-    from maintenance.validator.common import local_index, reference_errors
+    from maintenance.validator.common import extract_evidence, local_index, reference_errors, source_lines
 
 
 @unittest.skipUnless(find_spec("jsonschema_rs"), "maintenance dependency jsonschema-rs")
@@ -58,6 +58,61 @@ class Alternatives(unittest.TestCase):
         self.assertEqual(record, original)
         option["assignments"][1]["target"]["field"] = "/object_id"
         self.assertTrue(any("undeclared" in issue["detail"] for issue in validate_alternatives(record)))
+
+    def test_overlap_across_parent_and_child_ids(self):
+        record = self.record("P111610")
+        index = local_index(record)
+        action = index["entry1"]["action"]
+        for field in ("/action/state", "/action"):
+            first = {"record_id": "entry1", "field": field}
+            second = {"record_id": action["id"], "field": "/state"}
+            q = {"targets": [first, second]}
+            assignments = [
+                {"target": first, "value": "stated" if field.endswith("state") else action},
+                {"target": second, "value": "referenced"},
+            ]
+            for bundle in (assignments, assignments[::-1]):
+                with self.assertRaisesRegex(ValueError, "overlapping"):
+                    _project(record, q, {"assignments": bundle})
+
+    def test_partial_dimension_assignment_checks_entire_vector(self):
+        record = self.record("P517260")
+        index = local_index(record)
+        index["measure5"]["adopted"]["dimension"] = None
+        q = index["q17"]
+        target = {"record_id": "measure5", "field": "/adopted/dimension"}
+        assignment = {"target": target, "value": "mass"}
+        q["targets"].append(target)
+        q["support"] = "ambiguous"
+        q["alternatives"] = {"exhaustive": False, "options": [
+            {"id": "dimension_option", "assignments": [assignment]}
+        ]}
+        self.assertTrue(any("dimension measure5: count" in error["detail"]
+                            for error in validate_alternatives(record)))
+        assignment["value"] = "count"
+        self.assertEqual(validate_alternatives(record), [])
+
+    def test_candidate_standard_needs_local_designation(self):
+        record = self.record("P111610")
+        index = local_index(record)
+        lines = source_lines(self.graph._source_original(record))
+        evidence = {a["id"]: extract_evidence(a, lines) for a in record["document"]["evidence"]}
+        measure = index["measure2"]
+        measure["evidence"].append("ev12")
+        q = index["q2"]
+        target = {"record_id": "measure2", "field": "/adopted/standard_ref"}
+        q["targets"].append(target)
+        q["alternatives"] = {"exhaustive": False, "options": [
+            {"id": "standard_option", "assignments": [{"target": target, "value": "gur_lugal"}]}
+        ]}
+        self.assertTrue(any("standard_evidence measure2" in error["detail"]
+                            for error in validate_alternatives(record, evidence)))
+
+    def test_competing_oil_dimensions_stay_conditional(self):
+        record = self.record("P100959")
+        index = local_index(record)
+        self.assertIsNone(index["measure8"]["adopted"]["dimension"])
+        self.assertEqual(validate_alternatives(record), [])
 
     def test_invalid_symmetric_endpoint(self):
         record = self.record("P135669")

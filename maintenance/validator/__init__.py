@@ -294,7 +294,7 @@ def validate(record: dict, original: bytes, *, witnesses=None, predecessor=None)
         if not errors:
             errors.extend(validate_accounting(record, evidence))
             errors.extend(f"candidate {issue['pointer']}: {issue['reason']} {issue['detail']}"
-                          for issue in validate_alternatives(record))
+                          for issue in validate_alternatives(record, evidence))
         return sorted(set(errors))
     except (ValueError, KeyError, TypeError, IndexError, RecursionError, ArithmeticError) as exc:
         return [f"invalid input: {exc}"]

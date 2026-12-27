@@ -1,5 +1,6 @@
 """Accounting regressions for native vectors, written totals and local scope."""
 from importlib.util import find_spec
+from copy import deepcopy
 from pathlib import Path
 import sys
 import unittest
@@ -60,6 +61,31 @@ class AccountingTests(unittest.TestCase):
         self.assertEqual(expression_components(expr), {"count": "9"})
         expr["terms"][1]["number"] = "10"
         self.assertEqual(expression_components(expr), {"count": "0"})
+
+    def test_one_written_operand_cannot_supply_two_copies(self):
+        record, evidence, index = self.source("P131476")
+        repeated = deepcopy(index["term1"])
+        repeated["id"] = "copy"
+        index["expr1"]["terms"].append(repeated)
+        index["measure1"]["adopted"]["components"]["count"] = "1800"
+        self.assertIn("duplicate_operand copy", validate_accounting(record, evidence))
+
+    def test_count_is_not_an_arithmetic_ratio(self):
+        record, evidence, index = self.source("P131476")
+        index["term1"]["unit"] = "ratio"
+        index["expr1"]["rule"] = "native_vector"
+        index["measure1"]["adopted"] = native("ratio", {"ratio": "900"})
+        self.assertIn("ratio_qualification measure1", validate_accounting(record, evidence))
+
+    def test_standard_requires_designation_not_personal_name(self):
+        record, evidence, index = self.source("P111610")
+        measure = index["measure2"]
+        measure["adopted"]["standard_ref"] = "gur_lugal"
+        measure["evidence"].append("ev12")
+        self.assertIn("standard_evidence measure2", validate_accounting(record, evidence))
+        for spelling in ("gur lugal", "gur# [lugal]-ta"):
+            evidence["ev12"] = spelling
+            self.assertNotIn("standard_evidence measure2", validate_accounting(record, evidence))
 
     def test_separate_recap_and_computation(self):
         values = {

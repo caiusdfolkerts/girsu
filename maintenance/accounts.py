@@ -209,6 +209,19 @@ def _native_bindings(record, measurements, evidence, errors):
     return known
 
 
+def _check_dimension(quantity, path, errors, *, oil_alternatives=False):
+    for unit in quantity["components"]:
+        # A held GIN2 oil vector can expose competing weight and capacity
+        # readings without asserting either as its active dimension.
+        if oil_alternatives and unit == "gin2":
+            continue
+        expected = UNITS.get(unit)
+        if expected and quantity["dimension"] not in (expected, None):
+            errors.append(f"dimension {path}: {unit}")
+    if "ratio" in quantity["components"] and quantity["dimension"] != "ratio":
+        errors.append(f"ratio_dimension {path}")
+
+
 def _check_quantities(record, known, evidence, errors):
     # Include candidate values without treating any alternative as selected.
     for path, obj in walk(record):
@@ -233,9 +246,7 @@ def _check_quantities(record, known, evidence, errors):
                 errors.append(f"rational {path}: {exc}")
             if unit not in known:
                 errors.append(f"vocabulary {path}: unbound {unit}")
-            expected = UNITS.get(unit)
-            if expected and obj["dimension"] not in (expected, None):
-                errors.append(f"dimension {path}: {unit}")
+        _check_dimension(obj, path, errors)
         standard = obj["standard_ref"]
         if standard is not None and standard not in STANDARDS:
             errors.append(f"vocabulary {path}: unknown standard {standard}")
@@ -257,9 +268,10 @@ def _check_term(term, rule, known, literal, targets, errors):
         errors.append(f"numeral_fidelity {key}")
 
 
-def _check_terms(expression, known, evidence, targets, errors):
+def _check_terms(expression, known, evidence, targets, errors, *, duplicates_only=False):
     # One compound token may support several explicitly qualified operands.
     # Check each component in order, never the whole token against each one.
+    seen = set()
     for anchors, group in groupby(expression["terms"], key=lambda term: term["evidence"]):
         terms = list(group)
         literal = " ".join(evidence[anchor] for anchor in anchors)
@@ -268,11 +280,57 @@ def _check_terms(expression, known, evidence, targets, errors):
             _supported(targets.get((term["id"], "/number"), ())) for term in terms
         )
         for i, term in enumerate(terms):
-            _check_term(term, expression["rule"], known, pieces[i] if split else literal,
-                        targets, errors)
+            if not split and not term.get("deleted") and term["number"] is not None:
+                operand = (tuple(anchors), term["number"], term["unit"], term["op"])
+                if operand in seen:
+                    errors.append(f"duplicate_operand {term['id']}")
+                seen.add(operand)
+            if not duplicates_only:
+                _check_term(term, expression["rule"], known, pieces[i] if split else literal,
+                            targets, errors)
 
 
-def _check_standard(measurement, quantity, evidence, errors):
+def _royal_evidence(anchors, evidence, spans, qualified):
+    """Keep the designation distinct from personal names and remote titles."""
+    words = {key: re.sub(r"[\[\]#<>?!]", "", evidence[key]) for key in anchors}
+    royal = r"lugal(?:-ta|-sze3|-am3)?(?=\s|$)"
+    if any(re.search(r"(?<!\S)gur(?:[ -]| sze )" + royal, text) for text in words.values()):
+        return True
+    ordered = sorted(anchors, key=lambda key: (
+        spans[key][0]["line"], spans[key][0]["token_start"]))
+    for left, right in zip(ordered, ordered[1:]):
+        first = spans[left][-1]
+        second = spans[right][0]
+        adjacent = (first["line"] == second["line"]
+                    and first["token_end"] == second["token_start"])
+        continuation = (second["line"] == first["line"] + 1 and second["token_start"] == 0
+                        and words[right] == "lugal")
+        if (adjacent or continuation) and re.search(r"(?<!\S)gur$", words[left]):
+            if re.match(royal, words[right]):
+                return True
+    # Some accounts explicitly name royal grain in the rate and gur in its
+    # counterpart. Require the local metrological reading and both witnesses.
+    if not qualified:
+        return False
+    allowance = r"(?<!\S)(?:sze|dabin|\d+\(barig\)) " + royal
+    return any(re.search(allowance, text) for text in words.values()) and any(
+        re.search(r"(?<!\S)(?:sze-bi|zi3-bi)\b[^\n]*\bgur(?=\s|$)", text)
+        for text in words.values())
+
+
+def _standard_context(measurement, targets, reasons, option=None):
+    key = measurement["id"]
+    paths = ("/adopted", "/adopted/standard_ref", "/adopted/numerator/standard_ref",
+             "/adopted/denominator/standard_ref")
+    supported = [q for path in paths for q in targets.get((key, path), ()) if _supported([q])]
+    anchors = list(measurement["evidence"])
+    for q in supported + ([option] if option else []):
+        if q.get("reasoning_ref"):
+            anchors.extend(reasons[q["reasoning_ref"]]["evidence_refs"])
+    return list(dict.fromkeys(anchors)), bool(supported)
+
+
+def _check_standard(measurement, quantity, evidence, spans, qualified, errors, anchors=None):
     standard = STANDARDS.get(quantity["standard_ref"])
     if not standard:
         return
@@ -280,14 +338,38 @@ def _check_standard(measurement, quantity, evidence, errors):
     if (quantity["dimension"] != standard["dimension"]
             or not quantity["components"].keys() <= set(standard["component_units"])):
         errors.append(f"standard_applicability {key}")
-    literal = " ".join(evidence[anchor] for anchor in measurement["evidence"])
-    for word in standard["native_designation"].split():
-        if not re.search(r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])", literal):
-            errors.append(f"standard_evidence {key}")
-            break
+    if evidence is not None and not _royal_evidence(
+            anchors or measurement["evidence"], evidence, spans, qualified):
+        errors.append(f"standard_evidence {key}")
 
 
-def _check_measurement(measurement, items, measurements, memberships, known, evidence, targets, errors):
+def _check_ratio(measurement, quantity, targets, evidence, errors):
+    if quantity["dimension"] != "ratio":
+        return
+    key = measurement["id"]
+    expression = measurement["expression"] or {}
+    owners = {key, expression.get("id"), measurement.get("derivation", {}).get("id")}
+    owners.add(measurement.get("derivation", {}).get("membership_id"))
+    owners.update(term["id"] for term in expression.get("terms", []))
+    qualifiers = [q for (owner, field), qs in targets.items() if owner in owners
+                  and field in {"/adopted", "/function", "/expression", "/number", "/unit", "/subject_ref",
+                                "/member_measurement_ids",
+                                "/adopted/dimension", "/adopted/numerator", "/adopted/denominator"}
+                  for q in qs if q.get("reasoning_ref")]
+    # A generic qualification on an amount is not an arithmetic operation.
+    # Explicit reciprocal and fractional signs can carry a scaling reading
+    # independently of the precise function assigned to the surrounding row.
+    reciprocal = evidence is not None and any(
+        re.search(r"(?<![a-z])igi(?:-|\s)|\d+/\d+\(", evidence[k])
+        for term in expression.get("terms", []) for k in term["evidence"])
+    context = (measurement.get("derivation") or measurement["function"] == "relative_work"
+               or measurement["adopted"].get("denominator") is quantity)
+    if not ((context and _supported(qualifiers)) or (reciprocal and qualifiers)):
+        errors.append(f"ratio_qualification {key}")
+
+
+def _check_measurement(measurement, items, measurements, memberships, known,
+                       evidence, spans, targets, reasons, errors):
     key = measurement["id"]
     adopted = measurement["adopted"]
     expression = measurement["expression"]
@@ -306,10 +388,13 @@ def _check_measurement(measurement, items, measurements, memberships, known, evi
     if not adopted:
         return
     quantity = adopted.get("numerator", adopted)
-    _check_standard(measurement, quantity, evidence, errors)
+    anchors, qualified = _standard_context(measurement, targets, reasons)
+    _check_standard(measurement, quantity, evidence, spans, qualified, errors, anchors)
+    _check_ratio(measurement, quantity, targets, evidence, errors)
     if "denominator" in adopted:
         denominator = adopted["denominator"]
-        _check_standard(measurement, denominator, evidence, errors)
+        _check_standard(measurement, denominator, evidence, spans, qualified, errors, anchors)
+        _check_ratio(measurement, denominator, targets, evidence, errors)
         if not any(exact_rational(value) for value in denominator["components"].values()):
             errors.append(f"rate_zero_denominator {key}")
     if recipe:
@@ -522,6 +607,8 @@ def validate_accounting(record, evidence_text):
     items = {item["id"]: item for e in entries for item in e.get("items") or []}
     memberships = {e["membership"]["id"]: e["membership"] for e in entries if "membership" in e}
     targets = _qualifications(record)
+    reasons = {reason["id"]: reason for reason in record["reasoning"]}
+    spans = {anchor["id"]: anchor["spans"] for anchor in record["document"]["evidence"]}
     qualified = {key for key, field in targets}
     dependencies = {}
     try:
@@ -535,7 +622,7 @@ def validate_accounting(record, evidence_text):
                 dependencies[key] = recipe_inputs(recipe, memberships)
             try:
                 _check_measurement(m, items, measurements, memberships, known, evidence_text,
-                                   targets, errors)
+                                   spans, targets, reasons, errors)
             except (ValueError, KeyError, ZeroDivisionError) as exc:
                 errors.append(f"arithmetic {key}: {exc}")
         if cycles := cycle_nodes(dependencies):

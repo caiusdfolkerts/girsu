@@ -13,7 +13,45 @@ OTHER = ("unverified", "prior_unverified", "researching", "in_review",
          "mapped_requires_acceptance", "needs_correction", "partial")
 
 
-def disposition(source, findings, archived, coverage):
+def _gap_lines(doc):
+    """Index the physical lines required by each gap in one version."""
+    scope = doc["coverage"]
+    if scope["status"] != "partial":
+        return {}
+    anchors = {ev["id"]: {s["line"] for s in ev["spans"]} for ev in doc["evidence"]}
+    required = {}
+    for i, gap in enumerate(scope["gaps"]):
+        refs = gap["evidence"]
+        if not refs or not all(anchors.get(ref) for ref in refs):
+            return {}
+        required[f"/document/coverage/gaps/{i}"] = set().union(*(anchors[ref] for ref in refs))
+    return required
+
+
+def _evidence_block(vote, required):
+    if (vote["verdict"] != "blocked" or not vote["findings"]
+            or set(vote["checks"]) != {"original", "meaning", "qualifications"}):
+        return False
+    families = {f["family"] for f in vote["findings"]}
+    if families == {"external_gap_only"}:
+        return True  # Explicit pointers and spans already checked by review.fresh.
+    if not required or not families <= {"source_access", "nonlinguistic"}:
+        return False
+    covered = set()
+    for finding in vote["findings"]:
+        paths = {p.strip() for p in finding["path"].split(",")}
+        # A legacy document-wide finding must account for every gap itself.
+        matched = required.keys() if "/document/coverage" in paths else paths & required.keys()
+        if not matched:
+            return False
+        lines = review.span_lines(finding["span"], None)
+        if not all(required[path] <= lines for path in matched):
+            return False
+        covered.update(matched)
+    return covered == required.keys()
+
+
+def disposition(source, findings, archived, coverage, *, gap_lines=None):
     """Report what was reviewed and where a later mechanical revision intervened."""
     original = provenance.baseline_source(source)
     sid = source["source_id"]
@@ -30,13 +68,12 @@ def disposition(source, findings, archived, coverage):
         votes = findings[reviewed]
     saved = archived.get(reviewed)
     if votes:
+        required = (gap_lines or {}).get(reviewed)
+        if required != (gap_lines or {}).get(selected):
+            required = None  # Encoding inheritance cannot carry a changed gap scope.
         if all(d["verdict"] == "sound" for d in votes):
             status = "reviewed"
-        elif coverage == "partial" and all(
-                d["verdict"] == "blocked" and d["findings"]
-                and set(d["checks"]) == {"original", "meaning", "qualifications"}
-                and all(f["family"] in {"external_gap_only", "source_access", "nonlinguistic"}
-                        for f in d["findings"]) for d in votes):
+        elif coverage == "partial" and all(_evidence_block(d, required) for d in votes):
             status = "blocked_missing_evidence"
         else:
             status = "unresolved_findings"
@@ -66,9 +103,14 @@ def cases(root):
         if (old["ledger"].get("scientific_graph") or {}).get("binding") == a["binding"]:
             admissions[sid] = dict(a, active=True)
     prior_coverage = {}
+    gap_lines = {}
     for row in rows(root, "history"):
         if row.get("record_no"):
-            prior_coverage[row["version_hash"]] = json.loads(row["record_json"])["document"]["coverage"]["status"]
+            doc = json.loads(row["record_json"])["document"]
+            version = row["version_hash"]
+            prior_coverage[version] = doc["coverage"]["status"]
+            if version in decisions and prior_coverage[version] == "partial":
+                gap_lines[version] = _gap_lines(doc)
     for row in rows(root, "records"):
         if not row["current"]:
             continue
@@ -76,14 +118,18 @@ def cases(root):
         source = sources[sid]
         original = provenance.baseline_source(source)
         base = original["current_version_hash"]
-        state = json.loads(row["record_json"])["document"]["coverage"]["status"]
+        doc = json.loads(row["record_json"])["document"]
+        state = doc["coverage"]["status"]
+        if state == "partial":
+            gap_lines[row["version_hash"]] = _gap_lines(doc)
         earlier = state if base == row["version_hash"] else prior_coverage.get(base)
         labels = review.baseline_flags(original, admissions.get(sid), earlier)
         concerns = [flag for flag in QUEUES + OTHER if flag in labels]
         steps = source["ledger"].get("maintenance", {}).get("steps", [])
         if (concerns or not base or base in decisions or state == "partial" or
                 row["version_hash"] in decisions or any(step["kind"] != "encoding" for step in steps)):
-            yield dict(disposition(source, decisions, archived, state), concerns=concerns)
+            yield dict(disposition(source, decisions, archived, state, gap_lines=gap_lines),
+                       concerns=concerns)
 
 
 def validate(root):

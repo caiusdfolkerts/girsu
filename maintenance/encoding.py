@@ -1,6 +1,6 @@
 """Bounded V1 encoding repairs. Each changed record needs its own revision."""
 
-from . import documentary, populations, relationships
+from . import documentary, fragments, populations, relationships
 from .annotations import date_notes, day_evidence, expression_targets, operand_order, year_evidence
 from .attachments import share
 from .cattle import repair_cattle
@@ -109,6 +109,7 @@ def successor(raw, original):
     """Derive a single change set. Return None if all encodings are already stable."""
     record = canonical(raw)
     rate_populations = populations.repair(record, raw, original)
+    lost_predicates = fragments.repair(record, raw, original)
     connections = divine_connections(record, original)
     context, captions = supplement(record, original)
     captions.extend(repair_labels(record, original))
@@ -127,6 +128,8 @@ def successor(raw, original):
                  attributions=documentary.attribute(record, original))
     if rate_populations:
         edits["populations"] = rate_populations
+    if lost_predicates:
+        edits["fragments"] = lost_predicates
     if not any(edits.values()):
         return None
     d = record["document"]

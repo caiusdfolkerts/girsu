@@ -2,9 +2,11 @@
 
 from . import endpoints, item_words, native, search, temporal
 from .. import cattle, determinatives, documentary, fragments, populations, recaps, relationships
+from ..attachments import redundant_purposes
 
 
 def errors(record, original):
+    yield from redundant_purposes(record)
     yield from native.errors(record, original)
     yield from search.errors(record)
     yield from item_words.errors(record, original)

@@ -1,7 +1,7 @@
 from copy import deepcopy
 import unittest
 
-from maintenance.attachments import share
+from maintenance.attachments import redundant_purposes, share
 
 
 class SharedAssertionTests(unittest.TestCase):
@@ -58,3 +58,32 @@ class SharedAssertionTests(unittest.TestCase):
             else:
                 doc["dates"].append(dict(id="i", kind="interval", start_ref="d1", end_ref="d2"))
             self.assertEqual([x["former"] for x in share(row)], ["p2"], case)
+
+    def test_publication_detects_only_explicitly_redundant_purposes(self):
+        first, second = self.record["entries"]
+        self.assertEqual(list(redundant_purposes(self.record)), [])
+        second["purposes"].clear()
+        self.assertEqual(list(redundant_purposes(self.record)), ["unattached duplicate purpose p2"])
+        first["purposes"].clear()
+        self.assertEqual(list(redundant_purposes(self.record)), [])
+        self.record["document"]["purposes"].pop()
+        self.assertEqual(list(redundant_purposes(self.record)), [])
+
+    def test_publication_distinguishes_applicability_and_dependencies(self):
+        first, second = self.record["entries"]
+        first["purposes"].extend(second["purposes"])
+        second["purposes"].clear()
+        self.assertEqual(list(redundant_purposes(self.record)),
+                         ["duplicate purpose links why1 and why2 on e1"])
+        for case in ("span", "entity", "target", "option"):
+            record = deepcopy(self.record)
+            if case == "span":
+                record["entries"][0]["purposes"][1]["evidence"] = ["ev3"]
+            elif case == "entity":
+                record["document"]["purposes"][1]["entity_refs"] = ["m2"]
+            elif case == "target":
+                record["qualifications"] = [dict(targets=[dict(record_id="p1", field="/category")])]
+            else:
+                record["qualifications"] = [dict(alternatives=dict(options=[
+                    dict(assignments=[dict(value="p2")])]))]
+            self.assertEqual(list(redundant_purposes(record)), [], case)

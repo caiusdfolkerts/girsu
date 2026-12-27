@@ -11,8 +11,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14311,
-      "sha256": "7048afd2ff16bbc5c82e3664f3eb1d5e1164c37476e79cf5b567f6d778d32718"
+      "bytes": 14539,
+      "sha256": "825910a92436d1cbd13c5a21b52c9eb470ddcff11eb7327cf27bc819c3bd1ee9"
     },
     {
       "path": "data/CONSUMER_VALIDATION.json",
@@ -2840,6 +2840,41 @@
       "sha256": "aa6f8f5270c42b419f29d13c6cc3136d328ce0c97d31b10c954a21d541c35538"
     },
     {
+      "path": "docs/NAMES.md",
+      "bytes": 9689,
+      "sha256": "b1c88b868903335d9bd9f2face6653fa8dd9968698fbef85cb35e83f0b5c5c2a"
+    },
+    {
+      "path": "docs/NAME_CONTEXT.md",
+      "bytes": 6362,
+      "sha256": "5e2d946bfad7186c9f4bb7bf42d2c0eab5515fe61363a5464e5fcf655e7e6cbc"
+    },
+    {
+      "path": "docs/NAME_EDITIONS.md",
+      "bytes": 10199,
+      "sha256": "4a4b17dc39117e7af849685dc9bd53deadaba1097a45abc55c5a0cf3b4a69f06"
+    },
+    {
+      "path": "docs/NAME_INSTITUTIONS.md",
+      "bytes": 11132,
+      "sha256": "ed68f76d96d533cf535e65fdee27a978644072c7838fffcf18dc625e66ad4df7"
+    },
+    {
+      "path": "docs/NAME_PASSAGES.md",
+      "bytes": 14083,
+      "sha256": "df4edd87f5a9033d3ecd9bd364e7609f09662111883e65ac49b29ad2aa93b8ef"
+    },
+    {
+      "path": "docs/NAME_PEOPLE.md",
+      "bytes": 9368,
+      "sha256": "cc4cc30d8abfa0f5423b03b28bbd993ce09d17bd4fd3ba0196b4e604031a11cb"
+    },
+    {
+      "path": "docs/NAME_PLACES.md",
+      "bytes": 14592,
+      "sha256": "4921bdd1ea5f28b384b98c0d5c5f1a974e5191ad0626c48ba5025fa2192dd2b3"
+    },
+    {
       "path": "docs/PROVENANCE.md",
       "bytes": 17182,
       "sha256": "32cb78687226d8ba948c1997650b01876d8ab078085e4185480ef8a3139839ba"
@@ -2915,6 +2950,676 @@
       "sha256": "d0df6ade9f81dea64c8473d52d5e92830d7105f6b42b909e3bb45a98dcf7faa7"
     },
     {
+      "path": "lexical/CONVENTIONS.md",
+      "bytes": 8587,
+      "sha256": "6852f40330f8f29881026c1cf363467469492ed41daf8323a31f134ffa4d3bfc"
+    },
+    {
+      "path": "lexical/README.md",
+      "bytes": 14443,
+      "sha256": "c66a1587911b7423568a5c2dc6d9372e55c1e49a765ab55d81553f92353ab5a6"
+    },
+    {
+      "path": "lexical/SOURCES.md",
+      "bytes": 11668,
+      "sha256": "a208efc66971ab8895f795737dbda2edbf9db2e7770efe5ec452fab0ab7d4c49"
+    },
+    {
+      "path": "lexical/__init__.py",
+      "bytes": 65,
+      "sha256": "95c977cdc4935c42c4fc94e14e8d2abe972c606fd8f395d62c9d48ca21d8ac08"
+    },
+    {
+      "path": "lexical/__main__.py",
+      "bytes": 5040,
+      "sha256": "3eab616040753ace8afe3eb2dd4b47ffadcbae008ec1a63669aa2438e10bbee9"
+    },
+    {
+      "path": "lexical/align.py",
+      "bytes": 14515,
+      "sha256": "14a64eca8686ef3ef6d7652421b754ca74d01ec446e846c568768e46e3bffd54"
+    },
+    {
+      "path": "lexical/build.py",
+      "bytes": 13536,
+      "sha256": "03d1c0b0808cb8f4e1f2b14e4af5ebfc5574dbd65e45b5135b72c845fd2e6227"
+    },
+    {
+      "path": "lexical/conventions.py",
+      "bytes": 4226,
+      "sha256": "f0ba66473e31de6d3bacf8a6c0e67fd875e538c4e08b13a5422a8afc5ebf6c06"
+    },
+    {
+      "path": "lexical/fields.py",
+      "bytes": 12066,
+      "sha256": "36b1f0a1b49be5fe8750af93d4fd79a96c75ff2822d9c2f6a81d637d8f1b04d9"
+    },
+    {
+      "path": "lexical/indexes.sql",
+      "bytes": 2169,
+      "sha256": "da0cb9a9a11c0e35ae3efcef8eec899fb6c014bc644b53bc6e69972f5082a446"
+    },
+    {
+      "path": "lexical/mtaac.py",
+      "bytes": 3917,
+      "sha256": "67115ac657511ff892fcf4920d219ab0d14a3ff33c699722d41ab64dc2608715"
+    },
+    {
+      "path": "lexical/oracc.py",
+      "bytes": 14349,
+      "sha256": "d5e5342db6311385d50700c30147399e01f2b231aa68b6fe19caaa1a3f037d9d"
+    },
+    {
+      "path": "lexical/query.py",
+      "bytes": 23028,
+      "sha256": "88a2b816ead670e77cc58690028e75b370b210468a4a7f6b7ccd9dbfabc06aa4"
+    },
+    {
+      "path": "lexical/report.py",
+      "bytes": 10043,
+      "sha256": "ca2ada96df4cfb92c66b9c3e9510c8820128d7a08e8db582ea6cff3d06762b0a"
+    },
+    {
+      "path": "lexical/resolve.py",
+      "bytes": 6514,
+      "sha256": "a38f24a688ef49088114aa74a611490da7558205b09351b94ed143a3bf9cf5d7"
+    },
+    {
+      "path": "lexical/schema.sql",
+      "bytes": 3814,
+      "sha256": "454f8a9e9ed2a78c87bb9fd3441b94e248d2c50990751fde8d6113ff50cbc5e9"
+    },
+    {
+      "path": "lexical/snapshot.py",
+      "bytes": 4938,
+      "sha256": "6a7bed9dd71361097e712988750746ace9e62242e5cfd31f9a440d7ea35303ad"
+    },
+    {
+      "path": "lexical/store.py",
+      "bytes": 11266,
+      "sha256": "de1704239d3b0403e0feaab77e5b26baec24740f1cbd3a5197488150aa302fb7"
+    },
+    {
+      "path": "lexical/validation/README.md",
+      "bytes": 20641,
+      "sha256": "b5354149d3a672d88b3a26471b6b8c9bb1a3861bb376e32157b987e283053bc2"
+    },
+    {
+      "path": "lexical/validation/accounting.py",
+      "bytes": 7714,
+      "sha256": "73f2584bcbf35294cb76c1af2bddade7b120cf81441307e5414487d00197d441"
+    },
+    {
+      "path": "lexical/validation/blank-review.csv",
+      "bytes": 3157,
+      "sha256": "acb11a745b196542051e3f727a4671b366af10a290718d52f7818d95ffd31692"
+    },
+    {
+      "path": "lexical/validation/blind-review.csv",
+      "bytes": 21621,
+      "sha256": "0a1096131c4ffebe90c85d9bf9550540f7c008f10b8bd94f053d55381a994be6"
+    },
+    {
+      "path": "lexical/validation/blind.py",
+      "bytes": 8747,
+      "sha256": "9437205f8d4a65a3334de27d3006823b92e5281f62dbc211020eeb80fd704bbe"
+    },
+    {
+      "path": "lexical/validation/convention-review.csv",
+      "bytes": 9043,
+      "sha256": "fa9f442c108359186c994272dbba8ee0f42c1be91560e751212c86aa06e28ed2"
+    },
+    {
+      "path": "lexical/validation/convention_sample.py",
+      "bytes": 3125,
+      "sha256": "6176d124a74f49f57c75471c25164a49633791f768277d0c6346e576ac0e3903"
+    },
+    {
+      "path": "lexical/validation/deletion-review.csv",
+      "bytes": 3207,
+      "sha256": "e4a2b18ffb5520ea9d458fea78de1a97fafb7626d56e8a76f0c079aada609b9c"
+    },
+    {
+      "path": "lexical/validation/draw.py",
+      "bytes": 5418,
+      "sha256": "7cec0412855d0016f6f44fb82e663aa4a80bf9b3d8dc8cb110a12f90d1e1da01"
+    },
+    {
+      "path": "lexical/validation/layout-review.csv",
+      "bytes": 8998,
+      "sha256": "5ace90a1909dadbb51b1634a004304d7d6b37f151d52535f471251ae8cd99dd4"
+    },
+    {
+      "path": "lexical/validation/multiline-review.csv",
+      "bytes": 5505,
+      "sha256": "fc71a54ad658cfe09143f7cd8d60871c67ca2f5591217bae9ae3535e4f6e981b"
+    },
+    {
+      "path": "lexical/validation/review.csv",
+      "bytes": 20392,
+      "sha256": "497e8f198f25d4011485daae69600efcc4fbf93311457775788066dc0c5ecda1"
+    },
+    {
+      "path": "lexical/validation/verify.py",
+      "bytes": 2911,
+      "sha256": "797b03dbd1f9c438b40b338d0094029574560656de8309c7e8c3e09ad012a0ce"
+    },
+    {
+      "path": "lexical/variants.py",
+      "bytes": 3035,
+      "sha256": "04b6a302c2efbe2156587e70c6a9d387d47172f630caa80da58ea936eacadac1"
+    },
+    {
+      "path": "names/.gitattributes",
+      "bytes": 208,
+      "sha256": "2a74ae51ab1e10096d3db216e201a22c9face2f6320ded6fd18efa136fc6b7ab"
+    },
+    {
+      "path": "names/__init__.py",
+      "bytes": 55,
+      "sha256": "2a10351e33ae5b7384f5250b40aaa34bd4d984efdb4742ae0fd47eb4d76b0630"
+    },
+    {
+      "path": "names/__main__.py",
+      "bytes": 5014,
+      "sha256": "4191fea5248fee35b27cde8d87408510649dd86a862d1e938bf58ce88ff8ed9c"
+    },
+    {
+      "path": "names/agreement.py",
+      "bytes": 10032,
+      "sha256": "512835b607b7611bf60b98f616ca269d778c7b14f06a8eae158d2f6fb8365af6"
+    },
+    {
+      "path": "names/alivernini.tsv",
+      "bytes": 2735,
+      "sha256": "7bc6a714a74f921f96567f8345d3636582498e8eeafbd22ed4b423db9fdb3138"
+    },
+    {
+      "path": "names/authorities.py",
+      "bytes": 7509,
+      "sha256": "5ce8653335ed613109540105f71827fc620baf6660c2c7d54726e05b854f65aa"
+    },
+    {
+      "path": "names/bases.py",
+      "bytes": 19167,
+      "sha256": "e77ddc6b895d2ab60342d21b90a538fff58d3889fb335363992003c071bb9d15"
+    },
+    {
+      "path": "names/basket.tsv",
+      "bytes": 14072,
+      "sha256": "7355bc8e2c86e4e47e6e8fffb13de50c11e853769522b1dceb9eda38c5617245"
+    },
+    {
+      "path": "names/bdtns-review.tsv",
+      "bytes": 4548,
+      "sha256": "6415bba2e80cd692e3589a8a469165daf4edf1d532c66bc6be69e31592889f49"
+    },
+    {
+      "path": "names/bdtns-spellings.tsv",
+      "bytes": 22254,
+      "sha256": "de253916bce16c85e6dee3e849c33391af9fc1db0cd4162599571e1084724878"
+    },
+    {
+      "path": "names/bdtns.tsv",
+      "bytes": 25175,
+      "sha256": "64d5a19682cac92d8e86b031153635d5715edaa25b722e421ec71c7cb3fcf53c"
+    },
+    {
+      "path": "names/bm-catalogue.tsv",
+      "bytes": 140215,
+      "sha256": "bf9d71cea5577e739f0458b3263ad126a0cff66e4abf8f212aaed0422e44a38f"
+    },
+    {
+      "path": "names/bm-multipart.tsv",
+      "bytes": 5508,
+      "sha256": "694225c8c9ed392c4778c93aa9cb00ad2b0349a06b5dea31070f54c35a47b035"
+    },
+    {
+      "path": "names/borrelli.tsv",
+      "bytes": 1375,
+      "sha256": "6d24e9e300dd70e9fa9320c432d4312f3a405cef2c3e006dbd15bc7dd6a6686e"
+    },
+    {
+      "path": "names/brunke.tsv",
+      "bytes": 603,
+      "sha256": "a6caf9f2e04d90f2556ee608a0219d8fe0fffe1d2c69e9f236be13a38f941653"
+    },
+    {
+      "path": "names/build.py",
+      "bytes": 20687,
+      "sha256": "f14e68ab48992f3d943073a991f90ac8b8154fe57d80995759ccba11268f056e"
+    },
+    {
+      "path": "names/concordance.py",
+      "bytes": 9104,
+      "sha256": "8683c6bf2b0eb04ee191e9dab94cd10addb6c958d6389966180f0142c88f8da4"
+    },
+    {
+      "path": "names/context.py",
+      "bytes": 26319,
+      "sha256": "f583d86d0ea2ea25ec55744374a8264ea7465b63cc940abe7f816daab7de9133"
+    },
+    {
+      "path": "names/gabbay.tsv",
+      "bytes": 3994,
+      "sha256": "3b1d958a50f6659ccf300c6981a78283a5b4b123b1bb2662afb50a85f2c7839c"
+    },
+    {
+      "path": "names/gdl.tsv.gz",
+      "bytes": 745267,
+      "sha256": "75185e02e0a22779f54647f7f87b2f583a3d0503b92a77c768ad187c832b8f7b"
+    },
+    {
+      "path": "names/geography.py",
+      "bytes": 8167,
+      "sha256": "2826b222acdc974acbed23695bcbb70a4e547b5b304b010077ec00f23a17d66a"
+    },
+    {
+      "path": "names/george.tsv",
+      "bytes": 3028,
+      "sha256": "6c154c7a6ded5e8ac4de4851df8d684913e00cada150c6875cd2d65f29f66e63"
+    },
+    {
+      "path": "names/greco-gardens.tsv",
+      "bytes": 2440,
+      "sha256": "6c894ddcdb66d5e0f3980ad1ef75b91c055c4aba24b872e53b21f9d35feccca5"
+    },
+    {
+      "path": "names/greco-labels.tsv",
+      "bytes": 22378,
+      "sha256": "8063bfdd26e1a0c010e11ce18bba23bb5df192f79ecfb03221e374037447ef7a"
+    },
+    {
+      "path": "names/greco.tsv",
+      "bytes": 2672,
+      "sha256": "c8a7aa1026d1f08c1bbec42b9d7e7cdfcf090919facba4e7a0cf98d872319edc"
+    },
+    {
+      "path": "names/indexes.sql",
+      "bytes": 759,
+      "sha256": "e4cb58375d42b5c280a8972c63471a110ebb65d15038e9245f9e9b81659da1fb"
+    },
+    {
+      "path": "names/institutions.py",
+      "bytes": 14511,
+      "sha256": "20ca34442821a7f6df1b4b58d6341db12b5d06e21db7d19e3322442503ea9025"
+    },
+    {
+      "path": "names/itt2.tsv",
+      "bytes": 7538,
+      "sha256": "fbf976a512bc26a0cd84dccce0c30b40ea49391d8cbbfda5c3385e889d1767f9"
+    },
+    {
+      "path": "names/li.tsv",
+      "bytes": 2425,
+      "sha256": "f670d137e209e9934e85c277a640c4566018a408ad4742f3a0d13aff51c5017a"
+    },
+    {
+      "path": "names/nisaba.tsv",
+      "bytes": 23228,
+      "sha256": "d5ae6118f02feaa2ccec42548a630e686125abacd6696c49948fe0c916733812"
+    },
+    {
+      "path": "names/notizia.tsv",
+      "bytes": 1501,
+      "sha256": "688e38198f1a57340478993f1a5aac15fbf401647555412822493f7d563fd4e7"
+    },
+    {
+      "path": "names/notizia12.tsv",
+      "bytes": 2950,
+      "sha256": "57808f6b385972612d62737e7003b6f3308be216744f2b4a367d5571acb9e11b"
+    },
+    {
+      "path": "names/notizia22.tsv",
+      "bytes": 29144,
+      "sha256": "6f047badcc5e2bc59d1ef7e8cdc6b8766ac03d4af3019b80043a06fb5adba467"
+    },
+    {
+      "path": "names/patterson.tsv",
+      "bytes": 760,
+      "sha256": "a74c364ab5bdab2f3b1161b165f3855fa210b5d41e8c6f0b4dfc08f16b729bcb"
+    },
+    {
+      "path": "names/places.py",
+      "bytes": 9313,
+      "sha256": "be83f6a9abfc0436f668fba442fee1cf62c582cbdc94c12680a86e38911aa007"
+    },
+    {
+      "path": "names/publication-review.tsv",
+      "bytes": 7740,
+      "sha256": "22a90691212e7c70e524c53afdcbbdd79bdb20e741f171bfb8ea0b9fe5ce4184"
+    },
+    {
+      "path": "names/published-readings.tsv",
+      "bytes": 27412,
+      "sha256": "d6b1ef889a61a638ff16bd36e54e3e105775fb5301a6c533caa272c41da4f21b"
+    },
+    {
+      "path": "names/query.py",
+      "bytes": 44470,
+      "sha256": "637b2d4425eddcfad2807ccb9f73fffca6af0b1968f30a48208620b8ccc48d5f"
+    },
+    {
+      "path": "names/references.py",
+      "bytes": 27721,
+      "sha256": "c2ddff6b4883e3579d342e5e7266e3a457efb0de8d92d554d7db7fd9ea931591"
+    },
+    {
+      "path": "names/release/README.md",
+      "bytes": 4178,
+      "sha256": "7d10f6a2caebde4646cce88d2348a8dd1f618bdcbbe5e705b1ec75da912dfcb8"
+    },
+    {
+      "path": "names/release/coverage.tsv",
+      "bytes": 5311,
+      "sha256": "adb060227c74624a9c7de226bfdcf2619f538c114020dfe76c0324639463a906"
+    },
+    {
+      "path": "names/release/girsu-names.jsonl.gz",
+      "bytes": 29404963,
+      "sha256": "4bcc2b2882997a3433d9e82ec6715ba695de71fa1706e67c851cc8407672074d"
+    },
+    {
+      "path": "names/release/girsu-publications.tsv.gz",
+      "bytes": 210082,
+      "sha256": "81d3b7b8efcd7fae1568132b3b9dd59929a0a3d043c2d020436235edfd461d17"
+    },
+    {
+      "path": "names/release/unpacked.sha256",
+      "bytes": 1001,
+      "sha256": "81f591c6eb663db68045a7164fc80215bc8d54a5e7fbe24f235b5b73c3778c2b"
+    },
+    {
+      "path": "names/release/validation.json",
+      "bytes": 390347,
+      "sha256": "43ad1ce7035429e78ed3dd0ba5c34837dc0a81889e8e49f3a2657cd3a0873de8"
+    },
+    {
+      "path": "names/report.py",
+      "bytes": 6201,
+      "sha256": "1ab9336afff8c6c1030555c2949c34a2e84b8220208a5773502e085e80eafead"
+    },
+    {
+      "path": "names/resolve.py",
+      "bytes": 17225,
+      "sha256": "cc7bb5be9cb98171280e168381692be53d384bc3dc0020de4ec622d3565d59ac"
+    },
+    {
+      "path": "names/revised.tsv",
+      "bytes": 7212,
+      "sha256": "1e06d955a2ec752791ec89cd0135574ff4937445abe986960ab348cb11e808cc"
+    },
+    {
+      "path": "names/royal.py",
+      "bytes": 12077,
+      "sha256": "abb546f9d77c7349adae1307d15b942b40a54202e76cfe262c18a21d85015b5e"
+    },
+    {
+      "path": "names/schema.sql",
+      "bytes": 6247,
+      "sha256": "66cd45005346933bb77570d9bbccf7444399771861f0c4a207ec50416f8c64d6"
+    },
+    {
+      "path": "names/schrakamp.tsv",
+      "bytes": 477,
+      "sha256": "c29bf6d99b827de45e13d08ad9cbdc57e467cb67dbf1d95d98e3390316e82e23"
+    },
+    {
+      "path": "names/seal_links.py",
+      "bytes": 5931,
+      "sha256": "44587034084e9b6fa23d6044db5a5c0f621d4bacd851de53e84bca12c1dfa2cd"
+    },
+    {
+      "path": "names/seal_links.tsv",
+      "bytes": 722,
+      "sha256": "3a0c000c143bc6023cc1c22d8c4529bc6c92e2629407e06c463877504d04377b"
+    },
+    {
+      "path": "names/sections.tsv",
+      "bytes": 7857,
+      "sha256": "6c336104e1ea327bbad44fca3ffe3f6d170777201f9cebb12d5403c3c5a1a4e5"
+    },
+    {
+      "path": "names/sources.py",
+      "bytes": 9272,
+      "sha256": "63fb086b31cab402b01b8c7cc7102a5e03e88b961798d068ca24fcb266cc1321"
+    },
+    {
+      "path": "names/stations.tsv",
+      "bytes": 1131,
+      "sha256": "4e90c8087bfb0fa39e409a3b87b8151f55b98c3c943ff34e42fc2c36fd943f78"
+    },
+    {
+      "path": "names/translations.tsv",
+      "bytes": 259548,
+      "sha256": "18e47e118aa427b294ac9de881af36f1a3291e56531cb52628db671e2f4e6448"
+    },
+    {
+      "path": "names/validation/CONCORDANCE.md",
+      "bytes": 5350,
+      "sha256": "39377ebde8d5136ff860a464a64a7e33dc6a5f7bec63ad79a1e32703e0491cba"
+    },
+    {
+      "path": "names/validation/README.md",
+      "bytes": 16363,
+      "sha256": "0b05d3baab7cdfb7bb2326d7dc78ffe6feeaca74f94f62d9b857b946ed91e68e"
+    },
+    {
+      "path": "names/validation/REVIEWS.md",
+      "bytes": 3034,
+      "sha256": "c3540cea646b8de262f9dd5b2c9a13ecd85fda2772d9c42ca5158b44f62ab2e0"
+    },
+    {
+      "path": "names/validation/TRANSLATIONS.md",
+      "bytes": 5670,
+      "sha256": "dc2fd416f7cde2c8e14dbcc131038f6b78b7df1b89a7664c77fac0ff27f496eb"
+    },
+    {
+      "path": "names/validation/accounting.py",
+      "bytes": 9824,
+      "sha256": "d42e95379997609c5afd8afcb37e7dac3fde066311fc7d177ac116efc09d36fa"
+    },
+    {
+      "path": "names/validation/agreements.py",
+      "bytes": 10005,
+      "sha256": "15dbab39514081955f50e24a2065e314670063858788892f4bc849c0887995cb"
+    },
+    {
+      "path": "names/validation/alivernini.py",
+      "bytes": 3694,
+      "sha256": "cedebef7812d5961da2fa848fd47e5bdc1c16dfec6eb66f9c76136a350558699"
+    },
+    {
+      "path": "names/validation/authority.py",
+      "bytes": 2593,
+      "sha256": "4dd65ba346a47e32a0485824bde977a78971e11c2e338b6a40835ad2cc0dcdb3"
+    },
+    {
+      "path": "names/validation/bdtns_spellings.py",
+      "bytes": 5799,
+      "sha256": "8255dfd040ef68102b38e00c3eb94bb70d9670529dd7286c48d880a72b51f9df"
+    },
+    {
+      "path": "names/validation/catalogue.py",
+      "bytes": 3610,
+      "sha256": "22c5709e3ad70604d1da50edfc640d96b74c0e62d67323db813c6aeea3cef70c"
+    },
+    {
+      "path": "names/validation/cbt2.py",
+      "bytes": 6328,
+      "sha256": "03f05fb26eebc0c3a64f631087a4c06c62ac0a03efe717609d759909a8070147"
+    },
+    {
+      "path": "names/validation/cdl.py",
+      "bytes": 23717,
+      "sha256": "e5a244a62a03ad8bf545e26f0040a5425787bfd11fc8e6a27a23e769aebba19f"
+    },
+    {
+      "path": "names/validation/gabbay.py",
+      "bytes": 7621,
+      "sha256": "e68c832af9348ba2259802549dc21a012430ce44c00273d63c9a732cb9c020c6"
+    },
+    {
+      "path": "names/validation/gdl.py",
+      "bytes": 1933,
+      "sha256": "4264d0f0e2d20ad907dd7da52dfd001077345ac247e71c60561e8f5da2ad0b9d"
+    },
+    {
+      "path": "names/validation/glossaries.py",
+      "bytes": 2034,
+      "sha256": "c6c98a66b8cb41ae6272f77e2b0733390e1f0d266a12eff28811270df1b5bcb7"
+    },
+    {
+      "path": "names/validation/greco.py",
+      "bytes": 5515,
+      "sha256": "d6de613167bc1a6f6c66c3016951c16352ba4526eba64ebc14e14187bca2e95d"
+    },
+    {
+      "path": "names/validation/inventories.py",
+      "bytes": 6746,
+      "sha256": "4fe75d150b7f7ab78c2c1b8542e842bce315317d57f33cbd049b79d1097795c7"
+    },
+    {
+      "path": "names/validation/loans.py",
+      "bytes": 5603,
+      "sha256": "0851d10a16132f6673b955345089754b46c7eadedb9a2793cacf966191a5d7f0"
+    },
+    {
+      "path": "names/validation/master.py",
+      "bytes": 6975,
+      "sha256": "9d840d45fa731e2c38d16a0635c77b69dfcbf5d14950190becb1f6c3b4f691ba"
+    },
+    {
+      "path": "names/validation/nisaba.py",
+      "bytes": 11410,
+      "sha256": "a40e5460eac30898e0900b39cd2d85be446676d21e5003b078c792b28698c51f"
+    },
+    {
+      "path": "names/validation/notizia12.py",
+      "bytes": 4850,
+      "sha256": "38b93e5f2c5aaabd155d9fbc6f660d943b27b219587a81803575901e01fb5f96"
+    },
+    {
+      "path": "names/validation/places.py",
+      "bytes": 4851,
+      "sha256": "a3b47f477de29cfc5dba6452607bdaa5580dc97a92288d26c54c38f77377161f"
+    },
+    {
+      "path": "names/validation/retrieval.py",
+      "bytes": 6939,
+      "sha256": "4cb9ca3a10d936cfb8a440f1b8804e17d5bf648950a908a1318bfc51c981f3ab"
+    },
+    {
+      "path": "names/validation/review.tsv",
+      "bytes": 12438,
+      "sha256": "f7e8f2766d80fdc53b4d2cb7f923b82f78816c4ce4fb122593adc56967edf93d"
+    },
+    {
+      "path": "names/validation/review2.tsv",
+      "bytes": 22429,
+      "sha256": "ceb371a80d3c75b76762543d9abfd873f87761a3fb1397eed61b501bb4967678"
+    },
+    {
+      "path": "names/validation/review3.tsv",
+      "bytes": 13010,
+      "sha256": "05488c110f6df647da59d78c62df6a81c47e9541597d2248cd165b42284acd2d"
+    },
+    {
+      "path": "names/validation/reviews.py",
+      "bytes": 4638,
+      "sha256": "d10b70007c1bcb588d58de488cdd2ca2ef864ceb2baaf6c146597eaa369a8dba"
+    },
+    {
+      "path": "names/validation/revisions.py",
+      "bytes": 2092,
+      "sha256": "708b61580c0b9652b06b8ae2f6b6bc8d4d719ed727c70778a98cf5d3a6cf3e60"
+    },
+    {
+      "path": "names/validation/seals.py",
+      "bytes": 3263,
+      "sha256": "69825b8de3b28b495e369e2ba190cddf227789d00a7fcaaddf55f86d50d0c2ff"
+    },
+    {
+      "path": "names/validation/sections.py",
+      "bytes": 6372,
+      "sha256": "2efbcdb3ae2039bf46a8096ffe3fa4f2978c6d8ea272f2837bcef5b7ff3b20de"
+    },
+    {
+      "path": "names/validation/spelling.py",
+      "bytes": 2695,
+      "sha256": "9d2af489a8e072dd4654a94609a0d956323808f6ddb722290933f7243af71d0e"
+    },
+    {
+      "path": "names/validation/temple_passages.py",
+      "bytes": 7741,
+      "sha256": "869a6dbee3e71bce41d784ef9b757accae32db468f3d55c6f8858988b5fa30d1"
+    },
+    {
+      "path": "names/validation/transfer.py",
+      "bytes": 5696,
+      "sha256": "16b66b0bdc9037f1169f80e7ed12be37a63b12b48daf389129a357b4e3ef6693"
+    },
+    {
+      "path": "names/validation/translation-parallels.txt",
+      "bytes": 4365,
+      "sha256": "38c60368ba2e4b0d15cd7a4ab5425c3daf49562edc87ec4346b6492010757bc3"
+    },
+    {
+      "path": "names/validation/translations.py",
+      "bytes": 8557,
+      "sha256": "195a5a835ad46cdef0ebbbd9f638fd1660c7c35626192b087fe06bc6c644689c"
+    },
+    {
+      "path": "names/validation/year_passages.py",
+      "bytes": 5835,
+      "sha256": "f88d0fdb338e51e80bdfda0908c75cc36d3ddbe77d11fb4bd0d79a9de1d881ae"
+    },
+    {
+      "path": "names/validation/zanetti.py",
+      "bytes": 8369,
+      "sha256": "247731f04989b96958ac4e31c877e2bf4d34fd455b01aeee71d87bfda30e1b54"
+    },
+    {
+      "path": "names/witness.tsv",
+      "bytes": 422,
+      "sha256": "a3a1e8d506b1de3d9e5b29463c37a815b8907ce826f8ad96492f47f7ae5e171c"
+    },
+    {
+      "path": "names/year-formulas.tsv",
+      "bytes": 9233,
+      "sha256": "8eea4b450110be4ca70232f5419b69c9130ba3250daa880d931113aa1edd4647"
+    },
+    {
+      "path": "names/years.py",
+      "bytes": 6806,
+      "sha256": "398c41c183f44bcb05e449749766ad18f295e90fa9bb659e055d44b6c53f06e6"
+    },
+    {
+      "path": "names/years.tsv",
+      "bytes": 3260,
+      "sha256": "d05053d6c6493641a5e873c61a35e63f87dbf1d803befa65a6572ffca2c0d5d5"
+    },
+    {
+      "path": "names/zanetti-components.tsv",
+      "bytes": 3688,
+      "sha256": "d137fd70c56e7ed345e28cfe679e28fb7eed6a8f960aaa7571b0491522f0cd2e"
+    },
+    {
+      "path": "names/zanetti-gaps.tsv",
+      "bytes": 1935,
+      "sha256": "279e0dd8eb8d0e295c830f34f4a287070fddc47004aecd7f2b80aa4af49b1b2b"
+    },
+    {
+      "path": "names/zanetti-lines.tsv",
+      "bytes": 34949,
+      "sha256": "ec1d1876422ef3c06f80968623261470f02f8f51d81e9fc888ac0c566987cf2f"
+    },
+    {
+      "path": "names/zanetti.tsv",
+      "bytes": 17056,
+      "sha256": "203b3938c9c80d986dbd2c1a89b2b71271142336f9a881b78657bf700b2e4fef"
+    },
+    {
       "path": "prompts/FEEDBACK_CAUSES.md",
       "bytes": 4112,
       "sha256": "56e6f7560942465d97968582e9ecdc2afa870e2086b7d3c15d60b67dce7c513a"
@@ -2955,6 +3660,86 @@
       "sha256": "9d2b884440a9e45811c437ba10398b0a13f865ac5ec47dd2c31dda27af4db042"
     },
     {
+      "path": "tests/test_geography.py",
+      "bytes": 17732,
+      "sha256": "845945d71917716c85efa3cb23f22ca98fd1a8be333669c20d6274488829a646"
+    },
+    {
+      "path": "tests/test_institutions.py",
+      "bytes": 29327,
+      "sha256": "048fd016256b62d1cd7665cc5f3e7cde65fb580f6b278e77603ba4f3021c0201"
+    },
+    {
+      "path": "tests/test_lexical_align.py",
+      "bytes": 12077,
+      "sha256": "370268dd2014a55aa081b04626c9ae5541160008a1d84ebb6033742181c10f5a"
+    },
+    {
+      "path": "tests/test_lexical_build.py",
+      "bytes": 21030,
+      "sha256": "bce99613ebb8dab1ac2c7cc9d331653a8450f8cc7fcb9f537aeb39c9f4d55b59"
+    },
+    {
+      "path": "tests/test_lexical_conventions.py",
+      "bytes": 10141,
+      "sha256": "5152292d2b30707c1333b3c05960a176a5df9a81af12a17e0e20ada19a4c8031"
+    },
+    {
+      "path": "tests/test_lexical_fields.py",
+      "bytes": 10189,
+      "sha256": "151eef6f2f2c6ca5d25e1ab7bc19f9d0e349ccec15bbd03dde8e52e44c6a2508"
+    },
+    {
+      "path": "tests/test_lexical_oracc.py",
+      "bytes": 9805,
+      "sha256": "c59b680e4acfffdaa2871b5939c55d248441d46833e15865cdf454428f671a84"
+    },
+    {
+      "path": "tests/test_lexical_release.py",
+      "bytes": 23492,
+      "sha256": "af540e4cc3a11e8ee926fa565366cc5e282102507b3bafcb79fe95785770bec5"
+    },
+    {
+      "path": "tests/test_name_concordance.py",
+      "bytes": 5496,
+      "sha256": "ab8779016e13a2432d765009c440bb2c1d9c2892b0b22b3b4d5e8b22df2a650e"
+    },
+    {
+      "path": "tests/test_name_context.py",
+      "bytes": 8702,
+      "sha256": "2d4c6f4db02b030186e35db03fb273cc157b2268067edcabf29a1de8e7a25c3f"
+    },
+    {
+      "path": "tests/test_name_evidence.py",
+      "bytes": 47378,
+      "sha256": "af84fe4fdaf113f864860afefaf573ddcb2f9a893a31a660055b37e6796e0965"
+    },
+    {
+      "path": "tests/test_name_parallels.py",
+      "bytes": 4873,
+      "sha256": "53a7bd10dd35fdb11e26ad87bbc5ff21de8c32855fa48260ccff1d5d4b637639"
+    },
+    {
+      "path": "tests/test_name_paths.py",
+      "bytes": 4723,
+      "sha256": "3c684b4e01ee3db9c5ca76317bbb7453c23f626cd2d84a9ea1ea0a70e1e26a8a"
+    },
+    {
+      "path": "tests/test_name_royal.py",
+      "bytes": 4908,
+      "sha256": "8f5407611f7085fc3d5a411757be08b4fbb4ea9870d12a358693d545330fffd9"
+    },
+    {
+      "path": "tests/test_names.py",
+      "bytes": 27927,
+      "sha256": "ce57dc5ff9cb9e7f58e30316870aa8225a45bebbf232355a32069a738af20bac"
+    },
+    {
+      "path": "tests/test_place_sequences.py",
+      "bytes": 12764,
+      "sha256": "69bd763d085c5a6e7aa88eda9ca41ae70293d5fe7b98c6d61c582244fcb637f1"
+    },
+    {
       "path": "tests/test_query_examples.py",
       "bytes": 3832,
       "sha256": "69d7189dce7b362e219df9ac49c614acf22000de94833c52ea3df1e797aa61a5"
@@ -2965,8 +3750,8 @@
       "sha256": "9897a0f473b7fdea4f7425404bc2e476169a380766523d4b504643312cb40ee6"
     }
   ],
-  "total_bytes_excluding_manifest": 266406827,
-  "max_file_bytes": 3076169,
+  "total_bytes_excluding_manifest": 299018176,
+  "max_file_bytes": 29404963,
   "identity_resolution_included": false,
   "build_tools_included": false,
   "semantics": "One source-preferred default; exact canonical and original evidence retained via explicit evidence accessors; null and ambiguity preserved. No speculative relation reclassification.",

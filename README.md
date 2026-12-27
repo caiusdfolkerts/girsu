@@ -1,5 +1,7 @@
 # Ur III
 
+**[Girsu names v1.0.0](names/release/README.md)** · [Download databases](https://github.com/caiusdfolkerts/girsu/releases/tag/names-v1.0.0) · [Search and regeneration](docs/NAMES.md) · [Coverage](names/release/coverage.tsv)
+
 I'm trying to reconstruct Ur III from cuneiform accounting tablets. 
 
 This project is work in progress. If you have ideas for how I can scale this project, email me at caiusdfolkerts@gmail.com!

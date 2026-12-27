@@ -4,7 +4,7 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    case_endings, classifications, correspondence, durations, local_designations,
+    calendar_keys, case_endings, classifications, correspondence, durations, local_designations,
     oil, oil_denominations, oil_portions, option_rules, ordinals,
 )
 from .storage import canonical, digest, encode, require
@@ -71,7 +71,7 @@ def plans():
     result = {}
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
-        durations, case_endings, classifications, local_designations, ordinals,
+        durations, case_endings, classifications, local_designations, ordinals, calendar_keys,
     )
     passes = [("unreadable", _unreadable, _unreadable_plans())]
     passes.extend((m.__name__.rsplit(".", 1)[-1], m.repair, m.decisions().items()) for m in modules)

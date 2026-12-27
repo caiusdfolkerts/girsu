@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from girsu import Graph
-from . import consistency, provenance, registry
+from . import consistency, interventions, provenance, registry
 from .storage import require, rows
 
 ROUNDS = 4
@@ -141,7 +141,9 @@ def validate(root):
                for draw in ("reading", "holdout")}
     reserved = {row["source_id"] for (draw, _), row in initial.items() if draw == "holdout"}
     first = {frame["holdout", i]["source_id"] for i in range(1, BATCH + 1)}
-    return dict(results, followups=followups(directory, graph), replacements=len(first - reserved))
+    separate = interventions.validate(root, {row["source_id"] for row in frame.values()})
+    return dict(results, followups=followups(directory, graph), replacements=len(first - reserved),
+                interventions=separate)
 
 
 if __name__ == "__main__":

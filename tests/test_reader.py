@@ -64,7 +64,20 @@ class Reader(unittest.TestCase):
   self.assertEqual(self.g.record('P100144')['document']['source_id'],'P100144')
  def test_isolated_runtime(self):
   p=subprocess.run([sys.executable,'-I','-S',str(READER),'--root',str(ROOT),'research','P105740','/relations/4/value/code'],capture_output=True,text=True,check=True)
-  self.assertEqual(json.loads(p.stdout)['value'],'administrator')
+  title=json.loads(p.stdout)
+  self.assertIsNone(title['value'])
+  self.assertEqual([(a['qualification_id'],a['status']) for a in title['branches']],[('q12','held')])
+  self.assertEqual(self.g.pointer('P105740','/relations/4/value/native_term'),'sza3-[tam]')
+  self.assertIsNone(self.g.pointer('P105740','/mentions/9/search_form'))
+  evidence=self.g.evidence_record('P105740')
+  q=next(q for q in evidence['qualifications'] if q['id']=='q12')
+  self.assertEqual({a['value'] for o in q['alternatives']['options'] for a in o['assignments']},
+                   {'administrator','unclassified'})
+  membership=self.g.pointer('P105740','/entries/2/membership')
+  self.assertEqual(membership,{'id':'membership1','state':'complete',
+                               'member_measurement_ids':['measure1','measure2'],'target_measurement_ref':'measure3'})
+  counts=[e['measurements'][0]['adopted']['components']['count'] for e in self.g.record('P105740')['entries'][:3]]
+  self.assertEqual(counts,['1','1','2'])
  def test_null_ancestor_not_a_typo(self):
   r=self.g.research_value('P145460','/entries/12/participants/0/role')
   self.assertIsNone(r['value']);self.assertEqual(r['value_status'],'null_due_to_unresolved_ancestor')
@@ -73,9 +86,14 @@ class Reader(unittest.TestCase):
   with self.assertRaises(KeyError):self.g.research_value('P145460','/entries/12/participants/0/ROLETYPO')
   with self.assertRaises((TypeError,KeyError)):self.g.pointer('P145460','/entries/12/participants/0/role')
  def test_branch_and_ambiguity_are_distinct(self):
-  q=self.g.research_value('P100144','/mentions/1/search_form')
+  held=self.g.research_value('P100144','/mentions/1/search_form')
+  self.assertIsNone(held['value']);self.assertTrue(held['has_branches'])
+  self.assertEqual([(a['qualification_id'],a['status']) for a in held['branches']],[('q2','held')])
+  q=self.g.research_value('P102673','/relations/14/value')
   self.assertFalse(q['has_branches']);self.assertTrue(q['has_ambiguity'])
   self.assertEqual(q['identified_branch_count'],0)
+  self.assertEqual(q['qualification_annotation_count'],1)
+  self.assertEqual(q['branches'][0]['qualification_id'],'q16')
   self.assertTrue(all(not a['is_identified_branch'] and a['annotation_kind']=='qualification' for a in q['branches']))
   b=self.g.research_value('P102673','/entries/44/measurements/0/adopted')
   self.assertTrue(b['has_branches']);self.assertTrue(b['has_ambiguity'])

@@ -44,6 +44,18 @@ class DefaultTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "version"):
             materialize(dict(envelope, record_json=envelope["record_json"] + " "), original)
 
+    def test_historical_title_retention(self):
+        # The older explicit retention instruction belongs to these bytes alone.
+        version = "5c2fc1ddd8fe13a2325d7ce50322a00469f843d9dc76b1cb7e2513f5bc499b81"
+        envelope, = self.graph.rows("history", "P105740", version)
+        original = self.graph._source_original(json.loads(envelope["record_json"]))
+        row = materialize(envelope, original)
+        self.assertEqual(row["record"]["relations"][4]["value"]["code"], "administrator")
+        branch, = (a for a in row["branches"] if a["is_identified_branch"])
+        self.assertEqual((branch["status"], branch["choice"]), ("selected", "current"))
+        self.assertEqual(branch["targets"], ["/relations/4/value/code"])
+        self.assertIsNone(self.graph.pointer("P105740", "/relations/4/value/code"))
+
     def test_rebuild_edited_record(self):
         envelope, original = self.inputs("P102673")
         record = json.loads(envelope["record_json"])

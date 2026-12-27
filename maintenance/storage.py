@@ -48,17 +48,18 @@ def canonical(raw):
 
 
 @cache
-def decisions_for(name, key=None):
-    """Load one nonempty list of decisions per exact input version."""
+def decisions_for(name, key=None, *, group=None):
+    """Load decisions for each exact version, optionally with shared context."""
     path = Path(__file__).with_name("evidence") / (name + ".jsonl")
     result = {}
     with path.open("rb") as stream:
         for raw in stream:
             sid, prior, plan = canonical(raw)
-            require(sid not in result and isinstance(plan, list) and plan,
+            steps = plan if group is None else plan[group]
+            require(sid not in result and isinstance(steps, list) and steps,
                     f"{sid}: missing or duplicate {name} decisions")
             if key is not None:
-                require(len({step[key] for step in plan}) == len(plan),
+                require(len({step[key] for step in steps}) == len(steps),
                         f"{sid}: repeated {name} decision")
             result[sid] = prior, plan
     return result

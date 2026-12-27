@@ -3,27 +3,14 @@
 The amendment dispatcher checks the record digest. These are individual
 decisions about the physical interpretation, not a rule for other oil units.
 """
-from functools import cache
-from pathlib import Path
 
 from .accounts import expression_components
-from .storage import canonical, require
+from .storage import decisions_for, require
 from .validator import _witness, line_tokens, local_index, native_term_id
 
 
-@cache
 def decisions():
-    path = Path(__file__).with_name("evidence") / "oil_denominations.jsonl"
-    result = {}
-    with path.open("rb") as stream:
-        for raw in stream:
-            sid, version, plan = canonical(raw)
-            steps = plan["steps"]
-            require(sid not in result and steps, f"{sid}: conflicting or empty oil plan")
-            require(len({step["key"] for step in steps}) == len(steps),
-                    f"{sid}: duplicate oil amount")
-            result[sid] = version, plan
-    return result
+    return decisions_for("oil_denominations", key="key", group="steps")
 
 
 def _check(index, step, lines, evidence):

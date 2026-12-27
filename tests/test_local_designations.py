@@ -128,3 +128,45 @@ class LocalDesignationTests(unittest.TestCase):
                 for prior, after in zip(self.record["entries"], record["entries"]):
                     self.assertEqual(prior["measurements"], after["measurements"])
                     self.assertEqual(after["items"][0]["native_term_id"], "atf:sze-bi")
+
+    def test_trailing_word_on_rate_does_not_change_the_rate_or_population(self):
+        self.raw = b"&P000001 = Test\n1. sze\n2. 2(disz) udu 1(barig)-ta sze\n"
+        self.record["document"]["source_version"] = dict(bytes=len(self.raw), sha256=digest(self.raw))
+        self.anchors[1:] = [anchor("row", 3, 0, 4), anchor("amount", 3, 2, 3)]
+        self.item.update(designation=None, native_term_id=None)
+        self.amount.update(function="rate", adopted=dict(numerator=self.amount["adopted"],
+                                                       denominator=dict(subject_ref="flock")))
+        q = dict(id="q", support="well_supported", reasoning_ref="why",
+                 targets=[dict(record_id="i", field="/type_id")])
+        note = dict(id="why", text="The barley noun is written after the rate.")
+        self.record.update(qualifications=[q], reasoning=[note])
+        self.plan = [["i", "m", None, "sze", 3, 3, digest(encode([[q, note]]))]]
+        old = deepcopy(self.amount)
+        self.apply()
+        self.assertEqual(self.amount, old)
+        self.assertEqual(self.item["native_term_id"], "atf:sze")
+        self.assertEqual(self.apply(), [])
+        self.anchors[-1]["spans"][0]["token_start"] = 2
+        with self.assertRaises(ValueError):
+            self.apply()
+
+    def test_return_word_to_its_own_line_only_after_relocation(self):
+        self.raw = b"&P000001 = Test\n1. 1(barig) sze\n2. sze-bi 2(barig)\n"
+        self.record["document"]["source_version"] = dict(bytes=len(self.raw), sha256=digest(self.raw))
+        self.anchors[:1] = [anchor("head", 2, 1, 2), anchor("first", 2, 0, 2), anchor("one", 2, 0, 1)]
+        other = dict(id="other", designation=None, native_term_id=None, type_id="barley")
+        m = dict(id="m2", function="amount", subject_ref="other", adopted=dict(dimension="capacity"),
+                 expression=dict(id="ex2", terms=[dict(id="t2", evidence=["one"])]))
+        self.record["entries"].insert(0, dict(id="e2", evidence=["first"], items=[other], measurements=[m]))
+        q = dict(id="q", support="well_supported", reasoning_ref="why",
+                 targets=[dict(record_id="other", field="/type_id")])
+        note = dict(id="why", text="First line names barley.")
+        self.record.update(qualifications=[q], reasoning=[note])
+        step = ["other", "m2", None, "sze", 2, 1, digest(encode([[q, note]]))]
+        with self.assertRaises(ValueError):
+            local_designations.repair(self.record, [step], self.raw)
+        self.plan.append(step)
+        self.assertEqual(len(self.apply()), 2)
+        self.assertEqual(other["designation"], ["head"])
+        self.assertEqual(self.item["native_term_id"], "atf:sze-bi")
+        self.assertFalse(self.apply())

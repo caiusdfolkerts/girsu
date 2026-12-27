@@ -1,4 +1,4 @@
-"""Bind the written counterpart noun on selected V1 amount statements.
+"""Bind the local noun on selected V1 amount and rate statements.
 
 Each evidence row gives the source ID, exact pre-amendment digest (checked by
 amendments.successor) and reviewed selections. Each selection gives the item,
@@ -48,7 +48,7 @@ def _check_repetitions(record, plan, items):
     for key, mid, _, word, *_ in plan:
         entry, _ = items[key]
         touched.update((key, mid, entry["id"]))
-        grants[mid] = "amount", word
+        grants[mid] = "measurement", word
         if len(entry.get("measurements") or ()) == 1:
             grants[entry["id"]] = "entry", word
     for rel in record["relations"]:
@@ -85,16 +85,21 @@ def repair(record, plan, original):
     for key, mid, old, word, line, token, support in plan:
         entry, path = items[key]
         item, measure = index[key], index[mid]
-        kind = {"sze-bi": "barley", "ninda-bi": "bread"}.get(word)
+        kind = {"sze": "barley", "sze-bi": "barley", "ninda-bi": "bread"}.get(word)
         require(kind and item["type_id"] == kind and
                 set(item) == {"id", "designation", "native_term_id", "type_id"},
                 f"{key}: changed or unsupported material")
         expr = measure.get("expression")
         require(expr and expr["terms"], f"{key}: missing local operands")
         targets = {key, entry["id"], mid, expr["id"], *(t["id"] for t in expr["terms"])}
-        require(not blocked.intersection(targets) and
-                amounts[key] == [(entry["id"], mid)] and measure["function"] == "amount"
-                and (measure["adopted"] or {}).get("dimension") == "capacity",
+        trailing = word == "sze"
+        rate = measure["function"] == "rate"
+        value = measure["adopted"] or {}
+        if rate:
+            value = value.get("numerator") or {}
+        require(not blocked.intersection(targets) and amounts[key] == [(entry["id"], mid)]
+                and (measure["function"] == "amount" or (rate and trailing))
+                and (not trailing or old is None) and value.get("dimension") == "capacity",
                 f"{key}: changed or uncertain amount scope")
         notes = assessments[key]
         require((digest(encode(notes)) if notes else None) == support and (old or notes),
@@ -103,11 +108,14 @@ def repair(record, plan, original):
         pos = line, token
         tokens = line_tokens(lines[line - 1])
         operands = {p for term in expr["terms"] for p in _tokens(index, term["evidence"])}
+        position = "after" if trailing else "before"
+        adjacent = (max(operands, default=None) == (line, token - 1) if trailing else
+                    min(operands, default=None) == (line, token + 1) and token + 1 < len(tokens)
+                    and re.match(r"[0-9]+(?:/[0-9]+)?\(", tokens[token + 1]))
         require(not occupied[pos] - {key} and pos in _tokens(index, entry["evidence"])
-                and {n for n, _ in operands} == {line} and min(operands) == (line, token + 1)
-                and tokens[token] == word and tokens.count(word) == 1
-                and re.match(r"[0-9]+(?:/[0-9]+)?\(", tokens[token + 1]),
-                f"{key}: expected one local {word} immediately before the amount")
+                and {n for n, _ in operands} == {line} and adjacent
+                and token < len(tokens) and tokens[token] == word and tokens.count(word) == 1,
+                f"{key}: expected one local {word} immediately {position} the operands")
         occupied[pos].add(key)
         spans = [dict(line=line, token_start=token, token_end=token + 1)]
         ref = next((e["id"] for e in doc["evidence"] if e["spans"] == spans), None)
@@ -123,6 +131,10 @@ def repair(record, plan, original):
             ref = "local_word_" + key
             require(ref not in index, f"{key}: local evidence ID collision")
             words[ref] = word
+        # A reviewed relocation to a counterpart can free the original
+        # noun for a different subject on its own line.
+        for previous in _tokens(index, old):
+            occupied[previous].remove(key)
         pending.append((key, path, old, ref, spans, mid, word, line))
 
     changes = []
@@ -132,5 +144,8 @@ def repair(record, plan, original):
         index[key].update(designation=[ref], native_term_id=native_term_id([ref], words))
         reason = (f"L{line} writes {word} immediately before {mid}. "
                   "Use that local counterpart word and retain the existing classification.")
+        if word == "sze":
+            reason = (f"L{line} writes sze immediately after the operands of {mid}. "
+                      "Attach the grain designation to that subject only.")
         changes.append(dict(id=key, path=path, prior=old, result=[ref], reason=reason))
     return changes

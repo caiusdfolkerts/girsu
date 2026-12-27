@@ -1,6 +1,6 @@
 """Bounded V1 encoding repairs. Each changed record needs its own revision."""
 
-from . import documentary, fragments, populations, relationships
+from . import documentary, fragments, populations, recaps, relationships
 from .annotations import date_notes, day_evidence, expression_targets, operand_order, year_evidence
 from .attachments import share
 from .cattle import repair_cattle
@@ -126,6 +126,9 @@ def successor(raw, original):
                  relationships=relationships.repair(record, original),
                  legends=relationships.legends(record),
                  attributions=documentary.attribute(record, original))
+    summaries = recaps.repair(record, raw, original)
+    if summaries:
+        edits["recaps"] = summaries
     composite = documentary.composite(record, original)
     if composite:
         edits["composites"] = [composite]

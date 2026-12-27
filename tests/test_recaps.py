@@ -1,0 +1,53 @@
+"""Marked account functions and surrounding, unmarked postings."""
+
+from copy import deepcopy
+from unittest import TestCase
+from unittest.mock import patch
+
+from maintenance import recaps
+from maintenance.storage import digest, encode
+
+
+class RecapTests(TestCase):
+    def setUp(self):
+        self.text = b"&P123456 = Test\n1. szunigin 4(disz) geme2 1(barig)-ta\n"
+        source = dict(bytes=len(self.text), sha256=digest(self.text))
+        ev = dict(id="ev", spans=[dict(line=2, token_start=1, token_end=2)])
+        term = dict(id="t", number="4", evidence=["ev"])
+        self.amount = dict(id="a", function="amount", evidence=["ev"], adopted=None,
+                           expression=dict(terms=[term]))
+        self.entry = dict(id="e", kind="detail", measurements=[self.amount])
+        doc = dict(source_id="P123456", source_version=source, evidence=[ev])
+        self.record = dict(document=doc, entries=[self.entry])
+        self.raw = encode(self.record)
+        self.plan = {"P123456": (digest(self.raw), {"e": (2, "subtotal", "Class recap.")})}
+
+    def test_limit_to_the_leading_amount(self):
+        self.assertIn("szunigin", next(recaps.errors(self.record, self.text)))
+        self.amount["function"] = "rate"
+        self.assertFalse(list(recaps.errors(self.record, self.text)))
+        self.amount["function"] = "amount"
+        for marker in (b"[szunigin]", b"szunigin2", b"szunigin#", b"u4 szunigin"):
+            text = self.text.replace(b"szunigin", marker)
+            self.assertFalse(list(recaps.errors(self.record, text)))
+        self.record["document"]["evidence"][0]["spans"][0].update(token_start=3, token_end=4)
+        self.assertFalse(list(recaps.errors(self.record, self.text)))
+
+    def test_no_invented_operands_or_results(self):
+        original = deepcopy(self.record)
+        with patch.object(recaps, "decisions", return_value=self.plan):
+            self.assertFalse(recaps.repair(self.record, b"other", self.text))
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                recaps.repair(self.record, self.raw, self.text + b"\n")
+            changes = recaps.repair(self.record, self.raw, self.text)
+            self.assertEqual(changes[0]["path"], "/entries/0/kind")
+            original["entries"][0]["kind"] = "subtotal"
+            self.assertEqual(self.record, original)
+            self.assertFalse(list(recaps.errors(self.record, self.text)))
+            self.assertFalse(recaps.repair(self.record, encode(self.record), self.text))
+
+    def test_wrong_entry_binding(self):
+        with patch.object(recaps, "decisions", return_value=self.plan):
+            self.entry["id"] = "other"
+            with self.assertRaisesRegex(ValueError, "missing summary"):
+                recaps.repair(self.record, self.raw, self.text)

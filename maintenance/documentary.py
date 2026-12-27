@@ -1,6 +1,7 @@
-"""Bind a written kiszib3 marker to its already identified documentary party."""
+"""Distinguish composite legends, physical parts and named documentary attributions."""
 
 from collections import defaultdict
+import re
 
 from .storage import require
 from .validator import _witness
@@ -86,7 +87,34 @@ def _missing(record, original):
             yield word, line, start, ref, links, nearby
 
 
+def _composite(record, original):
+    """The object directive alone does not distinguish an edited CDLI composite."""
+    doc = record["document"]
+    parts = doc.get("parts", [])
+    if len(parts) != 1 or parts[0]["kind"] == "composite_seal_legend":
+        return None
+    header = original.split(b"\n", 1)[0].decode().strip()
+    if (re.fullmatch(r"&P[0-9]{6} = CDLI Seals [0-9]{6} \(composite\)", header)
+            and header == f'&{doc["source_id"]} = {doc["edition"].strip()}'
+            and any(line.strip() == b"@object seal" for line in original.splitlines())):
+        return parts[0]
+    return None
+
+
+def composite(record, original):
+    part = _composite(record, original)
+    if not part:
+        return None
+    require(part["kind"] == "seal" and part["parent_id"] is None,
+            f"{part['id']}: inspect the part structure of the edited seal legend")
+    part["kind"] = "composite_seal_legend"
+    return dict(id=part["id"], prior="seal", kind=part["kind"])
+
+
 def errors(record, original):
+    part = _composite(record, original)
+    if part:
+        yield f"{part['id']}: CDLI composite seal requires composite_seal_legend"
     for _, line, _, ref, links, _ in _missing(record, original):
         yield f"{links[0][1]['id']}: kiszib3 at L{line} lacks scoped attribution to {ref}"
 

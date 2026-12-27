@@ -72,3 +72,25 @@ class AttributionTests(TestCase):
         rec['mentions'][0]['evidence'] = ['name']
         rec['entries'][0]['participants'][0].update(role='unclassified', native_label='kiszib3')
         self.assertFalse(documentary.attribute(rec, raw))
+
+
+class SealPartsTests(TestCase):
+    def test_explicit_composite_retains_legend_identity(self):
+        _, rec = example()
+        doc = rec["document"]
+        doc["edition"] = "CDLI Seals 003207 (composite)"
+        doc["parts"] = [dict(id="p1", kind="seal", parent_id=None)]
+        raw = b"&P100000 = CDLI Seals 003207 (composite) \n@object seal \n"
+        self.assertIn("composite_seal_legend", next(documentary.errors(rec, raw)))
+        self.assertEqual(documentary.composite(rec, raw)["prior"], "seal")
+        self.assertEqual(doc["parts"][0], dict(id="p1", kind="composite_seal_legend", parent_id=None))
+        self.assertIsNone(documentary.composite(rec, raw))
+        self.assertFalse(list(documentary.errors(rec, raw)))
+
+    def test_unrelated_or_ordinary_seal(self):
+        _, rec = example()
+        rec["document"]["parts"] = [dict(id="p1", kind="seal", parent_id=None)]
+        for label in ("CDLI Seals 003207", "Other edition (composite)"):
+            rec["document"]["edition"] = label
+            raw = f"&P100000 = {label}\n@object seal\n".encode()
+            self.assertIsNone(documentary.composite(rec, raw))

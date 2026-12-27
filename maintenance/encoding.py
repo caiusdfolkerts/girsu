@@ -126,6 +126,9 @@ def successor(raw, original):
                  relationships=relationships.repair(record, original),
                  legends=relationships.legends(record),
                  attributions=documentary.attribute(record, original))
+    composite = documentary.composite(record, original)
+    if composite:
+        edits["composites"] = [composite]
     if rate_populations:
         edits["populations"] = rate_populations
     if lost_predicates:

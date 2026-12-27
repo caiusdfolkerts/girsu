@@ -31,3 +31,5 @@ CREATE VIEW canonical_target AS SELECT * FROM target WHERE layer != 'default';
 CREATE INDEX entry_lookup ON lex_entry(cf,gw,source_id,oid,entry_id);
 CREATE INDEX analysis_form ON analysis(form_id);
 CREATE INDEX analysis_kind ON analysis(kind,word);
+CREATE INDEX completion_basis ON completion(basis);
+CREATE INDEX comparison_rule ON comparison(rule);

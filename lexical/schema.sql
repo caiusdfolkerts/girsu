@@ -48,3 +48,15 @@ CREATE TABLE mtaac(
     analysis INTEGER PRIMARY KEY REFERENCES analysis, path TEXT, header TEXT, row_text TEXT,
     written TEXT, segm TEXT, xpos TEXT, basis TEXT, match TEXT, line INTEGER,
     start INTEGER, end INTEGER, marked INTEGER);
+
+-- Supplementary comparisons never replace the original conflicting group.
+CREATE TABLE comparison(
+    analysis INTEGER PRIMARY KEY REFERENCES analysis,
+    rule TEXT NOT NULL CHECK(rule IN ('prefix','saga','group')), proof TEXT NOT NULL);
+CREATE TABLE attestation(
+    analysis INTEGER REFERENCES analysis, sense TEXT, local_form TEXT, external_form TEXT,
+    PRIMARY KEY (analysis,sense,local_form,external_form),
+    FOREIGN KEY (sense,local_form) REFERENCES lex_sense_form,
+    FOREIGN KEY (sense,external_form) REFERENCES lex_sense_form) WITHOUT ROWID;
+CREATE TABLE completion(
+    target INTEGER PRIMARY KEY REFERENCES target, basis TEXT NOT NULL);

@@ -9,7 +9,7 @@ import sqlite3
 import tempfile
 import urllib.request
 
-from . import mtaac, snapshot
+from . import conventions, mtaac, snapshot
 from .align import key
 from .oracc import OraccArchive, PROJECT
 from .store import compact, dictionary, store_document, HERE
@@ -55,7 +55,7 @@ def resources(directory, *, download=False):
 
 
 def binding(root):
-    modules = ['align.py', 'build.py', 'fields.py', 'mtaac.py', 'oracc.py', 'resolve.py', 'snapshot.py',
+    modules = ['align.py', 'build.py', 'conventions.py', 'fields.py', 'mtaac.py', 'oracc.py', 'resolve.py', 'snapshot.py',
                'store.py', 'variants.py', 'schema.sql', 'indexes.sql']
     return {'inputs': snapshot.inputs(root), 'archives': ARCHIVES, 'project': PROJECT,
             'builder': {k: snapshot.checksum(HERE/k) for k in modules},
@@ -135,6 +135,12 @@ def check_tables(db):
     if fk:
         raise ValueError(f'Dangling reference: {fk}')
     for label, sql in {
+        'invalid spelling comparison': '''SELECT 1 FROM comparison c
+            JOIN analysis a ON a.id=c.analysis JOIN word w ON a.word=w.id
+            LEFT JOIN alignment l ON l.id=w.alignment
+            WHERE l.id IS NULL OR l.match!='conflict' OR a.cf='' ''',
+        'unsupported supplement': '''SELECT 1 FROM completion c JOIN target t ON t.id=c.target
+            WHERE t.location NOT IN ('exact','localized') OR t.resolution='context' ''',
         'cross-source hit': '''SELECT 1 FROM hit h JOIN analysis a ON a.id=h.analysis
             JOIN target t ON t.id=h.target WHERE a.source!=t.source''',
         'unsupported hit': '''SELECT 1 FROM hit h JOIN target t ON t.id=h.target
@@ -213,6 +219,8 @@ def populate(db, root, data, expected, progress):
                 progress(f'{n} documents')
     progress('Building indexes')
     db.executescript((HERE/'indexes.sql').read_text())
+    progress('Checking alternate spellings against sense inventories')
+    db.executemany('INSERT INTO attestation VALUES (?,?,?,?)', conventions.attestations(db))
     db.execute('ANALYZE')
     progress('Fingerprinting logical rows')
     db.execute("INSERT INTO metadata VALUES ('tables',?)", (compact(fingerprints(db)),))

@@ -94,6 +94,19 @@ class Network:
             indexes.update(self.qualification.get(local, ()))
         return [self.record["qualifications"][i] for i in sorted(indexes)]
 
+    def qualification_scope(self, local):
+        """Include direct dependencies without importing another entry's other fields."""
+        if local in self.memberships:
+            return {local}
+        scope = set(self.scopes[self.entry_of[local]]) if local in self.entry_of else set()
+        if local in self.measurements:
+            measurement = self.measurements[local]
+            value = self.values[local] or {}
+            direct = (measurement["subject_ref"], value.get("population_ref"),
+                      value.get("time_basis_ref"), measurement.get("derivation", {}).get("membership_id"))
+            scope.update(ref for ref in direct if ref in self.refs)
+        return scope
+
     def entry_rows(self):
         for local, entry in self.entries.items():
             yield {
@@ -190,10 +203,7 @@ class Network:
             seen.add(local)
             pending.extend(self.dependencies.get(local, ()))
             pending.extend(self.formal_premises.get(local, ()))
-            if local in self.memberships:
-                scope.add(local)
-            elif local in self.entry_of:
-                scope.update(self.scopes[self.entry_of[local]])
+            scope.update(self.qualification_scope(local))
             if local in self.values:
                 value = self.values[local] or {}
                 if value.get("time_basis_ref"):
@@ -222,7 +232,8 @@ class Network:
                   **context, "depends_on_derived": dependencies}
         if rule == "M1":
             result["nonnegative"] = True
-        self.formal_premises[output] = [key for key in ids if key in self.measurements]
+        self.formal_premises[output] = [key for key in ids
+                                        if key in self.measurements or key in self.memberships]
         self.inferred[output] = result
         self.values[output] = value
 

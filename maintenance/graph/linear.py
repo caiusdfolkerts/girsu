@@ -107,8 +107,7 @@ class Linear:
         ids = sorted(set(ids))
         scope = set(ids)
         for key in ids:
-            if key in self.network.entry_of:
-                scope.update(self.network.scopes[self.network.entry_of[key]])
+            scope.update(self.network.qualification_scope(key))
         return {"premises": [self.ref(k) for k in ids],
                 "qualifications": self.network.qualifications(scope)}
 

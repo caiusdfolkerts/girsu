@@ -27,6 +27,49 @@ def network(first, second, total, state="complete"):
 
 
 class NetworkTests(unittest.TestCase):
+    def test_external_membership_and_subject_qualifications(self):
+        recipe = {"id": "sum", "operation": "sum_members", "membership_id": "m"}
+        graph = network(measurement("a", count(5)), measurement("b", count(7)),
+                        measurement("c", count(12)))
+        record = graph.record
+        record["entries"].extend([
+            {"id": "e3", "kind": "calculation", "measurements": [
+                measurement("d", None, subject_ref="grain", derivation=recipe)]},
+            {"id": "e4", "kind": "detail", "items": [{"id": "grain"}, {"id": "other"}]},
+        ])
+        record["qualifications"] = [
+            {"id": "q1", "targets": [{"record_id": "m", "field": "/member_measurement_ids"}]},
+            {"id": "q2", "targets": [{"record_id": "grain", "field": "/type_id"}]},
+            {"id": "q3", "targets": [{"record_id": "other", "field": "/type_id"}]},
+        ]
+        graph = Network(record, graph.binding)
+        result = graph.build()
+        linear = Linear(graph).build()
+        for row in (result["derivations"][0], result["inferences"][0],
+                    linear["components"][0], linear["inferences"][0]):
+            self.assertEqual([q["id"] for q in row["qualifications"]], ["q1", "q2"])
+        scope = result["derivations"][0]["qualification_scope_ids"]
+        self.assertTrue({"grain", "m"}.issubset(scope))
+        self.assertNotIn("other", scope)
+        self.assertEqual(result["inferences"][0]["value"], count(12))
+        self.assertEqual(linear["inferences"][0]["value"], count(12))
+
+    def test_inferred_input_inherits_separate_membership(self):
+        graph = network(measurement("a", None), measurement("b", count(7)),
+                        measurement("c", count(12)))
+        record = graph.record
+        record["entries"].append({"id": "e3", "kind": "calculation", "measurements": [
+            measurement("d", None, derivation={"id": "copy", "operation": "copy",
+                                               "input_measurement_ids": ["a"]})]})
+        record["entries"].append({"id": "e4", "kind": "group",
+                                 "membership": record["entries"][1].pop("membership")})
+        record["qualifications"] = [
+            {"id": "q1", "targets": [{"record_id": "m", "field": "/member_measurement_ids"}]}]
+        result = Network(record, graph.binding).build()
+        self.assertEqual(result["inferences"][1]["value"], count(5))
+        self.assertIn("m", result["inferences"][1]["qualification_scope_ids"])
+        self.assertEqual(result["inferences"][1]["qualifications"], record["qualifications"])
+
     def test_complete_scope_requires_quantity_functions(self):
         for function in (None, "rate"):
             for missing in ("member", "target"):

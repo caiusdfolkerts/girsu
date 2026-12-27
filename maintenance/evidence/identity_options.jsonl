@@ -19,7 +19,7 @@
 ["P110286","8a0c3c786af4335833148e8bed74755dc9a59b53253d2a513f7cefe44690c5d6",[["q80","m5","/kind","person","unnamed_role_holder"]]]
 ["P110287","f19784adfce4c76b33ffbcb204589e33aed7ee32a73987eac724c714a4fa3aae",[["q13","rel12","/subject_id","m18","m54"],["q14","rel14","/subject_id","m23","m55"]]]
 ["P110597","d1da3e0058214eebe17df9854efc086ef77b217b6cddc81d47f9a73f8d1fd418",[["q17","rel8","/subject_id","m10","m11"],["q68","rel27","/subject_id","m41","m42"],["q108","rel53","/subject_id","m73","m74"],["q275","rel116","/subject_id","m149","m150"]]]
-["P110830","a05e9eccb9eee60a17c82af8e62c4662c31e308b67a5f832ac94ceff77816297",[["q3","rel4","/subject_id","m3","m4"],["q11","rel15","/subject_id","m13","m14"]]]
+["P110830","b428ca5291def0a327ea755a9cc58031e0c2a7077875e4203936f6e0fc407e07",[["q3","rel4","/subject_id","m3","m4"],["q11","rel15","/subject_id","m13","m14"]]]
 ["P110976","6902b48329b6b12c1311f562e03c2b417f8251c66bcda9d868b78a6eba85a0d6",[["q1","m1","/kind","person","deity"]]]
 ["P111006","45e643e58da6170bdc46ed3ad748bbf662d99cf04e5b68f2f3606e4516fa9d8f",[["q2","rel2","/subject_id","m4","m5"]]]
 ["P111097","fcc68707594fb6cc414b6f242879d82329393b587569fe3710befffa4abe31c6",[["q1","rel2","/subject_id","m1","m2"]]]

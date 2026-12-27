@@ -349,8 +349,9 @@ def reference_errors(record: dict) -> list[str]:
     cycles("groups", {k: e.get("group_members") or [] for k, e in entries.items() if k in groups})
 
     subjects = items | groups
-    # The runtime also permits a source-local population occurrence or an
-    # explicit population measurement. A time basis can cite a duration directly.
+    # Historical records, including reviewed predecessors, used mention and
+    # measurement IDs here. Keep their references resolvable for replay.
+    # Publication and assigned candidate values require items or groups.
     populations = subjects | set(mentions) | set(measures)
     periods = set(dates) | durations | {
         key for key, obj in measures.items() if (obj["adopted"] or {}).get("dimension") == "time"

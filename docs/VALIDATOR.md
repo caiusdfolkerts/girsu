@@ -45,6 +45,7 @@ Canonical serialization is checked before interpreting bytes. Original and suppo
 
 * P203680 and P316507 retain more than one decomposition of a written recap. A membership can sit on a separate holder entry and target the recap measurement. The validator checks the actual target rather than assuming physical nesting always expresses ownership.
 * P316631 uses an amount with dimension `time` as a rate basis. A calendar duration's own `measurement_ref` must resolve to a measurement whose function is `duration`.
+* For historical replay, `validate` resolves old rate populations that point to mentions or measurements. The [publication checks](../maintenance/validator/publication.py) require a local item or semantic group for every non-null active `population_ref`. The same requirement applies to proposed populations in candidate validation.
 * Direct lexical attributes must regenerate from the selected descriptor. A qualified elliptical material reading can instead cite an exact supporting attestation. P205978 and P205985 cite `gi-zi` in bound external parallels. P318580 cites local `siki` for two items without written designations. A well-supported claim must target the precise material value and its linked comparison must actually contain the native token. The check cannot adjudicate the analogy.
 * Editorial loss indicators include whole ATF directives such as `$ (legend broken)` and inline `($ traces $)`. The word “broken” in prose and a blank space do not by themselves establish unreadability.
 * Numeral checks preserve the difference between a numerical multiplier and a written native unit. A written `1(szargal){gal}` supplies coefficient one when the unit itself is `atf:szargal`. As a numeral sign it contributes 216000. A bare terminal `-gal2` requires a qualified reading where its function is unclear. Compare P105290 and P114483.
@@ -52,6 +53,12 @@ Canonical serialization is checked before interpreting bytes. Original and suppo
 Run `python3 -m unittest discover -s tests -p 'test_validator*.py'` with the maintenance dependency installed. The tests mutate small records to check rejection paths without changing stored evidence.
 
 No structural or arithmetic pass establishes that the author read every clause, selected the right semantic role, or supplied every needed inference. An exact label can still be attached to the wrong entity. Assess those questions against the original and the full record, and retain the independent review history.
+
+## Checking rate populations
+
+The [V1 endpoint repairs](../maintenance/populations.py) apply only to [listed predecessors](../maintenance/evidence/populations.tsv). Each row records a source ID, SHA-256 of the entire canonical record before encoding, repair mode and expected number of affected rates. The `count` mode uses the subject of the personnel count in the same entry. The `mention` mode creates one semantic group per referenced occurrence with that occurrence's evidence and physical part. Rates on the same occurrence share the group. Equal spellings alone never merge occurrences.
+
+The encoding step records each rate ID, field pointer, previous reference and new reference under `edits.populations`. A changed predecessor requires fresh assessment. To check a proposed selection, run `validate` with its exact witnesses and predecessor, then require `list(maintenance.validator.publication.errors(record, original))` to be empty.
 
 ## Checking inherited captions
 

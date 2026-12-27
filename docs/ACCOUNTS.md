@@ -34,6 +34,8 @@ A scoped relation can carry the governing standard across a panel. For P110601, 
 
 A rate expression evaluates the numerator. The denominator, population and time basis are independent claims. An absent time basis supplies no period. For P111745, the two bird rates have numerators of 5 and 12 in the native `gin2-ta` unit. Qualification `q6` leaves their physical dimension unresolved while preserving both native values and per-animal bases.
 
+Under the V1 runtime addendum, a non-null `population_ref` points to a local item or semantic group entry, whatever the denominator dimension. A measurement of the population uses the same endpoint as its `subject_ref`. For example, P141846's rate `measure126` applies to `item125` even though the count in `measure125` remains unresolved. When a named population has no written count, a group can record just that occurrence. The number of member references supplies no headcount. A shared period does not imply a shared beneficiary. Leave materially uncertain attachments held with their qualifications. An inapplicable population on a geometric rate can be null without implying uncertainty.
+
 ## Membership and calculation
 
 `recipe_inputs(recipe, memberships)` resolves the authoritative ordered operands. For a recap it follows the membership ID. The written target remains a separate measurement.

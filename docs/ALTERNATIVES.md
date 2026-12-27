@@ -6,7 +6,7 @@ The maintenance validator evaluates one option at a time in a detached copy. It 
 
 A spouse or sibling relation with one open endpoint retains its known participant. When a candidate fills the open slot, the completed pair is ordered by local ID for checking. This leaves the original assignment address and the known participant in the canonical position. P135669 illustrates the need for this distinction. The fixed mention m32 falls between the two possible partners m31 and m9 in lexicographic order.
 
-For a candidate rate, a populated denominator reference must identify an item or semantic group. The validator compares a candidate's native components with its expression when the operative terms determine a vector. When an operand is absent or the expression rule is unresolved, this comparison remains open. A conditional candidate can preserve a proposed interpretation in that situation. Its use still depends on the evidence and the default policy.
+For a candidate rate, a populated denominator reference must identify an item or semantic group. The validator compares a candidate's native components with its expression when the operative terms determine a vector. A branch that explicitly supplies an evaluation rule and a whole amount must supply enough operands to evaluate it. This includes replacements of the expression or the entire measurement list. A conditional proposal can keep the expression unresolved or leave an incomplete expression unchanged. Its use still depends on the evidence and the default policy.
 
 ## Corrections to the earlier encodings
 

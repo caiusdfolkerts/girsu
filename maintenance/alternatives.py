@@ -80,11 +80,13 @@ def _candidate_errors(clone, targets, evidence, qualification):
     subjects.update(item["id"] for entry in clone["entries"] for item in entry.get("items") or [])
     owners = {key for key, _ in targets}
     for entry in clone["entries"]:
+        replaced = (entry["id"], "/measurements") in targets
         for measure in entry.get("measurements") or []:
             key = measure["id"]
             value = measure["adopted"]
             expression = measure["expression"]
-            if not owners.intersection(obj["id"] for _, obj in walk(measure) if "id" in obj):
+            if not replaced and not owners.intersection(
+                    obj["id"] for _, obj in walk(measure) if "id" in obj):
                 continue
             errors = []
             if evidence is not None and expression:
@@ -122,6 +124,14 @@ def _candidate_errors(clone, targets, evidence, qualification):
             yield from errors
             if expression and "derivation" not in measure:
                 expected = expression_components(expression)
+                # A stand-alone hypothesis may leave its expression open.
+                # A branch that explicitly supplies an operative evaluation
+                # must have all the operands needed for its proposed cache.
+                supplied = (replaced or (key, "/expression") in targets
+                            or (key, "/expression/rule") in targets
+                            or (expression["id"], "/rule") in targets)
+                if expected is None and supplied and expression["rule"] != "unresolved":
+                    yield f"{key}/adopted: incomplete operands for the option's evaluation rule"
                 if expected is not None and expected != quantity["components"]:
                     yield f"{key}/adopted: components disagree with the option's expression"
 

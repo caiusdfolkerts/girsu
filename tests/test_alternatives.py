@@ -151,6 +151,60 @@ class Alternatives(unittest.TestCase):
         option["assignments"][0]["value"] = "6/2"
         self.assertTrue(any("nonreduced" in issue["detail"] for issue in validate_alternatives(record)))
 
+    def test_explicit_evaluation_needs_operands(self):
+        record = self.record("P113491")
+        index = local_index(record)
+        q = index["q74"]
+        option = index["option1"]
+        measure = index["measure33"]
+        expr = measure["expression"]
+        expr["rule"] = "unresolved"
+        index["term65"]["number"] = None
+        adopted = measure["adopted"]
+        measure["adopted"] = None
+        target = {"record_id": "measure33", "field": "/adopted"}
+        q["targets"] = [target]
+        option["assignments"] = [{"target": target, "value": adopted}]
+        # A proposed reading alone is still permitted.
+        self.assertEqual(validate_alternatives(record), [])
+        for owner, field in (("expr33", "/rule"), ("measure33", "/expression/rule"),
+                             ("measure33", "/expression")):
+            with self.subTest(field=field):
+                rule = {"record_id": owner, "field": field}
+                value = dict(expr, rule="native_vector") if field == "/expression" else "native_vector"
+                q["targets"] = [target, rule]
+                option["assignments"] = [{"target": target, "value": adopted},
+                                         {"target": rule, "value": value}]
+                self.assertTrue(any("incomplete operands" in issue["detail"]
+                                    for issue in validate_alternatives(record)))
+                option["assignments"] = [option["assignments"][1]]
+                self.assertEqual(validate_alternatives(record), [])
+                number = {"record_id": "term65", "field": "/number"}
+                if field != "/expression":
+                    q["targets"].append(number)
+                    option["assignments"].append({"target": number, "value": "1"})
+                else:
+                    value["terms"] = deepcopy(expr["terms"])
+                    value["terms"][0]["number"] = "1"
+                option["assignments"].append({"target": target, "value": adopted})
+                self.assertEqual(validate_alternatives(record), [])
+
+    def test_whole_measurement_list_checks_nested_expression(self):
+        record = self.record("P113491")
+        index = local_index(record)
+        target = {"record_id": "entry29", "field": "/measurements"}
+        index["q74"]["targets"] = [target]
+        measurements = deepcopy(index["entry29"]["measurements"])
+        index["option1"]["assignments"] = [{"target": target, "value": measurements}]
+        self.assertEqual(validate_alternatives(record), [])
+        expression = next(m["expression"] for m in measurements if m["id"] == "measure33")
+        expression["terms"][0]["number"] = None
+        self.assertTrue(any("incomplete operands" in issue["detail"]
+                            for issue in validate_alternatives(record)))
+        expression["terms"][0]["number"] = "7"
+        self.assertTrue(any("components disagree" in issue["detail"]
+                            for issue in validate_alternatives(record)))
+
     def test_repeated_attachment(self):
         record = self.record("P283821")
         party = local_index(record)["link7"]

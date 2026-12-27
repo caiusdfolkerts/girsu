@@ -6,6 +6,7 @@ import sqlite3
 import sys
 
 from . import build
+from .conventions import COMPLETIONS
 from .query import Index, LAYERS, ROUTES, SINGLE_ROUTES
 from .report import inventory, report
 
@@ -43,6 +44,8 @@ def arguments():
                  'norm','base','morph','cont','lang','node','ref','form','aform','exoprj',
                  'search_form','value_code','state','segm','xpos'):
         p.add_argument('--'+name.replace('_','-'), default=argparse.SUPPRESS)
+    p.add_argument('--completion', choices=('administrative', *COMPLETIONS),
+                   help='require coverage of the full field, unmarked unless --marked')
     p.add_argument('--analysis', choices=('word','psu','cof','form','mtaac'), default=argparse.SUPPRESS)
     p.add_argument('--scope', choices=('whole','part'), default=argparse.SUPPRESS)
     p.add_argument('--layer', choices=LAYERS, default='default')

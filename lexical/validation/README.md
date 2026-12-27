@@ -6,6 +6,8 @@ Of 957,143 imported ORACC words, 857,816 have a one-to-one match and 23,938 belo
 
 The full inventory groups 641,808 non-null expressions into 150,795 distinct pairs of field kind and spelling. There are 109,964 distinct strings across kinds. All 1,005,033 stored pieces, including those confined to one view, reproduce their original slices. The release suite checks every accepted group for complete sign correspondence and disjoint word ranges in each edition. Reusing the same group for multiple accounting fields is permitted.
 
+The [administrative and spelling supplement](../CONVENTIONS.md) adds a separate measurement of explicit numerical annotation and an additional blinded review of 56 positions. The original measurements below use their original definitions.
+
 ## Written item designations
 
 All 141,196 non-null item designations across 13,762 expressions reproduce their cited witness slices. There are 167,028 item slots and 116,151 distinct nonempty physical selections, of which 102,415 have complete contextual coverage. The following field counts partition the written subset, including marked evidence.

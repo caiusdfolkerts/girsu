@@ -4,7 +4,7 @@ from dataclasses import astuple
 import json
 from pathlib import Path
 
-from . import fields, mtaac, oracc
+from . import conventions, fields, mtaac, oracc
 from .align import align, editorial, key, technical
 from .resolve import Resolver, Reading, positions
 from .variants import candidate
@@ -110,6 +110,40 @@ def import_text(db, text, lexicon, links, resolver, signs):
                             insert(db, 'variant', aid, basis, compact(proof), convention)
                             resolver.variants.add(aid)
 
+    rules = {}
+    for link in links:
+        words = text.lines[link.external].words[link.first:link.stop]
+        if link.match == 'exact' and len(words[0].analyses) == 1:
+            a = words[0].analyses[0]
+            if a.cf:
+                rules[ids[a.id]] = 'word'
+            elif a.pos == 'n':
+                rules[ids[a.id]] = 'number'
+        elif link.match == 'segmented':
+            # A different word division is admissible only when every
+            # external word is lexical. Never split off a numeral by guess.
+            if all(len(w.analyses) == 1 and w.analyses[0].cf for w in words):
+                for w in words:
+                    rules[ids[w.analyses[0].id]] = 'segmented'
+        elif link.match == 'conflict':
+            local = [resolver.tokens[p] for p in positions(link)]
+            result = conventions.comparison(lexicon.project, local, words, signs)
+            if result:
+                rule, proof = result
+                if rule == 'saga':
+                    # The spelling alone can also occur with saŋ [choose].
+                    oid = db.execute('''SELECT e.oid,s.oid FROM analysis a
+                        JOIN lex_entry e ON e.entry_id=a.entry_id
+                        JOIN lex_sense s ON s.sense_id=a.sense_id WHERE a.id=?''',
+                        (ids[words[0].analyses[0].id],)).fetchone()
+                    if oid != ('o0037178', 'o0011062'):
+                        continue
+                for word in words:
+                    aid = ids[word.analyses[0].id]
+                    insert(db, 'comparison', aid, rule, compact(proof))
+                    if rule != 'group':
+                        rules[aid] = rule
+
     for c in text.compounds:
         entry, sense, form = definition(lexicon.for_compound(c))
         # PSU title and links are authoritative. A COF has constituent readings
@@ -127,6 +161,7 @@ def import_text(db, text, lexicon, links, resolver, signs):
             if all(link.match in ('exact', 'segmented') for link in group):
                 complete = all(members[link].issubset(c.member_ids) for link in group)
                 resolver.add(Reading(cid, group, c.kind if complete else 'member'))
+    return rules
 
 
 def store_document(db, doc, archive, lexicon, forms, signs, supplement=None):
@@ -152,8 +187,7 @@ def store_document(db, doc, archive, lexicon, forms, signs, supplement=None):
             phrase = ' '.join(tokens[p] for p in positions(link))
             links[link] = insert(db, 'alignment', None, sid, *astuple(link), phrase)
     resolver = Resolver(tokens, links, forms, marks, deleted)
-    if text:
-        import_text(db, text, lexicon, links, resolver, signs)
+    rules = import_text(db, text, lexicon, links, resolver, signs) if text else {}
     supplemental = mtaac.attach(db, doc, supplement) if supplement else None
 
     # Cited context is independently retrievable even for a controlled role
@@ -178,6 +212,10 @@ def store_document(db, doc, archive, lexicon, forms, signs, supplement=None):
                    tokens[pos][start:end], links.get(resolver.links.get(pos)))
         for h in hits:
             insert(db, 'hit', tid, *astuple(h))
+        if f.pieces and status != 'context':
+            basis = conventions.completion(hits, rules, len(f.pieces))
+            if basis:
+                insert(db, 'completion', tid, basis)
         refs = citations['canonical' if layer == 'canonical' else 'default']
         evidence = set().union(*(refs[ref] for ref in f.refs))
         groups = {resolver.links[p] for p in evidence if p in resolver.links}

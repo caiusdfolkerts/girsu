@@ -1,0 +1,57 @@
+case,rule,source,physical,start,end,line,first,last,sha256,review_line,review_first,review_last,note
+1,prefix,P205112,5,1,3,1,2,2,36811eb7f5105fa522314f21cceb40ed186e6558fbe0ec099b841c9474ba00d0,1,2,2,Joined after gap before 3-kam rather than later 4-kam
+2,aform,P129868,14,0,1,9,1,1,45ddd27d680d12952ea489c803a2f7081478db542b95cea4241718610fead5c2,9,1,1,First word before ha-ni-ib2-zi-zi on reverse 3
+3,number,P318582,7,2,3,2,3,3,945f1c75176305ca988b93c84642ebc0972a66f9bfdfd5d57b6e0d6c810889d5,2,3,3,Final numeral after 8 ab2 in first column
+4,attested,P105783,6,3,5,2,4,4,f93e5828f4e5c6ec5a74c08d2b4e1705e26b8214c4a7142cb8d3a1b3f69b9d0c,2,4,4,Joined after the three numerals ending in 6
+5,saga,P106930,13,3,4,8,4,4,440c2923775a5fb246c5a730588a081fff5f1bda41274e3d4c8d625a61e13a32,8,4,4,Between kasz and the gap just before zi-ga line
+6,prefix,P205027,5,2,4,1,3,3,171a02ed73a9d9a260026e66b9619d6a96d6d8bfc57ca11dc4871763f1196cb9,1,3,3,Joined at end of first line after 1(u) 4(disz)
+7,prefix,P249040,13,1,3,9,2,2,09cf8577881f57902ddd0aad9287008af50d78125414b2a05fb85cbc62ffd5dd,9,2,2,Joined after 1(asz) on line immediately before ur-mes
+8,aform,P406430,23,2,3,17,3,3,3c595420ca772a703d8469ca064360a6abfc6d41210c187aabdabc4b95be2b49,17,3,3,Final word after ugula sanga before date line
+9,group,P202585,16,2,3,11,3,4,78bdaad4ef6330a17fb2b5c8ce1db84a91d1acf67842c46e8c9a9a8e23f52ade,11,3,4,Two words after 1 kusz on reverse before nam-ha-ni
+10,group,P112859,8,1,4,3,2,2,4d23c27ac43ee5635c18f0a5f1637d0825e2419343df5da4c0a4bc0d4dcabfc7,3,2,2,Single word between erin2 and szu ba-ti
+11,number,P102430,27,0,1,19,1,1,02441792832066667f0f236a5b6fcf8edbae0ade57e1065f089fdbdc962c51a8,19,1,1,Reverse occurrence immediately followed by 3(iku) GAN2
+12,prefix,P111350,21,1,3,9,2,2,0fc75aa243eaf3e582559506a085dc79e3566b2e95bfc7198c12db62e32603b8,9,2,2,Joined between the name ending in sze3 and restored lugal
+13,group,P116085,18,1,2,13,2,3,9f9999d000ea522da8171d8cb5976845f0dcb631e5c65e850b5fe3629eb9481d,13,2,3,Two words between 1 and lugal-an-ne2 distinguish this occurrence
+14,aform,P111346,20,3,4,13,4,4,79d9697ad2cb4adf003c50cbbe7902b8637dbedf2bf0afb3d882f9dbd3de39a7,13,4,4,Final word after dam before lugal-uszur4-ra despite different restored ending
+15,prefix,P110947,5,1,3,1,2,2,298e688dbfffa9d207567fc1de26f8ba433c52439f55e3465a7e51a3e88f1dbd,1,2,2,One word between 1(diš) and the Suen name
+16,saga,P113536,25,3,4,20,4,4,005fc4ab9a9f7a08ad7e5052d8924fd271b807cf4d1be52e4666472edd773ebe,20,4,4,After dida before 3(ban₂) on reverse 7
+17,saga,P115202,12,3,4,7,4,4,47024954ce837a7d209a5569380603529a80b36d67bcc58715aaac13147690ff,7,4,4,Between dida and a-si on reverse 2
+18,attested,P378149,14,2,3,9,3,3,16ab50acc7100043c47fb10b8019e3e015c856ed157383b0ec83ce4029356244,9,3,3,Between en and maš-e in the final year line
+19,aform,P111380,8,0,1,3,1,1,d5e8bf22237e6db3754ce8a0d9fc6dfbd3d452f966f47ff0a530acf79f64d1db,3,1,1,First word before nu-gar-ra on obverse 3
+20,aform,P111408,15,0,1,10,1,1,4d2f0550e13a494290d1c9516bf434bf6d95766f36854db209327c846fe24fd1,10,1,1,Only word between the x-ra and maškim lines
+21,number,P380255,14,4,5,10,5,5,db6ee3367dbd7cb44e47561270ad0e44f0a73705f779033dce314fb850f3588d,10,5,5,Between al and sar-ta after 5(diš) 2(aš) guruš
+22,aform,P111662,24,1,2,19,2,2,fc33ec483449e4e7abc1620dbc4e903fa43916705923bb11761c98e3174e74dd,19,2,2,After su-su-de₃ just before the maškim line
+23,segmented_number,P205246,12,1,3,8,2,2,d4137a6e1785416332975ab12e692f7be6bfe2cd158d0e8083cce4a27f7583e3,8,2,2,Combined word between 1(diš) and 3(diš)-kam following the nig₂-lam₂ entry
+24,segmented_number,P108625,23,6,7,18,7,8,b30293bc93b6750d44c970c87e4f46c862fda2a0178207e7f26f7c3bfc48b581,18,7,8,Two words between engar and 2(diš)-še₃
+25,segmented_number,P132604,5,1,3,1,2,2,7dfbfaab89d73b69fff5cc9f8ce00d5fb4b9874932d62dbcdf8e2ce6ae3eca22,1,2,2,Combined word between 1(diš) and 3(diš)-kam on opening line
+26,group,P141916,12,0,3,7,1,2,14d6d98e3e67596247d6ad43b186778656016fcdfc2e3ffd7bd36881115863ed,7,1,2,Entire first reverse line after the ma-na entry and before dingir-re-ne-še₃
+27,number,P205534,5,1,2,1,2,2,4225a141422441868e2e40c0ed1289ad394e90e81aeb780ee6f98f3db6267a3e,1,2,2,Opening occurrence between udu and sila₃ before the 3(u) 6(diš) entry
+28,group,P124808,5,2,4,1,3,3,a8dc6dadca65fbba00f6626ba87d6011024ef6127a35f5dc7b55b311355c311b,1,3,3,Only remaining word after nam-mah-{d}ba-ba₆ before next half-unit line
+29,number,P340208,9,7,8,5,8,8,be43dccbd6ea5a6a70c9b40095228141905d90bc6a05aea3b1a4cfdde3190725,5,8,8,Between tug₂ and us₂ on the last obverse line
+30,number,P206183,32,0,1,22,1,1,14847a8bbe60648bed57f989380bc90e0c40647b319a5a9f5727d9eb9da29096,22,1,1,Starts column II line 9 before ša₃-bi-ta and two su-su lines
+31,number,P110119,22,0,1,17,1,1,9270ea3ba4d20ccc24c900a3694fe59d582e07db805ac259e8ff9242f710d5ed,17,1,1,First count before guruš and the second count of four at column end
+32,attested,P110612,11,2,3,7,3,3,1e9220963c4b5360466b09870d9d2e4eb7f99847b37962399790ab87a951ef71,7,3,3,Final tuš follows lu₂-sukkal-an-ka as in the parallel endings on lines 3 and 5
+33,aform,P208168,14,0,1,10,1,1,e584e5de8a1c4413eebbf5b82ffcbf522c5c7e6ed3dcc1ab1e7353113fe35528,10,1,1,Only word between the second sar-ta entry and the broken sanga-me line
+34,segmented_number,P132719,5,1,3,1,2,2,f945c2575a6ce2f824a46c8b2a06d743b196caac7b48a9e30c51beff976b0226,1,2,2,Joined word with restored za between 1(diš) and 3(diš)-kam
+35,segmented_number,P205040,5,1,3,1,2,2,00ae1dfa9756517c424af52eb790c553b5643e2f116053a556286adbae5be814,1,2,2,Joined word between 2(diš) and 4(diš)-kam
+36,prefix,P107095,15,4,6,10,5,5,27abfbaf6fde1eccb82dc068c5d5c72a680a4b78d0dfa7be052607af0bf81658,10,5,5,Reverse total with 2(aš) and siki before the joined word and 3(diš)-kam after
+37,prefix,P115283,5,2,4,1,3,3,df9c9dd3aeedcf832e5bfe83eb5106afb186bdfeaa283005bf467e4ab43ff58b,1,3,3,Single final word after both opening numerals and before the ki line
+38,number,P102151,43,2,3,32,3,3,9515bddae608f338aad8d40415a0541daeb363ecec74792fdf41923941571cfd,32,3,3,Third count after 2(burʾu) and before supplied GAN₂ at reverse column I end
+39,segmented_number,P113257,10,3,5,5,4,4,3756b7da9fd6eaa4ed5aff35438594b7d699ec04e0b5d93285c6a8e5498a633f,5,4,4,Joined word between 7(diš) and 4(diš)-kam on the line between two weights
+40,attested,P375152,5,1,2,1,2,2,30d2cca31132ace4f28958f1593137bc42b93cfdb2da3f577afdcdfcc4d99f57,1,2,2,First gun₂ between 1(aš) and siki on the line containing tug₂-guz-za
+41,saga,P379881,5,4,5,1,5,5,172690c5f388b6baa951020eb37128b2314d249012c10b34448e07c9a9065ba1,1,5,5,First line ends in sag₁₀ after šim and precedes ug₃-IL₂
+42,group,P132220,8,0,2,4,1,1,ffc4a647a960c505cb5ea520d272bff79b71abfaefce43ddd04c4065bb39216e,4,1,1,Single joined word on the last line after gir₂-su{ki}
+43,attested,P134148,9,2,3,5,3,3,b9797d336649cb51a87425008864a5a0c1679b5af1a69502a9c6338834a6de84,5,3,3,Between udu-nita₂ and {d}iškur on o 5
+44,aform,P318622,13,1,2,9,2,2,fbec770b882858b21d645382430ecf2b493417aec908bfa987ee03a91168cb44,9,2,2,After e₂ before the next line beginning 5(geš₂)
+45,group,P114642,13,5,6,6,6,7,f45d9f4813ed3ed65552da3bc3f0b5db6849fde9e12ab1c3cc4d1fbd199cf077,6,6,7,Both words after ma-na on the envelope before kišib₃
+46,prefix,P116072,16,2,4,11,3,3,5b4eacb7c2f0af79d7d651d6d6478f159be4c184327c1f1d84a2e23626c1198a,11,3,3,Single joined word after ur-mes in the first of three repeats
+47,saga,P119712,5,4,5,1,5,5,d354d13bc04eb23fc3217390566f5def717f06d3977d7bb19b066680169fe9b7,1,5,5,Between nig₂-ar₃-ra and gur
+48,group,P132322,8,0,1,4,1,2,2643a8acbafb52e44ec4877a78e3fe0e184ebae6fa2cb1d998f602d3ad2d1472,4,1,2,Both words preceding du₈-da-še₃ on the final obverse line
+49,segmented_number,P115676,29,4,5,23,5,6,ed9f603ad8167205b5d1290ebf3505ec3cadef975c7ab14ed96814b58af64a51,23,5,6,Split between 1(diš) and 2(diš)-še₃ on r 6
+50,segmented_number,P141910,18,1,3,12,2,2,81d64dc7eb0206f57a9194156886b2e63cf3a2419f189e83013c92d30001e277,12,2,2,Joined after x before 4(diš)-kam following lugal-ab-ba-ta
+51,attested,P133045,23,2,3,9,3,3,865fb6863f44a11d58d5c49f5a45ab514dedda8a923137f5e69d649742436e94,9,3,3,Between en and maš₂-e on the last reverse line
+52,attested,P111583,7,2,3,3,3,3,5b693adef549a94bce5d04b1ea999d898ce3e2ac323487b3856e9d3c30a6182f,3,3,3,Between 1/2(diš) and 1(diš) on the dagal-bi line
+53,saga,P127676,31,3,4,26,4,4,5ee2c05d55df6cde3782743fc2907374eb8c5c5de62ab77044290abeed206bda,26,4,4,After kaš before the 6(diš) sila₃ ninda sequence
+54,attested,P100308,6,2,3,2,3,3,10d5d7cebba80d9d38a321e54581a37b8545334e7f98466d7788a96ac49bb1ca,2,3,3,Between 1(diš) and 3(diš) on the gid₂-bi line
+55,saga,P114996,5,3,4,1,4,4,90ae1ee0dac98383e25879d994c4531900f9e21de861772bcdd0462d8b78a29c,1,4,4,Final word after kaš on the opening line before 1(u)
+56,saga,P132566,5,5,6,1,6,6,22a440cb63437b5cdfe24957e788d1e18dc77a8612cb890c7628f4c428971ff7,1,6,6,Final word after kaš on the line beginning 3(barig) 5(ban₂)

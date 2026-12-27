@@ -35,6 +35,12 @@ def cues(original):
                     yield n, j, "receipt_on_rate"
                     break
         if not consistency.MARKED.search(" ".join(words)):
+            # A count and a single hyphenated word, optionally followed by
+            # filiation. Count the shape even when the word is not a name.
+            if (words[0] == "1(disz)" and (len(words) == 2 or len(words) >= 4 and words[2] == "dumu")
+                    and "-" in words[1] and "(" not in words[1]):
+                yield n, 1, "counted_person"
+                yield n, 1, "counted_party"
             if len(words) == 2:
                 if words[0] == "ki" and words[1].endswith("-ta"):
                     yield n, 1, "source"
@@ -118,8 +124,10 @@ def observations(original, record):
 
     mentions = {m["id"]: m for m in record["mentions"]}
     for m in mentions.values():
-        if m["kind"] == "person" and (m["search_form"] or "").endswith("-ta"):
-            mark("source_suffix", m)
+        if m["kind"] == "person":
+            mark("counted_person", m)
+            if (m["search_form"] or "").endswith("-ta"):
+                mark("source_suffix", m)
     for r in record["relations"]:
         if r["type"] == "title" and (r["value"] or {}).get("code") == "farmer":
             mark("farmer", r)
@@ -138,6 +146,8 @@ def observations(original, record):
             if p["ref"] in mentions:
                 role = "farmer_party" if p["role"] == "document_party" else p["role"]
                 mark(role, mentions[p["ref"]])
+                if p["role"] == "document_party" and mentions[p["ref"]]["kind"] == "person":
+                    mark("counted_party", mentions[p["ref"]])
                 if p["role"] == "unclassified" and "kiszib3" in (p.get("native_label") or ""):
                     mark("attribution", mentions[p["ref"]])
         action = entry.get("action") or {}

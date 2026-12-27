@@ -6,6 +6,17 @@ from maintenance import comparisons as c
 
 
 class CueComparisonTests(unittest.TestCase):
+    def test_counted_names_and_documentary_roles_are_independent(self):
+        body = "&P000001 = Example\n1. 1(disz) lu2-kal-la dumu ur-mes\n2. 1(disz) ku3-babbar\n"
+        link = self.record["entries"][0]["participants"][0]
+        link["role"] = "document_party"
+        first = c.observations(body, self.record)
+        self.assertEqual(first, {(2, 1, "counted_party"): 1, (2, 1, "counted_person"): 1,
+                                 (3, 1, "counted_party"): 0, (3, 1, "counted_person"): 0})
+        link["role"] = "associated_person"
+        first[2, 1, "counted_party"] = 0
+        self.assertEqual(c.observations(body, self.record), first)
+
     def test_receipt_rate_comparison_counts_documents_independent_of_entry_count(self):
         body = "1. [sze]-bi\n2. sze-bi\n"
         receipt = dict(type="receipt", state="source_asserts_completed", evidence=[])

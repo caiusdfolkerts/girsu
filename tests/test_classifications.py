@@ -72,3 +72,42 @@ class ClassificationTests(unittest.TestCase):
         self.entry.pop("purposes")
         with self.assertRaisesRegex(ValueError, "linked"):
             self.apply()
+
+    def test_title_preserves_the_native_office_and_bearer(self):
+        self.title["value"]["code"] = "unclassified"
+        self.title["evidence"] = ["e2"]
+        self.record["mentions"][0]["kind"] = "person"
+        self.record["qualifications"] = []
+        self.changes = [["title", "r", "unclassified", "overseer", "ugula", "L2 names the office."]]
+        expected = deepcopy(self.title)
+        expected["value"]["code"] = "overseer"
+        for field in ["/value", "/value/code", "/subject_id"]:
+            q = dict(id="q2", support="ambiguous", targets=[dict(record_id="r", field=field)])
+            self.record["qualifications"].append(q)
+            with self.assertRaisesRegex(ValueError, "office|disputed"):
+                self.apply()
+            self.record["qualifications"].pop()
+        self.title["evidence"] = ["e3"]
+        with self.assertRaisesRegex(ValueError, "office"):
+            self.apply()
+        self.title["evidence"] = ["e2"]
+        self.assertEqual(self.apply()[0]["field"], "value/code")
+        self.assertEqual(self.title, expected)
+
+    def test_item_requires_the_anchored_form_and_an_adopted_type(self):
+        self.text = self.text.replace(b"ugula", b"dabin")
+        self.record["document"]["source_version"]["sha256"] = digest(self.text)
+        item = dict(id="i", native_term_id="atf:dabin", designation=["e2"], type_id="unclassified")
+        self.entry["items"] = [item]
+        self.changes = [["item", "i", "unclassified", "flour", "dabin", "L2 names the flour."]]
+        self.record["qualifications"].append(
+            dict(id="q2", support="ambiguous", targets=[dict(record_id="i", field="/type_id")]))
+        with self.assertRaisesRegex(ValueError, "disputed"):
+            self.apply()
+        self.record["qualifications"].pop()
+        item["designation"] = ["e3"]
+        with self.assertRaisesRegex(ValueError, "designation"):
+            self.apply()
+        item["designation"] = ["e2"]
+        self.apply()
+        self.assertEqual(item, dict(id="i", native_term_id="atf:dabin", designation=["e2"], type_id="flour"))

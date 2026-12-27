@@ -1,4 +1,4 @@
-"""Reproduce assessed participant, expenditure and purpose classifications.
+"""Reproduce assessed classifications of participants, actions and objects.
 
 Each row binds an exact version to a list of (kind, ID, prior, result,
 construction, grounds). These are decisions about specified occurrences.
@@ -8,9 +8,11 @@ A recurring word or the most frequent label is insufficient to make one.
 from functools import cache
 from pathlib import Path
 import re
+from urllib.parse import unquote
 
 from .storage import canonical, require
-from .validator import _witness, local_index
+from .validator import _witness, local_index, native_term_id
+from .validator.titles import TITLE_CODES
 
 
 @cache
@@ -41,6 +43,16 @@ def _extend_role(index, link, claim):
     q["targets"].append(dict(record_id=link["id"], field="/role"))
 
 
+def _office(index, relation, evidence, term, code):
+    """Keep the original bearer and full written form, including case or plural."""
+    bearer = index[relation["subject_id"]]
+    words = " ".join(evidence[a] for a in relation["evidence"])
+    return (relation["type"] == "title" and relation["value"]["native_term"] == term
+            and bearer["kind"] in {"person", "unnamed_role_holder", "collective"}
+            and TITLE_CODES.get(term) == code
+            and re.search(rf"(?:^|\s){re.escape(term)}(?:-me|-sze3)?(?:$|\s)", words))
+
+
 def repair(record, changes, original):
     index = local_index(record)
     evidence, _ = _witness(record["document"], original)
@@ -48,6 +60,7 @@ def repair(record, changes, original):
     roles = {p["id"]: e for e in entries for p in e.get("participants") or []}
     actions = {e["action"]["id"]: e for e in entries if e.get("action")}
     purposes = {link["ref"] for e in entries for link in e.get("purposes") or []}
+    items = {i["id"] for e in entries for i in e.get("items") or []}
     protected = {(t["record_id"], t["field"].split("/")[1])
                  for q in record["qualifications"]
                  if q["support"] != "well_supported" or "alternatives" in q
@@ -55,12 +68,15 @@ def repair(record, changes, original):
     edits = []
     for kind, key, old, new, context, reason in changes:
         obj = index[key]
-        field = {"purpose": "category", "state": "state", "role": "role"}[kind]
-        require(reason.strip() and obj[field] == old and (key, field) not in protected,
+        field = {"purpose": "category", "state": "state", "role": "role",
+                 "title": "value/code", "item": "type_id"}[kind]
+        parent, name = (obj["value"], "code") if kind == "title" else (obj, field)
+        require(reason.strip() and parent and parent[name] == old and new and old and old != new
+                and (key, field.split("/")[0]) not in protected,
                 f"{key}: changed or disputed {field}")
         if kind == "role":
             host = roles[key]
-            require(old in {"document_party", "associated_person"} and new != old
+            require(old in {"document_party", "associated_person"}
                     and new in {"associated_person", "beneficiary", "intermediary", "supervisor", "source"}
                     and obj["ref"] and (key, "ref") not in protected
                     and (host["id"], "participants") not in protected
@@ -76,11 +92,20 @@ def repair(record, changes, original):
                     and (actions[key]["id"], "action") not in protected
                     and "zi-ga" in re.sub(r"[\[\]<>#!?]", "", words),
                     f"{key}: expected an attested expenditure caption")
+        elif kind == "title":
+            require(old == "unclassified" and (key, "subject_id") not in protected
+                    and _office(index, obj, evidence, context, new),
+                    f"{key}: expected a supported native office")
+        elif kind == "item":
+            require(key in items and obj["designation"]
+                    and obj["native_term_id"] == native_term_id(obj["designation"], evidence)
+                    and unquote(obj["native_term_id"][4:]) == context,
+                    f"{key}: changed item designation")
         else:
             require(key in purposes and old == "other" and new == "travel_provision"
                     and obj["native_term"] in {"kaskal", "kaskal-sze3", "kaskal-sze3#"}
                     and any(obj["native_term"] in evidence[a] for a in obj["evidence"]),
                     f"{key}: expected a linked road provision")
-        obj[field] = new
+        parent[name] = new
         edits.append(dict(id=key, field=field, prior=old, result=new, context=context, reason=reason))
     return edits

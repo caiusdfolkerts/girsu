@@ -79,7 +79,7 @@ class AnnotationTests(unittest.TestCase):
         doc = dict(source_id="P123456", source_version={"sha256": "x"})
         r = dict(document=doc, measurements=[m], qualifications=[q, hold], reasoning=[note])
         pin = digest(encode([doc["source_version"], m, q, note]))
-        with patch.object(annotations, "_screened", return_value={"P123456": {"q": ("m", pin)}}):
+        with patch.object(annotations, "_screened", return_value={"P123456": {("q", "m"): pin}}):
             absent = deepcopy(r)
             absent["qualifications"].pop()
             self.assertFalse(annotations.expression_targets(absent))
@@ -91,6 +91,24 @@ class AnnotationTests(unittest.TestCase):
             self.assertEqual(hold["targets"][0]["field"], "/adopted")
             self.assertIsNone(m["adopted"])
             self.assertFalse(annotations.expression_targets(r))
+
+    def test_shared_assessment_preserves_unscreened_and_fully_lost_amounts(self):
+        doc = dict(source_id="P123456", source_version={"sha256": "x"})
+        measurements = [dict(id=k, adopted=None, expression=dict(terms=[dict(id="t"+k, number=n)]))
+                        for k, n in zip("abcd", ("1", "2", None, "4"))]
+        q = dict(id="q", reasoning_ref="r", support="well_supported",
+                 targets=[dict(record_id=m["id"], field="/adopted") for m in measurements])
+        note = dict(id="r", text="The two opening coefficients survive.")
+        hold = dict(id="h", support="unresolved", null_reason="unreadable",
+                    targets=deepcopy(q["targets"]))
+        row = dict(document=doc, measurements=measurements, qualifications=[q, hold], reasoning=[note])
+        pins = {("q", m["id"]): digest(encode([doc["source_version"], m, q, note]))
+                for m in measurements[:3]}
+        with patch.object(annotations, "_screened", return_value={"P123456": pins}):
+            self.assertEqual(len(annotations.expression_targets(row)), 2)
+            self.assertEqual([x["field"] for x in q["targets"]], ["/expression"]*2 + ["/adopted"]*2)
+            self.assertTrue(all(x["field"] == "/adopted" for x in hold["targets"]))
+            self.assertFalse(annotations.expression_targets(row))
 
     def test_require_the_whole_attested_year_and_its_own_assessment(self):
         atf = b"&P123456 = Test\n1. mu king\n2. temple built\n3-4. [mu king] did\n"

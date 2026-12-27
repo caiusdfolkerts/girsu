@@ -56,8 +56,8 @@ def _screened():
     path = Path(__file__).with_name("evidence") / "expressions.tsv"
     for line in path.read_text(encoding="utf-8").splitlines():
         sid, q, m, binding = line.split("\t")
-        require(q not in result[sid], f"{sid}/{q}: repeated expression decision")
-        result[sid][q] = m, binding
+        require((q, m) not in result[sid], f"{sid}/{q}/{m}: repeated expression decision")
+        result[sid][q, m] = binding
     return dict(result)
 
 
@@ -73,25 +73,29 @@ def expression_targets(record):
             for t in q["targets"]}
     changes = []
     for i, q in enumerate(record["qualifications"]):
-        if q["id"] not in screened:
+        if q["support"] != "well_supported" or "alternatives" in q or "null_reason" in q:
             continue
-        mid, fingerprint = screened[q["id"]]
-        m = index.get(mid)
-        reason = index[q["reasoning_ref"]]
-        if digest(encode([doc["source_version"], m, q, reason])) != fingerprint:
-            continue
-        if ((mid, "/adopted") not in held or m["adopted"] is not None or not m["expression"]
-                or q["support"] != "well_supported" or "alternatives" in q or "null_reason" in q):
-            continue
-        if not any(t["number"] is not None and (t["id"], "/number") not in held
-                   for t in m["expression"]["terms"]):
-            continue
+        pending = []
         for j, target in enumerate(q["targets"]):
-            if target == {"record_id": mid, "field": "/adopted"}:
-                target["field"] = "/expression"
-                changes.append((f"/qualifications/{i}/targets/{j}/field", "/adopted", "/expression",
-                                f"The reading of {mid} concerns surviving terms. Its full value "
-                                "has a separate unresolved assessment."))
+            mid = target["record_id"]
+            fingerprint = screened.get((q["id"], mid))
+            if not fingerprint or target["field"] != "/adopted" or (mid, "/adopted") not in held:
+                continue
+            m = index[mid]
+            reason = index[q["reasoning_ref"]]
+            if digest(encode([doc["source_version"], m, q, reason])) != fingerprint:
+                continue
+            if m["adopted"] is not None or not m["expression"]:
+                continue
+            if any(t["number"] is not None and (t["id"], "/number") not in held
+                   for t in m["expression"]["terms"]):
+                pending.append((j, mid))
+        # All sibling bindings refer to the unmodified qualification.
+        for j, mid in pending:
+            q["targets"][j]["field"] = "/expression"
+            changes.append((f"/qualifications/{i}/targets/{j}/field", "/adopted", "/expression",
+                            f"The reading of {mid} concerns surviving terms. Its full value "
+                            "has a separate unresolved assessment."))
     return changes
 
 

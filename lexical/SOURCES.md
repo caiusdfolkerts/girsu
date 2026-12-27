@@ -25,6 +25,29 @@ The table gives internal export dates. Exact SHA-256 pins in [build.py](build.py
 
 The [MTAAC project](https://cdli-gh.github.io/mtaac/) supplies additional, sparse morphology. Of 138 overlapping annotated files, 18 projected sources fall outside the selected ORACC catalogues. `to_annotate` provides no usable segmentation or POS columns for the overlapping material. Keep the 3,281 rows from `to_dict` and `external` including irregular column counts. Retain the source header, original word ID, unmodified row, SEGM and XPOSTAG and apply the same occurrence and completeness requirements. Empty segmentation placeholders including `?` and `_[_]` produce no hit. A projected reading can never supply an ePSD2 sense.
 
+## Downloading the archives
+
+Normally `python3 -m lexical fetch --resources ../resources` downloads and verifies these archives. If your Python installation cannot validate the TLS chain but your system curl can, run the following from the repository root in a POSIX shell. Use a fresh directory or a directory containing only these pinned files. The final command verifies the downloads.
+
+```sh
+(
+  set -e
+  mkdir -p ../resources
+  for name in epsd2-admin-ur3 epsd2-admin-lagash2 epsd2-admin-oakk epsd2 ogsl mtaac-gold; do
+    url="https://oracc.museum.upenn.edu/json/$name.zip"
+    if test "$name" = mtaac-gold; then
+      url="https://api.github.com/repos/cdli-gh/mtaac_gold_corpus/zipball/66e0643efd230401210e27db353ebb6d7228b1bb"
+    fi
+    file="../resources/$name.zip"
+    if ! test -e "$file"; then
+      curl --fail --location --proto '=https' --retry 2 "$url" -o "$file.part"
+      mv "$file.part" "$file"
+    fi
+  done
+  python3 -m lexical fetch --resources ../resources
+)
+```
+
 ## From passage to occurrence
 
 1. **Find the evidence.** Read the verified canonical and default streams and their exact original witnesses. Keep the source ID, canonical version, default hash, original hash, field pointer, nearest owner and anchors. Decode `atf:` exactly once with an exact round trip. Dedicated designations reproduce the cited token slices. Mentions retain line breaks between spans. For a shared citation require a unique verbatim selection in source order. A continuous run can pass from the end of one physical line to the start of the next. A lone `@reverse` directive marks a face turn and contributes no word. Across gaps, require explicit line breaks between complete consecutive cited spans, following the [Girsu evidence convention, §3](../docs/schema/CORE_REFERENCE_CONVENTIONS_V1.md). Retain the actual positions. A code, English description or ambiguous position supplies no direct reading.

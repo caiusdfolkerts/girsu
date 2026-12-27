@@ -132,7 +132,7 @@ PYTHONPATH=. python3 lexical/validation/draw.py --archive "$zip" > ../passages.c
 
 The passage verifier checks the 138 sampled proposals and the 22 blank and 21 deletion cases and prints the digest of the displayed passages. The last command redraws the sample from all eligible documents. Judgments are recorded separately and require reading the passages. The original draw used a compressed projection of the two sources. The earlier review reproduced the 137 retained passages from the original files. The replacement, the displaced proposal and the 22 supplementary links were checked against their original source records and archive members.
 
-The upstream `python3 girsu.py verify` command reports a pre-existing checksum mismatch for `README.md` at f22104f. A separate comparison found no other mismatch in the 592 manifest entries. The lexical verifier checks all input partitions and their indices against the unchanged manifest. Neither the upstream README nor its manifest has been rewritten.
+The upstream `python3 girsu.py verify` command reports a pre-existing checksum mismatch for `README.md` at f22104f. A separate comparison found no other mismatch in the 592 manifest entries. This release branch adds a README link and updates its manifest entry, the new lexical files and the aggregate sizes. All source partitions, indices and their recorded checksums are unchanged. Run `python3 girsu.py verify` for the whole checkout.
 
 * Reviewed alignment module SHA-256 `14a64eca8686ef3ef6d7652421b754ca74d01ec446e846c568768e46e3bffd54`
 * Masked item passages SHA-256 `12474018ab46574c19a35fd1bb96fa32949be2ada3738e7c7797f3f87028aca8`

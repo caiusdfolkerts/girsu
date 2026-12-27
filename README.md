@@ -3,6 +3,11 @@
 I'm trying to reconstruct Ur III from cuneiform accounting tablets. 
 
 This project is work in progress. If you have ideas for how I can scale this project, email me at caiusdfolkerts@gmail.com!
+
+## Lexical index
+
+The [lexical release](lexical/release/README.md) indexes 641,808 written fields and links them to ORACC/ePSD2 where the passages correspond. It preserves alternate readings. You can [download the item vocabulary](lexical/release/item-vocabulary.jsonl), inspect the [occurrence files](lexical/release/occurrences/) or [build a searchable SQLite index](lexical/README.md). The [validation notes](lexical/validation/README.md) explain what has been checked and where uncertainty remains.
+
 ## Some background
 
 First of all, here's some history:

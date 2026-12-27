@@ -4,7 +4,18 @@ Start with a field. In P114836, ePSD2 lemmatizes `udu` as a sheep word. Girsu cl
 
 This is a read-only companion to the [Girsu graph](../docs/SEMANTICS.md). Python 3.11+ and its standard library suffice. Run from the repository root with the database and resources beside the checkout.
 
-The examples use the supplied `girsu-lexical.sqlite3`. If you have only the compressed copy, unpack once with `gunzip -k ../girsu-lexical.sqlite3.gz` on a disk with 2 GB free. For a lookup or a Python batch without unpacking, pass the `.gz` path instead. That option needs SQLite deserialization and about 4 GB of free memory while opening the database. It reads the whole file each time. Use an unpacked destination for `build` and `update`.
+## Getting started
+
+The [release files](release/README.md) include all current written fields, the vocabulary and a small Python example that needs no build or network access. To run the queries below, build the full SQLite index once. The six [source archives](SOURCES.md) total about 775 MiB and the derived database occupies about 1.8 GiB. Allow additional space for SQLite temporary files.
+
+```sh
+db=../girsu-lexical.sqlite3
+python3 -m lexical fetch --resources ../resources
+python3 -m lexical --db "$db" build --resources ../resources
+python3 -m lexical --db "$db" verify
+```
+
+If Python lacks an up-to-date CA bundle, use the [HTTPS download instructions](SOURCES.md#downloading-the-archives). Every archive must match the pinned SHA-256 before import. Once the files are local the full workflow runs offline.
 
 ```sh
 db=../girsu-lexical.sqlite3
@@ -86,7 +97,8 @@ For located fields `resolution=context` means contextual coverage of all pieces.
 ## Build and update
 
 ```sh
-# Omit fetch for the supplied offline release. Existing files are checked.
+db=../girsu-lexical.sqlite3
+# Existing archives are checked and reused.
 python3 -m lexical fetch --resources ../resources
 python3 -m lexical --db "$db" build --resources ../resources
 python3 -m lexical --db "$db" update --resources ../resources

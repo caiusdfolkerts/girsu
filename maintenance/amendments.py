@@ -5,7 +5,7 @@ from pathlib import Path
 
 from . import (
     calendar_keys, case_endings, classifications, correspondence, designations, durations,
-    held_spellings, local_designations, oil, oil_denominations, oil_portions, option_rules,
+    held_spellings, item_holds, local_designations, oil, oil_denominations, oil_portions, option_rules,
     ordinals, receipt_scopes,
 )
 from .storage import canonical, digest, encode, require
@@ -73,7 +73,7 @@ def plans():
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
         durations, case_endings, classifications, local_designations, ordinals, calendar_keys,
-        receipt_scopes, held_spellings,
+        receipt_scopes, held_spellings, item_holds,
     )
     passes = [
         ("item_labels", designations.apply, designations.decisions("item_labels.jsonl").items()),

@@ -44,6 +44,31 @@ class DefaultTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "version"):
             materialize(dict(envelope, record_json=envelope["record_json"] + " "), original)
 
+    def test_receipt_completion_does_not_decide_the_recipient(self):
+        entries = self.graph.record("P375059")["entries"]
+        self.assertEqual(len(entries), 5)
+        for entry in entries:
+            self.assertEqual(entry["action"]["type"], "receipt")
+            self.assertIsNone(entry["action"]["state"])
+            self.assertEqual([p["ref"] for p in entry["participants"] if p["role"] == "recipient"],
+                             ["m7"])
+
+    def test_journey_origins_survive_an_unresolved_traveller_group(self):
+        journey = self.graph.record("P206208")["entries"][6]
+        self.assertIsNone(journey["group_members"])
+        self.assertEqual([(p["ref"], p["role"]) for p in journey["places"]],
+                         [("m7", "origin"), ("m8", "origin")])
+
+    def test_held_rate_does_not_erase_the_next_written_expression(self):
+        first, second = self.graph.record("P142506")["entries"][:2]
+        self.assertIsNone(first["measurements"][1]["expression"])
+        measure = second["measurements"][1]
+        self.assertIsNone(measure["adopted"])
+        expression = measure["expression"]
+        self.assertEqual(expression["rule"], "unresolved")
+        self.assertEqual([(t["number"], t["unit"]) for t in expression["terms"]],
+                         [("20", None), ("2", "barig"), ("3", "ban2"), ("1", "sila3")])
+
     def test_historical_title_retention(self):
         # The older explicit retention instruction belongs to these bytes alone.
         version = "5c2fc1ddd8fe13a2325d7ce50322a00469f843d9dc76b1cb7e2513f5bc499b81"

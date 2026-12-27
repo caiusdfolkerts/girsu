@@ -63,6 +63,32 @@ class ClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "competing"):
             self.apply()
 
+    def test_role_wording_cannot_change_independent_claims(self):
+        self.q["reasoning_ref"] = "note"
+        self.record["reasoning"] = [dict(id="note", text="Association")]
+        self.changes.append(["wording", "note", "Association", "Supervisor", "q1", "Office scope."])
+        self.record["qualifications"].append(dict(self.q, id="q2"))
+        with self.assertRaisesRegex(ValueError, "single accompanying"):
+            self.apply()
+
+    def test_roster_wording_preserves_the_local_name_hold(self):
+        target = dict(record_id="m", field="/kind")
+        self.q.update(reasoning_ref="note", support="unresolved", targets=[target])
+        self.record["reasoning"] = [dict(id="note", text="Kind open. Party.")]
+        self.entry["participants"][0]["role"] = "document_party"
+        self.changes = [
+            ["role", "p", "document_party", "associated_person", "list", "Roster context."],
+            ["wording", "note", "Kind open. Party.", "Kind open. Local association.", "q1",
+             "The named slot is clear."]]
+        for field in ["/role", "/literal", "/type_id"]:
+            record = deepcopy(self.record)
+            record["qualifications"][0]["targets"][0]["field"] = field
+            with self.assertRaisesRegex(ValueError, "single accompanying"):
+                classifications.repair(record, self.changes, self.text)
+        before = deepcopy(self.q)
+        self.apply()
+        self.assertEqual(self.q, before)
+
     def test_unrelated_evidence(self):
         self.action["evidence"] = ["e4"]
         with self.assertRaisesRegex(ValueError, "expenditure"):

@@ -57,6 +57,18 @@ def _supported(q):
     return q["support"] == "well_supported" and "alternatives" not in q
 
 
+def _role_note(q, index, roles, changes):
+    """A name or commodity may be unresolved while its roster context is clear."""
+    if q["support"] != "unresolved" or "alternatives" in q or not q["targets"]:
+        return False
+    related = set()
+    for kind, key, *_ in changes:
+        if kind == "role":
+            related.update((index[key]["ref"], field) for field in ("/kind", "/search_form"))
+            related.update((i["id"], "/type_id") for i in roles[key].get("items") or [])
+    return all((t["record_id"], t["field"]) in related for t in q["targets"])
+
+
 def repair(record, changes, original):
     index = local_index(record)
     evidence, _ = _witness(record["document"], original)
@@ -69,7 +81,7 @@ def repair(record, changes, original):
                  for q in record["qualifications"]
                  if not _supported(q)
                  for t in q["targets"]}
-    revised_items = {key for kind, key, *_ in changes if kind in {"item", "inferred"}}
+    revises_class = any(kind in {"item", "inferred", "role"} for kind, *_ in changes)
     edits = []
     for kind, key, old, new, context, reason in changes:
         obj = index[key]
@@ -114,8 +126,10 @@ def repair(record, changes, original):
                     f"{key}: missing positive assessment of the inferred class")
         elif kind == "wording":
             q = index[context]
-            require(revised_items and _supported(q) and q["reasoning_ref"] == key,
-                    f"{key}: expected accompanying item assessment")
+            require(revises_class and q["reasoning_ref"] == key
+                    and (_supported(q) or _role_note(q, index, roles, changes))
+                    and sum(c["reasoning_ref"] == key for c in record["qualifications"]) == 1,
+                    f"{key}: expected a single accompanying assessment")
         else:
             require(key in purposes and old == "other" and new == "travel_provision"
                     and obj["native_term"] in {"kaskal", "kaskal-sze3", "kaskal-sze3#"}

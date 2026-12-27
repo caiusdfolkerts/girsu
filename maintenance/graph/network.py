@@ -226,6 +226,20 @@ class Network:
         self.inferred[output] = result
         self.values[output] = value
 
+    def quantity_function(self, key):
+        return self.measurements[key]["function"] in {"amount", "duration", "relative_work"}
+
+    def recipe_functions(self, output, recipe, inputs):
+        # A recipe can check an adopted rate numerator, but cannot supply the
+        # missing denominator, population or period of a withheld rate.
+        if not self.quantity_function(output):
+            target = self.measurements[output]
+            if target["function"] != "rate" or "numerator" not in (target["adopted"] or {}):
+                return False
+        return all(self.quantity_function(k) or
+                   (recipe["operation"] == "multiply" and self.measurements[k]["function"] == "rate")
+                   for k in inputs)
+
     def close(self):
         """Close unique missing terms and explicit recipes without overwriting source values."""
         failed = set()
@@ -236,7 +250,7 @@ class Network:
                     continue
                 ids = [membership["target_measurement_ref"], *membership["member_measurement_ids"]]
                 unknown = [k for k in ids if self.values[k] is None]
-                if len(unknown) != 1 or unknown[0] in failed:
+                if len(unknown) != 1 or unknown[0] in failed or not all(map(self.quantity_function, ids)):
                     continue
                 output = unknown[0]
                 known = [k for k in [*ids[1:], ids[0]] if k != output]
@@ -254,6 +268,8 @@ class Network:
                     continue
                 recipe = measurement["derivation"]
                 inputs = recipe_inputs(recipe, self.memberships)
+                if not self.recipe_functions(key, recipe, inputs):
+                    continue
                 value = self.calculate(recipe, inputs)
                 if value is not None:
                     self.solve(key, value, [recipe["id"], *inputs], "D1", [k for k in inputs if k in self.inferred])
@@ -301,6 +317,8 @@ class Network:
             return dict(result, status="unresolved", reason="adopted_value_unresolved")
         if any("components" not in v for v in values):
             return dict(result, status="unresolved", reason="quantity_unresolved_or_rate")
+        if not all(map(self.quantity_function, members)):
+            return dict(result, status="unresolved", reason="unresolved_or_nonquantity_function")
         if any(v["dimension"] is None for v in values):
             return dict(result, status="unresolved", reason="unknown_dimension")
         if len({basis(v) for v in values}) != 1:
@@ -311,6 +329,8 @@ class Network:
         reason = None
         if original is None or "components" not in original:
             reason = "adopted_value_unresolved" if original is None else "quantity_unresolved_or_rate"
+        elif not self.quantity_function(target):
+            reason = "unresolved_or_nonquantity_function"
         elif original["dimension"] is None:
             reason = "unknown_dimension"
         elif basis(subtotal) != basis(original):
@@ -334,6 +354,8 @@ class Network:
         inputs = recipe_inputs(recipe, self.memberships)
         result = {"output": self.refs[key], "recipe": recipe,
                   **self.context([self.entry_of[key], key, recipe["id"], *inputs], "D1")}
+        if not self.recipe_functions(key, recipe, inputs):
+            return dict(result, status="unresolved", reason="unresolved_or_nonquantity_function")
         if recipe["operation"] == "multiply" and any(
                 "numerator" in (self.values[k] or {}) and not self.values[k].get("population_ref") for k in inputs):
             return dict(result, status="unresolved", reason="rate_population_not_identical")

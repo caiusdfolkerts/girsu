@@ -59,34 +59,46 @@ def _cow_head(item, evidence):
     return bool(_COW.match(phrase) and not _MIXED.match(phrase))
 
 
-def repair_cattle(record, original):
-    """Repair known native classes, preserving qualifiers and conditional readings."""
+def _matches(record, original):
     items = {x["id"]: (f"/entries/{ei}/items/{ii}", x)
              for ei, entry in enumerate(record["entries"])
              for ii, x in enumerate(entry.get("items") or [])
              if "ab2" in (x.get("native_term_id") or "")}
     if not items:
-        return []
-    document = record["document"]
-    evidence, _ = _witness(document, original)
+        return
+    evidence, _ = _witness(record["document"], original)
     selected = {key for key, (_, item) in items.items() if _cow_head(item, evidence)}
     if not selected:
-        return []
-    changes = []
-    explanation = "The selected native cow or calf class has no dedicated V1 item code."
+        return
     for key, (path, item) in items.items():
         if key in selected and item["type_id"] == "ox":
-            item["type_id"] = "unclassified"
-            changes.append((path + "/type_id", "ox", "unclassified", explanation))
+            yield path + "/type_id", key, item, "type_id"
     for qi, q in enumerate(record["qualifications"]):
         for oi, option in enumerate(q.get("alternatives", {}).get("options", [])):
             for ai, assignment in enumerate(option["assignments"]):
                 target = assignment["target"]
                 if (target["record_id"] in selected and target["field"] == "/type_id"
                         and assignment["value"] == "ox"):
-                    assignment["value"] = "unclassified"
                     path = f"/qualifications/{qi}/alternatives/options/{oi}/assignments/{ai}/value"
-                    changes.append((path, "ox", "unclassified", explanation))
+                    yield path, target["record_id"], assignment, "value"
+
+
+def errors(record, original):
+    """Report active and proposed ox codes on distinct cow or calf classes."""
+    for path, key, _, _ in _matches(record, original):
+        yield f"cattle_class {key}: ox on a native cow or calf designation ({path})"
+
+
+def repair_cattle(record, original):
+    """Repair known native classes, preserving qualifiers and conditional readings."""
+    changes = []
+    explanation = "The selected native cow or calf class has no dedicated V1 item code."
+    for path, _, obj, field in _matches(record, original):
+        obj[field] = "unclassified"
+        changes.append((path, "ox", "unclassified", explanation))
+    if not changes:
+        return []
+    document = record["document"]
     wording = _WORDING.get(document["source_id"])
     if wording:
         before, after = wording

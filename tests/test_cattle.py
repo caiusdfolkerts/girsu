@@ -2,7 +2,7 @@ from copy import deepcopy
 import unittest
 from urllib.parse import quote
 
-from maintenance.cattle import repair_cattle
+from maintenance.cattle import errors, repair_cattle
 from maintenance.storage import digest
 
 
@@ -30,8 +30,12 @@ class CattleTests(unittest.TestCase):
                  "gu4 gesz", "ab2x", "ab2-unknown"]
         record, raw = source(positive + other)
         original = deepcopy(record)
+        problems = list(errors(record, raw))
+        self.assertEqual(len(problems), len(positive))
+        self.assertEqual(record, original)
         changes = repair_cattle(record, raw)
         self.assertEqual(len(changes), len(positive))
+        self.assertEqual(list(errors(record, raw)), [])
         for n in range(len(positive)):
             original["entries"][0]["items"][n]["type_id"] = "unclassified"
         self.assertEqual(record, original)
@@ -45,8 +49,14 @@ class CattleTests(unittest.TestCase):
         target = dict(record_id="item1", field="/type_id")
         branch = dict(assignments=[dict(target=target, value="ox")])
         record["qualifications"] = [dict(targets=[target], alternatives=dict(options=[branch]))]
+        before = deepcopy(record)
+        problems = list(errors(record, raw))
+        self.assertEqual(record, before)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("/alternatives/options/0/assignments/0/value", problems[0])
         changes = repair_cattle(record, raw)
         self.assertEqual(len(changes), 1)
+        self.assertFalse(list(errors(record, raw)))
         self.assertIsNone(first["type_id"])
         self.assertEqual(second["type_id"], "ox")
         self.assertEqual(branch["assignments"][0]["value"], "unclassified")

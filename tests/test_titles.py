@@ -134,3 +134,48 @@ class TitleRepairTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             repair_titles(record, raw.replace(b"ur-mes", b"ur-mu2"))
         self.assertEqual(record["relations"][0]["value"]["code"], "unclassified")
+
+
+@unittest.skipUnless(find_spec("jsonschema_rs"), "maintenance dependency jsonschema-rs")
+class AssessedOfficeTests(unittest.TestCase):
+    def setUp(self):
+        self.record, self.raw = fixture("nu-banda3")
+        self.title = self.record["relations"][0]
+        self.title["subject_id"] = None
+        self.step = ["rel1", "unclassified", "overseer", "nu-banda3", None,
+                     {"ev1": "ur-mes nu-banda3"}, "The office is secure under both possible attachments."]
+        target = dict(record_id="rel1", field="/subject_id")
+        self.hold = dict(id="q1", support="ambiguous", targets=[target],
+                         alternatives=dict(options=[dict(assignments=[dict(target=target, value=name)])
+                                                    for name in ("m1", "m2")]))
+        self.record["qualifications"].append(self.hold)
+
+    def apply(self):
+        from maintenance import office_codes
+        return office_codes.repair(self.record, [self.step], self.raw)
+
+    def test_title_does_not_decide_bearer_or_create_role(self):
+        expected = deepcopy(self.record)
+        expected["relations"][0]["value"]["code"] = "overseer"
+        self.apply()
+        self.assertEqual(self.record, expected)
+
+    def test_do_not_decide_a_guarded_code(self):
+        self.hold["targets"].append(dict(record_id="rel1", field="/value/code"))
+        with self.assertRaisesRegex(ValueError, "adopted title"):
+            self.apply()
+
+    def test_assignment_on_whole_title_prevents_replay(self):
+        option = self.hold["alternatives"]["options"][0]
+        option["assignments"].append(dict(target=dict(record_id="rel1", field="/value"), value=None))
+        with self.assertRaisesRegex(ValueError, "adopted title"):
+            self.apply()
+
+    def test_wrong_term_or_bearer_rejected(self):
+        self.step[2] = "scribe"
+        with self.assertRaisesRegex(ValueError, "classification"):
+            self.apply()
+        self.step[2] = "overseer"
+        self.title["subject_id"] = "m1"
+        with self.assertRaisesRegex(ValueError, "adopted title"):
+            self.apply()

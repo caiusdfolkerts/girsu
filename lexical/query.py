@@ -23,6 +23,15 @@ COMPARISONS = ('saga', 'prefix', 'group')
 SPECIAL = (*COMPARISONS, 'attested', 'aform', 'number')
 SINGLE_ROUTES = (*ROUTES['all'], 'tag', *mtaac.COLLECTIONS.values(), *SPECIAL)
 
+# Require an explicit ORACC aform linked to the exact dictionary spelling.
+ALTERNATE_FORMS = """SELECT b.id FROM analysis b JOIN word w ON w.id=b.word
+    JOIN alignment l ON l.id=w.alignment JOIN lex_form f ON f.form_id=b.form_id
+    WHERE b.aform!='' AND f.form=b.aform AND l.match='conflict'
+    AND l.stop=l.first+1 AND l.end=l.start+1
+    AND technical(b.aform)=spelling_key(l.local_text)
+    AND NOT EXISTS (SELECT 1 FROM analysis other
+                    WHERE other.word=w.id AND other.id!=b.id)"""
+
 # A field can cite several separated spans. Source plus the complete ordered
 # sequence of code-point slices is the physical counting unit.
 SPAN_SQL = """(SELECT group_concat(coord,';') FROM (
@@ -187,14 +196,7 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
         elif route == 'attested':
             criteria.append('h.analysis IN (SELECT analysis FROM attestation)')
         elif route == 'aform':
-            criteria.append("""h.analysis IN (
-                SELECT b.id FROM analysis b JOIN word w ON w.id=b.word
-                JOIN alignment l ON l.id=w.alignment JOIN lex_form f ON f.form_id=b.form_id
-                WHERE b.aform!='' AND f.form=b.aform AND l.match='conflict'
-                AND l.stop=l.first+1 AND l.end=l.start+1
-                AND technical(b.aform)=spelling_key(l.local_text)
-                AND NOT EXISTS (SELECT 1 FROM analysis other
-                                WHERE other.word=w.id AND other.id!=b.id))""")
+            criteria.append(f'h.analysis IN ({ALTERNATE_FORMS})')
         elif route == 'number':
             criteria.append("h.route='tag' AND a.pos='n'")
         else:

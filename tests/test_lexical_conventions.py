@@ -1,11 +1,15 @@
 """Preserve disagreements, including those with useful alternate spellings."""
+import csv
+from hashlib import sha256
 import os
 import unittest
 
 from lexical.conventions import comparison, completion
 from lexical.oracc import Analysis, PROJECT, Word
 from lexical.query import Index
+from lexical.report import supplements
 from lexical.resolve import Match
+from lexical.validation import convention_sample as sample
 from test_lexical_oracc import lemma
 
 
@@ -67,6 +71,30 @@ class PublishedConventions(unittest.TestCase):
         cls.index = Index(os.environ['GIRSU_LEXICAL_DB'])
         cls.addClassCleanup(cls.index.db.close)
 
+    def test_blind_positions_replay(self):
+        with (sample.HERE/'convention-review.csv').open() as f:
+            reviewed = list(csv.DictReader(f))
+        self.assertEqual(len(reviewed), 56)
+        for n, (drawn, record) in enumerate(zip(sample.draw(self.index.db), reviewed, strict=True), 1):
+            self.assertEqual(drawn[:2], (record['rule'], record['source']))
+            for cols in [('physical','start','end','line','first','last'),
+                         ('physical','start','end','review_line','review_first','review_last')]:
+                self.assertEqual(drawn[2:], tuple(int(record[k]) for k in cols))
+            passage = sample.display(self.index.db, n, drawn[1:5])
+            self.assertEqual(sha256(passage.encode()).hexdigest(), record['sha256'])
+
+    def test_supplement_denominators(self):
+        result = supplements(self.index.db)
+        self.assertEqual(result['administrative_items'],
+                         dict(fields=130002, unmarked=120865, expressions=9644))
+        for row in result['comparisons']:
+            self.assertEqual(self.index.count(kind='item',route=row['rule'],marked=True),row['items'])
+        self.assertEqual(self.index.count(kind='item',route='aform',marked=True),2)
+        for row in result['by_field']:
+            if row['kind']=='item':
+                self.assertEqual(self.index.count(kind='item',completion=row['basis']),
+                                 row['fields'] - row['marked'])
+
     def test_number_with_an_attested_word(self):
         q = dict(kind='item', expression='gu4 1(disz)')
         self.assertEqual(self.index.count(**q, resolution='context'), 0)
@@ -75,10 +103,22 @@ class PublishedConventions(unittest.TestCase):
         self.assertEqual(self.index.count(**q, route='number', pos='N'), 0)
         self.assertEqual(self.index.count(**q, completion='number_only'), 0)
         self.assertEqual(self.index.count(kind='item',completion='number',marked=True),3193)
-        self.assertEqual(self.index.count(kind='item',completion='administrative',marked=True),129817)
-        self.assertEqual(self.index.count(kind='item',completion='administrative'),120710)
+        self.assertEqual(self.index.count(kind='item',completion='administrative',marked=True),130002)
+        self.assertEqual(self.index.count(kind='item',completion='administrative'),120865)
         with self.assertRaises(ValueError):
             self.index.count(completion='imaginary')
+
+    def test_segmented_words_but_not_segmented_tags(self):
+        self.assertEqual(self.index.count(kind='item', completion='segmented_number',
+                                          marked=True), 185)
+        q = dict(kind='item', expression='tug2 guz-za 4(disz)-kam us2', marked=True)
+        self.assertEqual(self.index.count(**q, completion='segmented_number'), 60)
+        q = dict(source='P317092', pointer='/entries/8/items/1/native_term_id', marked=True)
+        self.assertEqual(self.index.count(**q, route='number'), 1)
+        self.assertEqual(self.index.count(**q, completion='administrative'), 0)
+        q = dict(source='P388617', pointer='/entries/13/items/0/native_term_id', marked=True)
+        self.assertEqual(self.index.count(**q, completion='number_only'), 1)
+        self.assertEqual(self.index.count(**q, completion='administrative'), 0)
 
     def test_saga_and_prefix_remain_optional(self):
         q = dict(source='P106928', pointer='/entries/0/items/0/native_term_id')
@@ -126,5 +166,5 @@ class PublishedConventions(unittest.TestCase):
         data = self.index.inspect(row['source'],row['pointer'])
         self.assertTrue(any(f['local_spelling']=='ninda' and f['external_spelling']=='nindan'
                             for r in data['readings'] for f in r.get('attestations',())))
-        self.assertEqual(self.index.count(route='aform', ref='P107190.3.1',
-                                          aform='lugal-mu',marked=True)>0,True)
+        self.assertGreater(self.index.count(route='aform', ref='P107190.3.1',
+                                            aform='lugal-mu', marked=True), 0)

@@ -3,6 +3,7 @@
 from functools import cache
 from pathlib import Path
 
+from . import case_endings, correspondence, durations, oil
 from .storage import canonical, digest, encode, require
 from .validator import _witness, local_index
 from .validator.search import loss_only
@@ -66,7 +67,11 @@ def plans():
     """Each pass acts on one attested prior version, before incrementing its revision."""
     result = {}
     for kind, repair, rows in [
+        ("correspondence", correspondence.repair, correspondence.decisions().items()),
         ("unreadable", _unreadable, _unreadable_plans()),
+        ("oil", oil.repair, oil.decisions().items()),
+        ("durations", durations.repair, durations.decisions().items()),
+        ("case_endings", case_endings.repair, case_endings.decisions().items()),
     ]:
         for sid, (version, plan) in rows:
             expected, actions = result.setdefault(sid, (version, {}))
@@ -86,10 +91,12 @@ def successor(raw, original):
     _witness(doc, original)
     edits = {}
     for kind, (repair, plan) in selection[1].items():
-        edits[kind] = repair(record, plan)
+        edits[kind] = repair(record, plan, original) if kind == "case_endings" else repair(record, plan)
         require(edits[kind], f"{sid}: empty {kind} amendment")
-    doc["important_uncertainty"] = sorted(q["id"] for q in record["qualifications"]
-                                           if q["support"] in {"ambiguous", "unresolved"} and q["impact"])
+    important = {q["id"] for q in record["qualifications"]
+                 if q["support"] in {"ambiguous", "unresolved"} and q["impact"]}
+    if important != set(doc.get("important_uncertainty", ())):
+        doc["important_uncertainty"] = sorted(important)
     doc["supersedes"] = dict(source_id=sid, revision=doc["revision"], bytes=len(raw),
                              sha256=selection[0])
     doc["revision"] += 1

@@ -73,7 +73,8 @@ def disposition(source, findings, archived, coverage, *, gap_lines=None):
             required = None  # Encoding inheritance cannot carry a changed gap scope.
         if all(d["verdict"] == "sound" for d in votes):
             status = "reviewed"
-        elif coverage == "partial" and all(_evidence_block(d, required) for d in votes):
+        elif (coverage == "partial" and (reviewed == selected or required)
+              and all(_evidence_block(d, required) for d in votes)):
             status = "blocked_missing_evidence"
         else:
             status = "unresolved_findings"

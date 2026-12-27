@@ -83,3 +83,23 @@ class CoverageAssessmentTests(unittest.TestCase):
             current["record_json"] = raw
             missing, = assessments.cases(None)
             self.assertEqual(missing["status"], "unresolved_findings")
+
+    def test_external_gap_only_cannot_cover_new_or_unverified_gaps(self):
+        step = dict(kind="encoding", predecessor="a", version_hash="b")
+        prior = dict(canonical=dict(current_hash="a", state="accepted"), coverage_status="partial")
+        self.source.update(current_version_hash="b", ledger=dict(
+            maintenance=dict(steps=[step], prior_fields=prior)))
+        votes = {"a": [block(finding("/document/coverage/gaps/0", "L5", "external_gap_only"))]}
+        original = {"/document/coverage/gaps/0": {5}}
+        for successor, expected in (
+                (original, "blocked_missing_evidence"),
+                ({**original, "/document/coverage/gaps/1": {7}}, "unresolved_findings"),
+                ({"/document/coverage/gaps/0": {6}}, "unresolved_findings"),
+                ({}, "unresolved_findings"),
+                (None, "unresolved_findings")):
+            with self.subTest(successor=successor):
+                result = assessments.disposition(
+                    self.source, votes, {}, "partial", gap_lines={"a": original, "b": successor})
+                self.assertEqual(result["status"], expected)
+        missing = assessments.disposition(self.source, votes, {}, "partial")
+        self.assertEqual(missing["status"], "unresolved_findings")

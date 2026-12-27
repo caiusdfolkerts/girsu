@@ -1,8 +1,8 @@
 # Data dictionary
 
-The source-record model is `ur.source_record.v1`. Ordinary access returns one materialized default derived from that model; the unchanged canonical records and original texts remain available as evidence. The default is not a second source record or a competing interpretation presented alongside the first.
+The source-record model is `ur.source_record.v1`. Each selected canonical version has one materialized default for ordinary access. The canonical bytes and the original transcription remain available for checking the reading.
 
-This reference describes what the schema can represent, not what every source contains. Unless stated otherwise, content counts refer to preserved canonical evidence, before default decisions hold any fields null.
+This reference describes the schema. For release counts, use the [source certificate](../data/SOURCE_CERTIFICATE.json) and [validation report](../data/VALIDATION.json).
 
 See the [README](../README.md) for access, [semantics](SEMANTICS.md) for interpretation and worked examples, and [provenance](PROVENANCE.md) for release bindings and counting populations.
 
@@ -12,7 +12,7 @@ The data directories contain gzip-compressed UTF-8 JSON Lines. Each row is an in
 
 ### Default records
 
-`data/default_records/` contains 18,409 current defaults and three explicitly archival defaults. Ordinary access excludes the archival three. The source index locates each row by gzip partition and zero-based row number.
+`data/default_records/` contains 18,747 current defaults and three archival defaults. Ordinary access excludes the three archival records. The source index locates each row by gzip partition and zero-based row number.
 
 Each row has schema `ur.default_record.v1`. Its `source_id` identifies the documentary source, `version_hash` binds the exact original canonical bytes, and `original_hash` binds the original-text witness. The `record` field contains the default structured document, including held-null fields and branch-evidence pointers.
 
@@ -30,19 +30,25 @@ For an actual source field beneath an ancestor held null in the default, the ann
 
 ### Canonical evidence
 
-`data/records/` holds 18,412 selected records: 18,409 current and three archival-only. `source_id` is unique within this population. It is a selection of records, not an inventory of every historical revision. The archival-only sources are `P110939`, `P111261` and `P111282`, all letters.
+`data/records/` holds 18,750 selected versions, one per source. The 18,747 current records form the ordinary research population. The three archival letters are `P110939`, `P111261` and `P111282`. Access them explicitly with `current_only=False`.
 
 `record_no` is an integer key in the source snapshot, not an ancient identifier. `source_id` is the documentary or catalogue identifier, such as `P100144`. `record_json` is a JSON string containing the unchanged canonical evidence, and `version_hash` is the SHA-256 of that string's exact UTF-8 bytes. Advanced `evidence_record_bytes` returns those bytes; `evidence_record` parses them. Ordinary `record` returns the default instead.
 
 `original_hash` binds the original-text witness. The canonical `document.source_version` also records its SHA and byte length. `current` says whether the selected payload equals the registry's exact current-version pointer. `origin` retains the selected scientific payload's origin, and `gp_binding` retains its scientific-admission binding where applicable; neither adds another canonical record.
 
+### History and reviews
+
+`data/history/` preserves earlier or unselected payloads by exact version hash. A source may have multiple such rows. These versions have no separate place in the default population. `Graph.predecessor_link(source_id)` checks the declared predecessor. To read a recovered version, use `resolve_record_pointer` with its exact hash and `include_history=True`. A predecessor binding may survive even when its bytes are unavailable.
+
+`data/reviews/` records decisions on particular versions. Use `Graph.rows('reviews', source_id, version_hash)` for the assessments, including adverse findings, and `Graph.ledger_handle(source_id)['review']` for current status. An earlier review applies to the submitted bytes. A successor can carry distinct review or maintenance evidence. See [review evidence](REVIEW.md).
+
 ### Registry, originals and catalogue
 
 `data/sources/` retains the documentary registry and a scientific provenance projection through `source_id`, `current_version_hash`, `canonical_state`, `coverage_status` and `ledger`. Source presence, current-payload presence, acceptance, coverage, and retained audit or hold disposition are separate properties. The ledger does not add historical assertions.
 
-`data/originals/` stores `source_id`, `kind`, `sha256` and `original_bytes_b64`. To inspect a witness, decode the base64, verify SHA-256, then decode UTF-8. There are 38,046 witness rows for 19,208 sources: 19,208 `registered`, 18,835 `canonical` and three `historical_local_archival_acceptance`. These are not 38,046 distinct texts: 17,969 registered/canonical pairs have identical bytes. Resolve evidence spans against the witness matching the record's `source_version.sha256`; the registered witness is not always that witness.
+`data/originals/` stores `source_id`, `kind`, `sha256` and `original_bytes_b64`. Decode the base64, verify SHA-256, then decode UTF-8. Registered, canonical and historical archival witnesses may share bytes. Resolve spans against the witness matching the record’s `source_version.sha256` and byte length. Different line breaks can change coordinates even when the words agree.
 
-`data/catalogue/` contains `source_id` and `metadata` for 11,048 catalogue-only/no-ATF sources. Together with the 19,208 ATF-present registry sources, these make a documentary universe of 30,256 IDs. Catalogue-provenience and period labels are not place mentions or adjudicated event dates. Here, no-ATF means that the documentary appendix has no saved ATF text; it does not imply that a blank canonical record exists.
+`data/catalogue/` contains `source_id` and `metadata` for catalogue-only sources without saved ATF. Catalogue provenience and period labels are independent of place mentions and event dates. Absence of saved ATF does not imply a blank canonical record.
 
 `data/availability/`, `data/aliases/` and `data/admission/` separately retain documentary availability, explicit documentary aliases and dispositions, and scientific-admission provenance. Their rows must not be added to canonical-record counts.
 
@@ -64,7 +70,7 @@ Every document has `schema: "ur.source_record.v1"`, local `id: "d1"` and a docum
 
 `document_type` is a required genre code or qualified null. The required collections are `parts`, `evidence`, `dates` and `purposes`; the document also requires an extraction `coverage` object. `important_uncertainty` is a sorted, unique index of qualification IDs for material ambiguous or unresolved content. It helps locate that content; it is not a probability score.
 
-In current canonical evidence, genres are `account` in 8,979 records, `receipt` in 3,494, `other` in 2,434, null in 1,301, `expenditure` in 1,090, `personnel_list` in 325, `legal_record` in 321, `letter` in 233 and `inventory` in 232. Records with `other` or null genre can still contain substantial historical information. There is no separate royal genre code: royal material occurs in seal legends, titulary, affiliations, date formulae, standards and body assertions.
+Genre codes are `account`, `receipt`, `other`, `expenditure`, `personnel_list`, `legal_record`, `letter` and `inventory`. Use `other` for a supported genre outside this vocabulary and null for a materially unresolved classification. Royal material occurs in seals, titles, affiliations, date formulas, standards and body assertions.
 
 ### Parts
 
@@ -84,7 +90,7 @@ Evidence references point to these interned IDs. Several assertions may cite one
 
 `coverage` has `status` and `gaps`. Status `complete` requires no gaps; `partial` requires at least one. Each gap has `{id,evidence,reason}`, with reason `unprocessed` or `not_modeled`.
 
-Of the current records, 18,322 declare complete coverage and 87 partial coverage. Complete extraction does not mean that the ancient text is intact or that every interpretation is certain.
+Complete extraction concerns the available source. A complete record can preserve damaged signs and unresolved interpretations. A partial record identifies its gaps explicitly.
 
 ## Entries and applicability
 
@@ -96,7 +102,7 @@ An optional `action` is an addressable predicate with `{id,type,state,evidence}`
 
 The optional `participants`, `places`, `dates` and `purposes` collections contain applicability links. Each link has its own `{id,ref,role,evidence}`, making the application of a person, place, date or purpose separately addressable and qualifiable. A materially unresolved target or role may be null with an explicit qualification.
 
-Participant roles include `source`, `recipient`, `intermediary`, `supervisor`, `custodian`, `witness`, `beneficiary`, `document_party`, `referenced_document_party`, `associated_person` and `unclassified`. An unclassified role retains `native_label`. A document party need not be a physical giver or recipient.
+Participant roles include `source`, `recipient`, `intermediary`, `supervisor`, `custodian`, `witness`, `beneficiary`, `document_party`, `referenced_document_party`, `associated_person` and `unclassified`. An unclassified role retains `native_label`. The role describes the link. Inspect the referenced mention for its kind. A documentary party can be an institution, and a named beneficiary need not be a physical recipient.
 
 Place roles are `location`, `origin`, `destination`, `storage_location` and `reference_location`. Date roles are `document_date`, `entry_date`, `service_period`, `due_date`, `duration` and `reference_date`. Purpose links apply a known purpose through role `purpose`.
 
@@ -106,7 +112,7 @@ A mention requires `{id,kind,literal,search_form,part_id,evidence}`. Its kind is
 
 `literal` preserves the selected written occurrence. `search_form` supplies a conservative retrieval form or null; it is not a resolved global entity identifier. A seal owner, patronymic and entry recipient may remain separate occurrences even when supported local relations connect them. Mention counts are not people counts.
 
-The 149,429 current mention objects comprise 107,941 personal mentions, 5,308 unnamed role holders, 8,095 collectives, 5,818 institutions, 16,137 places, 3,679 deities and 2,451 null-kind mentions.
+One written occurrence can serve several postings. Conversely, repeated names in different clauses can have separate anchors even when a supported local relation connects them.
 
 ## Items and native terms
 
@@ -118,7 +124,7 @@ Optional `attributes` uses the closed set of keys `species`, `sex`, `material`, 
 
 ## Measurements and written expressions
 
-A measurement requires `id`, `subject_ref`, `function`, `evidence`, `expression` and `adopted`. It may also have `derivation` and `geometric_axis`.
+A measurement requires `id`, `subject_ref`, `function`, `evidence`, `expression` and `adopted`. It may also have `derivation` and `geometric_axis`. Use `subject_ref` to identify what the measurement quantifies. Other items on the same entry can identify a task or context.
 
 `subject_ref` identifies the measured item or group entry, or is qualified null. `function` is `amount`, `rate`, `duration`, `relative_work` or qualified null. `expression` holds the written expression authority or null. A computed nonnull adopted result requires an explicit derivation, not an invented written expression.
 
@@ -182,7 +188,7 @@ Every relation has `id`, `type` and `evidence`, with endpoints, values or member
 
 Optional `scope_refs` limits a relation's applicability. A relation involving a group does not automatically apply to every child of that group.
 
-Four supported repeated-representation relations contain `documentary_correspondence`. This has scope `source_local_tablet_envelope`, one or two `{left_item_id,right_item_id}` pairs and nonempty `context_relation_refs`. It supports correspondence between those specific documentary witnesses, not a universal lexical equation or cross-source identity merge.
+A repeated-representation relation can include `documentary_correspondence` with scope `source_local_tablet_envelope`, one or two `{left_item_id,right_item_id}` pairs and nonempty `context_relation_refs`. The mapping applies to the cited witnesses. It supplies no general lexical equivalence or identity across sources.
 
 ## Qualifications and alternatives
 
@@ -200,7 +206,7 @@ Candidate payloads remain accessible through advanced evidence, not as a second 
 
 A reasoning object requires `{id,evidence_refs,premise_refs,text}`. It preserves the source-specific explanation and explicit local dependencies rather than reducing them to a confidence label. Optional `supporting_evidence_refs` points into separately bound supporting originals.
 
-A supporting source has `{id,source_id,source_version,evidence}`. Its exact binding supplies documentary context. It neither merges source identities nor authorizes importing every assertion from that source. There are 106 supporting-source objects in 82 current records.
+A supporting source has `{id,source_id,source_version,evidence}`. Its exact binding supplies documentary context. It neither merges source identities nor authorizes importing every assertion from that source.
 
 ## Connected evidence
 
@@ -210,22 +216,14 @@ Node columns are ordered as JSON pointer, local ID or null, schema kind, layer a
 
 A node's identity is its immutable record binding plus pointer. ID-less quantities, spans, target objects and component maps are nodes too. `contains` denotes syntactic containment, not historical identity or semantic entailment. N-ary assertions retain role-bearing incidences. Candidate bundles, convention edges and external documentary citations remain distinguishable. `identity_unions` is empty.
 
-Across the 18,412 stored records, the preserved evidence graph has 5,073,009 nodes and 8,683,442 incidences. It expands the same records rather than adding canonical documents. These are not fixed counts for the default graph.
+The [graph certificate](../data/graph/certificate.json) reports row counts and checks for the stored evidence graph. Multiple incidences can express one scoped assertion.
 
 Ordinary `connected`, `neighbours` and typed retrieval rebuild connectivity from the same default used by `record` and search. Nodes use the `research_default` layer. Selected and default references are followed; null endpoints are not replaced with their old evidence endpoints. Candidate and convention links are not asserted as default edges.
 
 When qualifications target objects beneath a null default, their source targets and dispositions remain available. Stable keys use source, original version and pointer, not presentation-local node indices. See [semantics](SEMANTICS.md) for the distinction between containment, source-local assertions and documentary connections.
 
-## Current canonical-content inventory
+## Counting units
 
-The following counts cover preserved canonical evidence for the 18,409 current records, excluding the three archival-only records. They do not measure nonnull default fields after machine decisions. Record populations overlap and must not be added together.
+Use the [validation report](../data/VALIDATION.json) for the checked populations. Distinguish current records, the three archival selections, earlier payloads and review decisions. Count source IDs for documents and version hashes for distinct payloads.
 
-There are 172,723 entries in 17,757 records, 149,429 mentions in 18,153 records and 171,251 relations in 17,129 records. Items number 167,028 across 16,357 records; measurements number 165,959 across 15,859 records. Candidate alternative values are not counted as adopted measurements.
-
-All 18,409 current records contain evidence anchors and parts: 872,362 anchors and 23,169 parts in total. There are 23,267 temporal objects in 14,495 records and 13,777 purposes in 6,677 records.
-
-Qualifications number 251,231 and reasoning objects 246,756, each occurring in 18,141 records. There are 3,537 alternative sets in 1,998 records.
-
-Arithmetic structures include 1,172 derivations in 313 records and 4,422 memberships in 1,549 records. Geometric-axis measurements number 683 across 66 records.
-
-The evidence contains 933 observed structural paths and 1,220 object key-shapes. Its records vary substantially: 652 current sources have no entries but preserve other content, while the largest has 701 entries. Analyses therefore need explicit paths, qualifications and counting units rather than an assumption that every source has the same flat structure.
+For an analysis of quantities, identify the measurement, its subject, the applicable qualifications and the membership or repeated-representation links. One source can contain several views of the same quantities. Counting entries, mentions, attachments or graph edges answers different questions.

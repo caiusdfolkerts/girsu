@@ -41,9 +41,25 @@ Direct source anchors give the exact original SHA and coordinates. Some fields, 
 
 Context matters because linked measurements, dates, and endpoints retain their own scoped qualification and branch maps. A quantity's qualification is not attached indiscriminately to the item noun, nor is one endpoint's uncertainty attributed to every participant in a relation. Inspect the context as well as the row target.
 
-`has_branches` identifies choices; `has_ambiguity` also covers scoped qualification context. Neither flag certifies certainty. The annotation field `is_identified_branch` distinguishes an actual choice set from the 10,601 qualification-only annotations across the stored population.
+`has_branches` identifies choices. `has_ambiguity` also covers scoped qualification context. The annotation field `is_identified_branch` distinguishes a choice set from a qualification-only annotation. Check `status` for a selected or held decision and read the accompanying evidence.
 
-Calendar applicability retains roles such as document date, reference date, and service period. A rate's numerator, denominator, population, and time basis remain distinct from an amount. Native-vector units are neither silently converted nor summed across unlike components. A null is not zero.
+An entry can have several participant and place links. Check the role on each link and the kind of its referenced mention. One caption can govern several postings. Repeating the caption does not multiply the number of people or events. Follow the measured subject and recap membership before adding quantities.
+
+Calendar applicability retains roles such as document date, reference date, and service period. A rate’s numerator, denominator, population, and time basis remain distinct from an amount. Keep unlike native-vector components separate. A null is never zero.
+
+For a held interpretation, compare the code and native wording on the same relation.
+
+```python
+from girsu import Graph
+
+g = Graph()
+title = g.research_value("P105740", "/relations/4/value/code")
+assert title["value"] is None
+print(g.pointer("P105740", "/relations/4/value/native_term"))  # sza3-[tam]
+print([(x["qualification_id"], x["status"]) for x in title["branches"]])
+```
+
+The title code is held under `q12`. The field’s evidence leads to the seal and the competing editorial reading. The two sheep in the envelope correspond to the tablet’s one plus one, so the two witnesses supply a single count.
 
 ## Exporting JSON Lines or CSV
 
@@ -85,10 +101,10 @@ if link['resolution'] == 'exact_historical_version':
     print(revision['value'])
 ```
 
-By default, `resolve_record_pointer` searches only selected payloads. `include_history=True` allows an exact recovered revision. A predecessor may still be unavailable. The historical lookup preserves the revision's status and leaves the ordinary default reading untouched.
+By default, `resolve_record_pointer` searches only selected payloads. `include_history=True` allows an exact recovered revision. A predecessor may still be unavailable. Historical lookup leaves the ordinary default reading untouched. For the three archival selections use `current_only=False` on record access, or `--archival` for the query recipes.
 
-For a field or its parent relation, `g.research_value(source_id, pointer)['historical_captions']` lists overlapping editorial replacements. Each item preserves the earlier wording, current canonical wording, rationale and previous version hash when available. The earlier label is historical metadata outside scalar search.
+For a field or its parent relation, `g.research_value(source_id, pointer).get("historical_captions", [])` lists available overlapping editorial replacements. Earlier labels are historical metadata outside scalar search.
 
-`g.ledger_handle(source_id)['review']` gives the current version binding, its maintenance reviewers, any exact legacy decision, delivery and audit states, and matching holds. A null version means the registry has no current version. When the review dataset is present, `g.rows('reviews', source_id, version_hash)` retrieves the exact-version assessments, including adverse findings.
+`g.ledger_handle(source_id)["review"]` gives the current version binding, maintenance reviewers, any exact legacy decision, delivery and audit states, and matching holds. A null version means the registry has no current version. Use `g.rows("reviews", source_id, version_hash)` for assessments of those exact bytes, including adverse findings. An earlier verdict cannot establish acceptance of a later revision.
 
 For general scalar search use `Graph.search_page`. An empty page can precede later matches. Pass its exact `next_cursor` and check `exhausted`. A limited page gives a prefix of matching scalar locations. The [README](../README.md) and [semantics](SEMANTICS.md) explain the broader interface.

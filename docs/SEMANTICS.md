@@ -2,7 +2,7 @@
 
 The graph provides one default reading of each source. `Graph.record`, `pointer`, `research_value`, `research`, `search`, `search_all`, `search_page`, `connected`, `neighbours`, `typed_nodes` and `typed_relations` all use that same precomputed reading. Where the default policy cannot select a branch, its target is held null. Ordinary queries neither offer a second competing reading nor search rejected alternatives as if they were accepted facts.
 
-The original source-local structures and native vocabulary remain available. The release does not impose a new historical interpretation or reclassify relations into a new ontology: existing coarse codes and native labels retain their meanings. The [data dictionary](DATA_DICTIONARY.md) describes the fields; [provenance](PROVENANCE.md) explains their bindings to the preserved records and original texts.
+The selected records preserve source-local structures and native vocabulary. Revisions can change a reading, role, scope or classification. Check the [data dictionary](DATA_DICTIONARY.md) for field meanings and [review evidence](REVIEW.md) for decisions on specific versions.
 
 ## A value and its qualifications
 
@@ -20,9 +20,9 @@ When an actual evidence field lies beneath an ancestor held null in the default,
 
 A source may describe a reading as ambiguous, unresolved, restored, queried or well-supported. The default policy asks a separate question: can its supported rules establish a preference? `machine_reason_not_established` means that the machine did not establish one. It does not mean that the ancient text or its interpreter offered no reason.
 
-The policy visited all 3,537 structured alternative sets. It selected 26 typed choices and held 3,511 typed sets; it also selected one bounded prose choice. These are different counting units from the number of sources or changed fields. The 9,512 prose signals are a review queue, not additional proven branches or evidence of comprehensive prose understanding.
+The policy evaluates structured alternatives and a limited set of explicit retention instructions. Count identified branches separately from qualification annotations. Several decisions can affect one source, and one decision can affect several fields.
 
-The materialized context also retains 10,601 `source_qualified_not_machine_resolved` annotations. These record the scope of source qualifications without an established machine selection. They are not another 10,601 parsed alternatives, and they do not require unrelated fields to be nulled.
+An annotation marked `source_qualified_not_machine_resolved` records ambiguity without a recognized choice set. Read its named targets and reasoning. The annotation alone does not establish a machine choice or require erasing intact fields.
 
 Neither a single recorded option nor its position in an array is enough to select it. Coarse support labels, source IDs and mechanical edition priority are not selection rules either. A correlated option must be justified as a whole. Unproved dependencies, conflicting or overlapping bundles and joint-world constraints fail closed. A selected restoration keeps its original marks and its dependence on the evidence.
 
@@ -36,15 +36,15 @@ The restored counts 1, 1, 2, 2 have numeric evidence anchors checked against the
 
 The written principal remains 217, with its discrepancy of 20. Calculated paths totaling 237 remain diagnostics. The policy does not replace the principal to reduce discrepancies, force two accounts to agree or supply missing people and events.
 
-### P105740: preserve the supported title and operand scope
+### P105740: a held title and a supported count
 
-P105740 retains the supported administrator title at `/relations/4/value`, with native form `sza3-[tam]`, for its restored seal owner. The edition's DI[KU5] judge reading remains a credible alternative in the source reasoning. The selection does not create a title taxonomy, assert scholarly consensus or identify the owner with a governor.
+The seal gives `sza3-[tam]` and an editorial note records `di-[ku5]`. The former suggests an administrator, the latter a judge. Qualification `q12` preserves both readings. The default retains `sza3-[tam]` at `/relations/4/value/native_term` and holds `/relations/4/value/code` null. The restored owner’s search form is separately held under `q7`.
 
-The same record preserves the supported arithmetic membership 1+1=2 across tablet and envelope witnesses. That scope does not permit counting the same represented sheep again for each witness.
+The tablet records one sheep in each of two postings. The envelope gives two. Membership `membership1` connects the two tablet amounts to the envelope total. Count two sheep at either level. The unresolved seal title does not prevent this comparison.
 
 ### P204204: an unclassified code can still carry an interpretation
 
-P204204 is a different case. Its native `di?-ku5?` already has a queried primary judge interpretation, while its coarse canonical code is unclassified. That code does not mean the content is unknown. Read alongside P105740, it also shows why neither edition priority nor a coarse code can replace the source-specific reasoning.
+In P204204 the default retains the queried native title `di?-ku5?` with coarse code `unclassified`. The primary reading suggests a judge, outside the specific title codes. The edition’s `ensi2` remains a separate editorial alternative. The two records illustrate why the native wording, code and qualification each matter.
 
 ## Quantities and calculations
 
@@ -58,7 +58,9 @@ Explicit canonical recipes retain their calculation or reconstruction mode and t
 
 Containment, source-local assertions and documentary connections serve different purposes. JSON containment says that one object is stored inside another; it does not establish historical identity or transfer every property from parent to child.
 
-Source-local assertions include participant roles, kinship, titles, affiliations, seal ownership, local coreference, membership, summaries and balances. Their endpoints, evidence and scope remain explicit. Multi-party assertions remain n-ary objects with typed incidences rather than being reduced to arbitrary pairs. Entries are not necessarily transactions, and mentions are written occurrences rather than counts of historical people.
+Source-local assertions include participant roles, kinship, titles, affiliations, seal ownership, local coreference, membership, summaries and balances. Their endpoints, evidence and scope remain explicit. Multi-party assertions retain typed incidences. Entries can represent postings, captions or recaps. Mentions count written occurrences.
+
+A role belongs to an attachment. Check the referenced kind before counting people or places. An intermediary can appear in several postings under one shared clause. A repeated name can have separate occurrences on a tablet and seal. A place of reference need not be the destination of a movement. For a quantity, follow `subject_ref` rather than assigning the figure to every named object in the entry.
 
 Documentary and vocabulary connections support retrieval through witnesses, exact shared native terms and controlled concepts. Equality at that level does not merge people, events, physical goods, standards or instants across sources. A local ID such as `m1` is unique only within its record. Supported local kinship and coreference are preserved; later global identity reconstruction is outside this release.
 
@@ -66,7 +68,7 @@ Default connectivity is rebuilt from default objects and references. An endpoint
 
 ## Native labels and dates
 
-All 98,928 current unclassified relations have populated source `native_label` values. The preserved canonical evidence retains those labels, their precise endpoints and their evidence. Default labels remain searchable unless an explicit unresolved branch makes the field null; the original is then available at its evidence pointer. Some labels are explanatory English, not literal Sumerian. They are not replaced with speculative categories. Fine distinctions in native items, titles and units likewise remain accessible beyond the coarse enums.
+An unclassified relation preserves a `native_label` with its endpoints and evidence. Some labels are explanatory English. Inspect the cited span for the source wording. Fine distinctions in native items, titles and units can survive a coarse classification or a held code.
 
 Calendar formulas, months and days, relative dates, intervals, durations, occurrences and applicability roles are separate structures. A seal ruler, oath ruler, reference year and body date are not automatically parts of one chronological assertion. Equal calendar descriptions do not establish the same historical instant. The release invents neither an absolute chronology nor missing date components.
 
@@ -78,4 +80,4 @@ Search performs literal, case-insensitive scalar retrieval over the default. It 
 
 Evidence coordinates bind the exact original SHA, not whichever witness happens to be named registered or canonical. Physical lines are one-based. Token bounds and optional Unicode-code-point subtoken bounds are zero-based and end-exclusive. Qualifications lead to reasons and evidence anchors, but repeated citations of one anchor are not independent observations.
 
-Use advanced `inspect` for an explicit comparison with preserved evidence, not as a second ordinary reading. A child introduced beneath a restored default object can have `default_pointer_exists:true` and `evidence_pointer_exists:false`; an absent raw child is not thereby treated as a written null. A pointer missing from both representations still fails. Historical predecessor references and documentary-support links also distinguish unavailable historical payloads from available original evidence. [Provenance](PROVENANCE.md) explains these cases in more detail.
+Use advanced `inspect` to compare the default with its selected evidence. A child introduced beneath a restored object can have `default_pointer_exists:true` and `evidence_pointer_exists:false`. A pointer missing from both representations still fails. For an earlier version, check `predecessor_link` and use `resolve_record_pointer` with the exact hash and `include_history=True`. Review decisions apply to the version cited. See [provenance](PROVENANCE.md) and [review evidence](REVIEW.md).

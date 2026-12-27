@@ -3305,14 +3305,29 @@
       "sha256": "c2ddff6b4883e3579d342e5e7266e3a457efb0de8d92d554d7db7fd9ea931591"
     },
     {
+      "path": "names/release/PARTS.sha256",
+      "bytes": 6451,
+      "sha256": "64b9b0e5981879c5528ccb85aa332c32d0c169a6f86d234ff09020b3e87587ac"
+    },
+    {
       "path": "names/release/README.md",
-      "bytes": 4178,
-      "sha256": "7d10f6a2caebde4646cce88d2348a8dd1f618bdcbbe5e705b1ec75da912dfcb8"
+      "bytes": 4504,
+      "sha256": "fb49a2731680e38af2a8f1f66e04a23ee41163efb5faa65ddce31b3e665be173"
+    },
+    {
+      "path": "names/release/SHA256SUMS",
+      "bytes": 779,
+      "sha256": "148058d84d75fc2f4ea76ed342b7bc2dfb5e6c797143f034e87d98e96d2aebf6"
     },
     {
       "path": "names/release/coverage.tsv",
       "bytes": 5311,
       "sha256": "adb060227c74624a9c7de226bfdcf2619f538c114020dfe76c0324639463a906"
+    },
+    {
+      "path": "names/release/download.py",
+      "bytes": 2678,
+      "sha256": "0c5107177e6f7bea09c04bca2991f49977a1907da304e17488f0cca215d5bb0a"
     },
     {
       "path": "names/release/girsu-names.jsonl.gz",
@@ -3750,7 +3765,7 @@
       "sha256": "9897a0f473b7fdea4f7425404bc2e476169a380766523d4b504643312cb40ee6"
     }
   ],
-  "total_bytes_excluding_manifest": 299018176,
+  "total_bytes_excluding_manifest": 299028410,
   "max_file_bytes": 29404963,
   "identity_resolution_included": false,
   "build_tools_included": false,

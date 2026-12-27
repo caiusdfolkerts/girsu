@@ -22,9 +22,14 @@ The two occurrences have different roles in the same five entries. Only the reci
 
 ## Search both views
 
-Download `girsu-names.sqlite3.gz` and `girsu-name-sources.sqlite3.gz` from the [GitHub release](https://github.com/caiusdfolkerts/girsu/releases/tag/names-v1.0.0). Save them in the directory **above** the checkout. Run these commands from the repository root.
+Run from the root of this checkout. The [download script](download.py) fetches
+the two search databases from the [GitHub release](https://github.com/caiusdfolkerts/girsu/releases/tag/names-v1.0.0).
+It verifies every part and the assembled archives in the directory above the
+checkout. Rerun it to resume. After verification you can discard the numbered
+parts. The script also works offline with all the downloaded parts in place.
 
 ```sh
+python3 names/release/download.py
 gzip -dk ../girsu-names.sqlite3.gz ../girsu-name-sources.sqlite3.gz
 python3 -m names --lexical ../girsu-name-sources.sqlite3 --db ../girsu-names.sqlite3 search --source P205120 --name LuNinŋirsukak
 python3 -m names --lexical ../girsu-name-sources.sqlite3 --db ../girsu-names.sqlite3 search --name 'House of Ur-DUN' --status all --count
@@ -47,10 +52,11 @@ See [coverage by method](coverage.tsv), [validation results](validation.json) an
 
 The data were generated at `2305810` with vocabulary revision `36b3ef1` on corpus `f22104f`. The release commit adds this packaging, guide and repository manifest. The ordinary vocabulary database is optional for rebuilding. The matching names source database adds 328 reviewed edition links.
 
-The release includes `resources.zip` with eight pinned input archives. Extract it in the parent directory and leave the inner ZIPs intact. With all assets downloaded there, verify the downloads and unpacked data from the repository root.
+The release includes `resources.zip` with eight pinned input archives. Extract it in the parent directory and leave the inner ZIPs intact. After the search setup above, run these commands to obtain and verify all optional files. Allow space for the parts, assembled files and unpacked databases.
 
 ```sh
-(cd .. && shasum -a 256 -c SHA256SUMS)
+python3 names/release/download.py --all
+(cd .. && shasum -a 256 -c "$OLDPWD/names/release/SHA256SUMS")
 gzip -dk ../girsu-lexical.sqlite3.gz
 unzip ../resources.zip -d ..
 (cd .. && shasum -a 256 -c "$OLDPWD/names/release/unpacked.sha256")

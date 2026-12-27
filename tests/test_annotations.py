@@ -7,6 +7,47 @@ from maintenance.storage import digest, encode
 
 
 class AnnotationTests(unittest.TestCase):
+    def test_operands_follow_physical_order_without_reinterpreting_the_gap(self):
+        anchors = [dict(id=key, spans=[dict(line=line, token_start=start, token_end=start + 1)])
+                   for key, line, start in [("a", 3, 0), ("b", 3, 1), ("c", 4, 0)]]
+        terms = [dict(id=key, evidence=[key], number=value, op="add")
+                 for key, value in [("b", "2"), ("a", None), ("c", None)]]
+        measurement = dict(id="m", adopted=None, expression=dict(terms=terms))
+        record = dict(document=dict(evidence=anchors), entries=[dict(measurements=[measurement])])
+        edits = annotations.operand_order(record)
+        self.assertEqual(len(edits), 1)
+        path, before, after, _ = edits[0]
+        self.assertEqual(path, "/entries/0/measurements/0/expression/terms")
+        self.assertEqual(before, terms)
+        self.assertEqual(after, [terms[1], terms[0], terms[2]])
+        self.assertEqual(measurement["expression"]["terms"], after)
+        self.assertIsNone(measurement["adopted"])
+        self.assertFalse(annotations.operand_order(record))
+
+    def test_operand_order_refuses_ties_intersections_and_nonadditive_terms(self):
+        for case in ("tie", "overlap", "subtract", "unknown", "deleted", "known", "adopted"):
+            anchors = [dict(id=key, spans=[dict(line=4, token_start=n, token_end=n + 1)])
+                       for n, key in enumerate(("a", "b", "c"))]
+            terms = [dict(id=key, evidence=[key], number=value, op="add")
+                     for key, value in [("b", "2"), ("a", None), ("c", "5")]]
+            m = dict(id="m", adopted=None, expression=dict(terms=terms))
+            record = dict(document=dict(evidence=anchors), entries=[dict(measurements=[m])])
+            if case == "tie":
+                terms[1]["evidence"] = ["b"]
+            elif case == "overlap":
+                anchors[0]["spans"][0]["token_end"] = 2
+            elif case in ("subtract", "unknown"):
+                terms[1]["op"] = "subtract" if case == "subtract" else None
+            elif case == "deleted":
+                terms[0]["deleted"] = True
+            elif case == "known":
+                terms.reverse()
+            else:
+                m["adopted"] = {"components": {"gur": "2"}}
+            before = deepcopy(record)
+            self.assertFalse(annotations.operand_order(record), case)
+            self.assertEqual(record, before)
+
     def test_require_the_whole_dating_line_to_be_unmarked(self):
         for month in ("gu4", "gu4#", "gu4?", "[gu4]", "gu4 x"):
             atf = f"&P123456 = Test\n1. iti {month}\n".encode()

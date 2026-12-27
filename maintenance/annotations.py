@@ -95,6 +95,41 @@ def expression_targets(record):
     return changes
 
 
+def operand_order(record):
+    """Restore the lexical positions of gaps in held additive expressions."""
+    anchors = {ev["id"]: ev["spans"] for ev in record["document"]["evidence"]}
+    changes = []
+    for i, entry in enumerate(record["entries"]):
+        for j, measurement in enumerate(entry.get("measurements") or []):
+            expression = measurement.get("expression")
+            if not expression or measurement["adopted"] is not None:
+                continue
+            terms = expression["terms"]
+            if len(terms) < 2 or all(t["number"] is not None for t in terms):
+                continue
+            if any(t["op"] != "add" or t.get("deleted") or not t["evidence"] for t in terms):
+                continue
+            spans = [anchors[t["evidence"][0]] for t in terms]
+            if any(len(s) != 1 for s in spans):
+                continue
+            # A shared or intersecting sign does not establish a lexical order.
+            positions = [(s[0]["line"], s[0]["token_start"], s[0]["token_end"]) for s in spans]
+            ordered = sorted(positions)
+            if positions == ordered or any(a[0] == b[0] and a[2] > b[1]
+                                           for a, b in zip(ordered, ordered[1:])):
+                continue
+            known = [p for p, t in zip(positions, terms) if t["number"] is not None]
+            if known != sorted(known):
+                continue
+            new = [t for _, t in sorted(zip(positions, terms), key=lambda pair: pair[0])]
+            expression["terms"] = new
+            path = f"/entries/{i}/measurements/{j}/expression/terms"
+            changes.append((path, terms, new,
+                            f"Restore the physical order of the surviving and missing operands "
+                            f"of {measurement['id']} using their disjoint primary anchors."))
+    return changes
+
+
 def year_evidence(record, original):
     """Align the year with its own already-cited lines, without expanding a date."""
     doc = record["document"]

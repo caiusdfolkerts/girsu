@@ -100,3 +100,31 @@ class LocalDesignationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "immediately before"):
             self.apply()
         self.assertEqual(self.record, before)
+
+    def test_symmetric_occurrences_preserve_discrepancy_and_scope(self):
+        self.raw += b"3. sze-bi 3(barig)\n"
+        self.record["document"]["source_version"] = dict(bytes=len(self.raw), sha256=digest(self.raw))
+        self.anchors.extend([anchor("row2", 4, 0, 2), anchor("amount2", 4, 1, 2)])
+        second = deepcopy(self.amount)
+        second.update(id="m2", subject_ref="i2",
+                      expression=dict(id="ex2", terms=[dict(id="t2", evidence=["amount2"])]))
+        second["adopted"]["components"]["barig"] = "3"
+        self.record["entries"].append(dict(id="e2", evidence=["row2"],
+                                           measurements=[second], items=[dict(self.item, id="i2")]))
+        self.record["qualifications"].append(dict(id="q", support="ambiguous",
+                                                  targets=[dict(record_id="pair", field="/members")]))
+        plan = self.plan + [["i2", "m2", ["head"], "sze-bi", 4, 0, None]]
+        for pair in [["m", "m2"], ["e", "e2"]]:
+            with self.subTest(pair=pair):
+                self.record["relations"] = [dict(id="pair", type="repeated_representation", members=pair)]
+                with self.assertRaisesRegex(ValueError, "asymmetric"):
+                    self.apply()
+                record = deepcopy(self.record)
+                edits = local_designations.repair(record, plan, self.raw)
+                self.assertEqual(len(edits), 2)
+                self.assertNotEqual(edits[0]["result"], edits[1]["result"])
+                self.assertEqual(record["qualifications"], self.record["qualifications"])
+                self.assertEqual(record["relations"], self.record["relations"])
+                for prior, after in zip(self.record["entries"], record["entries"]):
+                    self.assertEqual(prior["measurements"], after["measurements"])
+                    self.assertEqual(after["items"][0]["native_term_id"], "atf:sze-bi")

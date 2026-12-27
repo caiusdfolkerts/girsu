@@ -52,16 +52,35 @@ def _scope(record, index):
     return items, amounts, occupied
 
 
+def _check_repetitions(record, plan, items):
+    """Keep lexical changes symmetric, without deciding that the amounts agree."""
+    grants = {}
+    touched = set()
+    for key, mid, _, word, *_ in plan:
+        entry, _ = items[key]
+        touched.update((key, mid, entry["id"]))
+        grants[mid] = "amount", word
+        if len(entry.get("measurements") or ()) == 1:
+            grants[entry["id"]] = "entry", word
+    for rel in record["relations"]:
+        members = rel.get("members") or ()
+        if rel["type"] != "repeated_representation" or touched.isdisjoint(members):
+            continue
+        require("documentary_correspondence" not in rel and len(members) == 2
+                and len(set(members)) == 2 and members[0] in grants
+                and grants[members[0]] == grants.get(members[1]),
+                f"{rel['id']}: asymmetric lexical scope on linked amounts")
+
+
 def repair(record, plan, original):
     """Select a local lexical occurrence, preserving type, prior spans and quantities."""
     doc = record["document"]
     words, lines = _witness(doc, original)
     index = local_index(record)
     items, amounts, occupied = _scope(record, index)
+    _check_repetitions(record, plan, items)
     assessments = defaultdict(list)
-    # A unilateral lexical change could split a pair of linked subjects.
-    blocked = {mid for rel in record["relations"] if rel["type"] == "repeated_representation"
-               for mid in rel.get("members") or ()}
+    blocked = set()
     for q in record["qualifications"]:
         keys = {t["record_id"] for t in q["targets"]}
         if q["support"] != "well_supported" or "alternatives" in q:

@@ -8,6 +8,7 @@ Install the maintenance dependency with `python3 -m pip install -r requirements.
 from girsu import Graph
 from maintenance.storage import canonical
 from maintenance.validator import validate
+from maintenance.validator import publication
 
 graph = Graph()
 record = canonical(graph.evidence_record_bytes("P100877"))
@@ -18,6 +19,8 @@ witnesses = {
     for s in record.get("supporting_sources", [])
 }
 errors = validate(record, original, witnesses=witnesses)
+if not errors:
+    errors.extend(publication.errors(record, original))
 if errors:
     raise ValueError(errors)
 ```
@@ -45,6 +48,8 @@ Canonical serialization is checked before interpreting bytes. Original and suppo
 
 * P203680 and P316507 retain more than one decomposition of a written recap. A membership can sit on a separate holder entry and target the recap measurement. The validator checks the actual target rather than assuming physical nesting always expresses ownership.
 * P316631 uses an amount with dimension `time` as a rate basis. A calendar duration's own `measurement_ref` must resolve to a measurement whose function is `duration`.
+* The [calendar checks](../maintenance/validator/temporal.py) reject a month or year designation consisting solely of an introductory marker or loss signs, including in an option. A readable fragment can remain. An intact single day ordinal can be checked arithmetically. Intervals and elapsed-day clauses need their own reading.
+* A numeral already adopted as an occasion cannot also supply an entity count. The check compares the actual token positions. The suffix `-kam` alone does not determine the reading. P127966 gives repetitions, while the three ordinals of P110098 distinguish occasions.
 * For historical replay, `validate` resolves old rate populations that point to mentions or measurements. The [publication checks](../maintenance/validator/publication.py) require a local item or semantic group for every non-null active `population_ref`. The same requirement applies to proposed populations in candidate validation.
 * Direct lexical attributes must regenerate from the selected descriptor. A qualified elliptical material reading can instead cite an exact supporting attestation. P205978 and P205985 cite `gi-zi` in bound external parallels. P318580 cites local `siki` for two items without written designations. A well-supported claim must target the precise material value and its linked comparison must actually contain the native token. The check cannot adjudicate the analogy.
 * Editorial loss indicators include whole ATF directives such as `$ (legend broken)` and inline `($ traces $)`. The word “broken” in prose and a blank space do not by themselves establish unreadability.

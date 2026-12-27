@@ -3,7 +3,7 @@
 from functools import cache
 from pathlib import Path
 
-from . import case_endings, classifications, correspondence, durations, oil
+from . import case_endings, classifications, correspondence, durations, oil, oil_denominations, option_rules
 from .storage import canonical, digest, encode, require
 from .validator import _witness, local_index
 from .validator.search import loss_only
@@ -70,6 +70,8 @@ def plans():
         ("correspondence", correspondence.repair, correspondence.decisions().items()),
         ("unreadable", _unreadable, _unreadable_plans()),
         ("oil", oil.repair, oil.decisions().items()),
+        ("oil_denominations", oil_denominations.repair, oil_denominations.decisions().items()),
+        ("option_rules", option_rules.repair, option_rules.decisions().items()),
         ("durations", durations.repair, durations.decisions().items()),
         ("case_endings", case_endings.repair, case_endings.decisions().items()),
         ("classifications", classifications.repair, classifications.decisions().items()),
@@ -92,7 +94,7 @@ def successor(raw, original):
     _witness(doc, original)
     edits = {}
     for kind, (repair, plan) in selection[1].items():
-        args = (original,) if kind in {"case_endings", "classifications"} else ()
+        args = (original,) if kind in {"case_endings", "classifications", "oil_denominations"} else ()
         edits[kind] = repair(record, plan, *args)
         require(edits[kind], f"{sid}: empty {kind} amendment")
     important = {q["id"] for q in record["qualifications"]

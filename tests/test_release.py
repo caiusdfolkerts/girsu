@@ -12,8 +12,11 @@ class CorpusTests(unittest.TestCase):
         tables = {name: 2 for name in GRAPH_DATASETS | SOURCE_DATASETS}
         fixture = dict(
             tables=tables, graphs={name: 2 for name in GRAPH_DATASETS}, defaults=2,
-            registry=dict(current=1, **{name: 2 for name in SOURCE_DATASETS}, catalogue_only=2),
-            pointers=dict(connected=dict(records=2)), policy=dict(current=dict(records=1)),
+            registry=dict(current=1, **{name: 2 for name in SOURCE_DATASETS}, catalogue_only=2,
+                          current_objects=dict(alternative_sets=2, supporting_sources=1),
+                          archival_objects=dict(alternative_sets=1)),
+            pointers=dict(connected=dict(records=2), documentary=dict(exact=0, unresolved=1)),
+            policy=dict(current=dict(records=1), decisions=dict(typed_selected=1, typed_held=2)),
             population=dict(current=1), reviews=dict(fresh_decisions=2),
             mechanical=dict(reports=dict(records=2, history=2)))
         release.reconcile(fixture)
@@ -22,6 +25,11 @@ class CorpusTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 release.reconcile(fixture)
             tables[name] = 2
+        for key in ("alternative_sets", "supporting_sources"):
+            fixture["registry"]["current_objects"][key] += 1
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                release.reconcile(fixture)
+            fixture["registry"]["current_objects"][key] -= 1
 
     def test_refuse_build_in_place(self):
         with TemporaryDirectory() as tmp:

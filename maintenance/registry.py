@@ -168,6 +168,26 @@ def check_predecessor(doc, versions):
     return saved is not None
 
 
+def content_counts(record):
+    """Count objects at their owning V1 paths, keeping branch values separate."""
+    doc, entries = record["document"], record["entries"]
+    measures = [m for entry in entries for m in entry.get("measurements") or []]
+    options = [q["alternatives"]["options"] for q in record["qualifications"] if "alternatives" in q]
+    return {
+        **{k: len(record[k]) for k in ("entries", "relations", "mentions", "qualifications", "reasoning")},
+        **{k: len(doc[k]) for k in ("evidence", "parts", "dates", "purposes")},
+        "supporting_sources": len(record.get("supporting_sources", [])),
+        "items": sum(len(e.get("items") or []) for e in entries),
+        "measurements": len(measures),
+        "memberships": sum(e.get("membership") is not None for e in entries),
+        "derivations": sum(m.get("derivation") is not None for m in measures),
+        "geometric_axes": sum(m.get("geometric_axis") is not None for m in measures),
+        "alternative_sets": len(options),
+        "options": sum(map(len, options)),
+        "assignments": sum(len(o["assignments"]) for group in options for o in group),
+    }
+
+
 def validate(root, *, semantics=True):
     """Check all scientific heads and the integrity (not acceptance) of history."""
     from .validator import validate as validate_record
@@ -186,7 +206,8 @@ def validate(root, *, semantics=True):
         ancestors.append({k: doc[k] for k in ("source_id", "revision", "supersedes")})
         history[row["version_hash"]] = row["record_json"].encode()
     selected, numbers, archived = set(), set(), []
-    counts, population = Counter(), Counter()
+    counts, population, present, archival = Counter(), Counter(), Counter(), Counter()
+    genres, mentions, coverage = Counter(), Counter(), Counter()
     failures = []
     for row in rows(root, "records"):
         sid, v, no = row["source_id"], row["version_hash"], row["record_no"]
@@ -210,15 +231,19 @@ def validate(root, *, semantics=True):
                 f"{sid}: selected witness differs from ledger")
         if current:
             counts["current"] += 1
-            population.update({k: len(r[k]) for k in
-                               ("entries", "relations", "mentions", "qualifications", "reasoning")})
-            population["measurements"] += sum(len(e.get("measurements") or []) for e in r["entries"])
+            contents = content_counts(r)
+            population.update(contents)
+            present.update(key for key, n in contents.items() if n)
+            genres[doc["document_type"] or "null"] += 1
+            mentions.update(m["kind"] or "null" for m in r["mentions"])
+            coverage[doc["coverage"]["status"]] += 1
         else:
             require(source["current_version_hash"] is None and
                     ledger["archival_selection"]["selected_version_hash"] == v and
                     kinds[sid, "historical_local_archival_acceptance"] == row["original_hash"],
                     f"{sid}: not an archival selection")
             archived.append(sid)
+            archival.update(content_counts(r))
         if semantics:
             errors = validate_record(r, witnesses[sid, row["original_hash"]], witnesses=witnesses,
                                      predecessor=history.get((doc["supersedes"] or {}).get("sha256")))
@@ -239,4 +264,7 @@ def validate(root, *, semantics=True):
                   original_bytes=sum(len(witnesses[s, h]) for (s, _), h in kinds.items()),
                   admission=check_admissions(root, sources, versions, witnesses))
     counts.update(check_documentary(root, sources, witnesses, kinds, versions))
-    return dict(counts, archival_source_ids=sorted(archived), current_objects=dict(population))
+    return dict(counts, archival_source_ids=sorted(archived), archival_objects=dict(archival),
+                current_objects=dict(population),
+                current_sources_with=dict(present), current_document_types=dict(genres),
+                current_mention_kinds=dict(mentions), current_coverage=dict(coverage))

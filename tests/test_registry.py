@@ -10,6 +10,18 @@ from maintenance.storage import digest, encode, write_dataset
 
 
 class RegistryTests(unittest.TestCase):
+    def test_inventory_uses_owner_paths_without_branch_copies(self):
+        measure = dict(derivation=dict(operation="sum_members"), geometric_axis=None)
+        option = dict(assignments=[dict(value=measure), dict(value=None)])
+        record = dict(document=dict(evidence=[], parts=[], dates=[], purposes=[]),
+                      mentions=[], relations=[], reasoning=[],
+                      qualifications=[dict(alternatives=dict(options=[option]))],
+                      entries=[dict(measurements=[measure], items=None), dict(membership=dict(id="g"))])
+        counts = registry.content_counts(record)
+        self.assertEqual([counts[k] for k in ("measurements", "derivations", "memberships",
+                                               "items", "geometric_axes", "assignments")],
+                         [1, 1, 1, 0, 0, 2])
+
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

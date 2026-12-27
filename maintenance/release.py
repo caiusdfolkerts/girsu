@@ -154,6 +154,14 @@ def reconcile(result):
             == result["pointers"]["connected"]["records"], "record population mismatch")
     require(records["current"] == result["policy"]["current"]["records"]
             == result["population"]["current"], "current population mismatch")
+    current, archival = records["current_objects"], records["archival_objects"]
+    decisions = result["policy"]["decisions"]
+    require(current["alternative_sets"] + archival.get("alternative_sets", 0) ==
+            decisions.get("typed_selected", 0) + decisions.get("typed_held", 0),
+            "canonical and default alternative populations disagree")
+    citations = result["pointers"]["documentary"]
+    require(current["supporting_sources"] + archival.get("supporting_sources", 0) ==
+            citations["exact"] + citations["unresolved"], "documentary citation population mismatch")
     require(tables["reviews"] == result["reviews"]["fresh_decisions"], "review count")
     for key in ("records", "history"):
         require(tables[key] == result["mechanical"]["reports"][key], f"missing {key} receipts")

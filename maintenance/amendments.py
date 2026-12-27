@@ -1,0 +1,96 @@
+"""Reproduce the source-specific encoding decisions made on the reconciled records."""
+
+from functools import cache
+from pathlib import Path
+
+from .storage import canonical, digest, encode, require
+from .validator import _witness, local_index
+from .validator.search import loss_only
+
+
+def _unreadable(record, plan):
+    """Retain every occurrence and split loss from any still-supported claim."""
+    index = local_index(record)
+    changes = []
+    remaining = set(plan["retained"])
+    for item in plan["keys"]:
+        key, claim, reason = item["mention"], item["claim"], item["reason"]
+        mention = index[key]
+        old = mention["search_form"]
+        require(loss_only(old), f"{key}: expected unreadable spelling")
+        target = dict(record_id=key, field="/search_form")
+        for q in list(record["qualifications"]):
+            if target not in q["targets"]:
+                continue
+            require("alternatives" not in q, f"{key}: branch-dependent spelling")
+            if q["id"] == claim:
+                require(q["targets"] == [target] and q["reasoning_ref"] == reason,
+                        f"{key}: unexpected spelling scope")
+            elif len(q["targets"]) == 1:
+                require(q["support"] == "well_supported", f"{key}: losing a hold")
+                record["qualifications"].remove(q)
+                record["reasoning"].remove(index[q["reasoning_ref"]])
+            else:
+                q["targets"].remove(target)
+                note = q["reasoning_ref"]
+                if note in remaining:
+                    index[note].update(plan["retained"][note])
+                    remaining.remove(note)
+        if claim not in index:
+            require(reason not in index, f"{key}: duplicate reason ID")
+            index[claim] = dict(id=claim, targets=[target], reasoning_ref=reason)
+            index[reason] = dict(id=reason, premise_refs=[])
+            record["qualifications"].append(index[claim])
+            record["reasoning"].append(index[reason])
+        require(index[claim]["targets"] == [target] and index[claim]["reasoning_ref"] == reason,
+                f"{key}: conflicting assessment")
+        index[claim].update(support="unresolved", null_reason="unreadable",
+                            impact=["meaning", "evidence_dependence", "permitted_use"])
+        index[reason].update(text=item["text"], evidence_refs=item["refs"])
+        mention["search_form"] = None
+        changes.append(dict(id=key, prior=old, assessment=claim))
+    require(not remaining, "unbound shared assessment")
+    return changes
+
+
+def _unreadable_plans():
+    path = Path(__file__).with_name("evidence") / "unreadable.jsonl"
+    with path.open("rb") as stream:
+        for raw in stream:
+            row = canonical(raw)
+            yield row["source_id"], (row["version_hash"], row)
+
+
+@cache
+def plans():
+    """Each pass acts on one attested prior version, before incrementing its revision."""
+    result = {}
+    for kind, repair, rows in [
+        ("unreadable", _unreadable, _unreadable_plans()),
+    ]:
+        for sid, (version, plan) in rows:
+            expected, actions = result.setdefault(sid, (version, {}))
+            require(version == expected and kind not in actions,
+                    f"{sid}: conflicting {kind} amendments")
+            actions[kind] = repair, plan
+    return result
+
+
+def successor(raw, original):
+    record = canonical(raw)
+    doc = record["document"]
+    sid = doc["source_id"]
+    selection = plans().get(sid)
+    if not selection or selection[0] != digest(raw):
+        return None
+    _witness(doc, original)
+    edits = {}
+    for kind, (repair, plan) in selection[1].items():
+        edits[kind] = repair(record, plan)
+        require(edits[kind], f"{sid}: empty {kind} amendment")
+    doc["important_uncertainty"] = sorted(q["id"] for q in record["qualifications"]
+                                           if q["support"] in {"ambiguous", "unresolved"} and q["impact"])
+    doc["supersedes"] = dict(source_id=sid, revision=doc["revision"], bytes=len(raw),
+                             sha256=selection[0])
+    doc["revision"] += 1
+    return encode(record), edits

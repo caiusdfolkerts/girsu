@@ -111,6 +111,7 @@ def rebuild(base, output, changes=None):
     if changes:
         apply_changes(store, changes)
     store.normalize()
+    store.amend()
     for name, stream in store.tables():
         storage.write_dataset(output, name, stream)
     del store

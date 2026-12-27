@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from . import coverage, encoding, provenance, registry, review
+from . import amendments, coverage, encoding, provenance, registry, review
 from .storage import canonical, digest, encode, require, rows
 from .validator import publication
 
@@ -34,7 +34,7 @@ def update(source, steps, reviewers):
         change["prior_fields"] = {k: ledger[k] for k in replace if k in ledger}
         change["previous_version_hash"] = last["predecessor"]
         if last["kind"] == "encoding":
-            change["captions"] = last["edits"]["captions"]
+            change["captions"] = last["edits"].get("captions", [])
         ledger.update(replace)
     ledger["maintenance"] = change
     return dict(source, ledger=ledger, current_version_hash=ledger["canonical"]["current_hash"],
@@ -87,7 +87,9 @@ def check_steps(source, steps, versions, original, decisions, recovery):
                     f"{sid}: missing revision predecessor")
         if kind == "encoding":
             require(previous, f"{sid}: encoding must follow an existing version")
-            edit = encoding.successor(versions[previous]["record_json"].encode(), original)
+            engine = amendments if author == "maintenance.amendments" else encoding
+            require(author == engine.__name__, f"{sid}: unknown encoding procedure")
+            edit = engine.successor(versions[previous]["record_json"].encode(), original)
             require(edit and edit[0].decode() == row["record_json"]
                     and encode(edit[1]) == encode(step["edits"]),
                     f"{sid}: encoding transformation does not reproduce")
@@ -119,6 +121,7 @@ def validate(root):
     sources = registry.unique(rows(root, "sources"), "source_id")
     observations = coverage.baseline()
     versions = registry.unique(rows(root, "history"), "version_hash")
+    pending = set(amendments.plans())
     counts = Counter()
     for row in rows(root, "records"):
         sid, v = row["source_id"], row["version_hash"]
@@ -144,6 +147,9 @@ def validate(root):
             counts["revised" if before else "added"] += 1
             for step in steps:
                 counts[step["kind"]] += 1
+                if step["kind"] == "encoding" and step["author"] == "maintenance.amendments":
+                    require(sid in pending, f"{sid}: duplicate or unknown amendment")
+                    pending.remove(sid)
                 if step["kind"] == "recovery":
                     require(approved[step["version_hash"]]["author"] == step["author"],
                             f"{sid}: recovery author")
@@ -154,6 +160,7 @@ def validate(root):
         if decisions[v]:
             counts["directly_reviewed"] += 1
         del versions[v]
+    require(not pending, f"unapplied amendments: {sorted(pending)[:10]}")
     return dict(counts)
 
 
@@ -231,6 +238,19 @@ class Inventory:
                 raw, edits = result
                 self.select(envelope(raw), "maintenance.encoding", "Apply the enumerated V1 encoding repairs.",
                             kind="encoding", edits=edits)
+
+    def amend(self):
+        for sid, (version, _) in amendments.plans().items():
+            if any(step["predecessor"] == version and step["author"] == "maintenance.amendments"
+                   for step in self.steps[sid]):
+                continue
+            row = self.records[sid]
+            result = amendments.successor(row["record_json"].encode(), self.witness(row))
+            require(result, f"{sid}: amendment predecessor has changed")
+            raw, edits = result
+            self.select(envelope(raw), "maintenance.amendments",
+                        "Apply the scoped corrections to the reconciled interpretation.",
+                        kind="encoding", edits=edits)
 
     def tables(self):
         sources = {}

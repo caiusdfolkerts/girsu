@@ -3,10 +3,22 @@
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
+import re
 
 from ..storage import digest, encode
 from . import _witness
 from .common import conservative_search_form, local_index
+
+
+def loss_only(key):
+    """A fragment can contain gaps, but loss marks alone do not supply a spelling."""
+    return bool(key and re.fullmatch(r"(?:x|\.{3}|…)(?:[- ](?:x|\.{3}|…))*", key))
+
+
+def errors(record):
+    for mention in record["mentions"]:
+        if loss_only(mention["search_form"]):
+            yield f"{mention['id']}/search_form: no readable lexical component"
 
 
 def _marked(record):

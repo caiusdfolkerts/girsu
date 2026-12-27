@@ -5,7 +5,7 @@ from functools import cache
 from pathlib import Path
 import re
 
-from .storage import digest, encode, require
+from .storage import decisions_for, digest, encode, require
 from .validator import _witness
 from .validator.common import local_index
 
@@ -61,10 +61,11 @@ def _screened():
     return dict(result)
 
 
-def expression_targets(record):
+def expression_targets(record, screened=None):
     """Bind the positive reading to the surviving expression, leaving the full amount held."""
     doc = record["document"]
-    screened = _screened().get(doc["source_id"])
+    if screened is None:
+        screened = _screened().get(doc["source_id"])
     if not screened:
         return []
     index = local_index(record)
@@ -206,3 +207,35 @@ def day_evidence(record):
         return [(f"/document/dates/{i}/evidence", before, date["evidence"],
                  "Include the written day alongside the existing calendar evidence.")]
     return []
+
+
+def decisions():
+    return decisions_for("annotations")
+
+
+def repair(record, plan, original=None):
+    """Late decisions refer to the reviewed record, after earlier encoding passes."""
+    index = local_index(record)
+    targets = {}
+    changes = []
+    for kind, qid, key, *data in plan:
+        if kind == "expression":
+            fingerprint, = data
+            require((qid, key) not in targets, f"{qid}: repeated expression target {key}")
+            targets[qid, key] = fingerprint
+            continue
+        prior, text = data
+        q, reason = index[qid], index[key]
+        require(kind == "identity" and reason["text"] == prior and text.strip() and text != prior
+                and q["reasoning_ref"] == key and q["support"] == "well_supported"
+                and "alternatives" not in q and q["targets"]
+                and all(t["field"] == "/members" and index[t["record_id"]]["type"] == "local_coreference"
+                        for t in q["targets"])
+                and sum(other.get("reasoning_ref") == key for other in record["qualifications"]) == 1,
+                f"{qid}: changed or disputed local correspondence")
+        reason["text"] = text
+        changes.append(dict(id=key, field="text", prior=prior, result=text, claim=qid))
+    edits = expression_targets(record, targets)
+    require(len(edits) == len(targets), "changed reading of a surviving amount")
+    changes.extend(dict(path=p, prior=a, result=b, reason=why) for p, a, b, why in edits)
+    return changes

@@ -136,3 +136,40 @@ class AnnotationTests(unittest.TestCase):
         self.assertEqual(years[0]["evidence"], ["ev1", "ev2"])
         self.assertEqual(years[1]["year_formula"], "[mu king] did")
         self.assertFalse(annotations.year_evidence(record, atf))
+
+    def test_exact_late_claim_requires_its_separate_hold(self):
+        m = dict(id="m", adopted=None, expression=dict(terms=[dict(id="t", number="1")]))
+        q = dict(id="q", reasoning_ref="r", support="well_supported",
+                 targets=[dict(record_id="m", field="/adopted")])
+        note = dict(id="r", text="A numeral survives.")
+        hold = dict(id="h", support="unresolved", null_reason="unreadable",
+                    targets=deepcopy(q["targets"]))
+        doc = dict(source_id="P123456", source_version={"sha256": "x"})
+        record = dict(document=doc, measurements=[m], qualifications=[q], reasoning=[note])
+        pin = digest(encode([doc["source_version"], m, q, note]))
+        plan = [["expression", "q", "m", pin]]
+        with self.assertRaises(ValueError):
+            annotations.repair(record, plan)
+        record["qualifications"].append(hold)
+        self.assertEqual(len(annotations.repair(record, plan)), 1)
+        self.assertEqual(hold["targets"][0]["field"], "/adopted")
+        self.assertEqual(q["targets"][0]["field"], "/expression")
+        self.assertIsNone(m["adopted"])
+
+    def test_cannot_rewrite_another_or_contested_identity_claim(self):
+        rel = dict(id="a", type="local_coreference", members=["one", "two"])
+        note = dict(id="r", text="Name and parent.")
+        claim = dict(id="q", support="well_supported", reasoning_ref="r",
+                     targets=[dict(record_id="a", field="/members")])
+        record = dict(document={}, relations=[rel], qualifications=[claim], reasoning=[note])
+        plan = [["identity", "q", "r", note["text"], "Named receiver and sole legend."]]
+        for field, value in [("support", "ambiguous"), ("reasoning_ref", "s")]:
+            altered = deepcopy(record)
+            altered["qualifications"][0][field] = value
+            with self.assertRaises(ValueError):
+                annotations.repair(altered, plan)
+        before = deepcopy(record)
+        annotations.repair(record, plan)
+        self.assertEqual(note["text"], plan[0][-1])
+        self.assertEqual(rel, before["relations"][0])
+        self.assertEqual(claim, before["qualifications"][0])

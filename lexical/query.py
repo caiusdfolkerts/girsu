@@ -8,6 +8,7 @@ from girsu import Graph, resolve_pointer
 from . import mtaac, snapshot
 from .align import key, readable, technical
 from .build import ROOT, check_binding, read_only
+from .conventions import COMPLETIONS
 from .fields import lines
 
 LAYERS = {'default': 'current_target', 'canonical': 'canonical_target'}
@@ -17,7 +18,10 @@ ROUTES = {
     'candidates': ('context', 'dictionary', 'ambiguous', 'variant'),
     'all': ('context', 'dictionary', 'ambiguous', 'variant', 'conflict'),
 }
-SINGLE_ROUTES = (*ROUTES['all'], 'tag', *mtaac.COLLECTIONS.values())
+# Narrow projections of existing evidence. None is added to default search.
+COMPARISONS = ('saga', 'prefix', 'group')
+SPECIAL = (*COMPARISONS, 'attested', 'aform', 'number')
+SINGLE_ROUTES = (*ROUTES['all'], 'tag', *mtaac.COLLECTIONS.values(), *SPECIAL)
 
 # A field can cite several separated spans. Source plus the complete ordered
 # sequence of code-point slices is the physical counting unit.
@@ -114,7 +118,7 @@ def _passages(where):
 
 
 def _selection(*, layer='default', level=None, route=None, marked=False,
-               passage=False, also=(), **filters):
+               passage=False, completion=None, also=(), **filters):
     """Compile one semi-join per required reading, preserving matching evidence classes."""
     restrict = level is not None or route is not None
     if layer not in LAYERS or (level is not None and level not in ROUTES):
@@ -122,7 +126,7 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
     if route is not None and (level is not None or route not in SINGLE_ROUTES):
         raise ValueError('Choose an evidence level or a single route')
     routes = (route,) if route else ROUTES[level or 'context']
-    if also and set(routes).intersection(('ambiguous', 'variant', 'conflict')):
+    if also and set(routes).intersection(('ambiguous', 'variant', 'conflict', *SPECIAL)):
         raise ValueError('Competing analyses cannot establish co-occurrence')
     if passage and routes != ROUTES['context']:
         raise ValueError('Passage searches use aligned contextual annotations only')
@@ -142,6 +146,17 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
             # Equality permits the partial indexes on non-null expression keys.
             terms.append(f't.{name}=?')
             args.append(value)
+
+    if completion is not None:
+        if completion == 'administrative':
+            terms.append("(t.resolution='context' OR t.id IN (SELECT target FROM completion WHERE basis='number'))")
+        elif completion in COMPLETIONS:
+            terms.append('t.id IN (SELECT target FROM completion WHERE basis=?)')
+            args.append(completion)
+        else:
+            raise ValueError('Unknown completion class')
+        if not marked:
+            terms.append('t.marked=0')
 
     table = LAYERS[layer] + ' t'
     via, join_args = [], []
@@ -164,10 +179,27 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
 
         # No analysis join is needed for an evidence or scope filter alone.
         table_hit = 'hit h'
-        if set(group) - {'scope'}:
+        if route == 'number' or set(group) - {'scope'}:
             table_hit += ' JOIN analysis a ON a.id=h.analysis'
-        criteria.append('h.route IN (' + ','.join('?' for _ in routes) + ')')
-        params.extend(routes)
+        if route in COMPARISONS:
+            criteria.append('h.analysis IN (SELECT analysis FROM comparison WHERE rule=?)')
+            params.append(route)
+        elif route == 'attested':
+            criteria.append('h.analysis IN (SELECT analysis FROM attestation)')
+        elif route == 'aform':
+            criteria.append("""h.analysis IN (
+                SELECT b.id FROM analysis b JOIN word w ON w.id=b.word
+                JOIN alignment l ON l.id=w.alignment JOIN lex_form f ON f.form_id=b.form_id
+                WHERE b.aform!='' AND f.form=b.aform AND l.match='conflict'
+                AND l.stop=l.first+1 AND l.end=l.start+1
+                AND technical(b.aform)=spelling_key(l.local_text)
+                AND NOT EXISTS (SELECT 1 FROM analysis other
+                                WHERE other.word=w.id AND other.id!=b.id))""")
+        elif route == 'number':
+            criteria.append("h.route='tag' AND a.pos='n'")
+        else:
+            criteria.append('h.route IN (' + ','.join('?' for _ in routes) + ')')
+            params.extend(routes)
         if not marked:
             criteria.append('h.marked=0')
         where = ' FROM ' + table_hit + ' WHERE ' + ' AND '.join(criteria)
@@ -178,7 +210,7 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
             join_args.extend(params)
             via.append(f'm{i}.routes')
         else:
-            if table_hit == 'hit h':
+            if table_hit == 'hit h' and route not in SPECIAL:
                 terms.append(f'EXISTS (SELECT 1{where} AND h.target=t.id)')
             else:
                 terms.append(f't.id IN (SELECT h.target{where})')
@@ -218,6 +250,7 @@ class Index:
             self.metadata = check_binding(self.db, self.graph.root)
             snapshot.inputs(self.graph.root, verify=True)
             self.db.create_function('technical', 1, lambda s: technical(s or ''))
+            self.db.create_function('spelling_key', 1, key)
             self.db.create_function('fold', 1, lambda s: (s or '').casefold())
             self.db.create_function('accounting_pointer', 1, _context)
         except BaseException:
@@ -234,7 +267,8 @@ class Index:
         """One result per source and field pointer, regardless of competing analyses."""
         table, where, args, via = _selection(**filters)
         evidence = ''.join(f', {v} AS via{i}' for i, v in enumerate(via))
-        query = f"""SELECT t.*, d.version, d.original, d.default_hash{evidence}
+        query = f"""SELECT t.*, (SELECT basis FROM completion WHERE target=t.id) AS completion,
+                    d.version, d.original, d.default_hash{evidence}
                     FROM {table} JOIN document d ON t.source=d.source
                     WHERE {where} ORDER BY t.id"""
         if limit is not None:
@@ -375,6 +409,18 @@ class Index:
             if analysis['kind'] == 'mtaac':
                 analysis['mtaac'] = next(rows(self.db, 'SELECT * FROM mtaac WHERE analysis=?',
                                               (analysis['id'],)))
+            if analysis.get('route') in ('variant', 'conflict') and analysis['kind'] == 'word':
+                aid = (analysis['id'],)
+                comparison = self.db.execute('SELECT rule,proof FROM comparison WHERE analysis=?', aid).fetchone()
+                if comparison:
+                    analysis['comparison'] = dict(rule=comparison[0], proof=json.loads(comparison[1]))
+                analysis['attestations'] = list(rows(self.db, '''
+                    SELECT b.*,l.form AS local_spelling,r.form AS external_spelling,
+                           e.oid AS entry_oid,s.oid AS sense_oid
+                    FROM attestation b JOIN lex_form l ON l.form_id=b.local_form
+                    JOIN lex_form r ON r.form_id=b.external_form
+                    JOIN lex_sense s ON s.sense_id=b.sense JOIN lex_entry e ON e.entry_id=s.entry_id
+                    WHERE b.analysis=? ORDER BY b.sense,b.local_form,b.external_form''', aid))
             if analysis.get('signs'):
                 analysis['signs'] = json.loads(analysis['signs'])
             if analysis['kind'] in ('psu', 'cof'):

@@ -1,6 +1,7 @@
 """Reproducible coverage counts. The unit is a field unless otherwise indicated."""
 from collections import Counter
 import json
+from .conventions import COMPLETIONS
 from .query import LAYERS, SPAN_SQL, rows
 
 EXAMPLES = ('sze-bi','siki#-bi','siki-gi','siki mug','udu','GAN2')
@@ -10,6 +11,7 @@ def inventory(db, kind='item', layer='default'):
     """One row per kind and preserved expression. Use kind=None for all kinds."""
     table = LAYERS[layer]
     restricted = 'AND t.kind=?' if kind is not None else ''
+    counts = ', '.join(f"count(CASE WHEN c.basis='{k}' THEN 1 END) AS {k}" for k in COMPLETIONS)
     return rows(db, f"""
         WITH totals AS (
             SELECT t.kind, t.expression, count(*) AS fields, count(DISTINCT source) AS sources,
@@ -26,13 +28,44 @@ def inventory(db, kind='item', layer='default'):
                 sum(resolution='ambiguous' AND location!='ambiguous') AS ambiguous,
                 sum(resolution='conflict') AS conflict,
                 sum(resolution='unresolved') AS unresolved, sum(resolution='nonliteral') AS nonliteral,
-                min(t.id) AS example
-            FROM {table} t WHERE t.expression IS NOT NULL {restricted} GROUP BY t.kind,t.expression
+                {counts}, min(t.id) AS example
+            FROM {table} t LEFT JOIN completion c ON c.target=t.id WHERE t.expression IS NOT NULL {restricted} GROUP BY t.kind,t.expression
         )
         SELECT t.value, t.technical, t.key, totals.*, t.source, t.pointer
         FROM totals JOIN target t ON t.id=totals.example
         ORDER BY totals.kind, fields DESC, totals.expression
     """, (kind,) if kind is not None else ())
+
+
+def supplements(db):
+    """Report fields separately from exact expressions. Evidence classes overlap."""
+    fields = list(rows(db, """
+        SELECT t.kind,c.basis,count(*) AS fields,sum(t.marked) AS marked,
+               count(DISTINCT t.expression) AS expressions
+        FROM completion c JOIN current_target t ON t.id=c.target
+        GROUP BY t.kind,c.basis ORDER BY t.kind,c.basis"""))
+    comparisons = list(rows(db, """
+        WITH evidence AS (
+            SELECT analysis,rule FROM comparison
+            UNION ALL SELECT DISTINCT analysis,'attested' FROM attestation)
+        SELECT e.rule,count(DISTINCT t.id) AS fields,
+            count(DISTINCT CASE WHEN t.kind='item' THEN t.id END) AS items,
+            count(DISTINCT CASE WHEN t.kind='item' THEN t.expression END) AS expressions
+        FROM evidence e JOIN hit h USING(analysis) JOIN current_target t ON t.id=h.target
+        GROUP BY e.rule ORDER BY e.rule"""))
+    # Repeated selections of one expression can qualify by different routes.
+    # Take the union before counting types.
+    item = next(rows(db, """
+        WITH items AS (
+            SELECT t.expression, t.marked,
+                t.resolution='context' OR coalesce(c.basis='number',0) AS administrative
+            FROM current_target t LEFT JOIN completion c ON c.target=t.id
+            WHERE t.kind='item' AND t.expression IS NOT NULL)
+        SELECT sum(administrative) AS fields,
+            sum(administrative AND NOT marked) AS unmarked,
+            count(DISTINCT CASE WHEN administrative THEN expression END) AS expressions
+        FROM items"""))
+    return dict(by_field=fields, comparisons=comparisons, administrative_items=item)
 
 
 def report(db):
@@ -44,6 +77,7 @@ def report(db):
     bdtns = sum(bool(json.loads(raw).get('bdtns_id')) for raw, in
                 db.execute('SELECT catalogue FROM document WHERE catalogue IS NOT NULL'))
     result = {
+        'supplements': supplements(db),
         'projects': dict(Counter(json.loads(r[0])['project'] for r in
                                  db.execute('SELECT oracc FROM document WHERE oracc IS NOT NULL'))),
         'documents': one("""SELECT count(*) AS current, count(catalogue) AS catalogue,

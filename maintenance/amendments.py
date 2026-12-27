@@ -5,8 +5,8 @@ from pathlib import Path
 
 from . import (
     calendar_keys, case_endings, classifications, correspondence, designations, durations,
-    held_spellings, item_holds, local_designations, oil, oil_denominations, oil_portions, option_rules,
-    ordinals, receipt_scopes,
+    held_spellings, identity_options, item_holds, local_designations, oil, oil_denominations,
+    oil_portions, option_rules, ordinals, receipt_scopes,
 )
 from .storage import canonical, digest, encode, require
 from .validator import _witness, local_index
@@ -73,7 +73,7 @@ def plans():
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
         durations, case_endings, classifications, local_designations, ordinals, calendar_keys,
-        receipt_scopes, held_spellings, item_holds,
+        receipt_scopes, held_spellings, item_holds, identity_options,
     )
     passes = [
         ("item_labels", designations.apply, designations.decisions("item_labels.jsonl").items()),

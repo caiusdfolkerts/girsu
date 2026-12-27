@@ -412,6 +412,22 @@ def _recovery(root):
     return rows, chains
 
 
+def check_withdrawals(withdrawn, decisions, records, originals, current):
+    """Retain a mistaken initial judgment only alongside the same reviewer's correction."""
+    seen = set()
+    for item in withdrawn:
+        old, reviewer = item["decision"], item["reviewer"]
+        sid, version = old["source_id"], old["version_hash"]
+        key = sid, version, reviewer
+        amended = decisions.get(key)
+        require(key not in seen and (sid, version) not in current
+                and old["verdict"] == "sound" and amended and amended["verdict"] == "correction",
+                f"{sid}: missing or inconsistent review amendment")
+        seen.add(key)
+        fresh(reviewer, old, records[sid, version], originals[sid, amended["original_hash"]])
+    return len(seen)
+
+
 def validate(root):
     """Check all new and archived reviews against the release's exact bytes."""
     from .storage import rows
@@ -448,20 +464,24 @@ def validate(root):
         for finding in r["findings"]:
             require(all(finding[k] == r[k] for k in ("source_id", "version_hash", "original_hash")),
                     f"{sid} historical finding mismatch")
-    seen = set()
+    decisions = {}
     for r in submitted:
         sid, v = r["source_id"], r["version_hash"]
         identity = sid, v, r["reviewer"]
-        require(identity not in seen, f"{sid} duplicate fresh review")
-        seen.add(identity)
+        require(identity not in decisions, f"{sid} duplicate fresh review")
+        decisions[identity] = r
         fields = {k: r[k] for k in ("source_id", "version_hash", "verdict", "checks",
                                      "assessment", "findings")}
         expected = fresh(r["reviewer"], fields, records[sid, v], originals[sid, r["original_hash"]])
-        require(all(r[k] == value for k, value in expected.items()), f"{sid} fresh review binding")
+        require(encode(r) == encode(expected), f"{sid} fresh review binding")
+    path = root / "maintenance/evidence/reviews/withdrawn.jsonl"
+    withdrawn = check_withdrawals(map(json.loads, path.read_bytes().splitlines()),
+                                  decisions, records, originals, current)
     return dict(historical_decisions=len(archived), historical_versions=len(
         {x["version_hash"] for x in archived}), successor_chains=len(chains),
         latest_partition=dict(Counter(x["verdict"] for x in archived if x["latest"])),
-        fresh_decisions=len(submitted), fresh_verdicts=dict(Counter(x["verdict"] for x in submitted)),
+        withdrawn_initial_judgments=withdrawn, fresh_decisions=len(submitted),
+                fresh_verdicts=dict(Counter(x["verdict"] for x in submitted)),
         fresh_current_verdicts=dict(Counter(x["verdict"] for x in submitted
                                             if (x["source_id"], x["version_hash"]) in current)))
 

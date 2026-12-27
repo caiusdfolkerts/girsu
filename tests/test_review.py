@@ -34,6 +34,28 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.bind()
 
+    def test_missed_finding_is_preserved_but_cannot_approve_the_old_version(self):
+        old = self.bind()
+        key = old["source_id"], old["version_hash"]
+        prior = dict(reviewer="reader", decision=self.decision)
+        correction = dict(old, verdict="correction")
+        decisions = {(*key, "reader"): correction}
+        records = {key: self.raw}
+        originals = {(key[0], old["original_hash"]): self.original}
+
+        def check(entries, current=()):
+            return review.check_withdrawals(entries, decisions, records, originals, current)
+
+        self.assertEqual(check([prior]), 1)
+        for entries in ([prior, prior], [dict(prior, reviewer="other")]):
+            with self.assertRaisesRegex(ValueError, "amendment"):
+                check(entries)
+        with self.assertRaisesRegex(ValueError, "amendment"):
+            check([prior], [key])
+        correction["verdict"] = "sound"
+        with self.assertRaisesRegex(ValueError, "amendment"):
+            check([prior])
+
     def test_verdict_and_scope_are_not_generated(self):
         self.decision["checks"].pop()
         with self.assertRaises(ValueError):

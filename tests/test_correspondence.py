@@ -82,15 +82,31 @@ class CorrespondenceTests(unittest.TestCase):
         q = self.index["q15"]
         for key, field in (("rel18", "/documentary_correspondence/item_pairs"),
                            ("rel15", "/members"), ("term7", "/number"),
-                           ("item6", "/type_id"), ("link22", "/role")):
-            with self.subTest(key=key):
+                           ("item6", "/type_id"), ("link22", "/role"),
+                           ("e5", "/part_id"), ("e5", "/measurements"),
+                           ("e5", "/participants"), ("e5", "/items")):
+            with self.subTest(key=key, field=field):
                 extra = dict(q, id="conflict", support="unresolved",
                              targets=[dict(record_id=key, field=field)])
                 self.record["qualifications"].append(extra)
                 self.assertIn("documentary_correspondence rel18", self.errors())
                 self.record["qualifications"].pop()
+        self.record["qualifications"].append(
+            dict(q, id="date", support="ambiguous", targets=[dict(record_id="e5", field="/dates")]))
         self.index["q1"]["support"] = "unresolved"  # unrelated granary
         self.assertEqual(self.errors(), [])
+
+    def test_two_entry_ids_cannot_turn_one_witness_into_two(self):
+        self.index["measure6"]["evidence"] = ["ev18"]
+        self.index["term6"]["evidence"] = ["ev17"]
+        self.index["rel16"]["evidence"].remove("ev51")
+        self.assertIn("documentary_correspondence rel16", self.errors())
+
+    def test_same_item_still_needs_a_resolved_type(self):
+        self.index["measure7"]["subject_ref"] = "item2"
+        self.assertEqual(self.errors(), [])
+        self.index["item2"]["type_id"] = None
+        self.assertIn("documentary_correspondence rel18", self.errors())
 
     def test_network_preserves_each_map_and_its_own_assessment(self):
         network = Network(self.record, dict(source_id="P122885", version_hash="fixture"))

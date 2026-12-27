@@ -30,7 +30,7 @@ def _operands(pair, items):
     for x, y in refs:
         if not x or not y:
             return None
-        if x == y:
+        if x == y and x not in items:
             continue
         if x not in items or y not in items:
             return None
@@ -59,13 +59,22 @@ def _joined(entries, context, disputed):
                for other, y in links(entries[1]))
 
 
+def _local_witness(measurement, part, evidence):
+    """At least one measurement anchor must come from this witness itself."""
+    def inside(span):
+        return any(r["start"] <= span["line"] < r["end"] for r in part["line_ranges"])
+
+    return any(all(inside(span) for span in evidence[key]["spans"])
+               for key in measurement["evidence"])
+
+
 def supported(record, relation, pair, items, targets):
     if len(pair) != 2:
         return False
     owners = {m["id"]: e for e in record["entries"] for m in e.get("measurements") or ()}
     entries = [owners[m["id"]] for m in pair]
-    parts = {p["id"]: p["kind"] for p in record["document"]["parts"]}
-    if {parts[e["part_id"]] for e in entries} != {"tablet", "envelope"}:
+    parts = {p["id"]: p for p in record["document"]["parts"]}
+    if {parts[e["part_id"]]["kind"] for e in entries} != {"tablet", "envelope"}:
         return False
     assertion = relation["documentary_correspondence"]
     mapped = {(p["left_item_id"], p["right_item_id"]) for p in assertion["item_pairs"]}
@@ -74,9 +83,16 @@ def supported(record, relation, pair, items, targets):
     refs = assertion["context_relation_refs"]
     relations = {r["id"]: r for r in record["relations"]}
     contexts = [relations[key] for key in refs]
-    disputed = {key for (key, _), qs in targets.items()
-                if any(q["support"] != "well_supported" for q in qs)}
-    for m in pair:
+    uncertain = {target for target, qs in targets.items()
+                 if any(q["support"] != "well_supported" for q in qs)}
+    disputed = {key for key, _ in uncertain}
+    anchors = {e["id"]: e for e in record["document"]["evidence"]}
+    for entry, m in zip(entries, pair):
+        if (entry["part_id"] in disputed
+                or any((entry["id"], field) in uncertain for field in
+                       ("/part_id", "/measurements", "/items", "/participants"))
+                or not _local_witness(m, parts[entry["part_id"]], anchors)):
+            return False
         disputed_inputs = {obj["id"] for _, obj in walk(m) if "id" in obj}
         disputed_inputs.update((m["subject_ref"], m["adopted"].get("population_ref"),
                                 m["adopted"].get("time_basis_ref")))

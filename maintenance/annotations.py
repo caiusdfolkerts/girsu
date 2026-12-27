@@ -163,3 +163,42 @@ def year_evidence(record, original):
                                 "Cite the complete written year already assessed at this date."))
                 break
     return changes
+
+
+@cache
+def _day_anchors():
+    anchors = {}
+    path = Path(__file__).with_name("evidence") / "days.tsv"
+    for row in path.read_text(encoding="utf-8").splitlines():
+        sid, key, ev, fingerprint = row.split("\t")
+        require(sid not in anchors, f"{sid}: repeated calendar evidence decision")
+        anchors[sid] = key, ev, fingerprint
+    return anchors
+
+
+def day_evidence(record):
+    """Include the already adopted ordinal in the evidence of the date itself."""
+    doc = record["document"]
+    decision = _day_anchors().get(doc["source_id"])
+    if not decision:
+        return []
+    key, ev, fingerprint = decision
+    anchors = {a["id"]: a for a in doc["evidence"]}
+    for i, date in enumerate(doc["dates"]):
+        if date["id"] != key or digest(encode([doc["source_version"], date,
+                                               anchors.get(ev)])) != fingerprint:
+            continue
+        if ev in date["evidence"]:
+            # P319583 cites u4 1(u) without the final five. Its link uses this same span.
+            span, = anchors[ev]["spans"]
+            require(doc["source_id"] == "P319583" and date["day"] == 15,
+                    "unexpected truncated ordinal")
+            span["token_end"] += 1
+            j = doc["evidence"].index(anchors[ev])
+            return [(f"/document/evidence/{j}/spans/0/token_end", 4, 5,
+                     "Complete the reference to the written fifteen on line 18.")]
+        before = date["evidence"]
+        date["evidence"] = [*before, ev]
+        return [(f"/document/dates/{i}/evidence", before, date["evidence"],
+                 "Include the written day alongside the existing calendar evidence.")]
+    return []

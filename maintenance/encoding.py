@@ -1,7 +1,7 @@
 """Bounded V1 encoding repairs. Each changed record needs its own revision."""
 
 from . import documentary, relationships
-from .annotations import date_notes, expression_targets, operand_order, year_evidence
+from .annotations import date_notes, day_evidence, expression_targets, operand_order, year_evidence
 from .attachments import share
 from .cattle import repair_cattle
 from .context import supplement
@@ -118,7 +118,8 @@ def successor(raw, original):
                  titles=repair_titles(record, original), targets=expression_targets(record),
                  operand_order=operand_order(record),
                  reasons=royal_notes(record, original) + date_notes(record, original),
-                 dates=year_evidence(record, original), attachments=share(record),
+                 dates=year_evidence(record, original) + day_evidence(record),
+                 attachments=share(record),
                  cattle=repair_cattle(record, original),
                  relationships=relationships.repair(record, original),
                  legends=relationships.legends(record),

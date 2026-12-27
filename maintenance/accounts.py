@@ -10,6 +10,7 @@ from itertools import groupby
 import re
 from urllib.parse import unquote
 
+from .validator import correspondence
 from .validator.common import (
     cycle_nodes, exact_rational, native_term_id, walk, written_coefficient,
 )
@@ -350,21 +351,6 @@ def _value_signature(value, items, supported):
     return value["dimension"], value["components"], ref, _native_signature(native, supported)
 
 
-def _correspondence(relation, pair, parts, relations, targets):
-    """Check the bounded tablet/envelope assertion and its local context."""
-    if len(pair) != 2 or {parts[m["id"]] for m in pair} != {"tablet", "envelope"}:
-        return False
-    tablet, envelope = sorted(pair, key=lambda m: parts[m["id"]], reverse=True)
-    left, right = tablet["subject_ref"], envelope["subject_ref"]
-    assertion = relation["documentary_correspondence"]
-    if assertion["item_pairs"] != [{"left_item_id": left, "right_item_id": right}]:
-        return False
-    contexts = assertion["context_relation_refs"]
-    if any(relations.get(key, {}).get("type") != "local_coreference" for key in contexts):
-        return False
-    return _supported(targets.get((relation["id"], "/documentary_correspondence"), ()))
-
-
 def _qualified_detail(relation, pair, items, parts, targets):
     """Allow witness-specific detail only when the exact difference is reviewed."""
     if len(pair) != 2 or {parts[m["id"]] for m in pair} != {"tablet", "envelope"}:
@@ -392,8 +378,7 @@ def _check_repetition(record, items, measurements, targets, errors):
     kinds = {part["id"]: part["kind"] for part in record["document"]["parts"]}
     parts = {m["id"]: kinds[entry["part_id"]] for entry in record["entries"]
              for m in entry.get("measurements") or []}
-    relations = {rel["id"]: rel for rel in record["relations"]}
-    for relation in relations.values():
+    for relation in record["relations"]:
         if relation["type"] != "repeated_representation":
             continue
         key = relation["id"]
@@ -403,6 +388,10 @@ def _check_repetition(record, items, measurements, targets, errors):
                 errors.append(f"documentary_correspondence {key}")
             continue
         pair = [measurements[mid] for mid in members]
+        if "documentary_correspondence" in relation:
+            if not correspondence.supported(record, relation, pair, items, targets):
+                errors.append(f"documentary_correspondence {key}")
+            continue
         qualifications = targets.get((key, "/members"), ())
         supported = _supported(qualifications)
         conflict = any(q["support"] in {"ambiguous", "unresolved"}
@@ -413,10 +402,6 @@ def _check_repetition(record, items, measurements, targets, errors):
         values = [_value_signature(m["adopted"], items, supported) for m in pair]
         if not conflict and any(value != values[0] for value in values[1:]):
             errors.append(f"repeated_compatibility {key}: values")
-        if "documentary_correspondence" in relation:
-            if not _correspondence(relation, pair, parts, relations, targets):
-                errors.append(f"documentary_correspondence {key}")
-            continue
         subjects = [m["subject_ref"] for m in pair]
         signatures = [_item_signature(items[key], supported) if key in items else key
                       for key in subjects]

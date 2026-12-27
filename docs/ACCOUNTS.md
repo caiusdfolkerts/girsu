@@ -52,6 +52,8 @@ Membership and additive recipes must avoid overlapping operand branches. A writt
 
 A supported documentary correspondence identifies exact local item pairs across a tablet and envelope. P204992 preserves the shorter tablet skin designation and the fuller envelope designation separately. P116312 preserves the quality `gibil` only on the envelope. Its qualified repetition describes one account without supplying that quality to the tablet.
 
+In P122885 the tablet writes `gurusz` and the envelope `erin2`. Correspondence for the headcounts and correspondence for the rate populations require separate assertions. Each cites two measurement witnesses and a supported local match between participants in the same specific role. The source readings, amounts, dimensions, attributes, units and standards remain separately checkable. The asserted item map applies only to the differing subject or population for that pair, in member order. Its assessment must address meaning and permitted use and cite the measurements and context relations as premises. Unresolved dependencies block this exception. Equal numbers alone establish no correspondence.
+
 The validator checks the representations, not their historical interpretation. It cannot infer an omitted operand, a physical conversion or a missing association from numerical agreement. Source review remains necessary.
 
 Run the accounting regressions from the repository root with `python3 -m unittest discover -s tests -p test_accounts.py`.

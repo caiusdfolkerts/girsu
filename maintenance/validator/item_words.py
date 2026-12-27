@@ -1,4 +1,4 @@
-"""Reject lexical keys that splice a measured amount to another clause."""
+"""Keep a measured amount out of its own item's lexical designation."""
 
 import re
 
@@ -7,6 +7,7 @@ from .common import extract_evidence, line_tokens, source_lines
 
 _NUMERAL = re.compile(r"(?:\d+(?:/\d+)?\([^()]+\))")
 _MARKS = str.maketrans("", "", "[]<>#?!")
+_UNITS = {"sila3", "gur", "barig", "ban2", "la2"}
 
 
 def _selection(spans, lines):
@@ -23,10 +24,15 @@ def _selection(spans, lines):
 
 
 def _contains_amount(designation, terms, evidence, lines):
-    """Require the complete written scalar/vector and a separate lexical clause."""
+    """Find bare amounts or complete amounts spliced to a separate clause."""
     spans = [span for key in designation for span in evidence[key]["spans"]]
-    if len({span["line"] for span in spans}) < 2:
-        return False
+    single_line = len({span["line"] for span in spans}) == 1
+    if single_line:
+        # A grade or vessel size can legitimately include numerals with a noun.
+        text = " ".join(extract_evidence(evidence[key], lines) for key in designation)
+        tokens = text.translate(_MARKS).split()
+        if not tokens or any(t not in _UNITS and not _NUMERAL.fullmatch(t) for t in tokens):
+            return False
     selected = _selection(spans, lines)
     amount_lines = set()
     for term in terms:
@@ -37,6 +43,8 @@ def _contains_amount(designation, terms, evidence, lines):
         literal = " ".join(extract_evidence(evidence[key], lines) for key in term["evidence"])
         if not any(_NUMERAL.fullmatch(token) for token in literal.translate(_MARKS).split()):
             return False
+    if single_line:
+        return True
     for span in spans:
         if span["line"] not in amount_lines:
             literal = extract_evidence({"spans": [span]}, lines).translate(_MARKS)
@@ -46,7 +54,7 @@ def _contains_amount(designation, terms, evidence, lines):
 
 
 def errors(record, original):
-    """Check separately anchored words against their own amount, not other rows."""
+    """Require physical overlap with the whole non-deleted amount of this item."""
     evidence = {anchor["id"]: anchor for anchor in record["document"]["evidence"]}
     lines = source_lines(original)
     for entry in record["entries"]:

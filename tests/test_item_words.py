@@ -16,6 +16,8 @@ class ItemWordsTests(unittest.TestCase):
             b"2. nig2-ka9-ak sze a-sza3 en-nu-lum-ma\n"
             b"3. 2(u) 1(asz) 4(barig) 3(ban2) gur\n"
             b"4. siki 4(disz)-kam igi-5(disz)-gal2-bi\n"
+            b"5. 1(disz) sila3\n"
+            b"6. 1(disz) sila3 dug\n"
         )
         self.anchors = {
             "whole": [span(1, 0, 5)], "first": [span(1, 0, 2)],
@@ -25,6 +27,8 @@ class ItemWordsTests(unittest.TestCase):
             "number": [span(3, 0, 4)],
             "joined": [span(1, 0, 5), span(2, 1, 2)],
             "slice": [span(1, 2, 3, character_start=0, character_end=1)],
+            "bare": [span(5, 0, 2)], "one": [span(5, 0, 1)],
+            "size": [span(6, 0, 2)], "vessel": [span(6, 0, 3)],
         }
         self.item = dict(id="item", designation=["whole", "noun"])
         self.measure = dict(id="amount", subject_ref="item", function="amount",
@@ -45,8 +49,19 @@ class ItemWordsTests(unittest.TestCase):
             self.item["designation"] = selection
             self.assertEqual(self.errors(), ["item/designation includes its own amount amount"])
 
+    def test_bare_amount_and_size_with_noun(self):
+        self.item["designation"] = ["whole"]
+        self.assertTrue(self.errors())
+        term = dict(number="1", evidence=["one"])
+        self.measure["expression"]["terms"] = [term]
+        self.item["designation"] = ["bare"]
+        self.assertTrue(self.errors())
+        self.item["designation"] = ["vessel"]
+        term["evidence"] = ["size"]
+        self.assertFalse(self.errors())
+
     def test_other_occurrence_grade_same_line_and_substring(self):
-        for selection in (["other", "noun"], ["grade", "noun"], ["whole"],
+        for selection in (["other", "noun"], ["grade", "noun"],
                           ["first", "slice", "third", "noun"], ["first", "noun"],
                           ["whole", "number"]):
             self.item["designation"] = selection

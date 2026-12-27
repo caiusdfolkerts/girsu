@@ -7,6 +7,7 @@ quantity can be retained even when its physical dimension is disputed.
 from functools import cache
 from pathlib import Path
 
+from .accounts import expression_components
 from .storage import canonical, require
 from .validator.common import local_index
 
@@ -32,14 +33,16 @@ def _check(index, step):
     expression = amount["expression"]
     require(amount["subject_ref"] == item and index[item]["type_id"] == "oil"
             and amount["function"] == "amount" and value["dimension"] == axis
-            and axis in {"capacity", "count"} and expression["rule"] == "native_vector"
-            and len(expression["terms"]) == 1, f"{key}: changed oil quantity")
-    term, = expression["terms"]
-    require(term["unit"] == "atf:id-gur2"
-            and value["components"] == {term["unit"]: term["number"]},
+            and axis in {"capacity", "count"} and expression["rule"] == "native_vector",
+            f"{key}: changed oil quantity")
+    unit = step[4] if len(step) == 6 else "atf:id-gur2"
+    terms = expression["terms"]
+    require(terms and all(t["unit"] == unit for t in terms)
+            and value["components"].keys() == {unit}
+            and value["components"] == expression_components(expression),
             f"{key}: changed native quantity")
-    required = (term["evidence"] + term["unit_evidence"]
-                + (index[item]["designation"] or []) + amount["evidence"])
+    required = [ref for term in terms for ref in term["evidence"] + term["unit_evidence"]]
+    required += (index[item]["designation"] or []) + amount["evidence"]
     require(all(ref in refs for ref in required)
             and all("spans" in index[ref] for ref in refs), f"{key}: changed oil evidence")
 
@@ -110,7 +113,11 @@ def repair(record, plan):
     for step in plan:
         _check(index, step)
         key, item = step[:2]
-        if len(step) == 4 or sid in extensions:
+        if len(step) == 6:
+            require(key in targets or item in targets, f"{key}: expected prior assessment")
+            require(all("text" in index[reason] for reason, _ in step[5]),
+                    f"{key}: missing original assessment")
+        elif len(step) == 4 or sid in extensions:
             require(not {key, item}.intersection(targets), f"{key}: already qualified")
         else:
             q = index[step[4]]
@@ -123,5 +130,9 @@ def repair(record, plan):
                     f"{key}: expected one dedicated oil assessment")
         require(all(f"oil_{kind}_{key}" not in index for kind in ("q", "r", "option")),
                 f"{key}: duplicate oil assessment")
+    for step in plan:
+        if len(step) == 6:
+            for reason, text in step[5]:
+                index[reason]["text"] = text
     return [_extend(sid, index, step) if sid in extensions else _hold(record, index, step)
             for step in plan]

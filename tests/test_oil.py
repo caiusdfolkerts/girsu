@@ -26,9 +26,10 @@ class OilDecisions(unittest.TestCase):
 
     def test_pins(self):
         rows = oil.decisions()
-        self.assertEqual(len(rows), 59)
-        self.assertEqual(sum(len(plan) for _, plan in rows.values()), 248)
+        self.assertEqual(len(rows), 105)
+        self.assertEqual(sum(len(plan) for _, plan in rows.values()), 494)
         self.assertEqual(sum(len(step) == 5 for _, plan in rows.values() for step in plan), 105)
+        self.assertEqual(sum(len(step) == 6 for _, plan in rows.values() for step in plan), 246)
         for version, _ in rows.values():
             self.assertRegex(version, r"^[0-9a-f]{64}$")
 
@@ -79,6 +80,34 @@ class OilDecisions(unittest.TestCase):
         self.assertEqual(len(record["qualifications"]), 1)
         self.assertEqual(q["targets"], [dict(record_id="m", field="/adopted/dimension")])
         self.assertEqual(reason["evidence_refs"], ["oil", "n", "unit"])
+
+    def test_shared_claim_and_marked_oil_spelling(self):
+        record = example()
+        measure, = record["entries"][0]["measurements"]
+        term, = measure["expression"]["terms"]
+        term["unit"] = "atf:id%23-gur2"
+        measure["adopted"]["components"] = {term["unit"]: "2"}
+        jar = deepcopy(measure)
+        jar["id"] = "jar"
+        jar["expression"]["terms"][0]["id"] = "jar_term"
+        jar["expression"]["terms"][0]["unit"] = "atf:dug"
+        jar["adopted"]["components"] = {"atf:dug": "2"}
+        record["entries"][0]["measurements"].append(jar)
+        q = dict(id="q1", support="well_supported", reasoning_ref="why",
+                 targets=[dict(record_id=k, field="/adopted") for k in ("m", "jar")])
+        record["qualifications"].append(q)
+        reason = dict(id="why", text="Vessels.", evidence_refs=["oil", "unit"])
+        record["reasoning"].append(reason)
+        prior = deepcopy(record)
+        plan = [["m", "item", "count", ["n", "unit", "oil"], term["unit"],
+                 [["why", "Retain the counted jar and the native oil portion."]]]]
+        oil.repair(record, plan)
+        self.assertEqual(q, prior["qualifications"][0])
+        self.assertEqual(jar, prior["entries"][0]["measurements"][1])
+        self.assertEqual(measure["adopted"]["components"], {"atf:id%23-gur2": "2"})
+        self.assertIsNone(measure["adopted"]["dimension"])
+        self.assertEqual(reason["evidence_refs"], ["oil", "unit"])
+        self.assertIn("counted jar", reason["text"])
 
     def test_supported_extension_keeps_original_axis(self):
         record = example()

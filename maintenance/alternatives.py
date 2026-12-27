@@ -70,7 +70,7 @@ def _candidate_errors(clone, targets, evidence, qualification):
     """Check population endpoints and expression caches of affected measurements."""
     from .accounts import (
         _check_dimension, _check_ratio, _check_standard, _check_terms, _qualifications,
-        _standard_context, expression_components,
+        expression_components,
     )
 
     index = local_index(clone)
@@ -104,8 +104,6 @@ def _candidate_errors(clone, targets, evidence, qualification):
             # vector. Check the resulting dimension and standard as a whole.
             affected = any(owner == key and path.startswith("/adopted")
                            for owner, path in targets)
-            if affected:
-                anchors, qualified = _standard_context(measure, assessments, index, qualification)
             dimensions = {a["value"] for opt in qualification["alternatives"]["options"]
                           for a in opt["assignments"]
                           if a["target"] == {"record_id": key, "field": "/adopted/dimension"}}
@@ -118,8 +116,7 @@ def _candidate_errors(clone, targets, evidence, qualification):
                         exact_rational(number)
                     _check_dimension(part, key, errors, oil_alternatives=oil_alternatives and part is quantity)
                     if affected:
-                        _check_standard(measure, part, evidence, spans, qualified,
-                                        errors, anchors)
+                        _check_standard(measure, part, evidence, spans, errors)
                         _check_ratio(measure, part, assessments, evidence, errors)
             yield from errors
             if expression and "derivation" not in measure:

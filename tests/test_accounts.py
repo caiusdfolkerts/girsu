@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 if find_spec("jsonschema_rs"):
     from girsu import Graph
     from maintenance.accounts import (
-        evaluate_recipe, expression_components, recipe_inputs, validate_accounting,
+        _royal_evidence, evaluate_recipe, expression_components, recipe_inputs, validate_accounting,
     )
     from maintenance.validator.common import extract_evidence, local_index, source_lines
 
@@ -86,6 +86,21 @@ class AccountingTests(unittest.TestCase):
         for spelling in ("gur lugal", "gur# [lugal]-ta"):
             evidence["ev12"] = spelling
             self.assertNotIn("standard_evidence measure2", validate_accounting(record, evidence))
+
+    def test_allowance_and_recap_cannot_supply_a_composite_standard(self):
+        anchors = ["a", "b"]
+        spans = {"a": [dict(line=5, token_start=0, token_end=4)],
+                 "b": [dict(line=6, token_start=0, token_end=3)]}
+        words = dict(a="1(barig) sze lugal-ta", b="sze-bi 1(asz) gur")
+        self.assertFalse(_royal_evidence(anchors, words, spans))
+        for wording in ("gur sze lugal", "<<gur>> lugal", "gur lugal-ab-ba"):
+            self.assertFalse(_royal_evidence(anchors, dict(words, a=wording), spans))
+        continued = dict(a="sze-bi 2(asz) sze gur", b="lugal")
+        self.assertTrue(_royal_evidence(anchors, continued, spans))
+        spans["b"][0].update(line=5, token_start=4, token_end=5)
+        self.assertTrue(_royal_evidence(anchors, continued, spans))
+        spans["b"][0].update(token_start=5, token_end=6)
+        self.assertFalse(_royal_evidence(anchors, continued, spans))
 
     def test_separate_recap_and_computation(self):
         values = {

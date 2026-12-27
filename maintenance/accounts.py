@@ -290,47 +290,29 @@ def _check_terms(expression, known, evidence, targets, errors, *, duplicates_onl
                             targets, errors)
 
 
-def _royal_evidence(anchors, evidence, spans, qualified):
-    """Keep the designation distinct from personal names and remote titles."""
-    words = {key: re.sub(r"[\[\]#<>?!]", "", evidence[key]) for key in anchors}
-    royal = r"lugal(?:-ta|-sze3|-am3)?(?=\s|$)"
-    if any(re.search(r"(?<!\S)gur(?:[ -]| sze )" + royal, text) for text in words.values()):
-        return True
-    ordered = sorted(anchors, key=lambda key: (
-        spans[key][0]["line"], spans[key][0]["token_start"]))
-    for left, right in zip(ordered, ordered[1:]):
-        first = spans[left][-1]
-        second = spans[right][0]
-        adjacent = (first["line"] == second["line"]
-                    and first["token_end"] == second["token_start"])
-        continuation = (second["line"] == first["line"] + 1 and second["token_start"] == 0
-                        and words[right] == "lugal")
-        if (adjacent or continuation) and re.search(r"(?<!\S)gur$", words[left]):
-            if re.match(royal, words[right]):
+def _royal_evidence(anchors, evidence, spans):
+    """Match the designation itself on the measurement, including split anchors."""
+    unit_ends, starts, continued = set(), set(), set()
+    royal = r"lugal(?:-ta|-sze3|-am3)?(?= |$)"
+    for ref in anchors:
+        for span, part in zip(spans[ref], evidence[ref].split("\n"), strict=True):
+            # A substring of a personal name or a deleted sign cannot supply it.
+            if "character_start" in span:
+                continue
+            text = re.sub(r"\[|\]|[#?!]|(?<!<)<(?!<)|(?<!>)>(?!>)", "", part)
+            if re.search(r"(?<!\S)gur[ -]" + royal, text):
                 return True
-    # Some accounts explicitly name royal grain in the rate and gur in its
-    # counterpart. Require the local metrological reading and both witnesses.
-    if not qualified:
-        return False
-    allowance = r"(?<!\S)(?:sze|dabin|\d+\(barig\)) " + royal
-    return any(re.search(allowance, text) for text in words.values()) and any(
-        re.search(r"(?<!\S)(?:sze-bi|zi3-bi)\b[^\n]*\bgur(?=\s|$)", text)
-        for text in words.values())
+            line = span["line"]
+            if re.search(r"(?<!\S)gur$", text):
+                unit_ends.add((line, span["token_end"]))
+            if re.match(royal, text):
+                starts.add((line, span["token_start"]))
+                if span["token_start"] == 0 and text == "lugal":
+                    continued.add(line - 1)
+    return bool(unit_ends & starts) or any(line in continued for line, _ in unit_ends)
 
 
-def _standard_context(measurement, targets, reasons, option=None):
-    key = measurement["id"]
-    paths = ("/adopted", "/adopted/standard_ref", "/adopted/numerator/standard_ref",
-             "/adopted/denominator/standard_ref")
-    supported = [q for path in paths for q in targets.get((key, path), ()) if _supported([q])]
-    anchors = list(measurement["evidence"])
-    for q in supported + ([option] if option else []):
-        if q.get("reasoning_ref"):
-            anchors.extend(reasons[q["reasoning_ref"]]["evidence_refs"])
-    return list(dict.fromkeys(anchors)), bool(supported)
-
-
-def _check_standard(measurement, quantity, evidence, spans, qualified, errors, anchors=None):
+def _check_standard(measurement, quantity, evidence, spans, errors):
     standard = STANDARDS.get(quantity["standard_ref"])
     if not standard:
         return
@@ -339,7 +321,7 @@ def _check_standard(measurement, quantity, evidence, spans, qualified, errors, a
             or not quantity["components"].keys() <= set(standard["component_units"])):
         errors.append(f"standard_applicability {key}")
     if evidence is not None and not _royal_evidence(
-            anchors or measurement["evidence"], evidence, spans, qualified):
+            measurement["evidence"], evidence, spans):
         errors.append(f"standard_evidence {key}")
 
 
@@ -369,7 +351,7 @@ def _check_ratio(measurement, quantity, targets, evidence, errors):
 
 
 def _check_measurement(measurement, items, measurements, memberships, known,
-                       evidence, spans, targets, reasons, errors):
+                       evidence, spans, targets, errors):
     key = measurement["id"]
     adopted = measurement["adopted"]
     expression = measurement["expression"]
@@ -388,12 +370,11 @@ def _check_measurement(measurement, items, measurements, memberships, known,
     if not adopted:
         return
     quantity = adopted.get("numerator", adopted)
-    anchors, qualified = _standard_context(measurement, targets, reasons)
-    _check_standard(measurement, quantity, evidence, spans, qualified, errors, anchors)
+    _check_standard(measurement, quantity, evidence, spans, errors)
     _check_ratio(measurement, quantity, targets, evidence, errors)
     if "denominator" in adopted:
         denominator = adopted["denominator"]
-        _check_standard(measurement, denominator, evidence, spans, qualified, errors, anchors)
+        _check_standard(measurement, denominator, evidence, spans, errors)
         _check_ratio(measurement, denominator, targets, evidence, errors)
         if not any(exact_rational(value) for value in denominator["components"].values()):
             errors.append(f"rate_zero_denominator {key}")
@@ -607,7 +588,6 @@ def validate_accounting(record, evidence_text):
     items = {item["id"]: item for e in entries for item in e.get("items") or []}
     memberships = {e["membership"]["id"]: e["membership"] for e in entries if "membership" in e}
     targets = _qualifications(record)
-    reasons = {reason["id"]: reason for reason in record["reasoning"]}
     spans = {anchor["id"]: anchor["spans"] for anchor in record["document"]["evidence"]}
     qualified = {key for key, field in targets}
     dependencies = {}
@@ -622,7 +602,7 @@ def validate_accounting(record, evidence_text):
                 dependencies[key] = recipe_inputs(recipe, memberships)
             try:
                 _check_measurement(m, items, measurements, memberships, known, evidence_text,
-                                   spans, targets, reasons, errors)
+                                   spans, targets, errors)
             except (ValueError, KeyError, ZeroDivisionError) as exc:
                 errors.append(f"arithmetic {key}: {exc}")
         if cycles := cycle_nodes(dependencies):

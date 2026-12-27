@@ -34,8 +34,8 @@ class RepeatMeasurementsTests(unittest.TestCase):
 
     def test_pins_are_unique(self):
         pins = correspondence.decisions()
-        self.assertEqual(len(pins), 46)
-        self.assertEqual(sum(len(plan) for _, plan in pins.values()), 70)
+        self.assertEqual(len(pins), 69)
+        self.assertEqual(sum(len(plan) for _, plan in pins.values()), 112)
         for version, plan in pins.values():
             self.assertEqual(len(bytes.fromhex(version)), 32)
             endpoints = [mid for pair in plan for mid in pair[:2]]
@@ -61,6 +61,37 @@ class RepeatMeasurementsTests(unittest.TestCase):
         self.index["q"]["targets"] = [dict(record_id="measure" + s, field="/adopted") for s in "ab"]
         result = correspondence.repair(self.record, [("measurea", "measureb", "q", "q")])
         self.assertEqual(result[0]["authority"], "q")
+
+    def test_equal_amounts_in_reversed_named_postings(self):
+        record = self.record
+        record["relations"].clear()
+        record["mentions"] = []
+        targets = self.index["q"]["targets"] = []
+        for side, entry in zip("abc", (record["entries"][0], record["entries"][1],
+                                       deepcopy(record["entries"][1]))):
+            if side == "c":
+                entry.update(id="entryc")
+                entry["measurements"][0].update(id="measurec", subject_ref="itemc")
+                entry["items"][0].update(id="itemc")
+                record["entries"].append(entry)
+            targets.append(dict(record_id="measure" + side, field="/adopted"))
+            entry["participants"] = [dict(id="link" + side, ref="m" + side,
+                                          role="beneficiary", evidence=entry["measurements"][0]["evidence"])]
+            record["mentions"].append(dict(id="m" + side, evidence=entry["participants"][0]["evidence"]))
+        for authority in ("q", "linka,linkb", "linkc,linka"):
+            with self.assertRaises(ValueError):
+                correspondence.repair(record, [("measurea", "measurec", authority, "q")])
+        result = correspondence.repair(record, [("measurea", "measurec", "linka,linkc", "q")])
+        self.assertEqual(result[0]["members"], ["measurea", "measurec"])
+
+    def test_disputed_operand_and_reversed_parts_rejected(self):
+        self.record["qualifications"].append(dict(id="hold", support="ambiguous",
+                                                  targets=[dict(record_id="measurea", field="/adopted")]))
+        with self.assertRaises(ValueError):
+            correspondence.repair(self.record, self.plan)
+        self.record["qualifications"].pop()
+        with self.assertRaises(ValueError):
+            correspondence.repair(self.record, [("measureb", "measurea", "rel", "q")])
 
     def test_missing_or_unresolved_authority_cannot_create_a_pair(self):
         for mutate in (

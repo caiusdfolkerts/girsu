@@ -47,12 +47,32 @@ def _local_witness(measurement, part, index):
     )
 
 
+def _named_pair(authority, first, second, reason, index, held):
+    """The reviewed named postings disambiguate equal amounts in one panel."""
+    a, b = authority.split(",")
+    left, right = index[a], index[b]
+    require(left in first.get("participants", []) and right in second.get("participants", [])
+            and left["role"] == right["role"] and left["ref"] != right["ref"]
+            and not any(k in {a, b, left["ref"], right["ref"]} for k, _ in held),
+            f"{authority}: unsupported named pairing")
+    def positions(refs):
+        return {(span["line"], pos) for ref in refs for span in index[ref]["spans"]
+                for pos in range(span["token_start"], span["token_end"])}
+
+    anchors = positions(reason["evidence_refs"])
+    for participant in (left, right):
+        require(anchors.intersection(positions(index[participant["ref"]]["evidence"])),
+                f"{authority}: named posting absent from assessment")
+    return left["evidence"] + right["evidence"]
+
+
 def repair(record, plan):
     """Add the pinned measurement pairs and extend their existing assessments.
 
     Check the whole plan before mutating anything. A positive entry-level
     correspondence is sufficient only for a unique compatible pair inside
-    its two entries. A direct assessment must bind exactly the two measures.
+    its two entries. A shared direct assessment must bind both measures and
+    uniquely identify their counterparts, or explicitly delimit the names.
     """
     doc = record["document"]
     sid = doc["source_id"]
@@ -95,11 +115,19 @@ def repair(record, plan):
         targets = {(t["record_id"], t["field"]) for t in q["targets"]}
         reason = index[q["reasoning_ref"]]
         anchors = a["evidence"] + b["evidence"]
-        if authority == qid:
-            require({k for k, _ in targets if k in owners} == {left, right}
-                    and any({(left, field), (right, field)} <= targets
-                            for field in ("/adopted", "/function")),
+        if authority == qid or "," in authority:
+            require(any({(left, field), (right, field)} <= targets
+                        for field in ("/adopted", "/function")),
                     f"{label}: missing exact assessment scope")
+            if authority == qid:
+                scope = {k for k, _ in targets if k in owners}
+                require(sum(_compatible(a, index[k], items) for k in scope
+                            if owners[k]["part_id"] == pb["id"]) == 1
+                        and sum(_compatible(index[k], b, items) for k in scope
+                                if owners[k]["part_id"] == pa["id"]) == 1,
+                        f"{label}: multiple counterparts in assessment")
+            else:
+                anchors += _named_pair(authority, first, second, reason, index, held)
             anchors += reason["evidence_refs"]
         else:
             relation = index[authority]

@@ -1,0 +1,86 @@
+"""Reproduce assessed participant, expenditure and purpose classifications.
+
+Each row binds an exact version to a list of (kind, ID, prior, result,
+construction, grounds). These are decisions about specified occurrences.
+A recurring word or the most frequent label is insufficient to make one.
+"""
+
+from functools import cache
+from pathlib import Path
+import re
+
+from .storage import canonical, require
+from .validator import _witness, local_index
+
+
+@cache
+def decisions():
+    path = Path(__file__).with_name("evidence") / "classifications.jsonl"
+    result = {}
+    with path.open("rb") as stream:
+        for raw in stream:
+            sid, version, changes = canonical(raw)
+            require(sid not in result and changes, f"{sid}: missing or duplicate classifications")
+            require(len({step[1] for step in changes}) == len(changes),
+                    f"{sid}: repeated classification")
+            result[sid] = version, changes
+    return result
+
+
+def _extend_role(index, link, claim):
+    """The same inferred office applies to the specified posting and its title."""
+    q = index[claim]
+    require(q["support"] == "well_supported" and "alternatives" not in q
+            and len(q["targets"]) == 1, f"{claim}: competing interpretation")
+    target = q["targets"][0]
+    title = index[target["record_id"]]
+    require(target["field"] == "/value" and title["type"] == "title"
+            and title["subject_id"] == link["ref"]
+            and title["value"] == {"native_term": "ugula", "code": "overseer"},
+            f"{claim}: changed office or bearer")
+    q["targets"].append(dict(record_id=link["id"], field="/role"))
+
+
+def repair(record, changes, original):
+    index = local_index(record)
+    evidence, _ = _witness(record["document"], original)
+    entries = record["entries"]
+    roles = {p["id"]: e for e in entries for p in e.get("participants") or []}
+    actions = {e["action"]["id"]: e for e in entries if e.get("action")}
+    purposes = {link["ref"] for e in entries for link in e.get("purposes") or []}
+    protected = {(t["record_id"], t["field"].split("/")[1])
+                 for q in record["qualifications"]
+                 if q["support"] != "well_supported" or "alternatives" in q
+                 for t in q["targets"]}
+    edits = []
+    for kind, key, old, new, context, reason in changes:
+        obj = index[key]
+        field = {"purpose": "category", "state": "state", "role": "role"}[kind]
+        require(reason.strip() and obj[field] == old and (key, field) not in protected,
+                f"{key}: changed or disputed {field}")
+        if kind == "role":
+            host = roles[key]
+            require(old in {"document_party", "associated_person"} and new != old
+                    and new in {"associated_person", "beneficiary", "intermediary", "supervisor", "source"}
+                    and obj["ref"] and (key, "ref") not in protected
+                    and (host["id"], "participants") not in protected
+                    and sum(p["ref"] == obj["ref"] for p in host["participants"]) == 1,
+                    f"{key}: changed or competing participant")
+            if context.startswith("implicit_"):
+                require(new == "supervisor", f"{key}: unexpected inferred role")
+                _extend_role(index, obj, context.removeprefix("implicit_"))
+        elif kind == "state":
+            words = " ".join(evidence[a] for a in obj["evidence"])
+            require(obj["type"] == "issue" and old == "source_asserts_completed" and new == "stated"
+                    and (key, "type") not in protected
+                    and (actions[key]["id"], "action") not in protected
+                    and "zi-ga" in re.sub(r"[\[\]<>#!?]", "", words),
+                    f"{key}: expected an attested expenditure caption")
+        else:
+            require(key in purposes and old == "other" and new == "travel_provision"
+                    and obj["native_term"] in {"kaskal", "kaskal-sze3", "kaskal-sze3#"}
+                    and any(obj["native_term"] in evidence[a] for a in obj["evidence"]),
+                    f"{key}: expected a linked road provision")
+        obj[field] = new
+        edits.append(dict(id=key, field=field, prior=old, result=new, context=context, reason=reason))
+    return edits

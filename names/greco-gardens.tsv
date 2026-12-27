@@ -1,0 +1,19 @@
+source	line	start	end	raw	category	ref	code	locator	reader_label	scope
+P109980	41	1	2	ki-sur-ra{ki}-a	person	P109980.39.2	greco-garden:kisura	§3.3, p. 186, HLC 1, 102	Kisura	area
+P374648	17	0	2	{gesz}kiri6 ki-sur-ra{ki}-sze3	place	P374648.15.2	greco-garden:kisura	§3.3, p. 187, Nisaba 18, 103	garden of Kisura	whole
+P116379	67	0	2	{gesz}kiri6 ki-sur-ra-sze3	institution	P116379.65.2	greco-garden:kisura	§3.3, p. 187, MVN 12, 117	garden of Kisura	whole
+P109944	144	1	2	ki-sur-ra{ki}	place	P109944.142.2	greco-garden:kisura	§3.3, p. 187, HLC 1, 66	Kisura	member
+P116559	99	0	2	{gesz}kiri6 ki-sur-ra{ki}	place	P116559.97.2	greco-garden:kisura	§3.3, p. 187, MVN 12, 297	garden of Kisura	whole
+P110141	44	2	3	ki-sur-ra{ki}	place	P110141.41.3	greco-garden:kisura	§3.3, pp. 187, 189, HLC 3, 267	Kisura	member
+P109903	10	1	2	ki-sur-ra{ki}	place	P109903.8.2	greco-garden:kisura	§3.3, pp. 188–189, HLC 2, 25	Kisura	member
+P143076	7	2	4	{gesz}kiri6 ki-sur-ra-ka	place	P143076.5.5	greco-garden:kisura	§3.3, pp. 188–189, MVN 20, 139 and 143	garden of Kisura	whole
+P111632	15	1	3	{gesz}kiri6 ki-sur-ra{ki}	place	P111632.13.3	greco-garden:kisura	§3.3, pp. 188–189, ITT 5, 6925	garden of Kisura	whole
+P109989	17	1	3	{gesz}kiri6 ki-sur-ra{ki}-ka	place	P109989.15.3	greco-garden:kisura	§3.3, pp. 188–189, HLC 2, 112	garden of Kisura	whole
+P110280	49	0	3	{gesz}kiri6 gesztin gar3-szum{ki}	place	P110280.47.3	greco-garden:garshum	§3.2, p. 183, HSS 4, 7	garden of Garšum	whole
+P109980	8	3	6	{gesz}kiri6 gesztin gar3-szum{ki}	institution	P109980.6.5	greco-garden:garshum	§3.2, p. 183, HLC 1, 102	garden of Garšum	whole
+P100892	7	2	5	{gesz}kiri6 gesztin gar3-szum{ki}	place	P100892.5.5	greco-garden:garshum	§3.2, p. 183, Amherst 54	vineyard of Garšum	whole
+P110141	14	2	5	{gesz}kiri6 gesztin gar3-szum{ki}	institution	P110141.12.5	greco-garden:garshum	§3.2, p. 183, HLC 3, 267	vineyard of Garšum	whole
+P131317	6	3	5	{gesz}kiri6 gar3-szum{ki}	place	P131317.4.4	greco-garden:garshum	§3.2, p. 184, SAT 1, 208	garden of Garšum	whole
+P135938	21	4	6	{gesz}kiri6 gar3-szum	place	P135938.19.4	greco-garden:garshum	§3.2, p. 184, UCP 9-2-1, 34, rev. 7	garden of Garšum	whole
+P129949	7	0	2	{gesz}kiri6 gar3-szum{ki}	place	P129949.5.1	greco-garden:garshum	§3.2, p. 185, RA 58, p. 108 no. 115	garden of Garšum	whole
+P111632	13	1	3	{gesz}kiri6 gar3-szum	place	P111632.11.2	greco-garden:garshum	§3.2, p. 185, ITT 5, 6925	garden of Garšum	whole

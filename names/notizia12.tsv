@@ -1,0 +1,25 @@
+source	line	start	end	raw	category	ref	word_label	code	locator	reader_label
+P405912	5	0	1	ba-zi	person	P405912.3.1	o 1	notizia12:edition	§2, obv. 1	Bazi
+P405912	9	3	4	ti-ra-asz2	place	P405912.5.4	o 3	notizia12:edition	§2, obv. 3 (proposed field)	Tira’aš
+P405912	11	1	3	a-sza3 ulu3-di	place	P405912.6.3	o 4	notizia12:edition	§2, obv. 4 (two readings)	field of Uludi/the lamentation singer
+P405912	13	0	1	a-kal-la	person	P405912.7.1	o 5	notizia12:edition	§2, obv. 5	Ayakala
+P114744	96	0	2	e2 ti-ra-asz2	institution	P114744.94.2	r ii 1	notizia12:A	§2.1 A, MVN 6, 301 rev ii 1	temple of Tira’aš
+P111680	9	0	2	e2 ti-ra-asz2{ki}-sze3	place	P111680.7.2	o 5	notizia12:A	§2.1 A, ITT 5, 6970 obv. 5	temple of Tira’aš
+P134307	24	0	2	e2 ti-ra-asz2	institution	P134307.21.2	o i 18	notizia12:A	§2.1 A, TLB 3, 167 obv. i 18	temple of Tira’aš
+P109881	85	0	2	e2 ti-ra-asz2	institution	P109881.83.2	r i 4	notizia12:A	§2.1 A, HLC 2 rev. i 4	temple of Tira’aš
+P317391	7	0	2	a-sza3 ti-ra-asz2	place	P317391.5.2	o 3	notizia12:B	§2.1 B, BPOA 1, 39 obv. 3	field of Tira’aš
+P102766	16	2	4	a-sza3 ti-ra-asz2	place	P102766.14.4	o 12	notizia12:B	§2.1 B, Maekawa, ASJ 19 (1997) 290 no. 14 obv. 12	field of Tira’aš
+P101933	14	1	3	a-sza3 ti-ra-asz2	place	P101933.12.3	r 1	notizia12:B	§2.1 B, Maekawa, ASJ 2 (1980) 12 no. 30 rev. 1	field of Tira’aš
+P108655	7	0	2	{gesz}kiri6 ti-ra-asz2	place	P108655.5.2	o 3	notizia12:C	§2.1 C, MVN 17, 18 obv. 3	orchard of Tira’aš
+P110141	12	1	3	{gesz}kiri6 ti-ra-asz2	institution	P110141.10.3	o 7'	notizia12:C	§2.1 C, HLC 267 obv. 7'	orchard of Tira’aš
+P100892	17	2	4	{gesz}kiri6 ti-ra-asz2	place	P100892.15.4	o 13	notizia12:C	§2.1 C, Amherst 54 obv. 13	orchard of Tira’aš
+P115174	11	0	2	{gesz}kiri6 ti-ra-asz2	place	P115174.9.2	r 1	notizia12:C	§2.1 C, MVN 7, 299 rev. 1	orchard of Tira’aš
+P111704	7	1	3	{gesz}kiri6 ti-ra-asz2-sze3	place	P111704.5.3	o 3	notizia12:C	§2.1 C, ITT 5, 6994 obv. 3	orchard of Tira’aš
+P110636	8	0	2	kun-zi-da ti-ra-asz2-ka	place	P110636.6.2	o 4	notizia12:D	§2.1 D, TCTI 1, 766 obv. 4	weir of Tira’aš
+P110721	11	0	2	kun-zi-da ti-ra-asz2	place	P110721.9.2	o 7	notizia12:D	§2.1 D, TCTI 1, 851 obv. 7	weir of Tira’aš
+P108504	54	1	2	{d}ti-ra-asz2-sze3	deity	P108504.52.2	r i 5	notizia12:E	§2.1 E, CT 7, pl. 16, BM 17765, rev. i 5 (cultic context)	Tira’aš
+P110703	11	2	3	ti-ra-asz2	institution	P110703.9.3	o 7	notizia12:E	§2.1 E, ITT 2, 833 obv. 7 (cultic context)	Tira’aš
+P110327	31	2	3	ti-ra-asz2	institution	P110327.29.3	r 6	notizia12:E	§2.1 E, HSS 4, 54 rev. 6 (cultic context)	Tira’aš
+P116145	8	1	2	ti-ra-asz2-sze3	place	P116145.6.2	o 4	notizia12:E	§2.1 E, MVN 11, 131 obv. 4 (cultic context)	Tira’aš
+P210108	18	4	5	ti-ra-asz2	institution	P210108.16.5	o 14	notizia12:E	§2.1 E, BPOA 6, 37 obv. 14 (cultic context)	Tira’aš
+P110325	29	6	7	ti-ra-asz2	place	P110325.27.7	r 10	notizia12:E	§2.1 E, HSS 4, 52 rev. 10 (cultic context)	Tira’aš

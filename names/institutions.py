@@ -1,11 +1,23 @@
 """Institutional expressions are written spans. Only an ORACC TN is a temple name."""
 
+from collections import defaultdict
 from itertools import groupby
 from typing import NamedTuple
 
 from girsu import Graph
+from lexical.align import key
 
-from .resolve import CATEGORY, Span, anchors, contradictory, incomplete, scope
+from .resolve import (
+    CATEGORY,
+    WORD_SPAN_SQL,
+    Span,
+    anchors,
+    contradictory,
+    exact_sequence,
+    incomplete,
+    scope,
+    segmented_sequence,
+)
 
 # ePSD2 guide words used as a positive check on a common noun. Girsu also
 # labels isolated occupations and objects as institutions in some records.
@@ -16,6 +28,7 @@ _FACILITIES = {
     'building',
     'cella',
     'estate',
+    'gate',
     'granary',
     'hostel',
     'house',
@@ -36,6 +49,15 @@ _FACILITIES = {
     'workshop',
 }
 
+# The short guides alone do not identify a facility. The ePSD2 senses
+# specify a temple oval, cultic location and libation place respectively.
+_CULTIC = {('ebgal', 'oval'), ('kiʾana', 'locus'), ('kiʾanaŋ', 'locus')}
+
+
+def facility_word(a):
+    """A lexical check for a facility in an independently bounded mention."""
+    return a['pos'] == 'N' and (a['gw'] in _FACILITIES or (a['cf'], a['gw']) in _CULTIC)
+
 
 class Expression(NamedTuple):
     source: str
@@ -50,6 +72,7 @@ class Expression(NamedTuple):
     targets: tuple[int, ...]
     marked: bool
     layer: str
+    reported: str | None = None
 
 
 def _decision(target, span, hits):
@@ -69,6 +92,8 @@ def _decision(target, span, hits):
     words = [a for a in direct if a['kind'] == 'word']
     if any(a['epos'] and a['epos'] != a['pos'] for a in direct):
         return 'effective_pos', 'conflict', None
+    if any(contradictory(a) for a in words):
+        return 'guide_word', 'conflict', None
     if len(whole) > 1:
         return 'multiple', 'conflict', None
     if whole:
@@ -88,31 +113,29 @@ def _decision(target, span, hits):
             method = 'temple'
         label = a['cf']
     else:
-        if any(contradictory(a) for a in words):
-            return 'guide_word', 'conflict', None
         method = 'components'
-        label = ' '.join(a['cf'] or '' for a in words)
-        # An ORACC segmentation difference or intervening word prevents
-        # presenting adjacent citation forms as one supported sequence.
-        if len(words) != span.end - span.start or any(
-            a['first'] != i
-            or a['stop'] != i + 1
-            or a['line_no'] != words[0]['line_no']
-            or a['position'] != words[0]['position'] + i
-            for i, a in enumerate(words)
-        ):
+        if any(a['pos'] in ('CNJ', 'NU', 'MN') for a in words):
             return method, 'candidate', None
-    if not any(a['pos'] == 'TN' or (a['pos'] == 'N' and a['gw'] in _FACILITIES) for a in words):
+        label = ' '.join(a['cf'] or '' for a in words)
+
+    # e.g. e2-kuruszda in P102679 is two ORACC words in a single PSU.
+    # Require the entire aligned group in both directions, including each
+    # external member, even when there is a whole-expression annotation.
+    if not exact_sequence(span, words):
+        if not segmented_sequence(span, words):
+            return 'discontinuous' if whole else method, 'candidate', None
+        if not whole:
+            method = 'segmented_components'
+    # A trailing facility also occurs in object or occupation descriptions,
+    # e.g. alan ... e2 ... in P110935 and kikken2 ba-gara2 in P108616.
+    if words[0]['pos'] != 'TN' and not facility_word(words[0]):
         return method, 'candidate', None
     if (
         target['marked']
         or not target['search_form']
         or not label
         or any(
-            not a['entry_id']
-            or incomplete(a['cf'])
-            or a['hit_marked']
-            or (a['kind'] == 'word' and a['match'] != 'exact')
+            not a['entry_id'] or incomplete(a['cf']) or a['hit_marked'] or '?' in (a['gw'] or '')
             for a in direct
         )
     ):
@@ -120,11 +143,40 @@ def _decision(target, span, hits):
     return method, 'supported', label
 
 
+def _temple_options(db, forms, t, span):
+    """Compare a whole, independently bounded writing to single TN forms."""
+    raw = t['expression']
+    if not span or span.end - span.start < 2 or t['marked'] or not t['search_form'] or not raw:
+        return None, ()
+    joined = '-'.join(map(key, raw.split()))
+    options = forms.get(joined, ())
+    # CDLI P432175 and its exemplars, Šulgi 10 line 7. ETCSRI Q000964
+    # prints ŋar for gar here. This parallel applies only to this line of
+    # the specified inscription. Never transfer its reading to an exemplar.
+    if raw == 'e2 szesz-szesz-gar-ra-ka-ni':
+        (witness,) = db.execute('SELECT witness FROM document WHERE source=?', (t['source'],)).fetchone()
+        lines = witness.splitlines()
+        title = lines[0].partition('=')[2].partition(',')[0].strip()
+        if (
+            title in ('RIME 3/2.01.02.10', 'RIME 3/2.01.02.010')
+            and lines[span.line - 1].strip() == '7. ' + raw
+        ):
+            parallel = forms.get(key('e₂-šeš-šeš-ŋar-ra-ka-ni'))
+            if parallel:
+                return 'temple_parallel', (*options, *parallel)
+    return 'temple_form', options
+
+
 def _mentions(db, targets):
-    rows = db.execute("""
+    forms = defaultdict(list)
+    for spelling, aid in db.execute("""
+        SELECT f.key,a.id FROM analysis a JOIN lex_form f USING(form_id)
+        WHERE a.kind='form' AND a.pos='TN' ORDER BY a.id"""):
+        forms[spelling].append(aid)
+    rows = db.execute(f"""
         SELECT t.id tid,t.resolution,t.search_form,t.marked,h.route,h.scope,h.first,h.stop,
                h.marked AS hit_marked,a.id,a.cf,a.gw,a.pos,a.epos,a.kind,a.entry_id,
-               w.line_no,w.position,l.match
+               w.line_no,w.position,l.match,{WORD_SPAN_SQL}
         FROM target t LEFT JOIN hit h ON t.id=h.target AND h.route NOT GLOB 'mtaac_*'
         LEFT JOIN analysis a ON a.id=h.analysis LEFT JOIN word w ON a.word=w.id
         LEFT JOIN alignment l ON l.id=w.alignment
@@ -135,7 +187,27 @@ def _mentions(db, targets):
         t, span = targets[tid]
         hits = [a for a in values if a['id'] is not None]
         decision = _decision(values[0], span, hits)
+        reported = None
+        if (
+            t['marked']
+            and decision[1] == 'candidate'
+            and hits
+            and all(a['route'] == 'context' for a in hits)
+        ):
+            # Report a conditional annotation only if editorial marking
+            # is the sole reason to withhold the correspondence.
+            clear = [dict(a, hit_marked=False) for a in hits]
+            _, _, reported = _decision(dict(values[0], marked=False), span, clear)
         parts = [[]]
+        # A dictionary candidate can coexist with ambiguous word readings.
+        # Leave contextual annotations and edition disagreements untouched.
+        if values[0]['resolution'] in ('dictionary', 'ambiguous', 'unresolved') and all(
+            a['route'] in ('dictionary', 'ambiguous') for a in hits
+        ):
+            method, options = _temple_options(db, forms, t, span)
+            if options:
+                parts[0].extend(options)
+                decision = method, 'candidate', None
         for a in hits:
             # Independent dictionary phrases can overlap a complete sequence
             # of contextual analyses. Keep them in lexical.hit only.
@@ -154,6 +226,7 @@ def _mentions(db, targets):
             (tid,),
             bool(t['marked']),
             t['layer'],
+            reported,
         )
 
 
@@ -302,4 +375,5 @@ def write(lex, writer, root=None):
             e.marked,
             readings,
             e.layer,
+            e.reported,
         )

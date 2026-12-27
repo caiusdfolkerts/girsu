@@ -7,3 +7,8 @@ CREATE INDEX by_analysis ON reading(analysis,occurrence);
 CREATE INDEX by_target ON anchor(target);
 CREATE INDEX by_role ON accounting(role,kind);
 CREATE INDEX by_entry ON accounting(source,entry);
+CREATE INDEX by_sequence_entry ON sequence_word(entry_id,ordinal,size);
+CREATE INDEX by_master ON master_link(peer);
+CREATE INDEX by_bibliography ON bibliography(code);
+CREATE INDEX by_alternate ON edition(cf,project);
+CREATE INDEX by_bdtns ON bdtns(number,source);

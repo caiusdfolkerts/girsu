@@ -1,0 +1,129 @@
+batch	case	pool	source	line	start	end	owner	category	refs	cf	pos	assessment	note
+A	00007b28	place_components	P114766	9	1	3	m3	place	P114766.7.2 P114766.7.3	ašag ambar	N N	sequence	Field and reed-bed after še. The FN PSU belongs to the preceding line.
+A	0013ef4b	place_components	P108816	11	0	2	m3	place	P108816.9.1 P108816.9.2	id U₃.sur.erim₂.ze₂.ze₂	N WN	sequence	River and water name on the tablet reverse. The envelope repeats them at 20.1–2.
+A	00222430	person_attested_base	P318485	12	3	4	m5	person	P318485.10.4	Ursaga	PN	variant	After dumu the surface ur-sa₆-ga-ta matches. The base ur-sag₉-ga differs from the prefix. PN and ta fit.
+A	002dbfda	person_qualified	P200592	11	0	1	m7	person	P200592.9.1	Lugaligihuš	PN	qualified	The PN before simug matches with a final # in Girsu.
+A	00405dbb	person_class	P128002	9	0	1	m3	person	P128002.7.1	atu	N	conflict	The word before dub-sar has the noun gloss doorkeeper? for a person target.
+A	005fff23	place_base	P119726	26	1	2	m19	place	P119726.24.2	Gi.zi.hu	SN	name	The base of the -me form following elam matches. The later occurrence has -ta.
+A	00883984	place_base	P356017	26	0	1	m16	place	P356017.24.1	Sabum	SN	name	The base with {ki} follows the Šuʾazi entry. The earlier form lacks {ki}.
+A	00aa5230	place_components	P390981	7	0	2	m4	place	P390981.5.1 P390981.5.2	ekišibak marsa	N N	sequence	Storeroom and shipyard cover the last obverse line. The second word carries -ta.
+A	00c29ace	person_base	P133583	6	1	2	m1	person	P133583.4.2	Uregal	PN	name	Exact base before -ta between ki and the seal line.
+A	00c9ae89	place_base	P124372	26	0	1	m17	place	P124372.24.1	Šušin	SN	name	The -ta form following Iddinsuen precedes the dingir-dan entry. The base matches.
+A	00e8cd56	person_base	P133159	9	1	2	m2	person	P133159.6.2	Lugina	PN	name	The PN after ki has the target base before -ta on the last obverse line.
+A	0100da28	place_base	P275200	11	0	1	m3	place	P275200.9.1	Šušin	SN	name	The -še₃ form after Ahuʾati has the requested base. Later occurrences have -ta.
+A	01107d79	place_components	P316050	21	2	4	m20	place	P316050.19.3 P316050.19.4	e damgar	N N	sequence	House and merchant after sila₃ follow the repeated house pattern. No whole PSU.
+A	013cc549	person_base	P206563	7	1	2	m1	person	P206563.5.2	Lu₂.gir₂.nun	PN	name	The PN after ki has the exact base before -ta and precedes igi-lam-lam.
+A	018294e4	person_base	P110399	7	1	2	m1	person	P110399.5.2	Urdam	PN	name	The PN after ki has the exact base before -ta and precedes the palace line.
+A	01ea4906	place_qualified	P406467	31	0	1	m21	place	P406467.29.1	Anšan	SN	qualified	The -še₃ occurrence after Šukubum matches with initial [an] restored in Girsu.
+A	025123fc	place_qualified	P500312	16	1	2	m4	place	P500312.14.2	A.dam.DUN	SN	qualified	Initial <a> supplied in Girsu. The SN between NIM and šu on the reverse matches.
+A	037c2515	place_segmented_components	P132198	10	0	2	m4	place	P132198.8.1 P132198.8.2 P132198.8.3	idub pu šuʾi	N N N	open	Granary, orchard and barber cover the line. The second token splits and their relation as one facility remains uncertain.
+A	04825619	place_segmented_components	P234860	12	3	4	m5	place	P234860.10.4 P234860.10.5	šag iri	N N	sequence	The second oil line ends with two words for sza3-iri. The following dida line ends without du.
+A	05268e2c	person_attested_base	P132266	12	1	2	m3	person	P132266.10.2	Allaŋu	PN	variant	The PN after ki matches al-la-mu-ta. The base al-la-ŋu₁₀ differs from the prefix. PN and ta fit.
+A	05d067d4	institution_lexeme	P315722	8	1	3	m2	institution	P315722.6.2	ekas	N	lexical	One road-house noun joins both target tokens after zi-ga.
+A	0808c1eb	place_base_description	P142600	41	5	6	m11	place	P142600.39.7	egal	N	lexical	Palace with the exact base before -še₃ follows the separate ma udzalak PSU.
+A	08e8f2fa	deity_base	P133265	7	1	2	m1	deity	P133265.5.2	Enlil	DN	name	The DN after še displays the target base with ak in the -la₂ form.
+A	09b47ce5	institution_phrase	P429436	13	2	3	m8	institution	P429436.11.3 P429436.11.4	e kurušda	N N	sequence	Two words after erin₂-na cover one token. The whole PSU e kurušda is glossed building.
+A	0aada7ca	person_attested_base	P206637	6	1	2	m1	person	P206637.4.2	Lugalkugzu	PN	variant	The PN after ki matches lugal-ku₃-zu-ta. The base lugal-kug-zu differs from the prefix. PN and ta fit.
+A	113b1122	institution_reopened	P109016	9	2	4	m7	institution	P109016.7.3 P109016.7.4	kag egal	N N	sequence	Mouth and palace fall between erin₂-na and gub-ba. No whole PSU or named institution is supplied.
+A	166b9fa7	place_segmented_description	P116629	10	0	2	m2	place	P116629.8.1	ekinkin	N	lexical	One mill noun unites both tokens before ma₂. The surface has kikken₂ and the base has kinkin₂.
+A	20b08d45	institution_reopened	P377959	30	3	5	m15	institution	P377959.28.4 P377959.28.5	šag egal	N N	sequence	Heart and palace close the ma₂ udu line. No whole PSU or named institution is supplied.
+A	296b83f0	institution_reopened	P116290	8	0	3	m4	institution	P116290.6.1 P116290.6.2 P116290.6.3	idub eduru enna	N N CNJ	open	The tablet ends the span with enna[until]CNJ. The envelope at 19.3 has en-na-ta annotated en[priest]N.
+A	40b050e4	place_segmented	P203618	10	0	2	m2	place	P203618.8.1	Du₆.lugal.u₅.a	FN	name	One FN covers both tokens on the envelope reverse before the year line.
+A	5384374f	institution_base_description	P203594	16	1	2	m1	institution	P203594.14.2	egal	N	lexical	The palace noun between gu₄ and er-ra has the exact base before -ta.
+A	676dc3e9	place_segmented	P116048	13	0	2	m5	place	P116048.11.1	Du₆.lugal.u₅.a	FN	name	One FN joins both tokens between the LuʾEak seal line and the month.
+B	00031c63	person_qualified	P141893	30	1	2	m5	person	P141893.26.2	Dugazida	PN	qualified	Envelope occurrence before dumu da-da has # on du₁₁ and ga.
+B	0016b3ba	place_attested_base	P204464	16	0	1	m4	place	P204464.10.1	Ŋirsu	SN	variant	Reverse before gu₂-ab-ba. Prefix gir₂-su{ki} matches the surface. Base ŋir₂-su{ki} with ta is otherwise compatible.
+B	00248698	person_qualified	P141922	8	0	1	m1	person	P141922.6.1	UrBaba	PN	qualified	Obverse before dumu ba-zi has # on ba₆.
+B	003651f6	place_segmented_components	P113360	11	1	2	m4	place	P113360.9.2 P113360.9.3	eduru en	N N	sequence	One token after i₃-dub aligns with village and priest, the latter marked ak.ta. No whole PSU.
+B	00407915	person_base	P122757	27	1	2	m21	person	P122757.25.2	LuNinŋirsukak	PN	name	First occurrence after lunga. Displayed base matches the prefix with ta.
+B	006cf9b7	place_qualified	P110138	16	0	1	m8	place	P110138.14.1	Sabum	SN	qualified	Before du-ni. Girsu marks sa and bu with #.
+B	009520b3	deity_class	P132543	6	2	3	m3	deity	P132543.4.3	Enlila	PN	conflict	The word following ur₅-ra has a personal name annotation on a deity target.
+B	00b7eb3f	place_class	P133245	6	1	2	m1	place	P133245.4.2	ennuŋ	N	open	Parallel ša₃ e₂-gal suggests a location. The guide imprisonment leaves a physical facility uncertain.
+B	00c3fabe	place_components	P134435	6	0	2	m2	place	P134435.4.1 P134435.4.2	ašag ambar	N N	sequence	First field entry has field and reed-bed with ta. The listed field PSUs belong to later entries.
+B	00d674d9	place_description	P114767	13	1	2	m3	place	P114767.11.2	ekišibak	N	lexical	Storeroom before ba-gid₂. The damaged preceding word lies outside the span.
+B	00ed816e	place_class	P109952	10	0	1	m24	place	P109952.8.1	Kitušlu	PN	conflict	First occurrence after dumu ur-mes has a personal name annotation on a place target.
+B	01018e7e	place_attested_base	P128434	13	2	3	m3	place	P128434.11.3	Urim	SN	variant	After lugal-e. Prefix uri₅{ki} matches the surface. Base urim₅{ki} with ta is otherwise compatible.
+B	0117cf0d	place_components	P206473	40	2	4	m20	place	P206473.37.3 P206473.37.4	kisura Umma	N SN	sequence	Reverse entry after 1(gešʾu) 2(diš) has adjacent border and Umma. No whole PSU.
+B	013edcda	place_description	P340605	7	0	1	m1	place	P340605.5.1	ašag	N	lexical	Field with ta before zi-ga.
+B	01a04d15	place_description	P204401	8	0	1	m4	place	P204401.6.1	egal	N	lexical	Palace with še₃ before ba-an-ku₄.
+B	01ef5d42	place_description	P110325	18	2	3	m13	place	P110325.16.3	kiʾanaŋ	N	lexical	Locus between gigir and ensi₂-ke₄-ne. Whole form ki-a-nag matches.
+B	02659b15	institution_segmented_components	P113317	24	6	7	m13	institution	P113317.22.7 P113317.22.8	e guzala	N N	sequence	Final token after gub-ba splits into house and official. No whole PSU.
+B	03e21790	place_attested_base	P206335	9	1	2	m1	place	P206335.7.2	Ŋirsu	SN	variant	After erin₂. Prefix gir₂-su{ki} matches the surface. Base ŋir₂-su{ki} with meš is otherwise compatible.
+B	04828857	person_segmented	P111538	9	0	2	m3	person	P111538.7.1	LuBaba	PN	name	One PN joins both tokens. Restoration of the following dumu lies outside the span.
+B	052b8740	institution_segmented_components	P109079	8	0	1	m2	institution	P109079.6.1 P109079.6.2	e guzala	N N	sequence	One line between nibru{ki}-še₃ and ugula splits into house and official with meš. No whole PSU.
+B	061640a6	person_attested_base	P101993	7	3	4	m2	person	P101993.5.4	Nasag	PN	variant	After LuBaba dumu. Prefix na-sa₆ matches the surface. Base na-sag₉ with ta is otherwise compatible.
+B	080dfaec	place_base_description	P111678	9	0	1	m2	place	P111678.7.1	kisura	N	lexical	Border before nu₂-a. Published base matches the prefix in ki-sur-ra-še₃.
+B	091a06a6	person_attested_base	P135185	7	2	3	m2	person	P135185.5.3	Nasag	PN	variant	After Urtur dumu. Prefix na-sa₆ matches the surface. Base na-sag₉ with ak.e is otherwise compatible.
+B	09e74eba	institution_segmented_components	P108548	8	0	1	m10	institution	P108548.6.1 P108548.6.2	e guzala	N N	sequence	Unmarked obverse entry after Urlammar splits into house and official. No whole PSU.
+B	0b012845	place_base_description	P104922	14	2	3	m5	place	P104922.12.3	egal	N	lexical	Palace between didli-bi and ba-de₆. Displayed base matches the prefix.
+B	118466bf	institution_lexeme	P380387	12	1	4	m41	institution	P380387.10.2	egudgaz	N	lexical	One abattoir noun joins all three tokens after 5(diš).
+B	1b61dc74	deity_attested_base	P204869	8	1	2	m2	deity	P204869.6.2	Ŋatumdug	DN	variant	After sanga. Prefix {d}ga₂-tum₃-du₁₀ matches the surface. Base {d}ŋa₂-tum₃-dug₃ with ta is otherwise compatible.
+B	21b030ff	institution_base_description	P110406	7	0	1	m2	institution	P110406.5.1	egal	N	lexical	Palace before e₃-a. Displayed base matches the prefix in e₂-gal-ta.
+B	32e8df94	institution_temple	P129952	8	3	5	m5	institution	P129952.6.3	E₂.ga₂.tum₃.du₁₀	TN	name	One TN after u₃ covers both tokens of the second e₂ expression.
+B	46504d5a	place_crossing	P109012	15	1	3	m4	place	P109012.13.2 P109012.13.3	KU.dim₂ mun	FN N	open	PSU ašag KU.dim₂ (FN) spans 13.1–13.2. Target starts inside it and adds mun [salt].
+B	622e9b35	person_segmented	P248983	17	3	5	m67	person	P248983.15.4	A.hu	PN	name	One PN a-hu-a joins both tokens after Urlammar dumu. Restored ugula lies outside the span.
+B	6c690323	place_crossing	P108530	14	4	6	m12	place	P108530.12.5 P108530.12.6	Lal₃.ha erin	FN N	open	PSU ašag Lal₃.ha (FN) spans 12.4–12.5. Target starts inside it and adds erin₂-na [people].
+C	00098173	person_qualified	P133717	12	2	3	m19	person	P133717.10.3	Lugula	PN	qualified	Girsu restores gu in the word after [ki].
+C	0017538b	place_class	P109457	14	1	2	m2	place	P109457.12.2	Ab.ba.nu.mu.na.gal₂	PN	open	The place target covers only the PN in the FN PSU ašag Ab.ba.nu.mu.na.gal₂ (12.1 12.2).
+C	0026d902	person_class	P130029	23	0	1	m23	person	P130029.21.1	nammah	N	conflict	The entry before i₃-dab₅ has the common noun gloss greatness.
+C	0037a900	person_qualified	P115654	10	4	5	m8	person	P115654.8.5	Sa₆.sa₆.ga	PN	qualified	Girsu marks final ga# between ki and dumu.
+C	0042a96a	person_base	P102105	8	1	2	m2	person	P102105.6.2	Bazi	PN	name	After ki the published base is ba-zi with suffix -ta.
+C	007f655e	person_base	P204854	7	1	2	m1	person	P204854.5.2	Urbagarak	PN	name	The base ur-ba-gara₂ is explicit in the -ta form after ki.
+C	00a5b6a5	place_components	P119698	20	0	3	m5	place	P119698.18.1 P119698.18.2 P119698.18.3	ašag tir manu	N N N	sequence	The whole field line between area entries has three nouns and no linked PSU.
+C	00bd6794	place_base	P131246	8	5	6	m8	place	P131246.6.6	Sabum	SN	name	After ra-gaba the explicit base is sa-bu-um. The later 9.6 includes {ki}.
+C	00c71496	place_components	P378809	24	2	4	m17	place	P378809.22.3 P378809.22.4	kiri Igalimak	N DN	sequence	The orchard and DN precede e tul₂-gu. No linked PSU.
+C	00db69d4	place_segmented_components	P128261	13	0	1	m1	place	P128261.11.1 P128261.11.2	šag iri	N N	sequence	The standalone line after zi₃-gu splits the hyphenated target into two nouns.
+C	00f82453	place_base	P106952	10	12	13	m8	place	P106952.8.13	Nibru	SN	name	The -ta form between u₃ and gen-na has explicit base nibru{ki}.
+C	0109d31d	institution_qualified	P202953	32	0	2	m1	institution	P202953.30.1 P202953.30.2	e šušuma	N N	qualified	Girsu marks e₂#. The two nouns before ur-ab-ba have no linked institution PSU.
+C	011923b8	person_base	P205339	7	1	2	m1	person	P205339.5.2	Uraba	PN	name	The base ur-ab-ba is explicit in the -ta form after ki.
+C	0141fb6e	place_components	P135210	16	1	3	m7	place	P135210.14.2 P135210.14.3	ašag bal	N V/t	sequence	The field expression follows še-numun on the envelope. The second word is verbal and no FN PSU is given.
+C	01c3d92b	person_base	P133427	11	1	2	m7	person	P133427.9.2	Ludiŋirak	PN	name	The last obverse ki line gives lu₂-dingir-ra as the base before -ta.
+C	02256004	place_segmented_components	P133262	7	1	2	m7	place	P133262.5.2 P133262.5.3	eduru gal	N V/i	sequence	Two words after i₃-dub cover the hyphenated village expression. No name PSU.
+C	029c40a1	place_segmented_components	P207134	35	1	4	m14	place	P207134.33.2 P207134.33.3	ekinkin gal	N V/i	sequence	The reverse line after ba-uš₂ joins e₂-kikken₂ and lists gu-la separately.
+C	0404e77f	place_segmented_components	P202087	11	3	4	m5	place	P202087.9.4 P202087.9.5	šag iri	N N	sequence	The second oil line splits ša₃-iri. The following kaskal-še₃ has its own line.
+C	048784c0	institution_segmented_components	P374205	10	0	1	m3	institution	P374205.8.1 P374205.8.2	e gud	N N	sequence	The first reverse line splits e₂-gu₄ into two nouns. No linked institution PSU.
+C	05429436	institution_lexeme	P316060	11	0	2	m4	institution	P316060.9.1	ekišibak	N	lexical	The last obverse line joins both tokens in one inflected storeroom noun.
+C	070eca15	deity_base	P142549	6	2	3	m3	deity	P142549.4.3	Nanna	DN	name	After di-ku₅ the -ke₄ form gives explicit base {d}nanna.
+C	084bc557	place_segmented_description	P374220	6	0	2	m1	place	P374220.4.1	ekinkin	N	lexical	The line before ki joins both tokens in one mill noun with -ta.
+C	098317d5	institution_lexeme	P378584	15	2	4	m3	institution	P378584.13.3	ekinkin	N	lexical	The two final tokens form a single mill noun. The supplied <nu> belongs to the preceding word.
+C	0a5646a0	institution_segmented_components	P315734	14	0	3	m9	institution	P315734.12.1 P315734.12.2	eʾuduk egal	N N	sequence	The reverse line joins e₂-udu and lists e₂-gal separately. The obverse has gibil.
+C	0d627e15	deity_base	P206622	9	2	3	m1	deity	P206622.7.3	Baʾu	DN	name	After u₂-šim the -še₃ form has explicit base {d}ba-ba₆.
+C	11a5ace1	institution_base_description	P133095	15	0	1	m5	institution	P133095.13.1	e	N	lexical	The standalone e₂-ta between the two si-e₃ lines has base e₂ and gloss house.
+C	1dbe6053	deity_attested_base	P129974	9	2	3	m9	deity	P129974.7.3	Ninŋešzidak	DN	variant	The DN after e₂ fits the -še₃ surface form. Its base {d}nin-ŋeš-zid-da differs from {d}nin-geš-zi-da.
+C	251a4111	deity_attested_base	P131336	8	1	2	m4	deity	P131336.6.2	Dumuzid	DN	variant	The first apin line fits the DN and -še₃ form. Its base {d}dumu-zid differs from {d}dumu-zi.
+C	3a198dfe	person_segmented	P108868	12	0	2	m2	person	P108868.10.1	Lu₂.mar.za	PN	name	The first reverse line joins both tokens in one PN before lu₂-{geš}tukul.
+C	46c14d8e	institution_base_description	P105236	41	0	1	m4	institution	P105236.38.1	egal	N	lexical	Before tum₃-dam the palace noun gives e₂-gal as the base of the -še₃ form.
+C	63a553cf	place_crossing	P203583	7	1	3	m4	place	P203583.5.2 P203583.5.3	Sag.ub₃ Ahhuya	SN PN	open	The SN ends the AN PSU idub Sag.ub₃ (5.1 5.2). The target then includes a separate PN.
+C	73cac390	place_segmented	P133685	12	1	3	m2	place	P133685.10.2	Gešimmar.du₃.a	WN	name	The line after the second še e₂-kin-ga₂ joins both tokens in one WN after ša₃.
+D	000b546f	person_class	P106901	12	9	10	m6	person	P106901.10.10	ubar	N	conflict	Between oil and officer the word is tagged as the common noun foreigner.
+D	00211540	person_class	P123007	12	1	2	m3	person	P123007.10.2	magur	N	conflict	The word after kišib₃ is tagged as the noun barge with inflection.
+D	002d4643	place_base	P202053	25	0	1	m8	place	P202053.23.1	Anšan	SN	name	First word before u₃ and nibru{ki}-ta has the explicit target base with -ta.
+D	003af911	person_qualified	P132611	5	0	1	m1	person	P132611.3.1	Luninšubur	PN	qualified	The opening PN agrees with the damaged šubur and restored [ra].
+D	004f99b2	place_components	P100892	12	1	3	m15	place	P100892.10.2 P100892.10.3	kiri Luduga	N PN	sequence	Orchard and PN follow 3(barig) in the repeated orchard list. No joint name is given.
+D	0081abe3	place_base_description	P134301	6	0	1	m1	place	P134301.4.1	iri	N	lexical	The single word between the hoe and giri₃ lines has base iri with -ta and gloss city.
+D	00a70a23	person_base	P206822	6	1	2	m1	person	P206822.4.2	Ba.har	PN	name	After ki the explicit base is ba-har with -ta.
+D	00be8444	institution_qualified	P205437	6	0	3	m2	institution	P205437.4.1 P205437.4.2 P205437.4.3	eʾuduk ŋanun ŋeš	N N N	qualified	Both signs of the first word carry #. Sheephouse, storehouse and tree align in order. No PSU establishes their grouping.
+D	00c80825	place_base	P123003	27	0	1	m10	place	P123003.25.1	Anšan	SN	name	The occurrence before du-ni has the target base with -še₃. The earlier occurrence ends in -me.
+D	00dce72e	person_base	P135870	7	1	2	m1	person	P135870.5.2	Kitušlu	PN	name	The PN after restored [ki] has the exact target base with -ta. The restoration lies outside the span.
+D	00fc681c	place_components	P134249	33	0	2	m17	place	P134249.31.1 P134249.31.2	e Nin.MAR.KI	N DN	sequence	House and DN fill the span immediately before the separate oath PSU.
+D	010c4681	person_base	P203093	7	1	2	m1	person	P203093.5.2	Lu₂.igi.ma.še₃	PN	name	After ki the stated PN base includes -še₃ and the surface adds -ta.
+D	013c3044	institution_qualified	P500217	7	0	4	m4	institution	P500217.5.1 P500217.5.2 P500217.5.3 P500217.5.4	idub ašag Hub₂ ŋar	N N FN V/t	qualified	The FN has restored [e] in Girsu. All four words align, including the final verb. No joint name is given.
+D	01538d9f	place_class	P108649	25	1	2	m8	place	P108649.23.2	E₂.nam.du.du	PN	conflict	The occurrence after ša₃ is tagged PN despite the place label. The later occurrence at 32.1 also carries PN.
+D	01e3df06	place_description	P102515	5	0	1	m3	place	P102515.3.1	kunzida	N	lexical	The first occurrence before e₂-šah₂-ta has the common noun gloss weir.
+D	0228780e	place_qualified	P100158	21	2	3	m4	place	P100158.19.3	Ŋirsu	SN	qualified	The final SN after Nindara agrees with the supplied <{ki}> in Girsu.
+D	02a7213e	person_attested_base	P102810	7	1	2	m1	person	P102810.5.2	Ayakala	PN	variant	The PN after ki matches a-kal-la-ta on the surface. The displayed base is aya₂-kal-la.
+D	042b16b8	place_segmented_components	P111095	8	0	3	m2	place	P111095.6.1 P111095.6.2	ki šumgaz	N N	open	šum₂-gaz joins the last two tokens before gub-ba. The place and vegetable glosses leave their grouping uncertain.
+D	049126ef	place_attested_base	P206555	11	0	1	m5	place	P206555.9.1	Urim	SN	variant	The SN before ki-maš-še₃ matches uri₅{ki}-ta on the surface. The displayed base is urim₅{ki}.
+D	056dc372	person_segmented	P209827	10	1	3	m1	person	P209827.8.2	Bazi	PN	name	One PN ba-zi-ta covers both tokens after ki and precedes the a-hu-a line.
+D	072c3085	person_attested_base	P110560	7	2	3	m1	person	P110560.5.3	Nasag	PN	variant	The PN after ba-la₂ ki matches na-sa₆-ta on the surface. The displayed base is na-sag₉.
+D	08c203b8	institution_reopened	P102673	40	1	3	m23	institution	P102673.38.2 P102673.38.3	kag egal	N N	sequence	Mouth and palace occupy the whole entry after 1(diš) between kitchen and tu-ra lines. No joint name is given.
+D	09847d47	institution_lexeme	P416110	12	3	5	m4	institution	P416110.10.4	ekinkin	N	lexical	One noun for mill joins the two target tokens after 6(diš) ma₂ 1(geš₂).
+D	0aad8646	institution_segmented_components	P133059	8	0	1	m4	institution	P133059.6.1 P133059.6.2	e guzala	N N	sequence	The single Girsu form fills the line between KU and ugula. External words are house and inflected official with no joint name.
+D	0fa07239	place_segmented_description	P211433	16	0	2	m3	place	P211433.13.1	eʾušbar	N	lexical	One inflected noun for mill joins both tokens before gen-na-me.
+D	143dbf87	institution_phrase	P131530	16	6	7	m13	institution	P131530.14.7 P131530.14.8	e kurušda	N N	sequence	Whole PSU e kurušda[building]N follows A.du₃.a. A second instance precedes lugal at 25.1–25.2.
+D	1ee874e2	institution_phrase	P204922	7	3	4	m2	institution	P204922.5.4 P204922.5.5	e kurušda	N N	sequence	Whole PSU e kurušda[building]N follows erin₂ and covers the single Girsu token.
+D	289b6a76	institution_reopened	P102668	27	1	3	m11	institution	P102668.25.2 P102668.25.3	kag egal	N N	sequence	Mouth and palace occur between 1(diš) and gub-ba after the kitchen entry. No joint name is given.
+D	3d837046	place_segmented	P315587	7	0	2	m2	place	P315587.4.1	Kiri₆.gar₃.šum	SN	name	A single SN joins both tokens immediately before the UrNinmar line.
+D	49691a82	place_crossing	P142612	65	1	3	m52	place	P142612.63.2 P142612.63.3	gaba Nanše.gar	N FN	open	The larger PSU ašag gaba Nanše.gar[1]FN includes 63.1 outside the span.
+D	67466357	person_segmented	P108869	7	0	2	m1	person	P108869.5.1	Lugal.kalam	PN	name	The first soldier entry joins both tokens in one PN before lu₂-{geš}tukul.
+D	a8521d7a	institution_temple	P114704	7	8	10	m8	institution	P114704.5.9	E-igara	TN	name	The first occurrence after 5(diš)-še₃ joins both tokens in one TN. Later entries repeat the TN.

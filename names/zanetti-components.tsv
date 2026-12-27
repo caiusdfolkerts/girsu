@@ -1,0 +1,53 @@
+source	line	start	end	raw	category	code	locator
+P100300	8	0	1	bara2-si-ga	person	zanetti:18	dossier 18, p. 509 n. 1229
+P100300	9	0	1	bara2-si-ga	person	zanetti:18	dossier 18, p. 509
+P102514	27	2	3	{d}amar-{d}suen-ur-sag-ga2	person	zanetti:16	dossier 16, p. 492
+P102514	29	1	2	ur-sag-pa-e3-bi	person	zanetti:16	dossier 16, p. 492
+P102514	35	2	3	en-nu-lum-ma	person	zanetti:16	dossier 16, p. 493
+P102514	39	2	3	ab-ba-dar-ra	person	zanetti:16	dossier 16, p. 493
+P102514	43	2	3	ab-[ba]-dar-ra#	person	zanetti:16	dossier 16, p. 493
+P102515	18	2	3	nin-a2-zi-da-sze3	person	zanetti:7	dossier 7, p. 392
+P102516	87	2	3	sza3-ku3-ge-ta	person	zanetti:3	dossier 3, p. 372
+P102516	90	3	4	nin-a2-zi-da	person	zanetti:3	dossier 3, p. 372
+P102542	4	2	3	{d}szul-gi-pirig-ta	person	zanetti:8	dossier 8, p. 395
+P102542	7	3	4	ku-li-sze3	person	zanetti:8	dossier 8, p. 395
+P102542	12	1	2	lugal-anzu2{muszen!}-sze3	person	zanetti:8	dossier 8, p. 396
+P102542	13	1	2	lugal-anzu2{muszen!}-ta	person	zanetti:8	dossier 8, p. 396
+P102542	18	1	2	lugal-sipa-sze3	person	zanetti:8	dossier 8, p. 396
+P102542	19	1	2	lugal-sipa-ta	person	zanetti:8	dossier 8, p. 396
+P102542	24	2	3	{d}szul-gi-pirig-a2-igi-nim-ma-ta	person	zanetti:8	dossier 8, p. 396 n. 757
+P102542	36	1	2	lugal-anzu2{muszen}-sze3	person	zanetti:8	dossier 8, p. 397
+P102542	37	1	2	lugal-anzu2{muszen}-ta	person	zanetti:8	dossier 8, p. 397
+P102542	58	1	2	lugal-sipa-sze3	person	zanetti:8	dossier 8, p. 397
+P102542	59	1	2	lugal-sipa-ta	person	zanetti:8	dossier 8, p. 397
+P102542	63	1	2	ur-{d}szul-pa-e3-sze3	person	zanetti:8	dossier 8, p. 397
+P102542	64	1	2	ur-{d}szul-pa-e3-ta	person	zanetti:8	dossier 8, p. 397
+P102542	71	1	2	{d}szul-gi-pirig-a2-igi-nim-ma-bi	person	zanetti:8	dossier 8, p. 398
+P102542	77	2	3	{d}szul-gi-pirig	person	zanetti:8	dossier 8, p. 395
+P102684	51	2	3	ur-ga2-nun	person	zanetti:9	dossier 9, p. 414
+P102684	53	2	3	na-ba-sa2	person	zanetti:9	dossier 9, p. 414
+P108472	4	2	3	{d}en-ki-zi-sza3-gal2-ta	person	zanetti:10	dossier 10, p. 422
+P108472	131	1	2	{d}en-ki-[zi]-sza3-gal2-ta	person	zanetti:10	dossier 10, p. 426
+P108472	210	2	3	{d}nanna-sze3	deity	zanetti:10	dossier 10, p. 428
+P108555	18	1	2	bi2-za-gi-li-li-sze3	person	zanetti:19	dossier 19, p. 514
+P108555	21	2	3	bi2-za-gi-li-li	person	zanetti:19	dossier 19, p. 514 n. 1254
+P108555	22	1	2	lu2-du10-ga-sze3	person	zanetti:19	dossier 19, p. 514
+P108555	23	1	2	lu2-du10-ga-ta	person	zanetti:19	dossier 19, p. 514
+P111572	125	0	1	igi-{d}anzu2{muszen}-da	person	zanetti:25	dossier 25, p. 533
+P111572	128	1	2	{d}nanna-ta	deity	zanetti:25	dossier 25, p. 533
+P115799	7	1	2	{d}en-ki-zi-sza3-gal2-sze3	person	zanetti:15	dossier 15, p. 486
+P128565	59	2	3	{d}szul-gi-pirig-ta	person	zanetti:6	dossier 6, p. 384
+P129847	6	1	2	inim-ma-dingir-ta	person	zanetti:2	dossier 2, p. 363
+P133792	15	1	2	nin-a2-zi-da	person	zanetti:20	dossier 20, p. 517
+P234812	16	1	2	al-la-sze3	person	zanetti:14	dossier 14, p. 470
+P234812	36	1	2	ur-e2-ninnu-sze3	person	zanetti:14	dossier 14, p. 471
+P234812	44	0	1	{d}lugal-i7-da-ka-sze3	deity	zanetti:14	dossier 14, p. 472
+P234812	48	1	2	ki-sur-ra-bi	person	zanetti:14	dossier 14, p. 472
+P234812	55	1	2	sipa-da-ri2-sze3	person	zanetti:14	dossier 14, p. 472
+P234812	66	1	2	sipa-da-ri2-sze3	person	zanetti:14	dossier 14, p. 472
+P319075	6	0	1	a2-pa5	person	zanetti:1	dossier 1, p. 358
+P319075	6	1	2	na-ba-sa2-ta	person	zanetti:1	dossier 1, p. 358
+P379399	40	1	2	da-da	person	zanetti:26	dossier 26, p. 541 n. 1324
+P429759	16	2	3	ur-ga2-nun	person	zanetti:11	dossier 11, p. 443
+P113339	11	2	3	lugal-anzu2{muszen}	person	zanetti-lines:404	p. 404 n. 782, MVN 02, 040 (i 6)
+P131345	18	1	2	{d}nin-mar{ki}-ka	person	zanetti-lines:500	p. 500 n. 1204, SAT 1, 236 (ii 3–4)

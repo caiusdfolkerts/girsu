@@ -1,124 +1,142 @@
 # Checking name correspondences
 
-Run from the repository root with the same databases and archive used for the build.
+Run from the checkout root using the same databases and archives as the
+[build](../../docs/NAMES.md). The release's `validation.json` includes
+the complete counts by status, method, view, category and origin. The
+tables here summarize different questions. Only the first asks whether
+a label is present. None measures historical identity.
 
 ```sh
-python3 -m names.validation.cdl --db ../girsu-names.sqlite3 --lexical ../girsu-lexical.sqlite3 --resources ../resources --examples
-python3 -m names.validation.spelling --lexical ../girsu-lexical.sqlite3
-python3 -m names.validation.accounting --db ../girsu-names.sqlite3 --lexical ../girsu-lexical.sqlite3
-python3 -m names.validation.retrieval --db ../girsu-names.sqlite3 --lexical ../girsu-lexical.sqlite3
+db=../girsu-names.sqlite3
+lex=../girsu-name-sources.sqlite3
+res=../resources
+validate_names() {
+  module=$1
+  shift
+  python3 -m "names.validation.$module" --db "$db" --lexical "$lex" "$@"
+}
+validate_names cdl --resources "$res" --examples
+validate_names master --resources "$res" --examples
+validate_names agreements --resources "$res"
+validate_names accounting
+validate_names retrieval
+validate_names transfer
+validate_names places
+validate_names reviews
+python3 -m names.validation.spelling --lexical "$lex"
 ```
 
-## Search checks
+## Coverage and changes
 
-`retrieval` takes each supported row and groups it by display label,
-local writing and, where available, whole authority entry. It also
-reads the corresponding glossary forms directly. It runs each distinct
-query through the same filters as `search`, checking the returned IDs
-in both views. The default view gives the following results.
+The denominators include damaged and withheld mentions in all 18,409
+current sources. See [names](../../docs/NAMES.md) for the level and
+status breakdown. Compare the same Girsu mention by source, view and
+record pointer, independently of the numerical IDs in each build.
 
-| Filter | Queries | Required results recovered | Additional results |
-|---|---:|---:|---:|
-| Exact authority | 8,973 | 108,352 | 0 |
-| Exact normalized label | 9,394 | 110,943 | 0 |
-| Label with expansion | 9,394 | 110,943 | 5,415 |
-| Written form with expansion | 12,654 | 110,943 | 478,867 |
-| Written form with expansion and class | 12,015 | 108,352 | 469,265 |
-| Published form with expansion and class | 16,746 | 893,785 | 2,342 |
+| Category | Earlier supported | Added | Reopened | Now supported |
+|---|---:|---:|---:|---:|
+| Person | 78,339 | 3,060 | 60 | 81,339 |
+| Place | 6,874 | 4,092 | 11 | 10,955 |
+| Institution | 3,751 | 419 | 51 | 4,119 |
+| Deity | 2,209 | 228 | 0 | 2,437 |
 
-These are sums over queries. Each occurrence may be returned under
-several spellings. Additional results include inflected forms and
-homonyms. See the [house example](../../docs/NAME_INSTITUTIONS.md)
-for a spelling shared between two entries. There are 2,591 institutional
-sequences with separate constituent authorities and no single headword.
-The checks on whole authorities and classes exclude those sequences.
+The earlier index was built at `a209685`. All mentions supported in
+both builds have the same label. The largest geographical change is
+the separate indexing of whole lexical descriptions and sequences,
+including gardens and canals. The [place table](../../docs/NAME_PLACES.md)
+reports the three levels separately. Reopened cases include additional
+editorial marks within signs, contrary uses and published disagreements.
 
 ## Source concordance
 
-`cdl` reopens the raw project JSON, reconstructing lemma and phrase links independently of the vocabulary importer. It uses Girsu's tokenization and transliteration keys. For **every supported row**, including supplementary text spans and both record layers, it checks the exact record-bound witness, position, spelling, raw lemma fields or PSU title and links, and returned citation form or component sequence. A discrepancy fails the command. This tests the transmission of ORACC's annotation. It cannot certify its interpretation or automatically exclude a mistaken alignment between repeated identical passages.
+`cdl` reopens the raw ORACC project JSON and reconstructs lemma and
+multiword phrase (PSU) references independently of the vocabulary
+importer. It uses the existing tokenizer and transliteration keys.
+For **every supported occurrence** in both views, it checks the original
+witness, position, spelling, lemma fields or PSU title and links, and the
+returned citation form or component sequence. It checks 10,376 marked
+readings separately. For the 260 accepted sign variants, `agreements`
+also checks the two spellings, explicit form and sense membership, the
+second witness, sign equations and 30 paired PSUs against the archives.
+See [source details](../../docs/NAME_EDITIONS.md).
 
-Counts group rows by category and method. `line` means the complete numbered line agrees after encoding, mark and word-boundary normalization. `edited` means some part differs. `+neighbor` means at least one immediately adjacent numbered line also agrees. A different edition can preserve the target word while changing its surroundings. With `--examples`, the smallest SHA-256 rank of source, line, token start and method group selects one occurrence per nonempty context group for comparison.
+The following counts include additional textual spans and count a shared
+row once. A complete line agrees after encoding, mark and word-boundary
+normalization. A neighbor is an immediately adjacent numbered line.
+A different sign reading necessarily changes the line. The returned
+labels passed the source checks in every row. Comparing the larger
+passage separately helps detect potential mistakes among repetitions.
 
-Of 110,946 checked rows across both views, 106,869 have a matching complete line. For 728 rows neither the complete line nor either immediate neighbor matches. This last group merits particular attention when comparing editions. For example, P210009 line 22 has a gap written `[...]` in the witness and `x` in the export before `kur-ba`. The words of the name itself agree. The contextual sample covers 36 combinations of method and line agreement.
-
-| Category and method | Traced to original and annotation | Complete line agrees | Neither line nor neighbor agrees |
+| Category | Traced occurrences | Complete line agrees | Neither line nor neighbor agrees |
 |---|---:|---:|---:|
-| Person, word | 85,390 | 82,167 | 617 |
-| Place, word | 13,541 | 13,140 | 41 |
-| Place, phrase | 2,539 | 2,503 | 4 |
-| Institution, TN mention | 93 | 87 | 1 |
-| Institution, additional TN | 338 | 332 | 1 |
-| Institution, common noun | 786 | 732 | 11 |
-| Institution, phrase | 285 | 284 | 0 |
-| Institution, sequence in a mention | 2,587 | 2,518 | 13 |
-| Institution, additional house sequence | 4 | 4 | 0 |
-| Deity, word | 5,383 | 5,102 | 40 |
+| Person | 85,483 | 82,182 | 627 |
+| Place | 19,222 | 18,665 | 58 |
+| Institution | 4,774 | 4,575 | 33 |
+| Deity | 5,525 | 5,143 | 45 |
+| Total | 115,004 | 110,565 | 763 |
 
-For the rows in the last column, `edited_without_neighbor` compares the position of the selected spelling among its repetitions within each document. Keep word boundaries as written in each edition and use the shared transliteration key. A spelling can occur once in each edition, occupy the same position in equal-length lists of occurrences, have a different count or fall in a different position. With `--examples`, `order_differences` gives the reference and the pair [occurrence number, frequency] on each side for the last two groups. Deleted and damaged tokens can affect counts. This check flags passages for examination without changing any reading.
+The `by_method` results split these rows into 34 groups, including exact
+words, alternate word boundaries, explicit inflected bases, sign
+variants, whole phrases, sequences and calendar expressions.
+The 99 examples use the smallest SHA-256 rank within each combination
+of method and line agreement. For the 763 rows in the final column, 559
+have a unique spelling in both texts, 182 have the same frequency and
+ordinal position and 22 have different counts. All 22 are in the first
+masked review. For example, P113582.101.4 has the separate word `da-ba`,
+while .29.3 and .50.3 have `dumu-da-ba`.
 
-Of those 728 occurrences, 534 have a unique spelling in both texts and
-172 have the same frequency and ordinal position. The remaining 22 have
-different frequencies. None has equal frequency with a different ordinal
-position.
+The reverse inventory counts each name analysis in the default vocabulary
+once by its strongest use. The 112,182 unmarked exact words all occur in
+the index. Of these, 104,679 have a supported whole analysis, 3,575 occur
+in supported expressions and 3,928 remain open. All 13,865 marked exact
+words remain open. The names layer omits 313 of 3,981 phrase analyses,
+45 of 377 split or joined words, 1,260 of 3,778 conflicting words, the
+4,054 lost words and the 770 unaligned words. The vocabulary retains
+the external annotations. A local span must have evidence.
 
-The reverse inventory starts from all PN, RN, AN, FN, GN, QN, SN, WN, DN and TN analyses in the bound lexical database. Each is counted once in the default view. It records the strongest use as a supported whole reading, a component of a supported expression, an open reading or outside the names index, in that order. A component can carry its own disagreement even when the phrase has direct support. Whole phrases have their own row. The word rows distinguish unmarked exact alignments, marked exact alignments, splits or joins, edition conflicts, loss and unmatched words. Coverage here measures representation, including unresolved tags. In this release all 110,740 unmarked exact words appear in the names index, including 104,477 as a supported whole and 2,483 as components of supported expressions. The other 3,780 unmarked words and all 13,622 marked exact words occur in open readings.
+## Search and accounting checks
 
-The index omits 340 of 3,948 geographical phrase analyses, 45 of 369
-split or joined words, 1,202 of 3,492 edition conflicts, all 3,940 lost
-words and all 732 unaligned words. The vocabulary layer retains these
-annotations. An external reference alone cannot supply a local span.
+`retrieval` groups occurrences by label, writing, entry, component,
+reference and cited rendering. It tests the public filters in both
+views. These are sums over distinct queries in the default view.
+Spelling expansion can return more occurrences, including homonyms.
+All required results were recovered.
 
-The `accounting` check reads current records in both views, independently counts the expected paths per kind and verifies that each stored path points to the named mention and entry in that record. See [accounting context](../../docs/NAME_CONTEXT.md) for what the roles mean.
+| Filter | Queries | Required results | Additional results |
+|---|---:|---:|---:|
+| Whole authority | 8,767 | 109,629 | 0 |
+| Exact supported label | 9,992 | 115,000 | 0 |
+| Label with expansion | 9,992 | 115,000 | 5,655 |
+| Writing with expansion | 13,424 | 115,000 | 480,814 |
+| Published form and class | 16,712 | 917,766 | 3,577 |
+| Component and class including marked | 2,225 | 19,744 | 45,781 |
 
-## Masked passage checks
+`accounting` reads each current record in both views and verifies paths,
+their exact pointers, place evidence and qualifications against the
+original. This checks connectivity. See [accounting](../../docs/NAME_CONTEXT.md).
+The [masked reviews](REVIEWS.md) use frozen model readings of selected
+passages. The transcription agreed in 350/350, the decision in 337/350.
+The review includes difficult cases, changes and controls. It cannot
+estimate accuracy in the whole population.
 
-[The frozen judgments](review.tsv) give source spans, external word
-references, citation forms, tags and assessments. The corpus test
-`test_masked_passage_reviews` replays them by source, owner and position.
-Batch letters identify separate model reviewers. Each received the complete
-Girsu witness, the target span, its existing category where applicable,
-and the complete raw ePSD2 word and phrase annotations for the text. The
-proposed alignment, normalization, status and other reviews were withheld.
-This tests transfer from one edition to the other. The reviewers were
-using the same published annotations, without independent philological
-adjudication.
+## Hiding the whole annotation
 
-Batches A–D cover 128 different Ur III texts under 1,000 characters in
-the Girsu witness. To include every method, the draw used separate
-quotas from the pre-update index on vocabulary revision `f0b11d7`.
-Within each quota, take the lowest SHA-256 ranks of
-`girsu-names-review-1|pool|source|line|start|end|owner`, skipping texts
-already drawn and using `-` for no owner. The review was fixed before
-rechecking the same passages after the vocabulary layout changes.
+`places` hides 1,316 supported geographical phrases and tries to recover
+their labels from the annotated words. With the manual-class veto it
+abstains 20 times. The citation string agrees in 1,291 of 1,296 attempts.
+The other five are all granaries. For P116766 m2 the member gives
+`Tir.gaba.gid₂.da` where the AN has `Tir.du₈.gid₂.da`. This checks
+string recovery on known phrases, using the same editorial source.
+It provides no new geographical class for a sequence.
 
-| Supported reading | Mention checks | Additional span checks |
-|---|---:|---:|
-| PN or RN | 18 | 4 |
-| Geographical word | 22 | 4 |
-| Geographical phrase | 8 | 4 |
-| Temple name | 6 | 4 |
-| Institutional common noun | 8 | 0 |
-| Institutional phrase | 8 | 0 |
-| Institutional sequence | 12 | 4 |
-| Divine name | 6 | 4 |
-
-The other 16 are controls, two marked targets and two class conflicts
-per category. Batch E separately checks the 22 occurrences in six
-longer texts where the baseline's local context and spelling counts
-differed. All 150 assessments, cited words, citation forms and classes
-agreed on that draw. For example, P113582.101.4 has the separate word
-`da-ba`, while .29.3 and .50.3 have `dumu-da-ba`. In P100955 the
-phrase citation form differs from its member reading. Preserve both.
-This deliberately mixed sample cannot estimate population accuracy.
-
-A second blinded comparison covered all 47 changed results across
-23 texts after the vocabulary layer handled differences in face order
-and line division. The 33 newly supported results agreed on word
-references, citation form and class. Of the 14 held back, seven were
-also judged conflicts, five were judged open and two had matching
-constituents. For example, P205489 m6 has readings on two external
-lines. The DN in m8 has support on its own. The complete institutional
-expression remains a candidate.
+`transfer` hides one tablet at a time. It tests 93,187 personal
+mentions with one aligned Ur III word, including non-person analyses.
+A single personal entry among exact, supported matches elsewhere agrees
+in 79,258 of 81,627 attempts. Requiring two other tablets and excluding
+competing aligned words leaves 73,874 matches in 73,887 attempts. Five
+remaining discrepancies involve another class and eight another entry.
+The spelling comparisons therefore remain suggestions. The output
+lists all 13 references and the competing IDs.
 
 ## Manual word-class comparison
 
@@ -151,13 +169,13 @@ These are Ur III-only results. “One choice” counts mentions with a single cl
 
 | Girsu category and ORACC unit | Tested | One choice | Exact matches among those | Matches with no other POS |
 |---|---:|---:|---:|---:|
-| Person, word | 82,332 | 77,203 | 74,852 | 71,343 / 71,351 |
-| Person, phrase | 39 | 22 | 0 | 0 / 22 |
-| Place, word | 7,339 | 4,962 | 4,943 | 4,925 / 4,925 |
-| Place, phrase | 1,333 | 1,295 | 1,295 | 1,295 / 1,295 |
-| Institution, word (TN lookup) | 1,239 | 94 | 92 | 90 / 90 |
-| Institution, phrase (TN lookup) | 325 | 0 | 0 | — |
-| Deity, word | 2,616 | 2,048 | 1,975 | 1,413 / 1,414 |
+| Person, word | 83,421 | 78,219 | 75,839 | 72,264 / 72,272 |
+| Person, phrase | 40 | 22 | 0 | 0 / 22 |
+| Place, word | 7,396 | 4,996 | 4,977 | 4,959 / 4,959 |
+| Place, phrase | 1,343 | 1,305 | 1,305 | 1,305 / 1,305 |
+| Institution, word (TN lookup) | 1,262 | 95 | 93 | 91 / 91 |
+| Institution, phrase (TN lookup) | 333 | 0 | 0 | — |
+| Deity, word | 2,644 | 2,075 | 1,998 | 1,433 / 1,434 |
 
 
 ## Supplementary authority comparison
@@ -165,7 +183,7 @@ These are Ur III-only results. “One choice” counts mentions with a single cl
 Use the original [automatic list](https://github.com/niekveldhuis/UrIII-names/blob/6c297e34a6de8c123c873ae6072f272d35603b6b/output/UrIII-Names.csv) and [edited Drehem file](https://github.com/niekveldhuis/UrIII-names/blob/6c297e34a6de8c123c873ae6072f272d35603b6b/edited/Ur%2003%20PD%20PNs.atf) at the cited revision. See [personal names](../../docs/NAME_PEOPLE.md) for attribution and limits on reuse. Save the raw files in the resources directory.
 
 ```sh
-python3 -m names.validation.authority --db ../girsu-names.sqlite3 --lexical ../girsu-lexical.sqlite3 --automatic ../resources/UrIII-Names.csv --edited '../resources/Ur 03 PD PNs.atf'
+python3 -m names.validation.authority --db ../girsu-names.sqlite3 --lexical ../girsu-name-sources.sqlite3 --automatic ../resources/UrIII-Names.csv --edited '../resources/Ur 03 PD PNs.atf'
 ```
 
 This checks supported default-view mentions with a direct personal, geographical, divine or temple word. In the edited file, convert `c`, `sy` and `ty` to `š`, `ṣ` and `ṭ` following the [Veldhuis notebook](https://github.com/niekveldhuis/UrIII-names/blob/6c297e34a6de8c123c873ae6072f272d35603b6b/UrIII_name-authority.ipynb). The automatic list already uses Unicode. Apply the same case-folded transliteration key as a spelling query. For each matching spelling, take the set of published citation form and class pairs. Count a missing spelling, several possible pairs and an unparsed or absent label separately. A unique pair is compared first by class, then by exact citation form. The lists leave the guide word blank.
@@ -174,9 +192,55 @@ The fractions give exact agreements divided by occurrences with one parseable pa
 
 | Direct word | Supported mentions | Automatic | Edited Drehem |
 |---|---:|---:|---:|
-| Personal or royal | 78,339 | 10,813 / 52,383 | 24,046 / 40,419 |
-| Geographical | 5,567 | 2,722 / 4,342 | 2,714 / 3,129 |
-| Temple | 93 | 0 / 55 | 1 / 1 |
-| Divine | 2,209 | 287 / 1,440 | 1,036 / 1,190 |
+| Personal or royal | 79,314 | 10,991 / 53,158 | 24,423 / 41,092 |
+| Geographical | 5,600 | 2,750 / 4,379 | 2,737 / 3,155 |
+| Temple | 98 | 0 / 56 | 1 / 1 |
+| Divine | 2,233 | 293 / 1,461 | 1,052 / 1,208 |
 
-This comparison counts labels as printed, including those with comments expressing doubt. Frequent words carry more weight. Differences in orthography and editorial conventions contribute to disagreement. All 55 overlapping temple words in the automatic file have a different class. The edited file concerns a different archive and overlaps just one temple occurrence. Neither list resolves a reading.
+This comparison counts labels as printed, including those with comments expressing doubt. Frequent words carry more weight. Differences in orthography and editorial conventions contribute to disagreement. All 56 overlapping temple words in the automatic file have a different class. The edited file concerns a different archive and overlaps just one temple occurrence. Neither list resolves a reading.
+
+## Repeating the checks
+
+These [translation controls](TRANSLATIONS.md) and [edition checks](../../docs/NAME_EDITIONS.md)
+document the optional external inputs. The following commands use the
+function at the start of this file. The first group needs only the
+release. The next group expects private copies of the cited
+[publications](../../docs/NAME_PASSAGES.md) and Poppler's `pdftotext`.
+The validators check addresses and local evidence. They cannot verify
+a proposed historical interpretation.
+
+```sh
+validate_names year_passages --archive "$res/epsd2-admin-ur3.zip"
+validate_names temple_passages --archive "$res/epsd2-admin-ur3.zip"
+validate_names cbt2
+validate_names inventories
+validate_names translations --published
+validate_names translations --table names/basket.tsv
+
+validate_names cbt2 --scan cbt2.pdf
+validate_names inventories --catalogue cdli-2026-12-26.csv --itt2 itt2.pdf
+validate_names gabbay gabbay.pdf bdtns-001905.html
+validate_names notizia12 notizia2012.html
+python3 -m names.validation.zanetti zanetti.pdf "$lex" "$db" names/zanetti*.tsv
+python3 -m names.validation.greco greco2021.html "$lex" "$db" names/greco-labels.tsv names/greco.tsv
+python3 -m names.validation.loans notizia2022.pdf "$lex" "$db" names/notizia22.tsv
+python3 -m names.validation.alivernini alivernini.html "$lex" "$db" names/alivernini.tsv
+```
+
+Run the regression tests against the extended pair. Optional reference
+files are described in [geographical names](../../docs/NAME_PLACES.md).
+Without them a few identifier checks are skipped. The ordinary vocabulary
+tests use the unextended edition inventory. To run the complete repository
+suite together, build a second names index against the ordinary vocabulary
+file, set both database variables to this pair and run
+`python3 -m unittest discover -s tests -v`. The two tests specific to
+the new edition links then skip.
+
+```sh
+export GIRSU_NAMES_DB="$db" GIRSU_LEXICAL_DB="$lex"
+export GIRSU_ORACC_ZIP="$res/epsd2-admin-ur3.zip" GIRSU_ROYAL_RESOURCES="$res"
+for pattern in 'test_name*.py' test_geography.py test_institutions.py test_place_sequences.py
+do
+  python3 -m unittest discover -s tests -p "$pattern" -v
+done
+```

@@ -232,6 +232,123 @@ class Institutions(unittest.TestCase):
             (temple.raw, temple.status, temple.normalized), ('e2 hur-sag', 'candidate', None)
         )
 
+    def test_complete_split_and_join_with_an_institution_boundary(self):
+        # P114704.5.9. Only the complete local span can take the TN reading.
+        words = [('e₂-i₃-gara₂', 'E-igara', '1', 'TN')]
+        for end in (1, 2):
+            db = self.edition(words, [('institution', 0, end)], writing='e2 i3-gara2')
+            local = next(institutions.iter_expressions(db))
+            self.assertEqual(local.normalized, 'E-igara' if end == 2 else None)
+            if end == 2:
+                self.assertEqual((local.status, local.method), ('supported', 'temple'))
+
+        # P378136.8.1–2. The complete AN phrase takes precedence.
+        words = [('i₃-dub', 'idub', 'granary', 'N'), ('gešimmar-du₃-a-ta', 'Gešimmar.du₃.a', '00', 'FN')]
+        phrase = entry('granary', 'idub Gešimmar.du₃.a', '1', '1', 'i₃-dub gešimmar-du₃-a-ta', 'AN')
+        db = self.edition(
+            words, [('institution', 0, 3)], writing='i3-dub geszimmar du3-a-ta', phrase=phrase
+        )
+        (e,) = institutions.iter_expressions(db)
+        self.assertEqual((e.method, e.normalized), ('phrase', 'idub Gešimmar.du₃.a'))
+        self.assertEqual([len(p) for p in e.components], [1, 1, 1])
+
+    def test_every_external_word_is_required_in_a_joined_component(self):
+        # P101911.15.6–7. Both words belong to the same local piece.
+        words = [HOUSE, ('gu-za-la₂', 'guzala', 'official', 'N')]
+        for change in (
+            None,
+            "DELETE FROM hit WHERE analysis IN (SELECT id FROM analysis WHERE cf='guzala')",
+            'UPDATE word SET position=2 WHERE position=1',
+            'UPDATE word SET line_no=line_no+1 WHERE position=1',
+            'UPDATE alignment SET stop=1 WHERE stop=2',
+            'UPDATE hit SET marked=1',
+            "UPDATE analysis SET entry_id=NULL WHERE cf='guzala'",
+            "UPDATE target SET resolution='ambiguous'",
+        ):
+            with self.subTest(change=change):
+                db = self.edition(words, [('institution', 0, 1)], writing='e2-gu-za-la2')
+                if change:
+                    db.execute(change)
+                (e,) = institutions.iter_expressions(db)
+                if change:
+                    self.assertEqual((e.status, e.normalized), ('candidate', None))
+                else:
+                    self.assertEqual((e.method, e.normalized), ('segmented_components', 'e guzala'))
+                    self.assertEqual([len(p) for p in e.components], [0, 2])
+
+    def test_facility_must_lead_and_have_an_unambiguous_guide(self):
+        for word in (
+            ('ki-a-nag', 'kiʾanaŋ', 'locus', 'N'),
+            ('ki-an-na', 'kiʾana', 'locus', 'N'),
+            ('eb-gal', 'ebgal', 'oval', 'N'),
+        ):
+            (e,) = institutions.iter_expressions(self.edition([word]))
+            self.assertEqual((e.status, e.normalized), ('supported', word[1]))
+        for words in (
+            [('ki', 'ki', 'locus', 'N')],
+            [('kikken₂', 'kinkin', 'miller', 'N'), ('ba-gara₂', 'Bagara', '1', 'TN')],
+            [HOUSE, ('na-gab₂-tum', 'nagabtum', 'stockyard?', 'N')],
+        ):
+            e = next(institutions.iter_expressions(self.edition(words)))
+            self.assertEqual((e.status, e.normalized), ('candidate', None))
+
+    def test_palace_gate_and_ka_are_distinct(self):
+        # P124757.7.3–4 vs P110952.20.3–4 (Sallaberger, ZA 84, p. 307).
+        palace = ('e₂-gal', 'egal', 'palace', 'N')
+        for form, cf, gw, expected in (
+            ('abul', 'abula', 'gate', 'abula egal'),
+            ('ka₂', 'kan', 'gate', 'kan egal'),
+            ('ka', 'kag', 'mouth', None),
+        ):
+            db = self.edition([(form, cf, gw, 'N'), palace])
+            (e,) = institutions.iter_expressions(db)
+            self.assertEqual(e.normalized, expected)
+
+    def test_dictionary_temple_forms_stay_open_with_all_readings(self):
+        # Both citations occur under e₂-ba-gara₂ in the wider glossary.
+        options = [
+            entry(k, cf, '1', '1', 'e₂-ba-gara₂', 'TN')
+            for k, cf in [('t', 'Ebagara'), ('u', 'Ebaŋarak')]
+        ]
+        db = self.edition([], [('institution', 0, 2)], writing='e2 ba-gara2', extra=options)
+        (e,) = institutions.iter_expressions(db)
+        self.assertEqual((e.method, e.status, e.normalized), ('temple_form', 'candidate', None))
+        self.assertEqual([len(p) for p in e.components], [2])
+        db.execute('UPDATE target SET marked=1')
+        (e,) = institutions.iter_expressions(db)
+        self.assertFalse(e.components[0])
+
+        # A direct TN reading is not displaced by form-only alternatives.
+        db = self.edition(
+            [('e₂-ba-gara₂', 'Ebagara', '1', 'TN')],
+            [('institution', 0, 2)],
+            writing='e2 ba-gara2',
+            extra=options[1:],
+        )
+        (e,) = institutions.iter_expressions(db)
+        self.assertEqual((e.method, e.normalized, len(e.components[0])), ('temple', 'Ebagara', 1))
+
+    def test_composite_parallel_is_specific_to_the_edition_and_line(self):
+        raw = 'e2 szesz-szesz-gar-ra-ka-ni'
+        temple = entry('t', 'Ešeššešeŋarak', '1', '1', 'e₂-šeš-šeš-ŋar-ra-ka-ni', 'TN')
+        db = self.edition([], [('institution', 0, 2)], writing=raw, extra=[temple])
+        for title, number, matched in (
+            ('RIME 3/2.01.02.10, ex. 26', 7, True),
+            ('RIME 3/2.01.02.010', 7, True),
+            ('RIME 3/2.01.02.10, ex. 26', 8, False),
+            ('RIME 3/2.01.02.11', 7, False),
+        ):
+            with self.subTest(title=title, number=number):
+                db.execute(
+                    'UPDATE document SET witness=?',
+                    (f'&P1 = {title}\n@tablet\n{number}. {raw}\n2. mu\n',),
+                )
+                (e,) = institutions.iter_expressions(db)
+                self.assertIsNone(e.normalized)
+                self.assertEqual(len(e.components[0]), int(matched))
+                if matched:
+                    self.assertEqual((e.method, e.status), ('temple_parallel', 'candidate'))
+
     def test_whole_phrase_and_unseparated_divine_name(self):
         # P102047.6.4–5. The local spelling covers both words of the PSU.
         words = [('e₂-duru₅', 'eduru', 'village', 'N'), ('{d}nin-mar{ki}-ta', 'Nin.MAR.KI', '1', 'DN')]
@@ -263,6 +380,13 @@ class Institutions(unittest.TestCase):
                 ('P204404', ('5.1', '5.2'), [('e', 'N'), ('Ur.DUN', 'PN')]),
                 ('P205975', ('6.2', '6.3'), [('e', 'N'), ('Ur.DUN', 'PN')]),
                 ('P110142', ('7.5',), [('Eninnu', 'TN')]),
+                ('P114704', ('5.9',), [('E-igara', 'TN')]),
+                ('P101911', ('15.6', '15.7'), [('e', 'N'), ('guzala', 'N')]),
+                (
+                    'P101930',
+                    ('7.1', '7.2', '7.3'),
+                    [('idub', 'N'), ('eduru', 'N'), ('Nin.MAR.KI', 'DN')],
+                ),
             ]:
                 words = {w.ref: w for w in source.text(sid).words}
                 self.assertEqual(
@@ -286,9 +410,28 @@ class InstitutionCorpus(unittest.TestCase):
         # spelling must retrieve the corresponding entry in its position.
         rows = self.index.db.execute("""
             SELECT id,raw,source FROM occurrence WHERE status='supported'
-            AND layer!='canonical' AND method IN ('components','extra_house')""")
+            AND layer!='canonical' AND method IN ('components','extra_house','segmented_components')""")
         for oid, raw, source in rows:
             self.assertEqual(self.index.count(name=raw, id=oid, source=source), 1, (source, raw))
+
+    def test_temple_candidates_retain_the_whole_and_the_constituents(self):
+        for sid, owner, name, method, whole in (
+            ('P226242', 'm4', 'Ešeššešeŋarak', 'temple_parallel', {'Ešeššešeŋarak'}),
+            ('P432175', 'm3', 'Ešeššešeŋarak', 'temple_parallel', {'Ešeššešeŋarak'}),
+            ('P406157', 'm5', 'Eninnu-anzubabbar', 'temple_form', {'Eninnu-anzubabbar'}),
+            ('P203011', 'm6', 'Ebagara', 'temple_form', {'Ebagara', 'Ebaŋarak'}),
+        ):
+            with self.subTest(sid=sid):
+                query = dict(source=sid, owner=owner, name=name)
+                self.assertEqual(self.index.count(**query), 0)
+                (e,) = self.index.search(**query, status='candidate')
+                self.assertEqual((e['normalized'], e['method']), (None, method))
+                forms = [r for r in e['readings'] if r['part'] == 0]
+                self.assertEqual({r['cf'] for r in forms}, whole)
+                self.assertTrue(all(r['field_route'] == method and not r['ref'] for r in forms))
+                self.assertTrue(
+                    any(r['part'] and r['field_route'] == 'ambiguous' for r in e['readings'])
+                )
 
     def test_house_occurrences_against_witnesses(self):
         # Independently enumerate written forms in the release. Spelling
@@ -319,7 +462,10 @@ class InstitutionCorpus(unittest.TestCase):
                             counts[status] += 1
                             if status == 'supported':
                                 supported.add(oid)
-        self.assertEqual(counts, {'supported': 66, 'candidate': 31, 'conflict': 3})
+        # With the reviewed Nisaba 33 mapping, no. 936 changes from an
+        # unattached proposal to a disagreement (ur-dun vs ur-DUN).
+        revised = bool(db.execute("SELECT 1 FROM metadata WHERE name='name_sources'").fetchone())
+        self.assertEqual(counts, {'supported': 66, 'candidate': 31 - revised, 'conflict': 3 + revised})
         self.assertEqual(
             {r['id'] for r in self.index.search(category='institution', name='House of Ur-DUN')},
             supported,

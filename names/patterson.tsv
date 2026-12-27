@@ -1,0 +1,7 @@
+source	line	start	end	raw	category	ref	word_label	code	locator	reader_label
+P145688	5	0	1	lugal-iti-da-ra	person	P145688.3.1	o 1	patterson:404	p. 120 n. 404, TCS 1, 153, obv. 1	Lugal-ituda
+P145688	7	1	2	na-gab2-tum	place	P145688.5.2	o 3	patterson:404	p. 120 n. 404, TCS 1, 153, obv. 3	na-kab-tum
+P145688	8	0	1	elam	place	P145688.6.1	o 4	patterson:404	p. 120 n. 404, TCS 1, 153, obv. 4 (people)	NIM
+P145688	8	3	4	kar2-har{ki}-ra-ke4-ne	place	P145688.6.4	o 4	patterson:404	p. 120 n. 404, TCS 1, 153, obv. 4	Karaḫar
+P145688	11	0	1	in-na-a-du11-ga	person	P145688.9.1	r 1	patterson:404	p. 120 n. 404, TCS 1, 153, rev. 1 (instruction)	in-na-a-dug₄-ga
+P145688	14	0	1	tu-ta2-ru-um-ra	person	P145688.12.1	r 4	patterson:404	p. 120 n. 404, TCS 1, 153, rev. 4	Tutarum

@@ -1,0 +1,26 @@
+source	line	start	end	raw	code	locator	reader_label	category	ref
+P110327	6	0	1	e2-gu-la	george-passage:430	no. 430, HSS 4 54 obv. 2	é.gu.la	institution	P110327.4.1
+P110327	11	1	2	e2-gu-la	george-passage:430	no. 430, HSS 4 54 obv. 7	é.gu.la	institution	P110327.9.2
+P110327	28	2	3	{d}e2-an-na	george-passage:77	no. 77, HSS 4 54 rev. 3, either no. 76 or 77	é.an.na	deity	P110327.26.4
+P110327	31	2	3	ti-ra-asz2	george-passage:1097	no. 1097, HSS 4 54 rev. 6	ti.raš	institution	P110327.29.3
+P110327	32	2	3	an-ta-sur-ra	george-passage:83	no. 83, HSS 4 54 rev. 7	an.ta.sur.ra	institution	P110327.30.3
+P110327	41	2	3	e2-gu-la	george-passage:430	no. 430, HSS 4 54 rev. 16	é.gu.la	institution	P110327.39.3
+P110327	42	2	3	e2-gu-la	george-passage:430	no. 430, HSS 4 54 rev. 17	é.gu.la	institution	P110327.40.3
+P110418	7	0	2	e2-gu-la {d}nin-gir2-su	george-passage:430	no. 430, HSS 4 145 obv. 3	é.gu.la	institution	P110418.5.1
+P110564	40	0	1	ti#-ra-asz2	george-passage:1097	no. 1097, ITT 695 rev. 8	ti.raš	institution	P110564.20.1
+P110564	42	0	1	an-ta-sur-ra	george-passage:83	no. 83, ITT 695 rev. 9	an.ta.sur.ra	institution	P110564.21.1
+P114566	17	1	3	e2 munus-gil-sa-a#?	george-passage:munus-gil-sa	pp. 128–129, MVN VI 93 rev. 6	é.munus.gil.sa	institution	P114566.15.3
+P114570	17	3	4	e2-ab	george-passage:26	no. 26, MVN VI 98 rev. 1	é.AB	institution	P114570.15.4
+P114577	8	1	2	e2-me-lam2-ta	george-passage:762	no. 762, MVN VI 115 obv. 4, listed as a temple name	é.me.lám	person	P114577.6.2
+P114598	30	2	3	e2-nam-du-du	george-passage:nam-du-du	pp. 128–129, MVN VI 142 rev. 10, possible sanctuary	é.nam.du.du	person	P114598.28.3
+P114599	22	1	2	e2-me-lam2	george-passage:762	no. 762, MVN VI 143 rev. 6, listed as a temple name	é.me.lám	person	P114599.20.2
+P114720	6	1	2	e2-mah-sze3	george-passage:716	no. 716, MVN VI 272 obv. 2	é.mah	institution	P114720.4.2
+P114744	41	0	5	e2 {d}en-ki gu2 i7 idigna	george-passage:enki	pp. 164–165, Enki, MVN VI 301 obv. ii 8, no ceremonial name	Enki	institution	P114744.39.2
+P114744	53	0	3	e2 bad3-bar-ra {d}nin-gesz-zi-da	george-passage:102	no. 102, MVN VI 301 obv. ii 20	é.bàd.bar.ra	institution	P114744.51.2
+P114744	56	0	3	{d}nisaba e2-kiszib3-ba gu-la	george-passage:201	no. 201, MVN VI 301 obv. ii 23, storage building with a sanctuary of Nisaba	é.dub.ba.gu.la	institution	P114744.54.2
+P114744	96	0	2	e2 ti-ra-asz2	george-passage:1097	no. 1097, MVN VI 301 rev. ii 1	é.ti.raš	institution	P114744.94.2
+P114744	99	0	2	e2 an-ta-sur-ra	george-passage:83	no. 83, MVN VI 301 rev. ii 4	é.an.ta.sur.ra	institution	P114744.97.2
+P114744	105	0	1	e2-babbar2	george-passage:99	no. 99, MVN VI 301 rev. ii 10	é.babbar	institution	P114744.103.1
+P114744	114	0	2	e2 ur-sag-pa-e3	george-passage:ur-sag-pa-e	pp. 156–157, MVN VI 301 rev. ii 19	é.ur.sag.pa.è	institution	P114744.112.2
+P114745	26	2	3	e2-babbar2	george-passage:99	no. 99, MVN VI 302 ii 6′	é.babbar	institution	P114745.23.3
+P115205	9	2	3	ba-gara2-ta	george-passage:96	no. 96, MVN VII 335 obv. 5	ba.gára	institution	P115205.7.3

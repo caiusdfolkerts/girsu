@@ -16,6 +16,8 @@ CLASSES = {
     'deity': ('DN',),
 }
 CATEGORY = {pos: name for name, codes in CLASSES.items() for pos in codes}
+WORD_SPAN_SQL = """w.alignment,l.line,l.start,l.end,l.external,
+                   l.first AS word_first,l.stop AS word_stop"""
 
 
 def search_key(text):
@@ -82,6 +84,22 @@ def contradictory(a):
     return (a['cf'], a['gw'], a['pos']) == ('An', 'sky-god', 'PN')
 
 
+def exact_sequence(span, words):
+    """Require one direct word per local token, consecutive on one external line."""
+    return (
+        bool(words)
+        and len(words) == span.end - span.start
+        and all(
+            word['match'] == 'exact'
+            and word['first'] == i
+            and word['stop'] == i + 1
+            and word['line_no'] == words[0]['line_no']
+            and word['position'] == words[0]['position'] + i
+            for i, word in enumerate(words)
+        )
+    )
+
+
 def phrase_span(parts):
     """Require consecutive complete token groups on one line of each edition."""
     first = parts[0]
@@ -100,6 +118,22 @@ def phrase_span(parts):
             return None
         start, position = p['end'], p['stop']
     return Span(first['line'], first['start'], start)
+
+
+def segmented_sequence(span, words):
+    """A split or join is usable only inside a complete, independently bounded group."""
+    if not any(w['match'] == 'segmented' for w in words):
+        return False
+    parts = []
+    for w in words:
+        if (
+            w['line_no'] != w['external']
+            or w['start'] != span.start + w['first']
+            or w['end'] != span.start + w['stop']
+        ):
+            return False
+        parts.append(dict(w, first=w['word_first'], stop=w['word_stop']))
+    return phrase_span(parts) == span
 
 
 def phrase_spans(lex):
@@ -141,6 +175,10 @@ class Writer:
         self.lex = lex
         self.targets, self.lines = anchors(lex)
         self.phrases = phrase_spans(lex)
+        self.members = defaultdict(list)
+        for compound, member in lex.execute('SELECT compound,member FROM constituent'):
+            if span := self.phrases.get(compound):
+                self.members[member].append(span)
 
     def add(
         self,
@@ -155,16 +193,24 @@ class Writer:
         marked,
         readings,
         layer='both',
+        reported=None,
     ):
         if target is not None:
             layer = self.targets[target][0]['layer']
         readings = sorted(set(readings))
         # A whole field hit can still bridge a word missing in the local
         # edition. Do not treat it as a complete external phrase.
-        if status == 'supported' and any(
+        if (status == 'supported' or reported) and any(
             part == 0 and aid in self.phrases and self.phrases[aid] != span for part, aid in readings
         ):
-            method, status, normalized = 'discontinuous', 'candidate', None
+            method, status, normalized, reported = 'discontinuous', 'candidate', None, None
+        # A sequence must not cut across an annotated phrase boundary.
+        # Complete phrases inside it keep their own constituent links.
+        if (status == 'supported' or reported) and method in ('components', 'segmented_components'):
+            if any(
+                scope(span, p) != 'contains' for _, aid in readings for p in self.members.get(aid, ())
+            ):
+                method, status, normalized, reported = 'crossing', 'candidate', None, None
         # A QPN word can coincide with a complete item, title or other
         # accounting term (P135702.5.10). Without a designated mention,
         # retain both uses without choosing a name over the local field.
@@ -173,6 +219,10 @@ class Writer:
                 if part == 0 and any(other_fields(self.lex, aid, layer)):
                     method, status, normalized = 'other_field', 'candidate', None
                     break
+        # Preserve the edition's conditional reading. The public supported
+        # label remains empty, even when both editions have the same damage.
+        if status == 'supported' and marked and target is not None:
+            reported, status, normalized = normalized, 'candidate', None
         row = (
             source,
             layer,
@@ -182,10 +232,12 @@ class Writer:
             raw,
             search_key(raw),
             normalized,
-            search_key(normalized),
+            search_key(normalized or reported),
             method,
             status,
             int(marked),
+            reported,
+            None,
         )
         oid = self.db.execute(
             'INSERT INTO occurrence VALUES(NULL,' + ','.join('?' * len(row)) + ')', row
@@ -201,30 +253,70 @@ class Writer:
 
 
 def mentions(lex, writer):
+    from . import places
+
     # The headword of a component can disagree with the class of the
     # whole (e.g. a personal name inside an ašag field designation).
+    # A noun in a larger PSU cannot establish a place by itself. Compare
+    # sila[street] inside silaʾa daba[status] at P109166.3.3.
     embedded = {
         member
         for (member,) in lex.execute("""
         SELECT c.member FROM constituent c JOIN analysis a ON a.id=c.compound
         JOIN analysis m ON m.id=c.member
-        WHERE a.kind='psu' AND a.pos IN ('AN','FN','GN','QN','SN','WN')
-        AND m.pos!=a.pos""")
+        WHERE a.kind='psu' AND (m.pos='N'
+          OR (a.pos IN ('AN','FN','GN','QN','SN','WN') AND m.pos!=a.pos))""")
     }
     seen = defaultdict(set)
-    rows = lex.execute("""
-        SELECT t.id AS tid,h.route,h.scope,h.first,h.marked,a.id,a.cf,a.gw,a.pos,a.epos,a.kind,a.entry_id,l.match
+    rows = lex.execute(f"""
+        SELECT t.id AS tid,t.resolution,h.route,h.scope,h.first,h.stop,h.marked AS hit_marked,
+               a.id,a.cf,a.gw,a.pos,a.epos,a.base,a.kind,a.entry_id,l.match,w.line_no,w.position,{WORD_SPAN_SQL}
         FROM target t LEFT JOIN hit h ON t.id=h.target AND h.route NOT GLOB 'mtaac_*'
         LEFT JOIN analysis a ON a.id=h.analysis LEFT JOIN word w ON a.word=w.id
         LEFT JOIN alignment l ON l.id=w.alignment
         WHERE t.kind='mention' AND t.code IN ('person','place','deity')
-        ORDER BY t.id,a.id""")
+        ORDER BY t.id,h.first,h.stop,w.position,a.id""")
     for tid, group in groupby(rows, lambda r: r['tid']):
         t, span = writer.targets[tid]
         readings = [a for a in group if a['id'] is not None]
         hits = [a for a in readings if a['scope'] == 'whole']
-        safe = bool(span and t['search_form'] and not t['marked'])
-        method, status, cf = decision(t['code'], hits, safe)
+        bounded = bool(span and t['search_form'])
+        method, status, cf = decision(t['code'], hits, bounded)
+        # One ORACC word may have two or more local tokens. Require the
+        # entire group within an independently delimited Girsu mention.
+        if (
+            bounded
+            and method == 'segmented'
+            and status == 'candidate'
+            and len(readings) == 1
+            and readings[0]['resolution'] == 'context'
+            and (not hits[0]['hit_marked'] or t['marked'])
+            and hits[0]['entry_id']
+            and not incomplete(hits[0]['cf'])
+            and segmented_sequence(span, hits)
+        ):
+            status, cf = 'supported', hits[0]['cf']
+        if t['code'] == 'place' and bounded and readings and readings[0]['resolution'] == 'context':
+            # Test the rest of the evidence independently of editorial signs.
+            # Writer always withholds marked targets, including sequences.
+            clear = [dict(a, hit_marked=False) for a in readings] if t['marked'] else readings
+            if status == 'unresolved':
+                location = places.sequence(span, clear)
+            elif method == 'class' and not any(a['id'] in embedded for a in hits):
+                location = places.description(span, clear)
+            else:
+                location = None
+            if location:
+                method, status, cf = location
+        # A local editor can cite an entire token while delimiting the
+        # name *after* a prefix that ORACC includes in the base (P132386).
+        if (
+            status == 'supported'
+            and t['code'] == 'person'
+            and key(hits[0]['base'] or '').endswith('-' + key(t['search_form']))
+            and not key(t['expression']).startswith(key(t['search_form']))
+        ):
+            method, status, cf = 'boundary', 'candidate', None
         if status == 'supported' and any(a['id'] in embedded for a in hits):
             method, status, cf = 'embedded', 'candidate', None
         for a in hits:

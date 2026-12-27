@@ -1,34 +1,26 @@
 """Compare labels for shared spellings. Do not copy external lists into the index."""
 
 import argparse
-import csv
 import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from lexical.snapshot import checksum
+from names.concordance import edited_form, publication_rows
 from names.query import Index
 from names.resolve import search_key
 
 
 def load(path, edited):
     readings = defaultdict(set)
-    quoting = csv.QUOTE_NONE if edited else csv.QUOTE_MINIMAL
-    with path.open(encoding='utf-8-sig', newline='') as stream:
-        lines = csv.reader(stream, delimiter='\t', quoting=quoting)
-        if 'Transliteration' not in next(lines):
-            raise ValueError(f'Unexpected header in {path}')
-        total = 0
-        for line in lines:
-            _, form, label, *_ = [value for value in line if value]
-            if edited:
-                # The Drehem file uses the BDTNS ASCII conventions in the
-                # Veldhuis notebook. The automatic CSV already uses Unicode.
-                form = form.casefold().replace('c', 'š').replace('sy', 'ṣ').replace('ty', 'ṭ')
-            match = re.fullmatch(r'(.+?)\[\]([A-Z]+)', label.strip())
-            readings[search_key(form)].add(match.groups() if match else None)
-            total += 1
+    total = 0
+    for _, _, form, label, _ in publication_rows(path, edited):
+        if edited:
+            form = edited_form(form.casefold())
+        match = re.fullmatch(r'(.+?)\[\]([A-Z]+)', label.strip())
+        readings[search_key(form)].add(match.groups() if match else None)
+        total += 1
     return readings, total
 
 

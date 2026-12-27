@@ -1,0 +1,73 @@
+batch	case	pool	source	line	start	end	owner	category	refs	cf	pos	assessment	note
+E	004c242e	person_alias	P361925	13	0	1	m2	person	P518070.10.1	Alla	PN	name	The seal names Alla before the patronymic. The tablet also has Alla at 5.1.
+E	0078394a	institution_year_components	P517328	11	1	3		institution	P517328.8.2 P517328.8.3	e Šara	N DN	sequence	The year formula gives house and the deity Šara separately without a whole PSU.
+E	00a5ce3c	person_alias	P361785	9	5	6	m2	person	P517930.6.6	Namhani	PN	name	The PN after ki has explicit -ta. The other occurrence at 16.4 follows dumu.
+E	00f18642	person_alias	P361939	6	2	3	m2	person	P518084.3.3	Urlammar	PN	name	The PN stands between Niŋurum and the plural farmer designation.
+E	0161b8ef	institution_year_components	P135703	41	1	3		institution	P135703.39.2 P135703.39.3	e Puzrišdagan	N SN	sequence	The left edge year formula gives house and settlement as separate words.
+E	01884163	person_alias	P362077	22	1	2	m6	person	P518215.19.2	UrNinŋešzidakak	PN	name	The PN follows ugula here. The later occurrence at 24.4 follows tug₂.
+E	01d5aadb	deity_alias	P362185	13	0	1	m5	deity	P517590.10.1	Igalimak	DN	name	The single deity word follows the first matching flour entry.
+E	02370b5d	place_base_components	P132659	9	0	3	m2	place	P132659.7.1 P132659.7.2 P132659.7.3	idub ašag E₂.gibil₄.le	N N SN	sequence	The FN PSU covers only the last two words. The final base is explicit before -ta.
+E	0292d72b	place_alias	P361792	11	1	2	m3	place	P517936.8.2	kar	N	lexical	The word following 2(aš) is the common noun for harbor with -ta.
+E	0388449e	institution_year_components	P481048	14	1	3		institution	P481048.12.2 P481048.12.3	e Šara	N DN	sequence	The last year formula has separate house and deity entries without a whole PSU.
+E	03f0275b	place_base_phrase	P110757	8	0	2	m5	place	P110757.6.1 P110757.6.2	idub Ŋirnun	N PN	name	The AN PSU covers the whole granary phrase. Its PN member has explicit base gir₂-nun before -ta.
+E	04a2be9b	institution_year_components	P107142	11	2	4		institution	P107142.9.3 P107142.9.4	e Puzrišdagan	N SN	sequence	After us₂-sa the two entries give house and settlement without a whole PSU.
+E	04da9127	institution_year_components	P114645	15	2	4		institution	P114645.13.3 P114645.13.4	e Puzrišdagan	N SN	sequence	The year formula before the seal has separate house and settlement entries.
+E	057564c7	person_alias_marked	P362009	8	1	2	m2	person	P518150.5.2	Alladiŋu	PN	qualified	The PN after giri₃ agrees with the corrected di and restored final mu.
+E	0618eca2	institution_alias	P361988	18	2	4	m13	institution	P518129.15.3	ekas	N	lexical	The listing joins both witness tokens into one common noun meaning road-house.
+E	079f7b25	person_translation	P317534	7	2	3		person	P317534.4.3	Šu.ti	PN	conflict	The witness translates the final word as received in a grain receipt, contradicting the PN tag.
+E	089be480	institution_alias	P361951	12	1	3	m2	institution	P518096.9.2 P518096.9.3	e Nindara	N DN	sequence	After erin₂ the house and deity are separately attested. No PSU covers both.
+E	0942c763	person_alias_marked	P361769	14	1	2	m17	person	P517918.11.2	Urgigirak	PN	qualified	The PN after dumu matches a queried restoration of gigir. The next line has a separate fragment.
+E	0a62263a	institution_alias	P361945	6	0	2	m1	institution	P518090.3.1 P518090.3.2	idub Du₆.sa.bar	N PN	name	The AN PSU covers the granary phrase. The PN is a constituent of that name.
+E	0a7cf504	person_alias_marked	P361935	7	0	1	m2	person	P518080.4.1	E₂.he₂.gal₂	PN	qualified	The PN following dumu includes the editorially supplied gal₂ and explicit -ta.
+E	0affb845	place_base_phrase	P132648	8	0	2	m2	place	P132648.6.1 P132648.6.2	ašag Da.sal₄	N PN	name	The FN PSU covers the field phrase, with the final PN base explicit before -ta.
+E	0ddf4fcb	person_place_prefix	P110791	27	3	4		person	P110791.25.4	Magure	PN	open	The PN tag matches, but carrying pots and baskets followed by a ship entry leaves a non-person destination possible.
+E	102a276f	place_base_components	P136194	19	1	3	m10	place	P136194.17.2 P136194.17.3	ašag ambar	N N	sequence	Both nouns are explicit, with ambar before -še₃. Other fields receive PSUs but this pair does not.
+E	11945f8f	person_place_marker	P361836	11	2	3		person	P517978.8.3	Adda	PN	open	Adda is tagged PN within a granary and field expression. An independent person is uncertain.
+E	136dad8f	place_alias	P362042	19	0	1	m11	place	P518182.16.1	Šimaški	GN	name	The destination before du-ni has explicit GN base before -še₃. The earlier form ends in -me.
+E	15a02ccb	person_place_prefix	P104893	7	1	2		person	P104893.5.2	En.nu.lum.ma	PN	open	The PN occurs after the field noun with directional -še₃. Independent personal reference remains uncertain.
+E	174ae44b	place_base_components	P206571	7	0	2	m2	place	P206571.5.1 P206571.5.2	e gaʾeš	N N	sequence	House and trader are separately lemmatized with an explicit base before -ta and no whole PSU.
+E	17ff9438	institution_base_components	P116330	7	0	3	m1	institution	P116330.5.1 P116330.5.2 P116330.5.3	idub ašag Gidaha	N N FN	sequence	The first granary entry includes a field PSU only over 5.2 and 5.3. The final base precedes -ta.
+E	1a7e8ccb	person_place_prefix	P132731	13	0	1		person	P132731.11.1	Huhnuri	PN	open	The PN occupies the same -še₃ du-ni destination position as settlements at 16.1, 26.1 and 31.1.
+E	200c8abf	deity_alias	P361949	23	1	2	m11	deity	P518094.21.2	Ištaran	DN	name	The orchard noun is followed by the exact deity entry.
+E	295f1f87	place_base_components	P105796	24	0	2	m11	place	P105796.22.1 P105796.22.2	ki La.a	N PN	sequence	The place noun and PN base before -še₃ both match. No whole place name is supplied.
+E	2b1b316a	person_place_prefix	P203538	7	0	1		person	P203538.5.1	Du₆.sa.bar	PN	open	The tablet PN precedes a separate ki Bazi source phrase. A non-person source remains possible. The envelope repeats it at 19.1.
+E	2dd7ead4	person_translation	P356067	9	1	2		person	P356067.5.2	Ha.la	PN	conflict	The witness translates ha-la as distributed in the oxen entry, contradicting the PN tag.
+E	3a05f8ee	person_translation	P110016	7	1	3		person	P110016.4.2	Dumu.lu₂	PN	conflict	The listing joins both tokens as one PN where the witness translates a kinship phrase, son of the man.
+E	47c0a6d0	person_translation	P127966	19	2	3		person	P127966.10.3	Ga	PN	conflict	The witness reads one pot of milk in a list of vessels, contradicting the PN tag.
+E	7661f314	person_translation	P116232	28	1	2		person	P116232.15.2	Dur₉	PN	conflict	The witness translates the complement of shepherds as donkeys in an occupational list, contradicting the PN tag.
+F	006d1bfb	person_alias	P361863	10	1	2	m3	person	P518007.7.2	Ikala	PN	name	The PN follows giri₃ on the obverse.
+F	008e0379	person_alias	P361865	17	1	2	m5	person	P518009.14.2	Allaŋu	PN	name	PN after dumu on seal line 3. Damage elsewhere does not affect this line.
+F	00e264ac	person_alias	P361869	15	0	1	m5	person	P518013.12.1	Gudea	PN	name	PN on the first seal line immediately before the scribe designation.
+F	01184e27	institution_year_components	P133398	15	1	3		institution	P133398.13.2 P133398.13.3	e Šara	N DN	sequence	The year formula lists house and Šara before Umma. No PSU covers the pair.
+F	017b5134	person_place_marker	P110141	10	3	4		person	P110141.8.4	Luduga	PN	open	PN after the orchard term in a list of orchards. An independent person is uncertain.
+F	019d0435	person_alias	P361885	20	1	2	m5	person	P518029.18.2	Namhani	PN	name	The envelope names the seal holder after kišib₃. Other occurrences belong to the tablet and seal.
+F	02257b83	person_alias	P361959	6	1	2	m1	person	P518103.3.2	Gudea	PN	name	The PN lies between ki and dumu on obverse line 2.
+F	0245781d	person_alias	P361881	7	1	2	m2	person	P518025.4.2	Urenlilak	PN	name	The PN following ki has an explicit -ta analysis.
+F	02ea404b	institution_year_components	P380501	13	1	3		institution	P380501.11.2 P380501.11.3	e Šara	N DN	sequence	The year formula lists house and Šara before Umma without a joint name entry.
+F	0399431a	place_alias	P362043	11	0	1	m12	place	P518183.8.1	Sabum	SN	name	The SN with explicit -še₃ precedes du-ni and differs from the repeated Šušin entries.
+F	0477a62d	institution_alias	P362231	7	0	2	m1	institution	P517631.4.1 P517631.4.2	e Ninŋirsuk	N DN	sequence	House and deity occur before min₃-bi. No whole PSU is listed.
+F	04d005c4	institution_year_components	P207123	78	2	4		institution	P207123.76.3 P207123.76.4	e Puzrišdagan	N SN	sequence	The closing year formula has house and settlement as separate words before ba-du₃.
+F	05721e82	institution_year_components	P110521	15	1	3		institution	P110521.13.2 P110521.13.3	e Šara	N DN	sequence	House and Šara are separate words before Umma in the year formula.
+F	05b4545f	place_base_phrase	P204554	7	0	2	m4	place	P204554.5.1 P204554.5.2	idub Uru	N SN	name	The AN PSU covers both words. The SN explicitly separates -ta.
+F	0678373a	institution_year_components	P378142	14	1	3		institution	P378142.12.2 P378142.12.3	e Šara	N DN	sequence	The house and deity between mu and ba-du₃ have no joint PSU.
+F	0827ac58	place_base_phrase	P128329	8	0	2	m2	place	P128329.6.1 P128329.6.2	ašag Inanna	N PN	name	An exact FN PSU covers both words. Inanna with -ta is the PN constituent.
+F	092ceb38	institution_base_components	P203702	9	2	4	m5	institution	P203702.7.3 P203702.7.4	e Namhani	N PN	sequence	House and Namhani follow Ayakala. The PN separates -še₃ and no PSU spans both words.
+F	0a2a9c09	person_alias_marked	P361819	8	1	2	m2	person	P517961.5.2	Urnanše	PN	qualified	The PN between kišib₃ and dumu agrees with the seal, but the witness restores [nansze] here.
+F	0a667f53	place_alias	P361825	10	0	2	m5	place	P517967.7.1 P517967.7.2	kiri Šulgirakalamak	N AN	sequence	Orchard and AN precede the numerals. Only the second word is tagged as a name.
+F	0a8d7315	place_alias	P362072	8	0	2	m4	place	P518210.5.1 P518210.5.2	ašag ŋešdim	N N	sequence	Both nouns are listed. The field PSU on line 10 belongs to another span.
+F	0c2e0cf3	person_translation	P226946	14	1	2		person	P226946.8.2	Kal.ga	PN	conflict	The PN tag conflicts with the translation “the mighty man” describing Šulgi.
+F	0fa98e6a	place_alias	P361930	20	0	2	m8	place	P518075.18.1 P518075.18.2	idub En.nu.lum.ma	N PN	name	The AN PSU on the envelope precedes the month. The matching tablet pair follows the month.
+F	1064fa4d	deity_alias	P361875	7	2	3	m4	deity	P518019.4.3	Enkik	DN	name	The DN after idub and e has an explicit -ta analysis.
+F	12877c81	person_place_marker	P203839	10	3	4		person	P203839.8.4	Lugalušumgal	PN	open	The PN follows the river term in a store location. The line may refer to a geographical feature.
+F	139b7519	person_translation	P109048	16	1	2		person	P109048.9.2	Ha.na.ab.gi₄.gi₄	PN	conflict	The PN tag conflicts with the translated request “May he make restitution!”
+F	1647224e	institution_alias	P361765	29	0	1	m5	institution	P517914.26.1	egal	N	lexical	The listing explicitly separates -še₃ from the single common noun for palace.
+F	178408db	person_place_marker	P204528	24	3	4		person	P204528.22.4	Ninazida	PN	open	The PN follows ašag in a recurring field designation. The FN PSU at 17.2–17.3 covers another occurrence.
+F	17ffe957	place_base_phrase	P133649	6	1	3	m1	place	P133649.4.2 P133649.4.3	ašag Nanše.gar.ra	N FN	name	The FN PSU covers the full target after šenumun. The final -še₃ is explicit.
+F	1e4941f6	place_base_components	P131428	7	1	3	m5	place	P131428.5.2 P131428.5.3	ašag ŋešgi	N N	sequence	Field and thicket follow the granary term. The second noun separates -ta and no PSU covers the pair.
+F	22dee3d8	institution_base_components	P133004	9	0	2	m1	institution	P133004.7.1 P133004.7.2	e Ŋatumdug	N DN	sequence	House and deity occur together. The final -me is analysed separately and no joint PSU is given.
+F	2af3280f	place_base_components	P203110	10	1	4	m4	place	P203110.8.2 P203110.8.3 P203110.8.4	idub eduru Nin.MAR.KI	N N DN	sequence	The SN PSU covers only the last two words. The granary is separate and the final -ta is explicit.
+F	2d449f6e	person_translation	P111240	13	1	2	m3	person	P111240.7.2	Šuili	PN	conflict	The transliteration and PN agree on Šuili, but the translation gives Lu-Šara.
+F	33f37654	person_translation	P113314	19	1	3		person	P113314.7.2	Lu₂.hun.ga₂	PN	conflict	The listing joins both tokens as one PN. Both translations refer to hirelings collectively.
+F	40f93dda	institution_base_components	P130016	18	0	2	m2	institution	P130016.16.1 P130016.16.2	e Emunusgilsak	N AN	sequence	The AN is attached to the second word with -me separated. No PSU includes the preceding e.
+F	5770dda5	institution_base_components	P132337	8	0	2	m3	institution	P132337.6.1 P132337.6.2	idub ensik	N N	sequence	The granary and ruler are separately listed nouns. The ruler form explicitly separates -ta.
+F	a2533b17	person_translation	P204151	11	1	2	m1	person	P204151.6.2	Urnungal	PN	conflict	The transliteration and PN give Urnungal. The translation gives Ur-Ningal, possibly a rendering error.

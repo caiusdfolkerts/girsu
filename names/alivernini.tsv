@@ -1,0 +1,30 @@
+source	line	start	end	raw	code	locator	reader_label	category
+P202113	9	5	6	ur-{d}lamma	alivernini:6	§3.6.1, BM 102106, obv. 3	Ur-Lamma	person
+P202113	29	0	1	da-da	alivernini:6	§3.6.1, BM 102106, rev. 2	Dada	person
+P202113	29	2	3	ur]-gu#-la	alivernini:6	§3.6.1, BM 102106, rev. 2	Ur-gula	person
+P202113	32	0	1	a-sza3-mah	alivernini:6	§3.6.1, BM 102106, rev. 3	Great Field	place
+P202113	37	1	2	{d}amar-{d}suen	alivernini:6	§3.6.1, BM 102106, rev. 5	Amar-Suen	person
+P206298	10	0	1	ug3-IL2	alivernini:3	§3.3.1, BM 19997, obv. I 3	UgIL	person
+P206298	12	1	2	lu2-{d}nanna	alivernini:3	§3.3.1, BM 19997, obv. I 4	Lu-Nanna	person
+P206298	12	3	4	ur-ur	alivernini:3	§3.3.1, BM 19997, obv. I 4	Ur-ur	person
+P206298	14	1	2	ab-ba-gu-la	alivernini:3	§3.3.1, BM 19997, obv. I 5	Abba-gula	person
+P206298	38	0	1	nimgir-inim-gi-na	alivernini:3	§3.3.1, BM 19997, obv. I 17 (different edition reading)	Nimgir-KAgina	person
+P206298	40	0	2	{gesz}kiri6 amar-sun2-zi-da	alivernini:3	§3.3.1, BM 19997, obv. I 18	orchard (of) Amar-sunzida	place
+P206298	46	0	1	lu2-giri17-zal	alivernini:3	§3.3.1, BM 19997, obv. I 21 (different edition reading)	LuKAni	person
+P206298	48	0	2	{gesz}kiri6 a-diri	alivernini:3	§3.3.1, BM 19997, obv. I 22	orchard Adiri	place
+P206298	48	2	3	e2-he2-gal2	alivernini:3	§3.3.1, BM 19997, obv. I 22	E-heĝal	person
+P206298	50	1	2	{d}en-lil2-la2	alivernini:3	§3.3.1, BM 19997, obv. I 23	Enlila	person
+P319075	6	0	2	a2-pa5 na-ba-sa2-ta	alivernini:2	§3.2.1, BM 19683, obv. I 1, cf. §3.2.2 (canal)	Nabasa	place
+P319075	16	0	1	a-pi4-sal4	alivernini:2	§3.2.1, BM 19683, obv. I 6	Apisal	place
+P319075	48	1	3	a-sza3 pirig-tur-gin7-DU-sze3	alivernini:2	§3.2.1, BM 19683, rev. II 3′ (field)	Pirigtur-gin-DU	place
+P319075	55	1	3	a-sza3 lugal-mu10-us2-sa2	alivernini:2	§3.2.1, BM 19683, rev. II 6′ (field)	Lugal-mussa	place
+P319075	55	4	5	a-gesztin-na-ka	alivernini:2	§3.2.1, BM 19683, rev. II 6′ (field)	A-geštin	place
+P320228	10	1	2	ur-NI-ta	alivernini:4	§3.4.1, BM 23029, obv. 3	UrNI	person
+P320228	13	0	1	ur-nigar{gar}	alivernini:4	§3.4.1, BM 23029, rev. 1 (different edition reading)	Ur-niĝar	person
+P320228	17	1	2	a-tu	alivernini:4	§3.4.1, BM 23029, rev. 3	Atu	person
+P320284	11	0	2	i3-dub {d}nin-hur-sag-ta	alivernini:5	§3.5.1, BM 23092, obv. 3	warehouse of Ninhursaĝ	institution
+P320284	13	1	2	ba-zi-ta	alivernini:5	§3.5.1, BM 23092, obv. 4	Bazi	person
+P320284	15	1	2	ma-an-szum2-<sze3>	alivernini:5	§3.5.1, BM 23092, obv. 5	Manšum	person
+P320284	18	1	2	nam-ha-ni	alivernini:5	§3.5.1, BM 23092, rev. 1	Namḫani	person
+P320284	22	0	2	e2 nam-ha-ni	alivernini:5	§3.5.1, BM 23092, rev. 3	household of Namḫani	institution
+P320284	31	0	1	nam-[ha-ni]	alivernini:5	§3.5.1, BM 23092, seal 1	Namḫani	person

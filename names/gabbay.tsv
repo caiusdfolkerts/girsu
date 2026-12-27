@@ -1,0 +1,31 @@
+source	line	start	end	raw	category	ref	word_label	marked	code	locator	reader_label
+P110666	8	0	2	e2 dingir-re-ne-sze3	place	P110666.6.2	o 4	0	gabbay:table	p. 236 table, TCTI 1, 796, item 1 (local o 4)	Houses of the gods
+P110666	16	1	2	szu-ga-lam-ma	place	P110666.14.2	o 12	0	gabbay:table	p. 236 table, TCTI 1, 796, item 4 (gate, n. 35, local o 12)	Šugalam
+P110666	17	1	3	e2 unu{ki}-sze3	place	P110666.15.3	o 13	0	gabbay:table	p. 236 table, TCTI 1, 796, item 4 (gate, n. 36, local o 13)	Uruk-House
+P110666	23	4	5	[an]-ta#-sur-ra-sze3	place	P110666.21.4	r 5	1	gabbay:table	p. 236 table, TCTI 1, 796, item 6 (local r 5, marked)	Antasura
+P113442	9	0	2	i7 pirig-gin7-du-sze3	place	P113442.7.2	o 5	0	gabbay:table	p. 236 table, MVN 2, 143, item 1 (canal, local o 5)	Piriĝ-gin₇-du
+P113442	14	0	2	e2 an-ta-sur-ra-sze3	place	P113442.12.2	o 10	0	gabbay:table	p. 236 table, MVN 2, 143, item 2 (house, local o 10)	Antasura
+P113442	18	0	2	i7 u3!-sur-sze3	place	P113442.16.2	o 14	1	gabbay:table	p. 236 table, MVN 2, 143, item 3 (canal, local o 14, marked)	u₃-sur
+P113442	23	0	2	i7 nigin6{ki}-du-sze3	place	P113442.21.2	r 4	0	gabbay:table	p. 236 table, MVN 2, 143, item 4 (canal, local r 4)	nina-du
+P113442	27	2	3	ki-sar	person	P113442.25.2	r 8	0	gabbay:table	p. 236 table, MVN 2, 143, item 5 (Kisura context, local r 8)	garden
+P113442	27	3	4	ki-sur-ra{ki}	place	P113442.25.3	r 8	0	gabbay:table	p. 236 table, MVN 2, 143, item 5 (garden, local r 8)	Kisura
+P109901	72	0	2	i7 pirig-gin7-du	place	P109901.70.2	o iii 18	0	gabbay:table	p. 236 table, HLC 2, 23, item 2 (canal, local o iii 18)	Piriĝ-gin₇-du
+P109901	73	1	4	gu2 i7 idigna	place	P109901.71.4	o iii 19	0	gabbay:table	p. 236 table, HLC 2, 23, item 2 (riverbank, local o iii 19)	Tigris
+P109901	91	1	2	ma2-gan{ki}	place	P109901.89.2	r i 9	0	gabbay:table	p. 236 table, HLC 2, 23, item 5 (boat context, local r i 9)	Magan-boat
+P109901	97	1	4	ka i7 musz	place	P109901.95.4	r i 15	0	gabbay:table	p. 236 table, HLC 2, 23, item 6 (n. 47, canal uncertain, local r i 15)	ĝir₂
+P109901	109	3	4	ku3-ga	person	P109901.106.5	r i 26	0	gabbay:table	p. 236 table, HLC 2, 23, item 8 (phrase context, local r i 26)	Holy City
+P109901	120	1	3	e2 muszen	institution	P109901.117.3	r ii 9	0	gabbay:table	p. 236 table, HLC 2, 23, item 9 (unidentified, local r ii 9)	Bird-House
+P111531	13	2	3	e2-unu{ki}-sze3	place	P111531.7.3	o 5	0	gabbay:36	p. 236 n. 36, ITT 5, 6823 (gate, local o 5)	e₂-unu
+P112873	8	3	5	e2 unu{ki}-sze3	institution	P112873.6.5	o 4	0	gabbay:36	p. 236 n. 36, MCS 8, 65 (gate context, local o 4)	igi e₂-unu
+P113448	12	5	7	e2 unu{ki}-sze3	place	P113448.11.7	r 2	0	gabbay:36	p. 236 n. 36, MVN 2, 149 (gate context, local r 2)	igi e₂-unu
+P207480	6	0	2	i7 u3-sur-ra	place	P207480.4.2	o 2	0	gabbay:44	p. 237 n. 44, MVN 22, 113 (canal, local o 2)	u₃-sur
+P207480	9	1	2	ki-sur-ra-ka	place	P207480.7.2	o 5	0	gabbay:44	p. 237 n. 44, MVN 22, 113 (origin of workers, local o 5)	Kisura
+P145703	14	0	1	ki-sur-ra{ki}	place	P145703.12.1	r 3	0	gabbay:44	p. 237 n. 44, TCS 1, 185 (local r 3)	Kisura
+P145703	15	2	4	i7 pirig3-gin7-du	place	P145703.13.4	r 4	0	gabbay:44	p. 237 n. 44, TCS 1, 185 (canal, local r 4)	Piriĝ-gin₇-du
+P111632	6	2	4	abul 4(disz)-ba	place	P111632.4.4	o 2	0	gabbay:46	p. 237 n. 46, ITT 5, 6925 (local o 2)	four gates
+P111632	15	1	3	{gesz}kiri6 ki-sur-ra{ki}	place	P111632.13.3	r 6	0	gabbay:46	p. 237 n. 46, ITT 5, 6925 (local r 6)	Kisura
+P133569	12	0	2	abul 3(disz)-ba	place	P133569.10.2	r 1	0	gabbay:46	p. 238 n. 46, TÉL 61 (local r 1)	three gates
+P108976	9	1	2	ki-sar	person	P108976.7.2	o 5	0	gabbay:49	p. 238 n. 49, DAS 240 (Kisura context, local o 5)	gardens
+P108976	9	2	3	ki#-sur-ra{ki}	place	P108976.7.3	o 5	1	gabbay:49	p. 238 n. 49, DAS 240 (gardens, local o 5, marked)	Kisura
+P108976	14	2	4	e2 unu-sze3	place	P108976.12.4	o 10	0	gabbay:49	p. 238 n. 49, DAS 240 (gate context, local o 10)	igi e₂-unu
+P108976	22	0	1	gir2-nun{ki}-sze3	place	P108976.20.1	r 6	0	gabbay:49	p. 238 n. 49, DAS 240 (tentative context, local r 6)	Ĝirnun

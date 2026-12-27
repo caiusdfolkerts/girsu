@@ -1,0 +1,279 @@
+source	line	start	end	raw	code	locator	reader_label	category
+P100859	13	1	2	ur-{d}ba-ba6	notizia22:10	table 10, p. 176, Amherst 21, conveyor	Ur-Bau	person
+P100859	13	3	4	ur#?-sa6#?-[ga?]	notizia22:10	table 10, p. 176, Amherst 21, conveyor	Ur-saga	person
+P100859	30	0	1	ARAD2-{d}nansze	notizia22:10	table 10, p. 176, Amherst 21, seal	Arad-Nanše	person
+P100859	31	1	2	ba-zi-ge	notizia22:10	table 10, p. 176, Amherst 21, seal	Bazige	person
+P100895	14	2	4	a-sza3 he-gal2-ta	notizia22:11	table 11, p. 179, Amherst 57, storage facility	a-ša₃ ḫe-ĝal₂	place
+P100895	16	1	2	gu2-gu2	notizia22:11	table 11, p. 179, Amherst 57, recipient	Gugu	person
+P100895	20	0	1	ur-{d}lamma	notizia22:11	table 11, p. 179, Amherst 57, seal	Ur-Lamma	person
+P104567	12	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 179, AUCT 3, 356, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P104567	15	1	2	ur-{d}dumu-zi	notizia22:11	table 11, p. 179, AUCT 3, 356, recipient	Ur-Dumuzi	person
+P104567	19	0	1	ur-{d}dumu-zi-da	notizia22:11	table 11, p. 179, AUCT 3, 356, seal	Ur-Dumuzida	person
+P104567	20	1	2	a-tu	notizia22:11	table 11, p. 179, AUCT 3, 356, seal	Atu	person
+P108457	7	0	2	i3-dub he-gal2-ta	notizia22:11	table 11, p. 179, CT 3, 19 BM 14604, storage facility	i₃-dub ḫe-ĝal₂	institution
+P109942	6	0	2	i3-dub he-gal2-ta	notizia22:11	table 11, p. 180, HLC 1, 64, storage facility	i₃-dub ḫe-ĝal₂	institution
+P109942	8	0	1	lugal-dumu-gi7	notizia22:11	table 11, p. 180, HLC 1, 64, recipient	Lugal-dumugir	person
+P109942	9	1	2	lugal-dumu-gi7-sze3	notizia22:11	table 11, p. 180, HLC 1, 64, recipient	Lugal-dumugir	person
+P109942	11	1	2	lu2-{d}na-ru2-a	notizia22:11	table 11, p. 180, HLC 1, 64, recipient	Lu-Nadua	person
+P109942	11	3	4	ur-{d}dumu-zi	notizia22:11	table 11, p. 180, HLC 1, 64, recipient	Ur-Dumuzi	person
+P109942	16	0	1	lu2-{d}na-ru2-a	notizia22:11	table 11, p. 180, HLC 1, 64, seal	Lu-Nadua	person
+P109942	17	1	2	ur-{d}dumu-zi	notizia22:11	table 11, p. 180, HLC 1, 64, seal	[Ur-Dumuzi]	person
+P109943	11	0	3	i3-dub e2 {d}en-ki-ta	notizia22:10	table 10, p. 175, HLC 1, 65, storage facility	i₃-dub e₂ ᵈen-ki	institution
+P109943	12	1	2	ur-{d}da-mu-ta	notizia22:10	table 10, p. 175, HLC 1, 65, storage facility	Ur-Damu	person
+P109943	13	1	2	lugal-pa-e3	notizia22:10	table 10, p. 175, HLC 1, 65, recipient	Lugal-pae	person
+P116051	6	3	5	e2 {d}inanna-ka-sze3	notizia22:10	table 10, p. 175, MVN 11, 37, institution	e₂ ᵈinanna	institution
+P116051	8	1	3	e2 {d}en-ki-ta	notizia22:10	table 10, p. 175, MVN 11, 37, storage facility (larger expression)	i₃-dub e₂ ᵈen-ki	institution
+P116051	10	0	1	ur-{d}en-lil2-la2	notizia22:10	table 10, p. 175, MVN 11, 37, recipient	Ur-Enlila	person
+P116051	11	1	2	ur-ba-gara2	notizia22:10	table 10, p. 175, MVN 11, 37, recipient	Ur-Bagara	person
+P116051	11	3	4	gu2-u3-sze3	notizia22:10	table 10, p. 175, MVN 11, 37, recipient	Gu’u	person
+P116051	13	1	2	ur-{d}nin-mug	notizia22:10	table 10, p. 175, MVN 11, 37, recipient	Ur-Ninmug	person
+P116051	14	1	2	sa6-sa6	notizia22:10	table 10, p. 175, MVN 11, 37, conveyor	Sasa(ga)	person
+P116051	18	0	1	ur-{d}nin-mug	notizia22:10	table 10, p. 175, MVN 11, 37, seal	Ur-Ninmug	person
+P116051	20	1	2	lu2-{d}ba-ba6	notizia22:10	table 10, p. 175, MVN 11, 37, seal	Lu-Bau	person
+P116149	7	0	3	i3-dub a-sza3 he-gal2	notizia22:11	table 11, p. 180, MVN 11, 136, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P116149	10	0	1	ur-{d}nu-musz-da	notizia22:11	table 11, p. 180, MVN 11, 136, recipient	Ur-Numušda	person
+P116149	10	2	3	uru11{ki}	notizia22:11	table 11, p. 180, MVN 11, 136, recipient	Urub	place
+P116532	10	0	1	ma-an-szum2#	notizia22:10	table 10, p. 174, MVN 12, 270, recipient	Mansum	person
+P116532	10	2	3	lugal-erin2#	notizia22:10	table 10, p. 174, MVN 12, 270, recipient	Lugal-eren	person
+P116556	7	1	2	{d}ba-ba6-eb2-gu-ul	notizia22:10	table 10, p. 175, MVN 12, 294, recipient	Bau-ibgul	person
+P116556	18	0	1	{d}ba-ba6-[eb2]-gu-[ul]	notizia22:10	table 10, p. 175, MVN 12, 294, seal	Bau-ibgul	person
+P116558	6	0	1	ur-sa6-ga	notizia22:10	table 10, p. 175, MVN 12, 296, recipient	Ur-saga	person
+P116558	7	1	2	ab-ba-mu	notizia22:10	table 10, p. 175, MVN 12, 296, recipient	Abbaĝu	person
+P116558	10	0	1	ga2-nun-ta	notizia22:10	table 10, p. 175, MVN 12, 296, storage facility	ĝa₂-nun	institution
+P116562	10	0	3	i3-dub e2 {d}en-ki-ta	notizia22:10	table 10, p. 175, MVN 12, 300, storage facility	i₃-dub e₂ ᵈen-ki	place
+P116562	12	1	2	ARAD2-dingir-ra!	notizia22:10	table 10, p. 175, MVN 12, 300, recipient (different edition reading)	Arad-Nanše	person
+P116562	12	3	4	ba-zi	notizia22:10	table 10, p. 175, MVN 12, 300, recipient (different edition reading)	Bazige	person
+P116562	13	1	2	sa6-sa6-ga	notizia22:10	table 10, p. 175, MVN 12, 300, conveyor	Sasaga	person
+P116562	18	0	1	ARAD2-dingir-ra	notizia22:10	table 10, p. 175, MVN 12, 300, seal (different edition reading)	Arad-Nanše	person
+P116562	19	1	2	ba-zi	notizia22:10	table 10, p. 175, MVN 12, 300, seal (different edition reading)	Bazige	person
+P116566	11	1	2	ur-{d}nansze-ta	notizia22:10	table 10, p. 176, MVN 12, 304, provider	Ur-Nanše	person
+P116566	12	0	2	i3-dub bara2-si-ga-ta	notizia22:10	table 10, p. 176, MVN 12, 304, storage facility	i₃-dub bara₂-si-ga	place
+P116566	13	0	1	ur-e2-ninnu	notizia22:10	table 10, p. 176, MVN 12, 304, recipient	Ur-Eninnu	person
+P116571	7	0	2	i3-dub gesz-gi-ta	notizia22:10	table 10, p. 176, MVN 12, 309, storage facility	i₃-dub ĝiš-gi	place
+P116571	8	1	2	ur-{d}nansze-ta	notizia22:10	table 10, p. 176, MVN 12, 309, provider	Ur-Nanše	person
+P116571	9	0	1	ur-{d}szusz3-{d}ba-ba6	notizia22:10	table 10, p. 176, MVN 12, 309, recipient	Ur-Saḫar-Bau	person
+P116595	7	1	2	ba-zi-ta	notizia22:11	table 11, p. 177, MVN 12, 333, provider	Bazi	person
+P116595	8	0	1	ur-{d}nin-gir2-su	notizia22:11	table 11, p. 177, MVN 12, 333, recipient	Ur-Ninĝirsu	person
+P116603	7	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 178, MVN 12, 341, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	institution
+P116603	11	1	2	ur-e2-ninnu	notizia22:11	table 11, p. 178, MVN 12, 341, recipient	Ur-Eninnu	person
+P116603	17	0	1	ur-{d}lamma	notizia22:11	table 11, p. 178, MVN 12, 341, seal	Ur-Lamma	person
+P116603	19	0	1	lagasz{ki}	notizia22:11	table 11, p. 178, MVN 12, 341, seal	Lagaš	place
+P116603	20	0	1	ur-e2-ninnu	notizia22:11	table 11, p. 178, MVN 12, 341, seal	Ur-Eninnu	person
+P116603	23	1	2	al-la-mu	notizia22:11	table 11, p. 178, MVN 12, 341, seal	Allaĝu	person
+P116604	9	0	1	ur-{d}nansze	notizia22:11	table 11, p. 178, MVN 12, 342, recipient	Ur-Nanše	person
+P116604	11	1	2	ur-{d}nansze-sze3	notizia22:11	table 11, p. 178, MVN 12, 342, recipient	Ur-Nanše	person
+P116604	12	1	2	al-la	notizia22:11	table 11, p. 178, MVN 12, 342, recipient	Alla	person
+P116604	12	3	4	ka5-a-mu	notizia22:11	table 11, p. 178, MVN 12, 342, recipient	Kaĝu	person
+P116604	14	0	3	i3-dub a-sza3 he-gal2	notizia22:11	table 11, p. 178, MVN 12, 342, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P116604	18	0	1	ur-i7-edin-na	notizia22:11	table 11, p. 178, MVN 12, 342, seal	Ur-Iedena	person
+P116604	20	1	2	ka5-a-mu	notizia22:11	table 11, p. 178, MVN 12, 342, seal	Kaĝu	person
+P118327	9	0	2	i3-dub he-gal2!-ta	notizia22:11	table 11, p. 180, MVN 15, 47, storage facility	i₃-dub ḫe-ĝal₂	place
+P118327	10	0	1	ur-{d}nansze	notizia22:11	table 11, p. 180, MVN 15, 47, recipient	Ur-Nanše	person
+P118327	10	2	3	ur-{d}ba-ba6	notizia22:11	table 11, p. 180, MVN 15, 47, recipient	Ur-Bau	person
+P118327	15	0	1	lu2-na	notizia22:11	table 11, p. 180, MVN 15, 47, conveyor	Luna	person
+P122885	23	0	2	e2 {d}inanna-me	notizia22:11	table 11, p. 178, NYPL 347, institution	e₂ ᵈinanna-me	institution
+P122885	31	0	1	ze2-na	notizia22:11	table 11, p. 178, NYPL 347, seal	Zina	person
+P122885	33	1	2	u-bar	notizia22:11	table 11, p. 178, NYPL 347, seal	Ubar	person
+P122979	9	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 177, CUSAS 16, 137, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P122979	12	1	2	lu2-giri17-zal	notizia22:11	table 11, p. 177, CUSAS 16, 137, recipient	Lu-kirizal	person
+P122979	12	3	4	ur-{d}ba-ba6	notizia22:11	table 11, p. 177, CUSAS 16, 137, recipient	Ur-Bau	person
+P123020	8	0	1	da-da	notizia22:11	table 11, p. 180, CUSAS 16, 136, recipient	Dada	person
+P123084	8	0	1	ur-mes	notizia22:11	table 11, p. 177, CUSAS 16, 138, recipient	Ur-mes	person
+P123084	8	2	3	ba-ad-da-<ri2>	notizia22:11	table 11, p. 177, CUSAS 16, 138, recipient	Badari	person
+P131127	7	1	2	ur-{d}en-lil2-la2-ta	notizia22:11	table 11, p. 182, SAT 1, 17, provider	Ur-Enlila	person
+P131127	8	0	1	gu3-de2-a	notizia22:11	table 11, p. 182, SAT 1, 17, recipient	Gudea	person
+P131425	7	0	3	i3-dub a-sza3 gi-dah-ha-ta	notizia22:10	table 10, p. 177, SAT 1, 317, storage facility	i₃-dub a-ša₃ gi-daḫ-ḫa	institution
+P131425	10	1	2	ur-{d}nansze-ta	notizia22:10	table 10, p. 177, SAT 1, 317, provider	Ur-Nanše	person
+P131425	12	1	2	ha-ba-lu5-ge2	notizia22:10	table 10, p. 177, SAT 1, 317, recipient	Ḫabaluge	person
+P131428	9	0	1	lu2-giri17-zal	notizia22:10	table 10, p. 177, SAT 1, 320, recipient	Lu-kirizal	person
+P131428	13	1	2	en-in-na-dan	notizia22:10	table 10, p. 177, SAT 1, 320, recipient (different edition reading)	Eninnakal	person
+P131430	27	0	1	lugal-sukkal	notizia22:11	table 11, p. 182, SAT 1, 323=324, seal	Lugal-sukkal	person
+P131430	29	1	2	ga-a	notizia22:11	table 11, p. 182, SAT 1, 323=324, seal	Ga’a	person
+P131432	9	1	2	ku4?-ra-ni-i3-sa6	notizia22:11	table 11, p. 182, SAT 1, 326, recipient	Kurani-isa	person
+P131432	14	0	1	ku4?-ra-ni-i3-sa6	notizia22:11	table 11, p. 182, SAT 1, 326, seal	Kurani-isa	person
+P131432	15	1	2	lugal-[{gesz}gigir]	notizia22:11	table 11, p. 182, SAT 1, 326, seal	Lugal-[gigir]	person
+P131434	6	4	6	e2 {d}inanna-me	notizia22:11	table 11, p. 182, SAT 1, 328, institution	e₂ ᵈinan-na-me	institution
+P131434	8	1	2	ze2-na	notizia22:11	table 11, p. 182, SAT 1, 328, recipient	Zina	person
+P131434	11	1	3	a-sza3 he-gal2-ta	notizia22:11	table 11, p. 182, SAT 1, 328, storage facility (larger expression)	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P131434	15	0	1	ze2-na	notizia22:11	table 11, p. 182, SAT 1, 328, seal	Zina	person
+P131434	17	1	2	u-bar	notizia22:11	table 11, p. 182, SAT 1, 328, seal	Ubar	person
+P131436	9	0	1	{gesz}gesztu-a-mu	notizia22:11	table 11, p. 182, SAT 1, 330, recipient	Ĝestuaĝu	person
+P131436	16	0	1	ur-mes	notizia22:11	table 11, p. 182, SAT 1, 330, seal	Ur-mes	person
+P131436	18	1	2	ur-{d}lamma	notizia22:11	table 11, p. 182, SAT 1, 330, seal	Ur-Lamma	person
+P131437	8	0	1	ka5-a-mu	notizia22:11	table 11, p. 183, SAT 1, 331, recipient	Kaĝu	person
+P131437	10	1	2	ur-{d}lamma	notizia22:11	table 11, p. 183, SAT 1, 331, recipient	Ur-Lamma	person
+P131437	15	0	1	ur-{d}lamma	notizia22:11	table 11, p. 183, SAT 1, 331, seal	Ur-Lamma	person
+P131437	17	1	2	lugal-sa6-ga	notizia22:11	table 11, p. 183, SAT 1, 331, seal	Lugal-saga	person
+P131438	8	0	3	i3-dub a-sza3 he-gal2	notizia22:11	table 11, p. 179, SAT 1, 332, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	institution
+P131438	11	1	2	lu2-gu-la	notizia22:11	table 11, p. 179, SAT 1, 332, recipient	Lu-gula	person
+P131438	15	0	1	lu2-gu-la	notizia22:11	table 11, p. 179, SAT 1, 332, seal	Lu-gula	person
+P131439	28	0	1	ug3-IL2	notizia22:11	table 11, p. 183, SAT 1, 333=334, seal	Unil	person
+P131440	6	2	4	i3-dub he-gal2-ta	notizia22:11	table 11, p. 183, SAT 1, 335, storage facility	i₃-dub ḫe-ĝal₂	institution
+P131440	8	0	1	da-da	notizia22:11	table 11, p. 183, SAT 1, 335, recipient	Dada	person
+P131441	12	0	2	i3-dub he-gal2-ta	notizia22:11	table 11, p. 183, SAT 1, 336, storage facility	i₃-dub ḫe-ĝal₂	place
+P131441	14	1	2	sza3-ku3-ge	notizia22:11	table 11, p. 183, SAT 1, 336, recipient	Šakuge	person
+P131441	14	3	4	ur-{d}nin-tu-sze3	notizia22:11	table 11, p. 183, SAT 1, 336, recipient	Ur-Nin-tu	person
+P131441	15	1	2	sukkal-di-de3	notizia22:11	table 11, p. 183, SAT 1, 336, recipient (different edition reading)	Sukkal-di.ne	person
+P131441	19	0	1	sukkal-di-de3	notizia22:11	table 11, p. 183, SAT 1, 336, seal (different edition reading)	Sukkal-di.ne	person
+P131441	21	1	2	ur-{d}nin-tu	notizia22:11	table 11, p. 183, SAT 1, 336, seal	Ur-Nintu	person
+P131443	7	0	2	i3-dub he-gal2-ta	notizia22:10	table 10, p. 177, SAT 1, 338, storage facility	i₃-dub ḫe-ĝal₂	place
+P131443	8	1	2	ur-{d}ba-ba6-ta	notizia22:10	table 10, p. 177, SAT 1, 338, provider	Ur-Bau	person
+P131443	9	0	2	esz3 didli-me	notizia22:10	table 10, p. 177, SAT 1, 338, institution	eš₃-didli	institution
+P131443	11	1	2	lu2-{d}dumu-zi	notizia22:10	table 10, p. 177, SAT 1, 338, recipient	Lu-Dumuzi	person
+P131443	12	1	2	lu2-{d}utu	notizia22:10	table 10, p. 177, SAT 1, 338, conveyor	Lu-Utu	person
+P131443	16	0	1	lu2-{d}dumu-zi	notizia22:10	table 10, p. 177, SAT 1, 338, seal	Lu-Dumuzi	person
+P131443	17	1	2	ur-ge6-par4-ra	notizia22:10	table 10, p. 177, SAT 1, 338, seal	Ur-ĝipara	person
+P134289	7	0	2	i3-dub bara2-si-ga-ta	notizia22:10	table 10, p. 177, TLB 3, 148, storage facility	i₃-dub bara₂-si-ga	place
+P134289	9	1	2	ur-{d}nansze-ta	notizia22:10	table 10, p. 177, TLB 3, 148, provider	Ur-Nanše	person
+P134289	10	1	2	lu2-giri17-zal	notizia22:10	table 10, p. 177, TLB 3, 148, recipient	Lu-kirizal	person
+P134289	18	0	1	lu2-giri17-zal	notizia22:10	table 10, p. 177, TLB 3, 148, seal	Lu-kirizal	person
+P134289	20	1	2	lu2-{d}asznan	notizia22:10	table 10, p. 177, TLB 3, 148, seal	Lu-Ašnan	person
+P202272	11	1	2	al-la	notizia22:10	table 10, p. 175, BM 20858a, recipient	Alla	person
+P202272	11	3	4	ku5-da	notizia22:10	table 10, p. 175, BM 20858a, recipient	Kuda	person
+P202272	18	0	1	al-la	notizia22:10	table 10, p. 175, BM 20858a, seal	Alla	person
+P202272	20	1	2	ku5-da	notizia22:10	table 10, p. 175, BM 20858a, seal	Kuda	person
+P202317	11	0	2	[i3-dub bara2-si-ga]-ta#	notizia22:10	table 10, p. 174, BM 20994a, storage facility	[i₃-dub bara₂-si-ga]	institution
+P202317	15	1	2	ab#-ba-kal-la	notizia22:10	table 10, p. 174, BM 20994a, recipient	Abbakala	person
+P202317	20	0	1	ab-ba-kal-la	notizia22:10	table 10, p. 174, BM 20994a, seal	Abbakala	person
+P202317	22	1	2	du-du	notizia22:10	table 10, p. 174, BM 20994a, seal	Dudu	person
+P202613	8	1	2	ur-{d}ba-ba6-[ta]	notizia22:10	table 10, p. 174, BM 21296, provider	Ur-Bau	person
+P202613	10	0	2	[i3-dub he-gal2]	notizia22:10	table 10, p. 174, BM 21296, storage facility	[i₃-dub ḫe-ĝal₂]	institution
+P202613	11	1	2	lugal-mudra5#	notizia22:10	table 10, p. 174, BM 21296, recipient	Lugal-zuluḫu	person
+P203915	10	1	2	ur-{d}suen	notizia22:10	table 10, p. 174, PPAC 5, 701, conveyor	Ur-Suen	person
+P203915	15	1	2	ka5-a-mu	notizia22:10	table 10, p. 174, PPAC 5, 701, conveyor	Kaĝu	person
+P203993	9	0	3	i3-dub a-sza3 gesz-gi-ta	notizia22:10	table 10, p. 176, Nisaba 10, 50, storage facility	i₃-dub a-ša₃ ĝiš-gi	institution
+P203993	11	1	2	lugal-inim-gi-na	notizia22:10	table 10, p. 176, Nisaba 10, 50, recipient	Lugal-kagena	person
+P203993	11	3	4	a-tu	notizia22:10	table 10, p. 176, Nisaba 10, 50, recipient	Atu	person
+P203993	18	0	1	lugal-inim-gi-na#	notizia22:10	table 10, p. 176, Nisaba 10, 50, seal	Lugal-kagena	person
+P203993	20	1	2	a#-tu#	notizia22:10	table 10, p. 176, Nisaba 10, 50, seal	Atu	person
+P204217	8	0	3	i3-dub a-sza3 he-gal2-<ta>	notizia22:11	table 11, p. 180, Nisaba 10, 35, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P204217	10	0	1	ur-{d}ba-ba6	notizia22:11	table 11, p. 180, Nisaba 10, 35, recipient	Ur-Bau	person
+P204217	12	1	2	lu2-{d}dumu-zi	notizia22:11	table 11, p. 180, Nisaba 10, 35, recipient	Lu-Dumuzi	person
+P204218	8	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 180, Nisaba 10, 38, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P204218	11	0	1	lu2-gu-la	notizia22:11	table 11, p. 180, Nisaba 10, 38, recipient	Lu-gula	person
+P204219	7	0	2	i3-dub he-gal2-ta	notizia22:11	table 11, p. 180, Nisaba 10, 42, storage facility	i₃-dub ḫe-ĝal₂	place
+P204219	9	0	1	lugal-{gesz}gigir-re	notizia22:11	table 11, p. 180, Nisaba 10, 42, recipient	Lugal-gigire	person
+P204225	7	1	2	ur-{d}en-lil2-la2-ta	notizia22:11	table 11, p. 179, BM 25960, provider	Ur-Enlila	person
+P204225	8	1	2	lu2-{d}ba-ba6	notizia22:11	table 11, p. 179, BM 25960, recipient	Lu-Bau	person
+P204225	10	1	2	gu3-de2-a	notizia22:11	table 11, p. 179, BM 25960, conveyor	Gudea	person
+P204225	18	0	1	lu2-{d}ba-ba6	notizia22:11	table 11, p. 179, BM 25960, seal	Lu-Bau	person
+P204225	19	1	2	ur-{gesz}gigir	notizia22:11	table 11, p. 179, BM 25960, seal	Ur-gigir	person
+P204228	6	2	4	i3-dub he-gal2-ta	notizia22:11	table 11, p. 181, Nisaba 10, 66, storage facility	i₃-dub ḫe-ĝal₂	place
+P204228	10	1	2	ur-kisal	notizia22:11	table 11, p. 181, Nisaba 10, 66, recipient	Ur-kisal	person
+P204228	12	1	2	lugal-ur-sag	notizia22:11	table 11, p. 181, Nisaba 10, 66, recipient	Lugal-ursaĝ	person
+P204228	19	0	1	lugal-ur-sag	notizia22:11	table 11, p. 181, Nisaba 10, 66, seal	Lugal-ursaĝ	person
+P204233	6	1	2	ur-{d}en-lil2-la2-ta	notizia22:11	table 11, p. 179, BPOA 1, 67, provider	Ur-Enlila	person
+P204233	7	1	2	ur-ki-siki-ka	notizia22:11	table 11, p. 179, BPOA 1, 67, recipient	Ur-kisikika	person
+P204233	14	0	1	ur-ki-siki-ka	notizia22:11	table 11, p. 179, BPOA 1, 67, seal	Ur-kisikika	person
+P204233	16	1	2	{d}nansze-kam	notizia22:11	table 11, p. 179, BPOA 1, 67, seal	Nanšekam	person
+P204294	8	0	1	ur-mes	notizia22:11	table 11, p. 183, PPAC 5, 589, recipient	Ur-mes	person
+P204295	8	0	1	ur-nigar{gar}	notizia22:11	table 11, p. 183, BM 28345, recipient	Ur-niĝar	person
+P204296	8	0	1	ur-ki-siki-ka	notizia22:11	table 11, p. 183, Nisaba 10, 82, recipient	Ur-kisikika	person
+P204296	12	1	2	ur-{d}ba-ba6	notizia22:11	table 11, p. 183, Nisaba 10, 82, conveyor	Ur-Bau	person
+P320122	9	0	3	i3-dub a-sza3 he-gal2	notizia22:11	table 11, p. 179, BM 22900, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	institution
+P320122	11	1	2	ur-kisal	notizia22:11	table 11, p. 179, BM 22900, recipient	Ur-kisal	person
+P320122	13	1	2	lu2-gu-la	notizia22:11	table 11, p. 179, BM 22900, recipient	Lu-gula	person
+P320122	14	1	2	giri3-ni	notizia22:11	table 11, p. 179, BM 22900, conveyor	Ĝirine	person
+P320122	20	0	1	lu2-gu-la	notizia22:11	table 11, p. 179, BM 22900, seal	Lu-gula	person
+P321090	7	1	2	ur-{d}en-lil2-la2-ta	notizia22:11	table 11, p. 180, Nisaba 10, 5, provider	Ur-Enlila	person
+P321090	8	1	2	ur-{d}nin-gesz-zi-da	notizia22:11	table 11, p. 180, Nisaba 10, 5, recipient	Ur-Ninĝišzida	person
+P321090	8	3	4	ur-sa6-ga	notizia22:11	table 11, p. 180, Nisaba 10, 5, recipient	Ur-saga	person
+P321090	14	0	1	ur-{d}nin-gesz-zi-da	notizia22:11	table 11, p. 180, Nisaba 10, 5, seal	Ur-Ninĝišzida	person
+P321090	15	1	2	ur-sa6-ga	notizia22:11	table 11, p. 180, Nisaba 10, 5, seal	Ur-saga	person
+P321092	6	2	4	i3-dub he-gal2-ta	notizia22:11	table 11, p. 183, Nisaba 10, 7, storage facility	i₃-dub ḫe-ĝal₂	institution
+P321092	8	0	1	ur-{d}esz3-du10-nun	notizia22:11	table 11, p. 183, Nisaba 10, 7, recipient	Ur-Abḫinun	person
+P321137	9	0	1	ur-sag-ub3{ki}	notizia22:11	table 11, p. 180, Nisaba 10, 32, recipient	Ur-Saĝub	person
+P321137	12	1	2	ur-sa6-ga	notizia22:11	table 11, p. 180, Nisaba 10, 32, conveyor	Ur-saga	person
+P321137	12	3	4	lugal-igi	notizia22:11	table 11, p. 180, Nisaba 10, 32, conveyor	Lugal-igi	person
+P321137	13	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 180, Nisaba 10, 32, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P321140	12	0	1	ba-zi-ge	notizia22:11	table 11, p. 181, Nisaba 10, 86, recipient	Bazige	person
+P321140	14	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 181, Nisaba 10, 86, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P321148	9	1	2	ur-{d}ba-ba6-ta#	notizia22:10	table 10, p. 176, Nisaba 10, 91, provider	Ur-Bau	person
+P321148	11	0	2	i3-dub he-gal2#-ta#	notizia22:10	table 10, p. 176, Nisaba 10, 91, storage facility	i₃-dub ḫe-ĝal₂	institution
+P355920	20	0	3	i3-dub a-sza3 mah-ta	notizia22:10	table 10, p. 174, Nisaba 13, 5, storage facility	i₃-dub a-ša₃-maḫ	place
+P355920	21	1	2	ur-{d}nin-gesz-zi-da	notizia22:10	table 10, p. 174, Nisaba 13, 5, recipient	Ur-Ninĝišzida	person
+P355920	21	3	4	engar-du10	notizia22:10	table 10, p. 174, Nisaba 13, 5, recipient	Engardu	person
+P355920	27	0	1	ur-{d}nin-gesz-zi-da	notizia22:10	table 10, p. 174, Nisaba 13, 5, seal	Ur-Ninĝišzida	person
+P355920	29	1	2	engar-du10	notizia22:10	table 10, p. 174, Nisaba 13, 5, seal	Engardu	person
+P355923	10	2	4	i3-dub he-gal2-ta	notizia22:11	table 11, p. 181, Nisaba 13, 8, storage facility	i₃-dub ḫe-ĝal₂	place
+P355923	13	1	2	ur-{d}lamma	notizia22:11	table 11, p. 181, Nisaba 13, 8, recipient	Ur-Lamma	person
+P355923	13	3	4	lu2-{d}suen	notizia22:11	table 11, p. 181, Nisaba 13, 8, recipient	Lu-Suen	person
+P355923	19	0	1	ur-{d}lamma#	notizia22:11	table 11, p. 181, Nisaba 13, 8, seal	Ur-[Lamma]	person
+P355923	21	1	2	lu2-{d}suen#	notizia22:11	table 11, p. 181, Nisaba 13, 8, seal	Lu-Suen	person
+P355936	28	0	1	a-tu	notizia22:11	table 11, p. 181, Nisaba 13, 21, seal	Atu	person
+P355936	30	1	2	du10-ga	notizia22:11	table 11, p. 181, Nisaba 13, 21, seal	Duga	person
+P355947	6	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 181, Nisaba 13, 32, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	institution
+P355947	7	1	2	ur-{d}szusz3-{d}ba-ba6-ta	notizia22:11	table 11, p. 181, Nisaba 13, 32, provider	Ur-Saḫar-Bau	person
+P355947	10	1	2	ku4?-ra-ni-i3-sa6	notizia22:11	table 11, p. 181, Nisaba 13, 32, recipient	Kurani-isa	person
+P355947	15	1	2	lu2-ga-a	notizia22:11	table 11, p. 181, Nisaba 13, 32, conveyor	Luga’a	person
+P355947	21	0	1	ku4?-ra-ni-i3-sa6	notizia22:11	table 11, p. 181, Nisaba 13, 32, seal	Kurani-isa	person
+P355947	22	1	2	da-da	notizia22:11	table 11, p. 181, Nisaba 13, 32, seal	Dada	person
+P355957	6	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 181, Nisaba 13, 42, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	institution
+P355957	7	1	2	ur-{d}szusz3-{d}ba-ba6-ta	notizia22:11	table 11, p. 181, Nisaba 13, 42, provider	Ur-Saḫar-Bau	person
+P355957	8	1	2	ur-temen-na-ka-sze3	notizia22:11	table 11, p. 181, Nisaba 13, 42, recipient	Ur-temenaka	person
+P355957	9	1	2	{d}utu-ba-an-e3	notizia22:11	table 11, p. 181, Nisaba 13, 42, recipient	Utu-bane	person
+P355957	18	0	1	{d}utu-pa-e3	notizia22:11	table 11, p. 181, Nisaba 13, 42, seal	Utu-pae	person
+P355957	19	1	2	ba-zi	notizia22:11	table 11, p. 181, Nisaba 13, 42, seal	Bazi	person
+P361875	6	2	4	e2 gu-za-la2-me	notizia22:10	table 10, p. 175, Nisaba 33, 844, institution	e₂ gu-za-la₂	institution
+P361875	7	0	3	i3-dub e2 {d}en-ki-ta	notizia22:10	table 10, p. 175, Nisaba 33, 844, storage facility	i₃-dub e₂ ᵈen-ki	institution
+P361875	8	1	2	ur-{d}lamma	notizia22:10	table 10, p. 175, Nisaba 33, 844, recipient	Ur-Lamma	person
+P361875	9	0	1	ur-{d}nun-gal	notizia22:10	table 10, p. 175, Nisaba 33, 844, recipient	Ur-Nungal	person
+P361875	11	1	2	sa6-sa6-ga	notizia22:10	table 10, p. 175, Nisaba 33, 844, conveyor	Sasaga	person
+P361875	15	0	1	ur-{d}lamma	notizia22:10	table 10, p. 175, Nisaba 33, 844, seal	Ur-Lamma	person
+P361875	16	1	2	ur-{d}nun-gal	notizia22:10	table 10, p. 175, Nisaba 33, 844, seal	Ur-Nungal	person
+P361886	6	2	4	e2 [ba]-gara2	notizia22:11	table 11, p. 182, Nisaba 33, 855, institution	e₂ [ba]-gara₂	institution
+P361886	7	1	3	e2 {d}ga2-tum3-du10	notizia22:11	table 11, p. 182, Nisaba 33, 855, institution	e₂ ᵈĝa₂-tum₃-du₁₀	institution
+P361886	8	0	3	i3-dub a-sza3 he-gal2-ta	notizia22:11	table 11, p. 182, Nisaba 33, 855, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	place
+P361924	7	0	3	i3-dub e2 {d}en-ki-ta	notizia22:10	table 10, p. 176, Nisaba 33, 894, storage facility	i₃-dub e₂ ᵈen-ki	place
+P361924	8	1	2	da-gu	notizia22:10	table 10, p. 176, Nisaba 33, 894, recipient	Dagu	person
+P361924	8	3	5	e2 kuruszda	notizia22:10	table 10, p. 176, Nisaba 33, 894, institution	e₂ kurušda	institution
+P361924	9	1	2	sa6-sa6-ga	notizia22:10	table 10, p. 176, Nisaba 33, 894, conveyor	Sasaga	person
+P361926	8	0	3	i3-dub e2 {d!}en!-ki-ta	notizia22:10	table 10, p. 175, Nisaba 33, 896, storage facility	i₃-dub e₂ ᵈen-ki	place
+P361926	10	2	3	ur-{d}da-mu-ta	notizia22:10	table 10, p. 175, Nisaba 33, 896, storage facility	Ur-Damu	person
+P361926	11	1	2	ARAD2-{d}nansze	notizia22:10	table 10, p. 175, Nisaba 33, 896, recipient	Arad-Nanše	person
+P361926	11	3	4	ba-zi-ge!-ta	notizia22:10	table 10, p. 175, Nisaba 33, 896, recipient	Bazige	person
+P361926	15	0	1	ARAD2-{d}nansze	notizia22:10	table 10, p. 175, Nisaba 33, 896, seal	Arad-Nanše	person
+P361926	16	1	2	ba-zi-ge!	notizia22:10	table 10, p. 175, Nisaba 33, 896, seal	Bazige	person
+P374567	7	1	2	ur-li-kal-la#-ta	notizia22:11	table 11, p. 178, Nisaba 18, 118, provider	Ur-likala	person
+P374567	9	0	1	ur-{d}da-mu	notizia22:11	table 11, p. 178, Nisaba 18, 118, recipient	Ur-Damu	person
+P374615	31	2	4	i3-dub i3-he-gal2-ta	notizia22:11	table 11, p. 181, Nisaba 18, 119, storage facility (different edition reading)	i₃-dub ni-ḫe-ĝal₂	institution
+P374615	34	1	2	lu2-me-lam2	notizia22:11	table 11, p. 181, Nisaba 18, 119, recipient	Lu-melam	person
+P374615	40	0	1	lu2-me-lam2	notizia22:11	table 11, p. 181, Nisaba 18, 119, seal	Lu-melam	person
+P374615	42	1	2	ur-{d}lamma	notizia22:11	table 11, p. 181, Nisaba 18, 119, seal	Ur-Lamma	person
+P375207	7	1	2	lu2#-ba-gara2-[ta]	notizia22:10	table 10, p. 174, Nisaba 18, 109, provider	Lu-Bagara	person
+P375207	8	0	1	ku-li-mu#	notizia22:10	table 10, p. 174, Nisaba 18, 109, recipient	Kuliĝu	person
+P375283	7	0	2	e2-duru5 ad-da-ta	notizia22:10	table 10, p. 175, Nisaba 18, 112, storage facility	e₂-duru₅ ad-da	place
+P375283	8	1	2	lu2-{d}nin-gir2-su-ta	notizia22:10	table 10, p. 175, Nisaba 18, 112, provider	Lu-Ninĝirsu	person
+P375283	10	0	1	lu2-{d}ba-ba6	notizia22:10	table 10, p. 175, Nisaba 18, 112, recipient	Lu-Bau	person
+P375283	10	2	3	al-la	notizia22:10	table 10, p. 175, Nisaba 18, 112, recipient	Alla	person
+P378524	7	0	2	e2 {d}inanna-me	notizia22:11	table 11, p. 182, PPAC 5, 939, institution	e₂ ᵈinan-na-me	institution
+P378524	8	0	3	i3-dub a-sza3 he-gal2	notizia22:11	table 11, p. 182, PPAC 5, 939, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	institution
+P378524	11	0	1	ur-{d}igi-zi-bar-ra	notizia22:11	table 11, p. 182, PPAC 5, 939, recipient	Ur-Igizibara	person
+P378937	6	2	4	i3-dub he-gal2-ta	notizia22:11	table 11, p. 182, PPAC 5, 1105, storage facility	i₃-dub ḫe-ĝal₂	institution
+P378937	8	1	2	{d}nin-mar{ki}-ka	notizia22:11	table 11, p. 182, PPAC 5, 1105, recipient	Ninmar.kika	person
+P380249	12	1	2	sukkal-di-ne	notizia22:11	table 11, p. 182, PPAC 5, 1582, recipient	Sukkal-di.ne	person
+P380249	12	3	4	ur-{d}nansze	notizia22:11	table 11, p. 182, PPAC 5, 1582, recipient	Ur-Nanše	person
+P380249	16	0	1	sukkal-di-ne	notizia22:11	table 11, p. 182, PPAC 5, 1582, seal	Sukkal-di.ne	person
+P380249	18	1	2	ur-{d}nansze	notizia22:11	table 11, p. 182, PPAC 5, 1582, seal	Ur-Nanše	person
+P380324	8	1	2	ur-{d}ba-ba6	notizia22:10	table 10, p. 176, PPAC 5, 1609, provider	Ur-Bau	person
+P380324	8	3	4	ba-zi-ta	notizia22:10	table 10, p. 176, PPAC 5, 1609, provider	Bazi	person
+P380324	9	1	2	ur-{d}ba-ba6	notizia22:10	table 10, p. 176, PPAC 5, 1609, recipient	Ur-Bau	person
+P380324	11	0	1	ur-sa6-ga	notizia22:10	table 10, p. 176, PPAC 5, 1609, recipient	Ur-saga	person
+P380324	11	2	3	ur-{gesz}gigir	notizia22:10	table 10, p. 176, PPAC 5, 1609, recipient	Ur-gigir	person
+P380324	13	0	4	i3-dub a-[sza3 he]-gal2 gu-la-ta	notizia22:10	table 10, p. 176, PPAC 5, 1609, storage facility	i₃-dub a-[ša₃ ḫe]-ĝal₂ gu-la	place
+P380347	9	0	1	ur-{d}da-mu	notizia22:11	table 11, p. 178, PPAC 5, 1618, recipient	Ur-Damu	person
+P380356	12	0	3	i3-dub a-sza3 he-gal2	notizia22:11	table 11, p. 179, PPAC 5, 1620, storage facility	i₃-dub a-ša₃ ḫe-ĝal₂	institution
+P380356	14	0	1	lugal-za3-ge-si	notizia22:11	table 11, p. 179, PPAC 5, 1620, recipient	Lugal-zagesi	person
+P381311	10	2	5	i3-dub5 a-sza3 he-gal2-ta	notizia22:11	table 11, p. 178, BM 85421a, storage facility (different edition reading)	i₃-dub a-ša₃ ḫe-ĝal₂	institution
+P381311	13	1	2	lu2-har-sa-ra	notizia22:11	table 11, p. 178, BM 85421a, recipient	Lu-ḫarsara	person
+P381311	20	0	1	lu2-har-sa-ra	notizia22:11	table 11, p. 178, BM 85421a, seal	Lu-ḫarsara	person
+P381311	21	1	2	sza3-la2	notizia22:11	table 11, p. 178, BM 85421a, seal	Šala	person
+P381418	7	1	2	ur-{d}en-lil2-la2-ta	notizia22:11	table 11, p. 178, BM 85647, provider	Ur-Enlila	person
+P381418	8	0	1	lu2-es3-sa2-ke4	notizia22:11	table 11, p. 178, BM 85647, recipient	Lu-essa	person
+P481058	7	1	2	ur-{d}nansze-ta	notizia22:10	table 10, p. 176, LAOS 1, 15, provider	Ur-Nanše	person
+P481058	8	0	1	lu2-nimgir	notizia22:10	table 10, p. 176, LAOS 1, 15, recipient	Lu-niĝir	person
+P481058	8	2	3	ur-sa6-ga	notizia22:10	table 10, p. 176, LAOS 1, 15, recipient	Ur-saga	person
+P481058	11	0	2	i3-dub bara2-si-ga#-ta	notizia22:10	table 10, p. 176, LAOS 1, 15, storage facility	i₃-dub bara₂-si-ga	institution
+P500249	9	1	2	ur-{d}en-lil2-la2-ta	notizia22:11	table 11, p. 178, CTPSM 1, 58, provider	Ur-Enlila	person
+P500249	10	2	3	gu2-ab-ba{ki}-me	notizia22:11	table 11, p. 178, CTPSM 1, 58, beneficiaries	gu₂-ab-baᵏⁱ-me	place
+P500250	6	2	4	i3-dub he-gal2-ta	notizia22:11	table 11, p. 179, CTPSM 1, 59, storage facility	i₃-dub ḫe-ĝal₂	institution

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from . import build
-from .query import Index
+from .query import LEXICAL_COMPARISONS, Index
 from .report import report
 
 
@@ -19,8 +19,13 @@ def main():
     parser = argparse.ArgumentParser(prog='python -m names', description=__doc__)
     parser.add_argument('--db', type=Path, default=Path('girsu-names.sqlite3'))
     parser.add_argument('--lexical', type=Path, default=Path('girsu-lexical.sqlite3'))
+    parser.add_argument(
+        '--lists', type=Path, help='optional separate publication concordance (.tsv or .tsv.gz)'
+    )
     commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('build')
+    commands.add_parser('build').add_argument(
+        '--resources', type=Path, help='include ePSD2 master instances, ETCSRI and ePSD2 royal editions'
+    )
     commands.add_parser('verify')
     commands.add_parser('variants').add_argument('authority')
     commands.add_parser('inspect').add_argument('id', type=int)
@@ -54,19 +59,55 @@ def main():
         'pos',
         'authority',
         'source',
+        'bdtns',
+        'word',
+        'text-id',
         'owner',
+        'anchor',
         'pointer',
         'method',
         'entry',
         'role',
         'kind',
         'gazetteer',
+        'master',
+        'component-master',
+        'reported',
+        'reference',
+        'edition',
+        'alternate',
+        'parallel-label',
+        'qualification',
+        'compare',
+        'listed',
+        'list-source',
     ):
         search.add_argument('--' + name, default=argparse.SUPPRESS)
     search.add_argument(
         '--via',
-        choices=('mention', 'equal', 'inside', 'contains'),
+        choices=('mention', 'equal', 'inside', 'contains', 'piece', 'evidence'),
         help='follow an accounting link through this relation to the cited mention',
+    )
+    search.add_argument('--level', choices=('name', 'lexical', 'sequence'), default=argparse.SUPPRESS)
+    search.add_argument(
+        '--edition-scope',
+        choices=('web', 'composite', 'exemplar', 'section', 'seal_impression', 'temple_parallel'),
+        help='scope of the secondary source',
+    )
+    search.add_argument(
+        '--path-qualification',
+        choices=('ambiguous', 'unresolved'),
+        help='require an explicit qualification of the same accounting path',
+    )
+    search.add_argument(
+        '--include-marked',
+        action='store_true',
+        help='also return directly annotated, marked mention candidates',
+    )
+    search.add_argument(
+        '--comparison',
+        choices=(*LEXICAL_COMPARISONS, 'boundary'),
+        help='compare vocabulary evidence or a shorter local PN search form with its ORACC base',
     )
     search.add_argument('--line', type=int, default=argparse.SUPPRESS)
     group = search.add_mutually_exclusive_group()
@@ -75,9 +116,13 @@ def main():
     args = vars(parser.parse_args())
     db, lexical, command = (args.pop(k) for k in ('db', 'lexical', 'command'))
     if command == 'build':
-        emit(build.build(db, lexical, progress=lambda s: print(s, file=sys.stderr)))
+        emit(
+            build.build(
+                db, lexical, resources=args['resources'], progress=lambda s: print(s, file=sys.stderr)
+            )
+        )
         return
-    with Index(db, lexical, verify=command == 'verify') as index:
+    with Index(db, lexical, verify=command == 'verify', lists=args.pop('lists')) as index:
         if command == 'verify':
             emit(index.counts)
         elif command == 'report':

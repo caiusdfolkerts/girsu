@@ -202,6 +202,17 @@ class Lifecycle(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Stale name index'):
                     Index(self.names, self.lex, root=self.root)
 
+    def test_verify_and_rebuild_reject_changed_vocabulary_rows(self):
+        before = vocab.snapshot.checksum(self.names)
+        with closing(sqlite3.connect(self.lex)) as db:
+            self.assertGreater(db.execute("UPDATE word SET form='changed'").rowcount, 0)
+            db.commit()
+        with self.assertRaisesRegex(ValueError, 'Lexical rows changed'):
+            Index(self.names, self.lex, root=self.root, verify=True)
+        with self.assertRaisesRegex(ValueError, 'Lexical rows changed'):
+            build.build(self.names, self.lex, root=self.root)
+        self.assertEqual(vocab.snapshot.checksum(self.names), before)
+
 
 @unittest.skipUnless(
     os.getenv('GIRSU_NAMES_DB') and os.getenv('GIRSU_LEXICAL_DB'),
@@ -235,7 +246,12 @@ class Corpus(unittest.TestCase):
                 (row,) = [
                     r
                     for r in rows
-                    if r['owner'] == (case['owner'] or None)
+                    # Two reviewed textual words now have a cited prefix and owner.
+                    # Still require the original coordinates and exact reference below.
+                    if (
+                        r['owner'] == (case['owner'] or None)
+                        or (not case['owner'] and r['method'] in ('base', 'attested_base'))
+                    )
                     and (r['start'], r['end']) == (int(case['start']), int(case['end']))
                 ]
                 words = [a for a in row['readings'] if a['kind'] == 'word']
@@ -243,6 +259,25 @@ class Corpus(unittest.TestCase):
                 self.assertEqual([a['ref'] for a in words], case['refs'].split())
                 for field in ('cf', 'pos'):
                     self.assertEqual(' '.join(a[field] for a in whole or words), case[field])
+                if case['case'] == '00139183':
+                    # The review correctly read the external PN. In Girsu
+                    # SZIM is also the first token of the designated textile.
+                    self.assertEqual(case['assessment'], 'match')
+                    self.assertEqual((row['method'], row['status']), ('field_part', 'candidate'))
+                    self.assertIsNone(row['normalized'])
+                    self.assertEqual(
+                        [(x['owner'], x['code']) for x in row['other_fields']], [('item2', 'textile')]
+                    )
+                    continue
+                if case['case'] == '012653f8':
+                    # The review flagged the lack of a QPN for e2-kikken2.
+                    # Its separate lexical correspondence must not create one.
+                    self.assertEqual(case['assessment'], 'conflict')
+                    self.assertEqual((row['method'], row['level']), ('description', 'lexical'))
+                    self.assertEqual((row['normalized'], whole[0]['pos']), ('ekinkin', 'N'))
+                    self.assertNotIn('gazetteer', whole[0])
+                    self.assertFalse(self.index.count(id=row['id'], level='name'))
+                    continue
                 self.assertEqual(row['status'], statuses[case['assessment']])
                 self.assertEqual(
                     row['normalized'], case['cf'] if case['assessment'] == 'match' else None
@@ -293,7 +328,9 @@ class Corpus(unittest.TestCase):
                 [(p['entry'], p['kind'], p['role']) for p in row['accounting']],
                 [(eid, 'participant', role) for eid in entries],
             )
-        self.assertEqual(detail['links']['bdtns'], 'https://bdtns.cesga.es/054306')
+        self.assertEqual(
+            detail['links']['bdtns'], 'https://bdtns.cesga.es/catalogo_directo_new.php?numBDTS=054306'
+        )
         self.assertEqual(detail['readings'][0]['ref'], 'P205120.11.1')
         self.assertIn('lu₂-{d}nin-gir₂-su-ta', {f['form'] for f in detail['readings'][0]['variants']})
 
@@ -400,7 +437,7 @@ class Corpus(unittest.TestCase):
             for row in self.index.db.execute("""
                 SELECT a.source,a.pos,w.ref,l.line,l.start,l.end,m.path,b.node,m.row_text,
                        m.line,m.start,m.end,m.xpos,c.agrees
-                FROM comparison c JOIN analysis a ON a.id=c.analysis
+                FROM tag_comparison c JOIN analysis a ON a.id=c.analysis
                 JOIN word w ON w.id=a.word JOIN alignment l ON l.id=w.alignment
                 JOIN analysis b ON b.id=c.manual JOIN mtaac m ON m.analysis=b.id"""):
                 sid, pos, ref, line, lo, hi, name, node, text, n, start, end, tag, agrees = row
@@ -471,7 +508,7 @@ class Corpus(unittest.TestCase):
         names = {
             entry
             for (entry,) in self.index.db.execute(
-                "SELECT headword FROM lex_entry WHERE namespace='qpn' AND pos='TN'"
+                "SELECT headword FROM lex_entry WHERE namespace IN ('qpn','epsd2') AND pos='TN'"
             )
         }
         self.assertLessEqual(TEMPLE_REFERENCES.keys(), names)

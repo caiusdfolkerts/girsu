@@ -1,0 +1,43 @@
+source	number	assessment	note
+P108803	000682	possible_parallel	RA 4 pl. 31 no. 80. Molina considers its correspondence with DAS 004 (028383) probable.
+P108803	028383	edition	DAS 004 and AO 24072 agree with the heading and museum record. Molina compares 000682.
+P120218	017032	partial	MVN 19, 135. Compare Girsu envelope reverse 1–3 and seal 1. Both records describe possible envelope fragments.
+P120218	038211	partial	MVN 19, 136. Compare Girsu tablet reverse 1–6. See 017032 for the envelope and seal section.
+P134254	014459	edition	TLB 3, 113. Molina disputes the museum number printed for this edition and refers to 187725.
+P134254	187725	museum_conflict	Molina assigns LB 0142 to this record and questions the association with TLB 3, 113 (014459).
+P135253	006610	edition	RIAA 178 and TSDU 104. The museum record agrees. Molina lists parallels including 007046.
+P135253	007046	parallel	JSOR 14 p. 47 no. 57. Molina lists parallels including TSDU 104 (006610) and Princeton 1, 529.
+P141845	016949	edition	UNT 14 and BM 014329 agree with P141845. The alternative reference 052116 points to P463989.
+P141845	052116	other_reference	PPAC 5, 0189 and BM 014392. Both links point to P463989. CDLI P141845 marks its reference as uncertain.
+P234827	167960	edition	The two KM numbers and the ePSD2 link agree. The CDLI caption gives P234827 but targets P234798.
+P234827	167988	blank	CDLI flags a possible duplicate. The public detail page displays no catalogue data.
+P248978	157939	partial	Bod. A 022a. Compare Girsu obverse 1–8 and reverse 5–10. Molina identifies fragments of two tablets joined together.
+P248978	197185	partial	Bod. A 022b. Compare Girsu obverse 9–12 and reverse 1–4. The division between faces differs. See 157939 for fragment A.
+P275200	170523	blank	The public detail page displays no catalogue data.
+P275200	211094	edition	ICP 1217. Both links and the messenger sequence agree. Details of the editions differ.
+P315520	062993	edition	PPAC 5, 0029 and the cattle account agree. The alternative reference 062994 points to P463992.
+P315520	062994	other_reference	PPAC 5, 0030 concerns BM 012439.B. Both links point to P463992.
+P375009	066562	edition	Nisaba 18, 180. The heading and tag text agree. CDLI lists a different museum number.
+P375009	067050	museum_conflict	Matches the CDLI museum number and links to P375009. Accession and date differ from 066562. No text is displayed.
+P377959	064132	museum_conflict	Matches the ePSD2 museum number and CDLI accession, with a link to P377959. No edition or text is displayed.
+P377959	173098	edition	PPAC 5, 0723. Compare the sequence of boats from obverse 1. Molina rejects the published attribution to BM 086278.
+P497561	195260	edition	Pinches V09. The CDLI caption gives P491648. Its link and the ePSD2 link point to P497561. The editions differ at reverse 1.
+P497561	196398	blank	The public detail page displays no catalogue data.
+P499302	194513	blank	The public detail page displays no catalogue data.
+P499302	195013	edition	CTPSM 1, 027. Both links agree. The PSMFA and GMII numbers have the same digits.
+P499303	194514	blank	The public detail page displays no catalogue data.
+P499303	195014	edition	CTPSM 1, 028. Both links agree. The PSMFA and GMII numbers have the same digits.
+P499304	194515	blank	The public detail page displays no catalogue data.
+P499304	195015	edition	CTPSM 1, 029. Both links agree. The PSMFA and GMII numbers have the same digits.
+P499305	194516	blank	The public detail page displays no catalogue data.
+P499305	195016	edition	CTPSM 1, 030. Both links agree. The PSMFA and GMII numbers have the same digits.
+P499307	194518	blank	The public detail page displays no catalogue data.
+P499307	195018	edition	CTPSM 1, 032. Both links agree. The PSMFA and GMII numbers have the same digits.
+P499308	194519	other_reference	BC Galleries x8595. No CTPSM or P reference displayed.
+P499308	195019	edition	CTPSM 1, 033. Both links agree. The PSMFA and GMII numbers have the same digits.
+P499309	194520	other_reference	BC Galleries x8598 1. No CTPSM or P reference displayed.
+P499309	195020	edition	CTPSM 1, 034. Both links agree. The PSMFA and GMII numbers have the same digits.
+P499310	194521	other_reference	BC Galleries x8598 2. No CTPSM or P reference displayed.
+P499310	195021	edition	CTPSM 1, 035. Both links agree. The PSMFA and GMII numbers have the same digits.
+P499311	194522	other_reference	BC Galleries x8598 3. No CTPSM or P reference displayed.
+P499311	195022	edition	CTPSM 1, 036. Both links agree. The PSMFA and GMII numbers have the same digits.

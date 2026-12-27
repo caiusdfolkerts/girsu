@@ -1,0 +1,7 @@
+# The index fingerprints source files byte for byte.
+*.py text eol=lf
+*.sql text eol=lf
+*.tsv text eol=lf
+*.gz binary
+# A final tab records an empty CDLI retirement field.
+nisaba.tsv whitespace=-blank-at-eol

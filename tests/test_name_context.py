@@ -139,6 +139,8 @@ class AccountingContext(unittest.TestCase):
         db.executescript("""
             CREATE TABLE target(id,layer,pointer,owner,kind,code);
             CREATE TABLE hit(target,analysis,scope,route);
+            CREATE TABLE analysis(id,pos);
+            INSERT INTO analysis VALUES (8,'DN'),(9,'PN');
             INSERT INTO target VALUES
                 (1,'both','/a','x','item','oil'),
                 (2,'canonical','/b','y','relation_value','title'),

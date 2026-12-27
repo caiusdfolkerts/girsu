@@ -17,7 +17,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from girsu import Graph
-from lexical.align import key
+from lexical.align import key, technical
 from lexical.fields import lines
 from lexical.snapshot import checksum
 
@@ -25,17 +25,21 @@ from lexical.snapshot import checksum
 # LEFT JOIN so a missing reading, alignment or component fails the audit.
 READINGS = """
 SELECT o.id, o.source, o.category, o.method, o.line, o.start, o.end, o.raw,
-       o.normalized, r.part, a.source AS origin, a.kind, a.node, a.inst,
-       a.cf, a.gw, a.pos, a.epos, a.sense, a.norm, c.position, m.node AS member,
-       w.ref, w.form, w.line_ref, w.line_no, w.position AS col, l.line AS physical,
-       l.start AS lo, l.end AS hi, l.match
+       o.status, coalesce(o.normalized,o.reported) normalized, r.part, a.source AS origin, a.kind, a.node, a.inst,
+       a.cf, a.gw, a.pos, a.epos, a.sense, a.norm, a.base, a.morph, c.position, m.node AS member,
+       b.witness, w.ref, w.form, w.line_ref, w.line_no, w.position AS col, l.line AS physical,
+       l.start AS lo, l.end AS hi, l.match, variant.form AS alternate_form
 FROM occurrence o LEFT JOIN reading r ON r.occurrence=o.id
 LEFT JOIN lex.analysis a ON a.id=r.analysis
+LEFT JOIN base_witness b ON b.analysis=a.id
 LEFT JOIN lex.constituent c ON c.compound=a.id
 LEFT JOIN lex.analysis m ON m.id=coalesce(c.member,a.id)
+LEFT JOIN form_witness proof ON proof.occurrence=o.id AND proof.analysis=m.id
+LEFT JOIN lex.analysis peer ON peer.id=proof.witness
+LEFT JOIN lex.word variant ON variant.id=peer.word
 LEFT JOIN lex.word w ON w.id=m.word
 LEFT JOIN lex.alignment l ON l.id=w.alignment
-WHERE o.status='supported'
+WHERE o.status='supported' OR o.reported IS NOT NULL
 ORDER BY o.source, o.id, r.part, r.analysis, c.position
 """
 
@@ -90,6 +94,10 @@ def inspect(row, lemmas, phrases, external):
     """Trace one name or component to an actual ORACC word or phrase link."""
     require(row['source'] == row['origin'], 'cross-document or missing reading')
     node = lemmas[row['member']]
+    if row['status'] == 'supported':
+        from names.authorities import marked
+
+        require(not marked(node), 'missing sign-level editorial qualification')
     if row['kind'] == 'word':
         f = node['f']
         require(row['node'] == node['id'], 'wrong lemma')
@@ -112,7 +120,14 @@ def inspect(row, lemmas, phrases, external):
         'wrong word or position',
     )
     require(
-        row['match'] in ('exact', 'segmented')
+        (
+            row['match'] in ('exact', 'segmented')
+            or (
+                row['method'] == 'attested_variant'
+                and row['match'] == 'conflict'
+                and row['alternate_form']
+            )
+        )
         and row['physical'] == row['line']
         and row['start'] <= row['lo'] < row['hi'] <= row['end'],
         'unbound span',
@@ -139,10 +154,47 @@ def check(rows, witness, external, lemmas, phrases):
     first = rows[0]
     line, lo, hi = first['line'], first['start'], first['end']
     i, local = witness[line]
-    require(
-        0 <= lo < hi <= len(local) and first['raw'].split() == list(local[lo:hi]),
-        'literal differs from witness',
-    )
+    require(0 <= lo < hi <= len(local), 'bounds outside witness')
+    if first['method'] in ('base', 'attested_base', 'base_description'):
+        f = lemmas[first['node']]['f']
+        require(len(rows) == hi - lo == 1 and first['match'] == 'exact', 'incomplete word')
+        require(local[lo].startswith(first['raw'] + '-'), 'base not at cited prefix')
+        if first['method'] != 'attested_base':
+            require(technical(first['raw']) == technical(f['base']), 'wrong base')
+        require(f['base'] == first['base'] and f['morph'] == first['morph'], 'base fields differ')
+        require(
+            f['morph'].startswith('~,') and first['norm'] == f['cf'] + f['morph'][1:],
+            'inflection differs',
+        )
+    elif first['method'] in ('base_components', 'base_phrase'):
+        parts = first['raw'].split()
+        ordered = sorted((r for r in rows if r['kind'] == 'word'), key=lambda r: r['lo'])
+        require(
+            len(parts) == len(ordered) == hi - lo and len(parts) > 1, 'incomplete abbreviated phrase'
+        )
+        require(
+            all(
+                r['lo'] == lo + i and r['hi'] == lo + i + 1 and r['match'] == 'exact'
+                for i, r in enumerate(ordered)
+            ),
+            'unaligned abbreviated phrase',
+        )
+        require(
+            parts[:-1] == list(local[lo : hi - 1]) and local[hi - 1].startswith(parts[-1] + '-'),
+            'wrong abbreviated phrase',
+        )
+        last = ordered[-1]
+        f = lemmas[last['node']]['f']
+        require(
+            (last['witness'] or technical(parts[-1]) == technical(f['base']))
+            and f['base'] == last['base']
+            and f['morph'] == last['morph']
+            and f['morph'].startswith('~,')
+            and last['norm'] == f['cf'] + f['morph'][1:],
+            'last base or inflection differs',
+        )
+    else:
+        require(first['raw'].split() == list(local[lo:hi]), 'literal differs from witness')
     for row in rows:
         inspect(row, lemmas, phrases, external)
     whole = {r['cf'] for r in rows if r['part'] == 0}
@@ -151,7 +203,17 @@ def check(rows, witness, external, lemmas, phrases):
     else:
         label = ' '.join(r['cf'] for r in rows if r['kind'] == 'word')
         require(
-            first['category'] == 'institution' and first['normalized'] == label,
+            first['category'] in ('institution', 'place')
+            and first['method']
+            in (
+                'components',
+                'segmented_components',
+                'base_components',
+                'attested_variant',
+                'extra_house',
+                'year_components',
+            )
+            and first['normalized'] == label,
             'component sequence differs',
         )
     for node in {r['node'] for r in rows if r['kind'] == 'psu'}:
@@ -166,6 +228,18 @@ def check(rows, witness, external, lemmas, phrases):
         'noncontiguous external words',
     )
     forms = [external[j][1][k][1] for k in sorted(cols)]
+    if first['method'] == 'attested_variant':
+        changed = {(r['lo'], r['col'], r['alternate_form']) for r in rows if r['match'] == 'conflict'}
+        require(len(changed) == 1 and len(forms) == hi - lo, 'more than one changed word')
+        ((pos, col, alternate),) = changed
+        require(
+            pos == hi - 1
+            and col == max(cols)
+            and technical(forms[-1]) != technical(alternate)
+            and technical(local[pos]) == technical(alternate),
+            'incorrect variant witness',
+        )
+        forms[-1] = alternate
     require(sequence(local[lo:hi]) == sequence(forms), 'external spelling differs')
     return i, j
 
@@ -197,16 +271,98 @@ def inventory(db):
     ]
 
 
+def check_bases(db, archives, projects):
+    """For an alternate spelling verify its uninflected witness against raw CDL."""
+    checked = 0
+    by_source = {}
+    for r in db.execute("""
+        SELECT o.id, o.source, o.raw, a.base, a.entry_id, a.cf, a.pos, a.node,
+               b.source AS donor, b.node AS other, b.entry_id AS entry, w.ref, w.form
+        FROM occurrence o JOIN reading r ON r.occurrence=o.id
+        JOIN lex.analysis a ON a.id=r.analysis LEFT JOIN base_witness x ON x.analysis=a.id
+        LEFT JOIN lex.analysis b ON b.id=x.witness LEFT JOIN lex.word w ON w.id=b.word
+        WHERE o.method='attested_base' OR (o.method IN ('base_phrase','base_components') AND r.part=o.end-o.start
+           AND x.witness IS NOT NULL AND a.kind='word') ORDER BY b.source, o.id"""):
+        sid = r['donor']
+        require(sid and sid != r['source'] and r['entry'] == r['entry_id'], 'invalid base witness')
+        if sid not in by_source:
+            project, text_id = projects[sid]
+            raw = archives[project].read(f'{project}/corpusjson/{text_id}.json')
+            by_source = {sid: cdl(raw, text_id, project)[0]}
+        node = by_source[sid][r['other']]
+        f = node['f']
+        require(node['ref'] == r['ref'] and f['form'] == r['form'], 'wrong base witness reference')
+        require(technical(f['form']) == technical(r['raw'].split()[-1]), 'wrong attested writing')
+        require(
+            f['morph'] == '~'
+            and (f.get('norm0') or f.get('norm')) == r['cf']
+            and all(f[k] == r[k] for k in ('cf', 'base', 'pos')),
+            'wrong citation or base',
+        )
+        checked += 1
+    return checked
+
+
+def check_variants(db, archives, projects, texts):
+    """Recheck the complete corroborating passage as well as the changed word."""
+    counts = Counter()
+    for r in db.execute("""
+        SELECT o.category,o.source,o.raw,o.normalized,a.node,a.entry_id,a.sense_id,
+               b.source donor,b.node peer,b.entry_id peer_entry,b.sense_id peer_sense,
+               e.line,e.start,e.end,e.normalized label,w.ref,w.form
+        FROM occurrence o LEFT JOIN form_witness f ON f.occurrence=o.id
+        LEFT JOIN occurrence e ON e.id=f.example LEFT JOIN lex.analysis a ON a.id=f.analysis
+        LEFT JOIN lex.analysis b ON b.id=f.witness LEFT JOIN lex.word w ON w.id=b.word
+        WHERE o.method='attested_variant' ORDER BY e.source,o.id"""):
+        sid = r['donor']
+        require(
+            sid
+            and sid != r['source']
+            and r['normalized'] == r['label']
+            and r['entry_id'] == r['peer_entry']
+            and r['sense_id'] == r['peer_sense'],
+            'wrong variant example',
+        )
+        local = next(ln.tokens for ln in lines(texts[sid]) if ln.number == r['line'])
+        require(' '.join(local[r['start'] : r['end']]) == r['raw'], 'other spelling in witness')
+
+        def word(source, node):
+            project, text_id = projects[source]
+            corpus = archives[project].read(f'{project}/corpusjson/{text_id}.json')
+            return cdl(corpus, text_id, project)[0][node]
+
+        a = word(r['source'], r['node'])['f']
+        peer = word(sid, r['peer'])
+        b = peer['f']
+        require(
+            peer['ref'] == r['ref'] and b['form'] == r['form'] and b['form'] != a['form'],
+            'wrong variant example word',
+        )
+        require(
+            all(a[k] == b[k] for k in ('cf', 'gw', 'sense', 'pos', 'epos', 'base', 'morph'))
+            and (a.get('norm0') or a.get('norm')) == (b.get('norm0') or b.get('norm')),
+            'different analyses of spelling variants',
+        )
+        counts[r['category']] += 1
+    return counts
+
+
 def audit(db, archives, examples=False):
     totals, samples = defaultdict(Counter), {}
+    qualified = Counter()
     repeats, differences = defaultdict(Counter), []
     texts = dict(originals(db))
-    projects = dict(db.execute("SELECT source, json_extract(oracc,'$.project') FROM lex.document"))
+    projects = {
+        s: (p, t)
+        for s, p, t in db.execute("""
+        SELECT source, json_extract(oracc,'$.project'), json_extract(oracc,'$.textid')
+        FROM lex.document WHERE oracc IS NOT NULL""")
+    }
     project_counts = Counter()
     for sid, group in groupby(db.execute(READINGS), lambda r: r['source']):
-        project = projects[sid]
-        raw = archives[project].read(f'{project}/corpusjson/{sid}.json')
-        lemmas, phrases, external = cdl(raw, sid, project)
+        project, text_id = projects[sid]
+        raw = archives[project].read(f'{project}/corpusjson/{text_id}.json')
+        lemmas, phrases, external = cdl(raw, text_id, project)
         numbered = [ln for ln in lines(texts[sid]) if ln.label and ln.tokens]
         witness = {ln.number: (i, ln.tokens) for i, ln in enumerate(numbered)}
         left = [ln.tokens for ln in numbered]
@@ -219,6 +375,9 @@ def audit(db, archives, examples=False):
                 raise ValueError(f'{sid} occurrence {ident}: {exc}') from exc
             r = rows[0]
             category = r['category'] + '/' + r['method']
+            if r['status'] != 'supported':
+                qualified[category] += 1
+                continue
             # A full-line comparison and comparison of adjacent numbered lines
             # are separate diagnostics. Do not equate edited context with error.
             match = sequence(left[i]) == sequence(right[j])
@@ -278,9 +437,12 @@ def audit(db, archives, examples=False):
                     )
     require(totals, 'no supported readings')
     result = dict(
+        spelling_witnesses=check_variants(db, archives, projects, texts),
         checked=sum(sum(c.values()) for c in totals.values()),
         by_method=totals,
+        conditional_by_method=qualified,
         projects=project_counts,
+        attested_bases=check_bases(db, archives, projects),
         edited_without_neighbor=repeats,
         annotations=inventory(db),
     )

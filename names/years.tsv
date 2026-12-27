@@ -1,0 +1,27 @@
+status	pos	cf	year	locator	url	note
+supported	PN	Enmahgalanak	AS04	AS 4a–b	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Enmahgalanna, en of Nanna
+supported	PN	Enmahgalanak	AS05	AS 5*	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Following year of Enmahgalanna
+supported	PN	EnunugalAnak	AS05	AS 5	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Enunugalanna, en of Inanna
+supported	PN	EnunugalAnak	AS06	AS 6*	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Following year of Enunugalanna
+supported	PN	EnnuneAmarSuʾenakrakiʾaŋa	AS08	AS 8a–b	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Ennune-kiag-Amar-Sin, en in Eridu
+supported	PN	En.nun.ne₂.ki.ag₂	AS08	AS 8b	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Short form in BM 26588
+supported	PN	Enamgalanak	IS04	IS 4	https://cdli-gh.github.io/year-names/HTML/T6K5.htm	Enamgalanna, en of Inanna
+supported	PN	Enamgalanak	IS05	UET 3, 1545 obv. 12	https://cdli.earth/artifacts/137871	Following year of Enamgalanna, compare IS 4
+conflict	PN	Alla	SH23	Š 23*	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Accounts of the pickaxe
+conflict	PN	Us₂.sa.bi	SH23	Š 23*	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Part of the year count
+conflict	PN	Us₂.sa.bi	SH39	Š 39*	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Part of the year count
+conflict	PN	Us₂.sa.bi	SH48	Š 48*	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Part of the year count
+conflict	PN	Puzur₄	SH39	Š 39	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Abbreviated temple formula involving Puzriš-Dagan
+conflict	PN	Puzur₄	SH41	Š 41	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Abbreviated temple formula involving Puzriš-Dagan
+conflict	WN	La	SH44	Š 44	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Numerical expression for the ninth time
+conflict	PN	Gu.za.mah	AS03	AS 3	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Throne for Enlil
+conflict	PN	Nibru	AS03	AS 3	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Throne for Enlil
+conflict	PN	Huhnuri	AS07	AS 7, 8*	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Huhnuri among the defeated places
+conflict	PN	Kiʾaŋ	AS08	AS 8a–b	https://cdli-gh.github.io/year-names/HTML/T6K3.htm	Component of a longer name
+conflict	PN	E₂.šara₂	SS09	ŠS 9	https://cdli-gh.github.io/year-names/HTML/T6K4.htm	Temple of Šara in Umma
+supported	DN	Šara	SS09	ŠS 9	https://cdli-gh.github.io/year-names/HTML/T6K4.htm	Šara temple formula, compare Al-Mutawalli and Sallaberger (2025) §3
+supported	RN	Šulgir	SH39	Š 39	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Building formula with Šulgi, compare Pitts (2015) p. 42 n. 160
+supported	RN	Šulgir	SH40	Š 40	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Following year with Šulgi, compare Pitts (2015) p. 42 n. 160
+supported	SN	Puzrišdagan	SH39	Š 39	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Building formula with Puzriš-Dagan, compare Pitts (2015) p. 42 n. 160
+supported	SN	Puzrišdagan	SH40	Š 40	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Following year of the Puzriš-Dagan building formula
+supported	SN	Puzrišdagan	SH41	Š 41	https://cdli-gh.github.io/year-names/HTML/T6K2.htm	Second following year of the Puzriš-Dagan building formula

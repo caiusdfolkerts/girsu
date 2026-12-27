@@ -1,0 +1,265 @@
+source	line	start	end	raw	code	locator	reader_label	alignment
+P100858	8	0	1	inim-gi-na	greco-person:2	§5.1.2, text 2, obv. I 3	KAgena	different
+P100858	10	0	1	ur-me:te-na	greco-person:2	§5.1.2, text 2, obv. I 5	Ur-metena	different
+P100858	11	1	2	lu2-kal-kal-la	greco-person:2	§5.1.2, text 2, obv. I 6	Lu-Kalkala	different
+P100858	13	1	2	nig2-{d}ba-ba6	greco-person:2	§5.1.2, text 2, obv. I 8	Niĝ-BaU	different
+P100858	17	1	2	na-ba-sa6	greco-person:2	§5.1.2, text 2, obv. II 3	Nabasa	same
+P100858	19	0	1	a2-lu5-mu	greco-person:2	§5.1.2, text 2, obv. II 5	Alumu	same
+P100858	21	1	2	ur-mes	greco-person:2	§5.1.2, text 2, obv. II 7	Ur-mes	same
+P100858	25	1	2	ab-ba-gi-na	greco-person:2	§5.1.2, text 2, rev. I 1	Abba-gena	different
+P100858	28	0	1	na-a-na	greco-person:2	§5.1.2, text 2, rev. I 4	Na’ana	same
+P100858	31	0	1	ur-{d}nansze	greco-person:2	§5.1.2, text 2, rev. I 7	Ur-Nanše	same
+P100858	38	0	1	{d}nansze-kam	greco-person:2	§5.1.2, text 2, rev. II 3	Nanšekam	same
+P108416	11	0	1	da-da	greco-person:5	§5.1.5, text 5, obv. I 5	Dada	same
+P108416	16	0	1	lu2-giri17-zal	greco-person:5	§5.1.5, text 5, obv. I 10	Lu-girizal	same
+P108416	18	1	2	da-da	greco-person:5	§5.1.5, text 5, obv. I 12	Dada	same
+P108416	21	1	2	in-u9-u9	greco-person:5	§5.1.5, text 5, obv. II 2, cf. n. 127 (disputed)	Inu’u	same
+P108416	22	2	3	ma-an-sa6	greco-person:5	§5.1.5, text 5, obv. II 3	Mansa	same
+P108416	23	2	3	bi2-du11-i3-sa6	greco-person:5	§5.1.5, text 5, obv. II 4	Biduisa	same
+P108416	24	2	3	la-la-mu	greco-person:5	§5.1.5, text 5, obv. II 5	Lalamu	same
+P108416	25	2	3	lugal-sukkal-du8	greco-person:5	§5.1.5, text 5, obv. II 6	Lugal-sukkaldu	same
+P108416	26	2	3	lu2-{d}ba-ba6	greco-person:5	§5.1.5, text 5, obv. II 7	Lu-BaU	different
+P108416	27	2	3	ARAD2-dam	greco-person:5	§5.1.5, text 5, obv. II 8	Urdudam	different
+P108416	28	3	4	na-ni	greco-person:5	§5.1.5, text 5, obv. II 9	Nani	same
+P108416	29	3	4	lu2-giri17-zal	greco-person:5	§5.1.5, text 5, obv. II 10	Lu-girizal	same
+P108416	30	1	2	da-da	greco-person:5	§5.1.5, text 5, obv. II 11	Dada	same
+P108416	37	0	1	ur-{d}ba-ba6	greco-person:5	§5.1.5, text 5, rev. I 4	Ur-BaU	different
+P108416	40	1	2	ur-{d}ba-ba6	greco-person:5	§5.1.5, text 5, rev. I 7	Ur-BaU	different
+P108416	44	0	1	ab-ba-gi-na	greco-person:5	§5.1.5, text 5, rev. I 11	Abba-gena	different
+P108416	45	3	4	{d}inanna-ka	greco-person:5	§5.1.5, text 5, rev. I 12	Inannaka	same
+P108416	46	1	2	ab-ba-gi-na	greco-person:5	§5.1.5, text 5, rev. I 13	Abba-gena	different
+P108416	52	0	1	ur-gu-la	greco-person:5	§5.1.5, text 5, rev. II 3	ur-gula	same
+P108416	56	0	1	nam-sipa-da-ni-du10	greco-person:5	§5.1.5, text 5, rev. II 7	Namsipanidu	same
+P108416	58	0	1	ur-{d}ba-ba6	greco-person:5	§5.1.5, text 5, rev. II 9	Ur-BaU	different
+P109915	8	1	2	ur-{d}lamma	greco-person:7	§5.1.7, text 7, obv. I 3	Ur-Lamma	same
+P109915	10	1	2	gu4-KU	greco-person:7	§5.1.7, text 7, obv. I 5	GuKU	same
+P109915	12	1	2	ur-mes	greco-person:7	§5.1.7, text 7, obv. I 7	Ur-mes	same
+P109915	14	1	2	ur-szu-kab	greco-person:7	§5.1.7, text 7, obv. I 9	Ur-ešda	different
+P109915	18	1	2	hu-ba	greco-person:7	§5.1.7, text 7, obv. II 3	Ḫuba	same
+P109915	20	1	2	ba-a-a	greco-person:7	§5.1.7, text 7, obv. II 5	Ba’a	same
+P109915	29	1	2	la-a-a	greco-person:7	§5.1.7, text 7, rev. I 2	La’a	same
+P109915	31	1	2	in-da-a	greco-person:7	§5.1.7, text 7, rev. I 4	Inda’a	same
+P109915	34	1	2	ur-mes	greco-person:7	§5.1.7, text 7, rev. I 7	Ur-mes	same
+P109915	36	1	2	ur-{d}szul-pa-e3	greco-person:7	§5.1.7, text 7, rev. I 9	Ur-Šulpa’e	different
+P109915	40	1	2	lu2-du10-ga	greco-person:7	§5.1.7, text 7, rev. II 3	Lu-duga	same
+P110612	7	1	2	lu2-{d}nin-gir2-su	greco-person:11	§5.1.11, text 11, obv. 3	Lu-Niĝirsu	same
+P110612	9	1	2	gu3-de2-a	greco-person:11	§5.1.11, text 11, obv. 5	Gudea	same
+P110641	8	1	2	u-sza-lum	greco-person:17	§5.1.17, text 17, obv. I 3	Ušalum	same
+P110641	11	1	2	szu-ni-a	greco-person:17	§5.1.17, text 17, obv. I 6	Šunia	same
+P110641	15	1	2	ur-sa6-ga	greco-person:17	§5.1.17, text 17, obv. II 3	Ur-saga	same
+P110641	17	1	2	ur-{d}igi-zi-bar-ra	greco-person:17	§5.1.17, text 17, obv. II 5	Ur-Igizibara	same
+P110641	22	1	2	nig2-du10-ga	greco-person:17	§5.1.17, text 17, rev. I 3	Niĝduga	same
+P110641	27	1	2	ur-{d}nansze	greco-person:17	§5.1.17, text 17, rev. II 1	Ur-Nanše	same
+P110672	8	1	2	dingir-bu3-ka	greco-person:12	§5.1.12, text 12, obv. I 3	Diĝirbuka	same
+P110720	11	0	1	ki-tusz-lu2	greco-person:13	§5.1.13, text 13, obv. I 6	Kitušlu	same
+P110720	18	1	2	ki-tusz-lu2	greco-person:13	§5.1.13, text 13, obv. II 1	Kitušlu	same
+P110720	32	0	1	ur-du6	greco-person:13	§5.1.13, text 13, rev. I 3	Ur-du	same
+P110720	35	1	2	ur-an-ki	greco-person:13	§5.1.13, text 13, rev. I 6	Ur-anki	same
+P110720	37	1	2	ur-sukkal	greco-person:13	§5.1.13, text 13, rev. I 8	Ur-sukkal	same
+P110720	40	0	1	ur-mes	greco-person:13	§5.1.13, text 13, rev. I 11	Ur-mes	same
+P110720	46	3	4	ga-esz8	greco-person:13	§5.1.13, text 13, rev. II 3	Ga’eš	same
+P113377	11	0	1	lu2-uru11{ki}	greco-person:1	§5.1.1, text 1, obv. I 6	Lu-Urub	different
+P113377	14	0	1	lu2-{d}utu	greco-person:1	§5.1.1, text 1, obv. I 9	Lu-Utu	same
+P113377	18	0	1	ur-mes	greco-person:1	§5.1.1, text 1, obv. II 1	Ur-mes	same
+P113377	20	0	1	ARAD2-da-ni	greco-person:1	§5.1.1, text 1, obv. II 3	Urdudani	different
+P113377	21	1	2	lu2-{d}na-ru2-a	greco-person:1	§5.1.1, text 1, obv. II 4	Lu-Narua	same
+P113377	23	1	2	ARAD2-da-ni	greco-person:1	§5.1.1, text 1, obv. II 5	Urdu-dani	different
+P113377	25	1	2	szesz-kal-la	greco-person:1	§5.1.1, text 1, obv. II 7	Šeškala	same
+P113377	30	1	2	szesz-kal-la	greco-person:1	§5.1.1, text 1, rev. I 1	Šeš-kala	same
+P114396	5	0	1	szu-ni-a	greco-person:25	§5.2.25, text 25, obv. 1	Šunia	same
+P114396	6	0	1	a-kal-la	greco-person:25	§5.2.25, text 25, obv. 2	Akala	same
+P114396	7	1	2	szu-ni-a	greco-person:25	§5.2.25, text 25, obv. 3	Šunia	same
+P114396	9	0	1	a-NE-ki	greco-person:25	§5.2.25, text 25, obv. 5	A.NE.KI	different
+P114396	10	0	1	puzur4-za	greco-person:25	§5.2.25, text 25, obv. 6	PuzurZA	different
+P114396	11	1	2	a-esz18-dar	greco-person:25	§5.2.25, text 25, obv. 7	A-Eštar	different
+P114396	12	1	2	u-sza-lum	greco-person:25	§5.2.25, text 25, obv. 8	Ušalum	same
+P114396	13	0	1	lu2-gu-la	greco-person:25	§5.2.25, text 25, obv. 9	Lu-gula	same
+P114396	15	0	1	lugal-ezem	greco-person:25	§5.2.25, text 25, obv. 11	Lugal-ezem	same
+P114396	20	0	1	NE-ni	greco-person:25	§5.2.25, text 25, rev. 2′	NE.NI	different
+P114396	21	1	2	a-ga-igi-zu-ma	greco-person:25	§5.2.25, text 25, rev. 3′	Aga-igizuma	same
+P114396	22	1	2	ze2-ki	greco-person:25	§5.2.25, text 25, rev. 4′	Zeki	same
+P114396	23	0	1	a-tu	greco-person:25	§5.2.25, text 25, rev. 5′	Atu	same
+P114396	24	0	1	ur-{d}ba-ba6	greco-person:25	§5.2.25, text 25, rev. 6′	Ur-BaU	different
+P114396	25	1	2	sza-gu-ze2	greco-person:25	§5.2.25, text 25, rev. 7′	Šaguze	same
+P114396	26	1	2	a-gu-a	greco-person:25	§5.2.25, text 25, rev. 8′	Agua	same
+P114396	27	0	1	a-bu3-gi4	greco-person:25	§5.2.25, text 25, rev. 9′	Apugi	different
+P114396	28	1	2	hu-wa-wa	greco-person:25	§5.2.25, text 25, rev. 10′	Ḫuwawa	same
+P114396	29	1	2	a-gu-a	greco-person:25	§5.2.25, text 25, rev. 11′	Agua	same
+P114396	30	1	2	nam-mah-szu	greco-person:25	§5.2.25, text 25, rev. 12′	Nammaḫšu	same
+P114423	11	0	1	a2-u2-u2	greco-person:8	§5.1.8, text 8, obv. I 5	Au’u	same
+P114423	13	1	2	a2-u2-u2	greco-person:8	§5.1.8, text 8, obv. I 7	Au’u	same
+P114423	18	0	1	ur-gu-la	greco-person:8	§5.1.8, text 8, obv. II 2	Ur-gula	same
+P114423	21	1	2	im-ti-dam	greco-person:8	§5.1.8, text 8, obv. II 5	Imtidam	same
+P114423	25	1	2	lu2-giri17-zal	greco-person:8	§5.1.8, text 8, rev. I 1	Lu-girizal	same
+P114423	27	0	1	en-i3-na-kal	greco-person:8	§5.1.8, text 8, rev. I 3	En-inakal	same
+P114423	30	1	2	en-i3-na-kal	greco-person:8	§5.1.8, text 8, rev. I 6	En-inakal	same
+P114423	32	1	2	lu2-{d}utu	greco-person:8	§5.1.8, text 8, rev. I 8	Lu-Utu	same
+P114424	13	1	2	u4-de3-nig2-sa6-ga	greco-person:9	§5.1.9, text 9, obv. I 8	Ude-niĝsaga	same
+P114424	19	0	1	{d}utu-kalam-e	greco-person:9	§5.1.9, text 9, obv. II 5	Utu-kalame	same
+P114424	23	0	1	ur-{d}lamma	greco-person:9	§5.1.9, text 9, obv. II 9	Ur-Lamma	same
+P114424	27	0	1	nam-mah	greco-person:9	§5.1.9, text 9, obv. II 13	Nammaḫ	same
+P114424	39	0	1	ur-ma-ma	greco-person:9	§5.1.9, text 9, obv. III 10	Ur-mama	same
+P114424	41	0	1	lu2-sukkal	greco-person:9	§5.1.9, text 9, obv. III 12	Lu-sukkal	same
+P114424	49	1	2	{d}szul-gi-nin-e-ki-ag2	greco-person:9	§5.1.9, text 9, rev. I 6	Šulgi-ninekiaĝ	different
+P114424	52	0	1	dingir-sa6-ga	greco-person:9	§5.1.9, text 9, rev. I 9	Diĝir-saga	same
+P114424	54	1	2	uri5{ki}-ki-du10	greco-person:9	§5.1.9, text 9, rev. II 1	Urim-kidu	same
+P114424	64	0	1	ur-mes-dub-szen	greco-person:9	§5.1.9, text 9, rev. II 11	Ur-mes	different
+P114424	66	0	1	{d}inanna-ka	greco-person:9	§5.1.9, text 9, rev. II 13	Inannaka	same
+P114596	5	4	5	da-da	greco-person:20	§5.2.20, text 20, obv. 1	Dada	same
+P114596	6	1	2	ba-a	greco-person:20	§5.2.20, text 20, obv. 2	Ba’a	same
+P114596	7	1	2	u2-szim-e	greco-person:20	§5.2.20, text 20, obv. 3	Ušim’e	same
+P114596	8	1	2	ba-a	greco-person:20	§5.2.20, text 20, obv. 4	Ba’a	same
+P114596	9	4	5	{d}ba-ba6-IGI-DU	greco-person:20	§5.2.20, text 20, obv. 5	BaU-IGI.DU	different
+P114596	10	4	5	i7-a-bi-du10	greco-person:20	§5.2.20, text 20, obv. 6	Iabidu	same
+P114596	11	1	2	ba-ga	greco-person:20	§5.2.20, text 20, obv. 7	Baga	same
+P114596	13	2	3	ur-{d}da-mu	greco-person:20	§5.2.20, text 20, obv. 9	Ur-Damu	same
+P114601	5	2	3	bur-ma-ma	greco-person:24	§5.2.24, text 24, obv. 1	Bur-Mama	same
+P114601	5	4	5	gu2-a	greco-person:24	§5.2.24, text 24, obv. 1	Gua	same
+P114601	6	2	3	e-zu	greco-person:24	§5.2.24, text 24, obv. 2	Ezu	same
+P114601	9	1	2	bur-ma-ma	greco-person:24	§5.2.24, text 24, obv. 5	Bur-Mama	same
+P114601	10	4	5	lam-lam-ma	greco-person:24	§5.2.24, text 24, obv. 6	Lamlama	same
+P114601	11	4	5	ur-sa6-ga	greco-person:24	§5.2.24, text 24, obv. 7	Ur-saga	same
+P114601	12	4	5	lugal-ku3-ga-ni	greco-person:24	§5.2.24, text 24, obv. 8	Lugal-kugani	same
+P114601	13	2	3	ur-esz3-lil2-la2	greco-person:24	§5.2.24, text 24, obv. 9	Ur-ešlila	same
+P114601	14	4	5	lu2-me-lam2	greco-person:24	§5.2.24, text 24, obv. 10	Lu-melam	same
+P114601	15	4	5	ur-ba-ba6	greco-person:24	§5.2.24, text 24, obv. 11	Ur-BaU	different
+P114601	16	1	2	ur-esz3-lil2-la2	greco-person:24	§5.2.24, text 24, obv. 12	Ur-ešlila	same
+P114601	17	4	5	ur-sa6-ga	greco-person:24	§5.2.24, text 24, obv. 13	Ur-saga	same
+P114601	18	4	5	{d}utu-mu	greco-person:24	§5.2.24, text 24, obv. 14	Utu-ĝu	different
+P114601	19	4	5	me-an-ta	greco-person:24	§5.2.24, text 24, obv. 15	Me-anta	same
+P114601	21	4	5	ur-sukkal	greco-person:24	§5.2.24, text 24, rev. 1	Ur-sukkal	same
+P114601	22	4	5	ur-{d}ba-ba6	greco-person:24	§5.2.24, text 24, rev. 2	Ur-BaU	different
+P114601	23	1	2	{d}utu-mu	greco-person:24	§5.2.24, text 24, rev. 3	Utu-ĝu	different
+P114601	24	4	5	inim-{d}inanna	greco-person:24	§5.2.24, text 24, rev. 4	Inim-Inanna	same
+P114601	25	4	5	esz3-sa6	greco-person:24	§5.2.24, text 24, rev. 5	Ešsa	same
+P114601	26	1	2	inim-{d}inanna	greco-person:24	§5.2.24, text 24, rev. 6	Inim-Inanna	same
+P114601	27	4	5	ur-{d}nansze	greco-person:24	§5.2.24, text 24, rev. 7	Ur-Nanše	same
+P114601	28	4	5	amar-szuba	greco-person:24	§5.2.24, text 24, rev. 8	Amar-šuba	different
+P114601	29	4	5	sza3-bi	greco-person:24	§5.2.24, text 24, rev. 9	Šabi	same
+P114601	30	4	5	ARAD2	greco-person:24	§5.2.24, text 24, rev. 10	Urdu	different
+P114601	31	1	2	ur-{d}nansze	greco-person:24	§5.2.24, text 24, rev. 11	Ur-Nanše	same
+P114601	32	1	2	ur-tur	greco-person:24	§5.2.24, text 24, rev. 12	ur-tur	same
+P114723	9	1	2	ur-{d}hendur-sag	greco-person:21	§5.2.21, text 21, obv. I 4	Ur-Ḫendursaĝ	same
+P114723	11	1	2	ur-{d}hendur-sag	greco-person:21	§5.2.21, text 21, obv. I 6	Ur-Ḫendursaĝ	same
+P114723	13	1	2	ur-{d}hendur-sag	greco-person:21	§5.2.21, text 21, obv. I 8	Ur-Ḫendursaĝ	same
+P114723	20	1	2	ur-e2-an-na	greco-person:21	§5.2.21, text 21, obv. II 3′	Ur-Eanna	same
+P114723	20	3	4	ur-{d}hendur-sag	greco-person:21	§5.2.21, text 21, obv. II 3′	Ur-Ḫendursaĝ	same
+P114723	30	1	2	ab-ba-mu	greco-person:21	§5.2.21, text 21, rev. I 4	Abbaĝu	different
+P114723	31	1	2	ur-e2-an-na	greco-person:21	§5.2.21, text 21, rev. I 5	Ur-Eanna	same
+P114723	39	0	1	ur-kisal	greco-person:21	§5.2.21, text 21, rev. II 1	Ur-kisal	same
+P114723	43	2	3	ur-mes	greco-person:21	§5.2.21, text 21, rev. II 5	Ur-mes	same
+P114723	44	2	3	lugal-sukkal	greco-person:21	§5.2.21, text 21, rev. II 6	Lugal-sukkal	same
+P114723	46	1	2	ur-{d}szul-pa-e3	greco-person:21	§5.2.21, text 21, rev. II 8	Ur-Šulpa’e	same
+P114723	47	2	3	al-ba-ni-du11	greco-person:21	§5.2.21, text 21, rev. II 9	Albanidu	same
+P114723	48	1	2	ur-kisal	greco-person:21	§5.2.21, text 21, rev. II 10	Ur-kisal	same
+P114821	5	1	2	lu2-{d}dumu-zi	greco-person:22	§5.2.22, text 22, obv. 1	Lu-Dumuzi	same
+P114821	6	1	2	nam-ha-ni	greco-person:22	§5.2.22, text 22, obv. 2	Namḫani	same
+P114821	7	1	2	sukkal-ka-ka-gin7	greco-person:22	§5.2.22, text 22, obv. 3	Sukkalkakagen	different
+P114821	8	1	2	lu2-nimgir	greco-person:22	§5.2.22, text 22, obv. 4	Lu-niĝir	different
+P114821	9	1	2	lu2-{d}dumu-zi	greco-person:22	§5.2.22, text 22, obv. 5	Lu-Dumuzi	same
+P114821	10	1	2	na-ba-sa6	greco-person:22	§5.2.22, text 22, obv. 6	Nabasa	same
+P114821	11	1	2	ur-mes	greco-person:22	§5.2.22, text 22, obv. 7	Ur-mes	same
+P114821	12	1	2	igi-sa6-sa6	greco-person:22	§5.2.22, text 22, obv. 8	Igi-sasa	same
+P114821	14	1	2	ur-mes	greco-person:22	§5.2.22, text 22, obv. 10	Ur-mes	same
+P114821	15	1	2	ur-{d}li9-si4	greco-person:22	§5.2.22, text 22, obv. 11	Ur-Lisi	same
+P114821	16	1	2	ur-ki-gu-la	greco-person:22	§5.2.22, text 22, obv. 12	Ur-kigula	same
+P114821	19	1	2	ur-{d}ba-ba6	greco-person:22	§5.2.22, text 22, rev. 2	Ur-BaU	different
+P114821	21	1	2	a-tu	greco-person:22	§5.2.22, text 22, rev. 4	Atu	same
+P114912	8	0	1	lu2-{d}nin-szubur	greco-person:26	§5.2.26, text 26, obv. I 3	Lu-Ninšubur	same
+P114912	11	0	1	ur-mes	greco-person:26	§5.2.26, text 26, obv. I 6	Ur-mes	same
+P114912	13	1	2	lu2-{d}nin-szubur	greco-person:26	§5.2.26, text 26, obv. I 8	Lu-Ninšubur	same
+P114912	16	1	2	ur-sa6-ga	greco-person:26	§5.2.26, text 26, obv. II 2	Ur-saga	same
+P114912	18	1	2	ur-{d}ba-ba6	greco-person:26	§5.2.26, text 26, obv. II 4	Ur-BaU	different
+P114912	20	1	2	lugal-igi-husz	greco-person:26	§5.2.26, text 26, obv. II 6	Lugal-igihuš	same
+P114912	22	1	2	za-na-a	greco-person:26	§5.2.26, text 26, obv. II 8	Zana’a	same
+P114912	27	1	2	ur-{d}ig-alim	greco-person:26	§5.2.26, text 26, rev. I 3	Ur-Igalim	same
+P114912	29	1	2	ur-{d}ba-ba6	greco-person:26	§5.2.26, text 26, rev. I 5	Ur-BaU	different
+P114912	31	1	2	lu2-giri17-zal	greco-person:26	§5.2.26, text 26, rev. I 7	Lu-girizal	same
+P114912	32	1	2	ur-zigum-ma	greco-person:26	§5.2.26, text 26, rev. I 8	Ur-zikuma	different
+P114912	37	0	1	ur-zigum-ma	greco-person:26	§5.2.26, text 26, rev. II 4	Ur-zikuma	different
+P114913	7	1	2	er3-eb-ri	greco-person:23	§5.2.23, text 23, obv. I 2	Iribri	different
+P114913	8	1	2	du-du	greco-person:23	§5.2.23, text 23, obv. I 3	Dudu	same
+P114913	9	1	2	er3-eb-ri	greco-person:23	§5.2.23, text 23, obv. I 4	Iribri	different
+P114913	16	1	2	er3-eb-ri	greco-person:23	§5.2.23, text 23, obv. II 1	Iribri	different
+P114913	22	0	1	ur-{d}szul-pa-e3	greco-person:23	§5.2.23, text 23, obv. II 6	Ur-Šulpa’e	same
+P114913	24	0	1	ur-{d}szul-pa-e3	greco-person:23	§5.2.23, text 23, obv. II 8	Ur-Šulpa’e	same
+P114913	28	0	1	amar-szuba3	greco-person:23	§5.2.23, text 23, rev. I 2	Amar-šuba	same
+P114913	29	1	2	ur-{d}szul-pa-e3	greco-person:23	§5.2.23, text 23, rev. I 3	Ur-Šulpa’e	same
+P114913	31	1	2	he2-sa6	greco-person:23	§5.2.23, text 23, rev. I 5	Hesa	same
+P114913	33	1	2	ur-{d}hendur-sag	greco-person:23	§5.2.23, text 23, rev. I 7	Ur-Ḫendursaĝ	same
+P114914	13	2	3	kum-dur2	greco-person:29	§5.2.29, text 29, obv. I 7′	Kumdur	same
+P114914	26	0	1	lu2-kal-la	greco-person:29	§5.2.29, text 29, obv. II 4′	Lu-kala	same
+P114914	28	1	2	lu2-bala-sa6-ga	greco-person:29	§5.2.29, text 29, obv. II 6′	Lu-balasaga	same
+P114914	31	0	1	ur-{d}lamma	greco-person:29	§5.2.29, text 29, obv. II 9′	Ur Lamma	same
+P114914	33	1	2	ur-{d}lamma	greco-person:29	§5.2.29, text 29, obv. II 11′	Ur-Lamma	same
+P114914	37	0	1	lu2-kisal	greco-person:29	§5.2.29, text 29, obv. II 15′	Lu-kisal	same
+P114914	41	0	1	nig2-mu	greco-person:29	§5.2.29, text 29, obv. III 2′	Niĝĝu	different
+P114914	44	2	3	lugal-sukkal	greco-person:29	§5.2.29, text 29, obv. III 5′	Lugal-sukkal	different
+P114914	54	0	1	lam-lam-ma	greco-person:29	§5.2.29, text 29, obv. III 9′	Lamlama	same
+P114914	63	1	2	ur-zigum-ma	greco-person:29	§5.2.29, text 29, rev. I 6	Ur-zikuma	different
+P114914	64	1	2	lam-lam-ma	greco-person:29	§5.2.29, text 29, rev. I 7	Lamlama	same
+P114914	66	1	2	lugal-{d}ku3-sig17	greco-person:29	§5.2.29, text 29, rev. I 9	Lugal-Kusig	same
+P114914	67	1	2	ur-{d}ba-ba6	greco-person:29	§5.2.29, text 29, rev. I 10	Ur-BaU	different
+P114914	69	1	2	ur-{d}ba-ba6	greco-person:29	§5.2.29, text 29, rev. I 12	Ur-BaU	different
+P114914	70	1	2	lugal-{d}ku3-sig17	greco-person:29	§5.2.29, text 29, rev. I 13	Lugal-Kusig	same
+P114914	75	0	1	ku5-da	greco-person:29	§5.2.29, text 29, rev. II 3	Kuda	same
+P114914	78	0	1	ur-bara2-si-ga	greco-person:29	§5.2.29, text 29, rev. II 6	Ur-barasiga	same
+P114914	80	1	2	hu-ru	greco-person:29	§5.2.29, text 29, rev. II 8	Ḫu-ru	same
+P114914	81	1	2	ur-{d}dumu-zi	greco-person:29	§5.2.29, text 29, rev. II 9	Ur-Dumuzi	same
+P114914	85	0	1	lu2-{d}ba-ba6	greco-person:29	§5.2.29, text 29, rev. II 13	Lu-BaU	different
+P114914	93	1	2	a-tu	greco-person:29	§5.2.29, text 29, rev. III 1	Atu	same
+P115383	6	1	2	ur-{d}nin-pirig	greco-person:19	§5.2.19, text 19, obv. 2	Ur-Nin-pirig	same
+P115383	7	2	3	{d}utu-kam	greco-person:19	§5.2.19, text 19, obv. 3	Utukam	same
+P115383	8	2	3	ba-gi-ne2	greco-person:19	§5.2.19, text 19, obv. 4	Bagene	different
+P115383	9	1	2	ur-{d}nin-pirig	greco-person:19	§5.2.19, text 19, obv. 5	Ur-Ninpirig	same
+P115383	11	1	2	a-tu	greco-person:19	§5.2.19, text 19, obv. 7	Atu	same
+P115383	15	4	5	ur-mes	greco-person:19	§5.2.19, text 19, rev. 3	Ur-mes	same
+P115383	16	1	2	a-tu	greco-person:19	§5.2.19, text 19, rev. 4	Atu	same
+P132309	5	4	5	lu2-nimgir	greco-person:27	§5.2.27, text 27, obv. 1	Lu-niĝir	different
+P132309	6	4	5	ki-tusz-lu2	greco-person:27	§5.2.27, text 27, obv. 2	Kitušlu	same
+P132309	7	4	5	lugal-me-lam2	greco-person:27	§5.2.27, text 27, obv. 3	Lugal-melam	same
+P132309	8	4	5	igi-lu5-lu5	greco-person:27	§5.2.27, text 27, obv. 4	Igilulu	same
+P132309	9	4	5	lu2-nigin6{ki}	greco-person:27	§5.2.27, text 27, obv. 5	Lu-Niĝin	different
+P133342	8	0	1	a2-u2-u2	greco-person:14	§5.1.14, text 14, obv. I 3	Au’u	same
+P133342	9	1	2	lu2-kal-kal-la	greco-person:14	§5.1.14, text 14, obv. I 4	Lu-Kalkala	different
+P133343	8	0	1	ur-mes	greco-person:18	§5.1.18, text 18, obv. I 3	Ur-mes	same
+P133343	17	1	2	ur-{d}ig-alim	greco-person:18	§5.1.18, text 18, obv. II 1	Ur-Igalim	same
+P133343	19	0	1	ki-lu5-la	greco-person:18	§5.1.18, text 18, obv. II 3	Kilula	same
+P133343	21	0	1	ha-lah5	greco-person:18	§5.1.18, text 18, obv. II 5	Ḫalaḫ	same
+P133343	22	1	2	lu2-kal-kal-la	greco-person:18	§5.1.18, text 18, obv. II 6	Lukalkala	different
+P133343	29	1	2	ba-zi	greco-person:18	§5.1.18, text 18, rev. I 3	Bazi	same
+P133343	31	4	5	ur-{d}lamma	greco-person:18	§5.1.18, text 18, rev. I 5	Ur-Lamma	same
+P133343	32	4	5	ur-{d}ba-ba6	greco-person:18	§5.1.18, text 18, rev. I 6	Ur-BaU	different
+P133344	7	1	2	lugal-ur-sag	greco-person:15	§5.1.15, text 15, obv. I 1′	Lugal-ursaĝ	same
+P133344	10	1	2	gu2-u3-mu	greco-person:15	§5.1.15, text 15, obv. I 4′	Gu’umu	same
+P133344	12	1	2	KU-gu-za-na	greco-person:15	§5.1.15, text 15, obv. I 6′	KUguzana	same
+P133344	23	0	1	ur-mes	greco-person:15	§5.1.15, text 15, obv. II 8	Ur-mes	same
+P133344	30	0	1	ab-ba-sa6-ga	greco-person:15	§5.1.15, text 15, rev. I 3	Aba-saga	same
+P133344	34	0	1	lu2-nam-tar-ra	greco-person:15	§5.1.15, text 15, rev. I 7	Lu-namtara	same
+P133344	38	0	1	a-kal-la	greco-person:15	§5.1.15, text 15, rev. I 11	A-kala	same
+P133344	44	0	1	ha-ba-lu5-ge2	greco-person:15	§5.1.15, text 15, rev. II 3	Ḫabaluge	same
+P133766	9	0	1	ba-za	greco-person:28	§5.2.28, text 28, obv. I 2′	Baza	same
+P133766	13	0	1	ur-{d}nansze	greco-person:28	§5.2.28, text 28, obv. I 6′	Ur-Nanše	same
+P133766	15	0	1	ba-za-ga	greco-person:28	§5.2.28, text 28, obv. I 8′	Bazaga	same
+P133766	22	1	2	im-ti-dam	greco-person:28	§5.2.28, text 28, obv. II 3	Imtidam	same
+P133766	25	1	2	en-i3-na-kal-la	greco-person:28	§5.2.28, text 28, obv. II 6	En-inakala	same
+P133766	37	0	1	a2-bi2-li2	greco-person:28	§5.2.28, text 28, rev. I 7	Apili	different
+P133766	41	0	1	il-ki-ri2	greco-person:28	§5.2.28, text 28, rev. II 1	Ilkiri	same
+P134228	12	1	2	sipa-du10	greco-person:6	§5.1.6, text 6, obv. I 7	Sipadu	same
+P134228	14	0	1	usz-gi-na	greco-person:6	§5.1.6, text 6, obv. II 1	Ušgena	different
+P134228	17	1	2	usz-gi-na	greco-person:6	§5.1.6, text 6, obv. II 4	Ušgena	different
+P134228	19	1	2	lu2-uru11{ki}	greco-person:6	§5.1.6, text 6, obv. II 6	Lu-Urub	different
+P134228	26	1	2	ur-zigum-ma	greco-person:6	§5.1.6, text 6, rev. I 3	Ur-zikuma	different
+P134229	8	1	2	lugal-si-gar	greco-person:3	§5.1.3, text 3, obv. I 2	Lugal-siĝar	same
+P134229	9	1	2	ur-{d}nansze	greco-person:3	§5.1.3, text 3, obv. I 4	Ur-Nanše	same
+P134229	14	0	1	{d}iszkur-an-dul3	greco-person:3	§5.1.3, text 3, obv. I 9	Iškur-andul	same
+P134229	18	1	2	ur-dingir-ra	greco-person:3	§5.1.3, text 3, obv. II 2	Ur-diĝira	same
+P134230	9	1	2	nam-mah	greco-person:4	§5.1.4, text 4, obv. I 3	Nammaḫ	same
+P134230	11	1	2	nig2-gur11	greco-person:4	§5.1.4, text 4, obv. I 5	Niĝgur	same
+P134230	13	1	2	ur-{d}usz-gid2-da	greco-person:4	§5.1.4, text 4, obv. I 7	Ur-Ušgida	same
+P134230	15	1	2	ur-{d}ba-ba6	greco-person:4	§5.1.4, text 4, obv. I 9	Ur-BaU	different
+P134230	25	1	2	lu2-gu-la	greco-person:4	§5.1.4, text 4, obv. II 9	Lu-gula	same
+P134230	29	1	2	ur-{d}suen	greco-person:4	§5.1.4, text 4, rev. I 2	Ur-Suen	same
+P134230	35	0	1	a-kal-la	greco-person:4	§5.1.4, text 4, rev. II 1	A-kala	same
+P134230	36	0	1	lu2-me-lam2	greco-person:4	§5.1.4, text 4, rev. II 2	Lu-melam	same
+P134230	38	1	2	gu3-de2-a	greco-person:4	§5.1.4, text 4, rev. II 4	Gudea	same

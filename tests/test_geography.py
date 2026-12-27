@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from lexical.oracc import OraccArchive
-from names.geography import PLACES, lookup
+from names.geography import PLACES, RLA, lookup, references
 from names.query import Index
 
 
@@ -55,9 +55,68 @@ class GeographyTests(unittest.TestCase):
             ('SN', 'Tummal', '2'),
             ('SN', 'Larak', '1'),
             ('SN', 'Tuttul', '0'),
+            ('SN', 'Tintir', '1'),
+            ('SN', 'Sippar', '1'),
+            ('SN', 'Ba.šim', '00'),
+            ('SN', 'Zabala₃', '1'),
+            ('SN', 'eduru Meluhha', '1'),
+            ('FN', 'ašag Irisaŋrig', '1'),
         ]:
             with self.subTest(key=key):
                 self.assertIsNone(lookup(*key))
+
+    def test_named_places_with_uncertain_locations(self):
+        for key in [('SN', 'Irisaŋrig', '1'), ('GN', 'Meluhha', '1')]:
+            links = lookup(*key)
+            self.assertEqual(links['location'], 'uncertain')
+            self.assertNotIn('cigs', links)
+        self.assertEqual(lookup('SN', 'Irisaŋrig', '1')['oracc_geonames'], 'Irisagrig[1]SN')
+        self.assertEqual(lookup('SN', 'Ar.bi₂.lum', '00'), lookup('SN', 'Urbilum', '1'))
+        self.assertEqual(lookup('SN', 'Zabala₃', '00'), lookup('SN', 'Zabalam', '1'))
+
+    def test_project_scope(self):
+        lagash = 'epsd2/admin/lagash2/qpn'
+        oakk = 'epsd2/admin/oakk/qpn'
+        self.assertEqual(lookup('SN', 'Ŋirsu', '1', lagash), lookup('SN', 'Ŋirsu', '1'))
+        self.assertEqual(lookup('SN', 'Umma', '1', oakk), lookup('SN', 'Umma', '1'))
+        self.assertIsNone(lookup('SN', 'Umma', '1', lagash))
+        self.assertIsNone(lookup('SN', 'Ŋirsu', '1', oakk))
+        self.assertIsNone(lookup('SN', 'Ŋirsu', '1', 'epsd2'))
+        self.assertIsNone(lookup('SN', 'Šušin', '1', lagash))
+
+    def test_article_citations_are_not_site_identifications(self):
+        citations = {
+            (ns, pos, cf, gw): (rid, title, url) for ns, pos, cf, gw, rid, title, url in references()
+        }
+        key = ('qpn', 'SN', 'Guʾabak', '1')
+        self.assertEqual(
+            citations[key],
+            (
+                '4786',
+                'D. O. Edzard, Guʾaba, RlA 3, p. 721',
+                'https://publikationen.badw.de/de/rla/a/3.738.jpg',
+            ),
+        )
+        self.assertIsNone(lookup(*key[1:]))
+        self.assertNotIn(('qpn', 'FN', 'ašag Guʾabak', '1'), citations)
+        self.assertNotIn(('qpn', 'AN', 'idub Guʾabak', '1'), citations)
+        self.assertIn(('qpn', 'SN', 'Uru', '0'), citations)
+        self.assertNotIn(('qpn', 'SN', 'Uru', '00'), citations)
+        self.assertEqual(citations['qpn', 'SN', 'Sabum', '1'][0], '10119')  # Sabum A, ED–Ur III
+        self.assertIn('Elamite homonym', citations['qpn', 'SN', 'Tuttul', '0'][1])
+
+    @unittest.skipUnless(os.getenv('GIRSU_RLA_INDEX'), 'set GIRSU_RLA_INDEX for the BAdW digital index')
+    def test_article_index(self):
+        data = json.loads(Path(os.environ['GIRSU_RLA_INDEX']).read_text(encoding='utf-8'))
+        rows = {str(r['DT_RowId']): r for r in data['data']}
+        for _, pos, cf, gw, rid, citation, url in references():
+            with self.subTest(headword=f'{cf}[{gw}]{pos}'):
+                row = rows[rid]
+                heading = row['0']['_'].split('</div>')[-1].strip()
+                lemma = heading.split(' <a')[0].split(' · ')[0]
+                self.assertIn(lemma, citation)
+                self.assertIn(f'RlA {int(row["5"]["_"])}, p. ', citation)
+                self.assertIn(f"'a/{url.split('/')[-1]}'", heading)
 
     def test_regions_and_rivers_have_no_site_codes(self):
         self.assertEqual(
@@ -89,6 +148,15 @@ class GeographyTests(unittest.TestCase):
             'P109985.7.1': 'Susa',
             'P109985.17.1': 'Susa',
             'P109985.11.2': None,
+            'P104888.11.2': 'Arbela',
+            'P111711.7.4': 'Pašime',
+            'P114985.7.1': 'Pašime',
+            'P102562.22.1': 'Irisagrig',
+            'P283844.11.3': 'Meluhha',
+            'P111693.6.1': 'Zabala',
+            'P206473.29.2': None,  # Sippar province
+            'P206473.10.5': None,  # Dintir in the province of Umma
+            'P111493.8.3': None,  # Hu-li₂-bar's domain, not Syrian Tuttul
         }
         with OraccArchive(os.environ['GIRSU_ORACC_ZIP']) as archive:
             for ref, label in examples.items():
@@ -99,6 +167,31 @@ class GeographyTests(unittest.TestCase):
                     result = lookup(a.pos, a.cf, a.gw)
                     self.assertEqual(result and result['label'], label)
 
+    @unittest.skipUnless(os.getenv('GIRSU_ORACC_ZIP'), 'set GIRSU_ORACC_ZIP for real exports')
+    def test_other_project_occurrences(self):
+        examples = {
+            'lagash2': {
+                'P340555.5.4': 'Girsu',
+                'P340555.7.1': 'Nigin',
+                'P114922.7.1': 'Susa',
+                'P114922.12.1': 'Susa',
+            },
+            'oakk': {'P200447.10.4': 'Umma'},
+        }
+        for name, refs in examples.items():
+            path = Path(os.environ['GIRSU_ORACC_ZIP']).with_name(f'epsd2-admin-{name}.zip')
+            project = f'epsd2/admin/{name}'
+            with self.subTest(project=project):
+                if not path.exists():
+                    self.skipTest(f'place {path.name} beside the Ur III archive')
+                with OraccArchive(path, project) as archive:
+                    for ref, label in refs.items():
+                        text = archive.text(ref.split('.')[0])
+                        (word,) = [w for w in text.words if w.ref == ref]
+                        (a,) = word.analyses
+                        result = lookup(a.pos, a.cf, a.gw, f'{project}/qpn')
+                        self.assertEqual(result['label'], label)
+
     @unittest.skipUnless(os.getenv('GIRSU_GAZETTEERS'), 'see docs/NAME_PLACES.md for files')
     def test_dedicated_glossaries(self):
         root = Path(os.environ['GIRSU_GAZETTEERS'])
@@ -108,7 +201,7 @@ class GeographyTests(unittest.TestCase):
                 if element.get('class') == 'body':
                     headwords.add(element.get('name').removeprefix(f'epsd2/admin/ur3/qpn-x-{glossary}/'))
                 element.clear()
-            for pos, cf, gw in PLACES:
+            for pos, cf, gw in PLACES.keys() | RLA.keys():
                 if pos in tags:
                     self.assertIn(f'{cf}[{gw}]{pos}', headwords)
 
@@ -232,9 +325,13 @@ class GeographyIntegrationTests(unittest.TestCase):
             {(p['scope'], p['owner'], p['entry'], p['role']) for p in village['related_paths']},
             {('inside', 'm3', 'entry1', 'source')},
         )
-        (institution,) = self.index.search(source='P101930', owner='m3', status='candidate')
+        (institution,) = self.index.search(source='P101930', owner='m3', status='supported')
         self.assertEqual(institution['category'], 'institution')
-        self.assertIsNone(institution['normalized'])
+        self.assertEqual(institution['method'], 'segmented_components')
+        self.assertEqual(institution['normalized'], 'idub eduru Nin.MAR.KI')
+        self.assertEqual(
+            {(p['entry'], p['role']) for p in institution['accounting']}, {('entry1', 'source')}
+        )
 
     def test_distinct_agricultural_locus_and_field(self):
         # The second word is E₂.gibil₄.le[00]SN in both texts.

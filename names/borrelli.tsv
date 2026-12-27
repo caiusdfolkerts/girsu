@@ -1,0 +1,12 @@
+source	line	start	end	raw	code	locator	reader_label	category	ref
+P109881	100	0	1	e2-gibil	borrelli:13	§2.1 n. 13, HLC 2 2, compare rev. i 18	e₂ gibil	institution	P109881.98.1
+P109881	107	0	1	e2-muru13	borrelli:13	§2.1 n. 13, HLC 2 2, compare rev. i 25	e₂ murub₄	institution	P109881.105.1
+P109881	110	0	1	e2-gu-la#	borrelli:13	§2.1 n. 13, HLC 2 2, compare rev. i 28	e₂ gu-la	institution	P109881.108.1
+P110327	9	1	2	e2-gibil	borrelli:13	§2.1 n. 13, HSS 4 54, compare obv. 5	e₂ gibil	institution	P110327.7.2
+P110327	10	1	2	e2-muru13	borrelli:13	§2.1 n. 13, HSS 4 54, compare obv. 6	e₂ murub₄	institution	P110327.8.2
+P110327	11	1	2	e2-gu-la	borrelli:13	§2.1 n. 13, HSS 4 54, compare obv. 7	e₂ gu-la	institution	P110327.9.2
+P111163	29	0	2	e2-gibil {d}ba-ba6	borrelli:13	§2.1 n. 13, ITT 3 5280, compare obv. i 24	e₂ gibil	institution	P111163.27.1
+P111163	31	0	2	e2-muru13 {d}ba-ba6	borrelli:13	§2.1 n. 13, ITT 3 5280, compare obv. i 26	e₂ murub₄	institution	P111163.29.1
+P111163	34	0	2	e2-gu-la {d}ba-ba6	borrelli:13	§2.1 n. 13, ITT 3 5280, compare obv. ii 2	e₂ gu-la	institution	P111163.32.1
+P111163	46	0	2	e2-muru13 {d}ba-ba6	borrelli:13	§2.1 n. 13, ITT 3 5280, compare obv. ii 14	e₂ murub₄	institution	P111163.44.1
+P111163	94	0	2	e2-gu-la {d}ba-ba6	borrelli:13	§2.1 n. 13, ITT 3 5280, compare rev. i 30	e₂ gu-la	institution	P111163.92.1

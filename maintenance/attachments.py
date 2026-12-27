@@ -1,4 +1,4 @@
-"""Share a single date or purpose assertion without coalescing any posting."""
+"""Check repeated assertions and share dates or purposes without coalescing postings."""
 
 from collections import Counter, defaultdict
 
@@ -57,6 +57,29 @@ def redundant_purposes(record):
                     yield f"duplicate purpose links {seen[scope]} and {link['id']} on {entry}"
                 else:
                     seen[scope] = link["id"]
+
+
+def redundant_items(record):
+    """Flag a bare copy of the same word and class with no independent use."""
+    uses = None
+    for entry in record["entries"]:
+        items = entry.get("items") or []
+        if len(items) < 2:
+            continue
+        by_word = defaultdict(list)
+        for item in items:
+            if item.get("designation") and item.get("type_id"):
+                key = item["type_id"], item["native_term_id"], tuple(item["designation"])
+                by_word[key].append(item)
+        for group in by_word.values():
+            if len(group) < 2:
+                continue
+            if uses is None:
+                uses = Counter(_strings(record))
+            for item in group:
+                if uses[item["id"]] == 1 and not item.get("attributes"):
+                    yield f"unattached duplicate item {item['id']} on {entry['id']}"
+                    break
 
 
 def share(record):

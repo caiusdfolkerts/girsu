@@ -46,6 +46,8 @@ Canonical serialization is checked before interpreting bytes. Original and suppo
 
 ## Distinctions preserved during validation
 
+* A selected item cannot absorb its entire amount as its designation. The [lexical checks](../maintenance/validator/item_words.py) distinguish a numeral inside a noun phrase, grade or vessel size from the measured amount itself.
+* Within one entry a bare, unreferenced copy with the same class, native term and designation anchors is a [duplicate](../maintenance/attachments.py). Keep separate occurrences on separate anchors, as at P317042 line 96. Two measurements may use the same word. A single GAN2-gu4 caption does not supply two land items or a separate ox count.
 * P203680 and P316507 retain more than one decomposition of a written recap. A membership can sit on a separate holder entry and target the recap measurement. The validator checks the actual target rather than assuming physical nesting always expresses ownership.
 * P316631 uses an amount with dimension `time` as a rate basis. A calendar duration's own `measurement_ref` must resolve to a measurement whose function is `duration`.
 * The [calendar checks](../maintenance/validator/temporal.py) reject a month or year designation consisting solely of an introductory marker or loss signs, including in an option. A readable fragment can remain. An intact single day ordinal can be checked arithmetically. Intervals and elapsed-day clauses need their own reading.

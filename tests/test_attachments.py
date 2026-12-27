@@ -1,7 +1,36 @@
 from copy import deepcopy
 import unittest
 
-from maintenance.attachments import redundant_purposes, share
+from maintenance.attachments import redundant_items, redundant_purposes, share
+
+
+class RepeatedItemTests(unittest.TestCase):
+    def setUp(self):
+        land = dict(type_id="land", native_term_id="atf:GAN2-gu4", designation=["field"])
+        self.one, self.two = (dict(land, id=key) for key in ("first", "second"))
+        self.entry = dict(id="posting", items=[self.one, self.two])
+        self.record = dict(entries=[self.entry])
+
+    def test_caption_copied_after_reclassification(self):
+        self.assertEqual(len(list(redundant_items(self.record))), 1)
+        self.entry["measurements"] = [dict(subject_ref="first")]
+        self.one["attributes"] = dict(status={"value": "local"})
+        self.assertEqual(list(redundant_items(self.record)),
+                         ["unattached duplicate item second on posting"])
+
+    def test_independent_reference_including_alternative(self):
+        self.entry["measurements"] = [dict(subject_ref="first")]
+        self.record["qualifications"] = [dict(alternatives=dict(options=[
+            dict(assignments=[dict(value="second")])]))]
+        self.assertFalse(list(redundant_items(self.record)))
+
+    def test_different_occurrences_and_scopes(self):
+        self.two["designation"] = ["other_field"]
+        self.assertFalse(list(redundant_items(self.record)))
+        self.two["designation"] = ["field"]
+        self.entry["items"].pop()
+        self.record["entries"].append(dict(id="other", items=[self.two]))
+        self.assertFalse(list(redundant_items(self.record)))
 
 
 class SharedAssertionTests(unittest.TestCase):

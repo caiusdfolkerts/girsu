@@ -131,7 +131,7 @@ def _check(record, index, step):
             f"{key}: changed day evidence")
 
 
-def repair(record, plan):
+def repair(record, plan, original=None):
     index = local_index(record)
     for step in plan:
         _check(record, index, step)

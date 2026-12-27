@@ -104,7 +104,7 @@ def _hold(record, index, step):
     return dict(id=key, assessment=q["id"], prior=axis, action="hold_dimension")
 
 
-def repair(record, plan):
+def repair(record, plan, original=None):
     """Preserve native components and prior evidence. Extend two supported readings."""
     sid = record["document"]["source_id"]
     index = local_index(record)

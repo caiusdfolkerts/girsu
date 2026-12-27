@@ -3,13 +3,16 @@
 from functools import cache
 from pathlib import Path
 
-from . import case_endings, classifications, correspondence, durations, oil, oil_denominations, oil_portions, option_rules
+from . import (
+    case_endings, classifications, correspondence, durations, local_designations,
+    oil, oil_denominations, oil_portions, option_rules, ordinals,
+)
 from .storage import canonical, digest, encode, require
 from .validator import _witness, local_index
 from .validator.search import loss_only
 
 
-def _unreadable(record, plan):
+def _unreadable(record, plan, original=None):
     """Retain every occurrence and split loss from any still-supported claim."""
     index = local_index(record)
     changes = []
@@ -66,17 +69,13 @@ def _unreadable_plans():
 def plans():
     """Each pass acts on one attested prior version, before incrementing its revision."""
     result = {}
-    for kind, repair, rows in [
-        ("correspondence", correspondence.repair, correspondence.decisions().items()),
-        ("unreadable", _unreadable, _unreadable_plans()),
-        ("oil", oil.repair, oil.decisions().items()),
-        ("oil_denominations", oil_denominations.repair, oil_denominations.decisions().items()),
-        ("oil_portions", oil_portions.repair, oil_portions.decisions().items()),
-        ("option_rules", option_rules.repair, option_rules.decisions().items()),
-        ("durations", durations.repair, durations.decisions().items()),
-        ("case_endings", case_endings.repair, case_endings.decisions().items()),
-        ("classifications", classifications.repair, classifications.decisions().items()),
-    ]:
+    modules = (
+        correspondence, oil, oil_denominations, oil_portions, option_rules,
+        durations, case_endings, classifications, local_designations, ordinals,
+    )
+    passes = [("unreadable", _unreadable, _unreadable_plans())]
+    passes.extend((m.__name__.rsplit(".", 1)[-1], m.repair, m.decisions().items()) for m in modules)
+    for kind, repair, rows in passes:
         for sid, (version, plan) in rows:
             expected, actions = result.setdefault(sid, (version, {}))
             require(version == expected and kind not in actions,
@@ -95,8 +94,7 @@ def successor(raw, original):
     _witness(doc, original)
     edits = {}
     for kind, (repair, plan) in selection[1].items():
-        args = (original,) if kind in {"case_endings", "classifications", "oil_denominations", "oil_portions"} else ()
-        edits[kind] = repair(record, plan, *args)
+        edits[kind] = repair(record, plan, original)
         require(edits[kind], f"{sid}: empty {kind} amendment")
     important = {q["id"] for q in record["qualifications"]
                  if q["support"] in {"ambiguous", "unresolved"} and q["impact"]}

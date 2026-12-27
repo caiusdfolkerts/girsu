@@ -66,7 +66,7 @@ def _named_pair(authority, first, second, reason, index, held):
     return left["evidence"] + right["evidence"]
 
 
-def repair(record, plan):
+def repair(record, plan, original=None):
     """Add the pinned measurement pairs and extend their existing assessments.
 
     Check the whole plan before mutating anything. A positive entry-level

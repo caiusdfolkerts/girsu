@@ -50,7 +50,7 @@ def _check(record, index, claim, option_id, key, rule):
     return target, binding
 
 
-def repair(record, plan):
+def repair(record, plan, original=None):
     """Add only the conditional rule, retaining every original field and hold."""
     index = local_index(record)
     changes = []

@@ -11,12 +11,57 @@ The [Part I lemma example](https://niekveldhuis.github.io/sumnet/PartI-ExtractLe
 **Why avoid automatic name generation.** [Niek Veldhuis’s Ur III Name Authority](https://github.com/niekveldhuis/UrIII-names/tree/6c297e34a6de8c123c873ae6072f272d35603b6b) lists CC BY-SA 4.0 for the name list and notebook. Its automated, tab-delimited output has 32,318 rows, including 7,405 dotted outputs counted as unnormalized by the notebook. It strips uncertainty and guesses classes from capitals and determinatives. For both P205120 spellings the [edited Drehem file](https://github.com/niekveldhuis/UrIII-names/blob/6c297e34a6de8c123c873ae6072f272d35603b6b/edited/Ur%2003%20PD%20PNs.atf#L3134-L3138) agrees with ePSD2, while [the automated result](https://github.com/niekveldhuis/UrIII-names/blob/6c297e34a6de8c123c873ae6072f272d35603b6b/output/UrIII-Names.csv#L15279-L15290) gives LuNinŋirsuk. P108876.12.1 has LuʾEridugak[0]PN despite the automatic SN from the final place determinative. [Edited line 4544](https://github.com/niekveldhuis/UrIII-names/blob/6c297e34a6de8c123c873ae6072f272d35603b6b/edited/Ur%2003%20PD%20PNs.atf#L4544) flags Urduna as uncertain. The Ur III corpus itself assigns ur-dun to both Ur.DUN[00]PN (P100147.17.6) and Urduna[0]PN (P111403.14.3). Compare these resources without transferring Drehem editorial choices to Girsu.
 
 In a [corpus comparison](../names/validation/README.md#supplementary-authority-comparison)
-the automatic list supplied a single parseable label for 52,383 personal
-mentions. Only 10,813 agreed exactly with ePSD2 on both citation form
-and class. The edited Drehem list supplied one label for 40,419 mentions,
-of which 24,046 agreed. The overlap differs between lists. The comparison
+the automatic list supplied a single parseable label for 53,158 direct
+personal mentions. Only 10,991 agreed exactly with ePSD2 on citation form
+and class. The edited Drehem list supplied one label for 41,092 mentions,
+of which 24,423 agreed. The overlap differs between lists. The comparison
 counts repeated occurrences, ignores guide words and uses strict character
-equality for citation forms. Neither list contributes labels to the index.
+equality for citation forms. Both lists stay in a separate comparison file.
+
+## Looking past a dotted form
+
+Of 81,339 supported personal mentions, 79,314 have a direct whole-word
+match and 20 a different division of the same writing. Another 1,814
+explicit local prefixes match the base of their own inflected word and
+109 have another uninflected attestation of that base. The last 82
+require a corroborated [sign reading](NAME_EDITIONS.md). All have a
+contextual authority entry. In 20,681 the published citation form still
+contains a period.
+
+Use the [search function](NAMES.md) to distinguish these comparisons.
+
+```sh
+girsu_names search --source P101830 --compare Namzitara
+girsu_names search --source P129868 --comparison boundary
+girsu_names search --source P100206 --parallel-label Aḫua
+girsu_names search --source P100206 --parallel-label Aḫu’a
+girsu_names search --source P107040 --edition-scope web --alternate Simu --status all
+```
+
+* `--compare` selects a literal writing in a named glossary entry.
+  Inspect the result for other entries and their word analyses on
+  other tablets. In P101830.65.2 the edition divides `nam-zi-tar-ra`
+  into a base `nam-zi-tar` and an ending. In P205742.12.2 the entire
+  word is the base of Namzitara. Preserve both analyses.
+* `--comparison boundary` finds a shorter Girsu search form within a
+  complete personal word. See the alternative in `inspect`. In P129868
+  m5 the whole word still reads Ur.mes.a. The other `--comparison`
+  choices use the vocabulary index's existing evidence for that field.
+* `--alternate` is a cited label on this occurrence. `--parallel-label`
+  searches names with the same writing and published word analysis on
+  another tablet carrying such a label. For example, P100206 m6 keeps
+  A.hu and shows two renderings on other tablets. These comparisons
+  reach 3,346 dotted mentions. Follow each citation to the tablet that
+  actually has it. See [translation checks](../names/validation/TRANSLATIONS.md).
+* The optional [publication concordance](../names/validation/CONCORDANCE.md)
+  makes 13,430 dotted mentions searchable by list spellings or labels,
+  including 2,050 with an undotted PN or RN in an edited file. This can
+  overlap the preceding comparisons. A shared writing alone leaves the
+  interpretation open.
+
+See also the [Ur III white paper](https://cdli.earth/articles/cdlj/2026-2),
+§§1.5.3 and 2.1.1–2.1.2, on recording written alternatives and the
+separate problem of identifying people.
 
 ## Regression cases
 
@@ -58,4 +103,4 @@ and give the archive-scoped entry, sense and form identifiers separately.
 To repeat, save each “One Big File” from the hub under its subglossary name
 (`qpn-x-people.html`, `qpn-x-places.html`, `qpn-x-waters.html`,
 `qpn-x-temple.html`, `qpn-x-divine.html`) and run
-`python3 -m names.validation.glossaries --lexical ../girsu-lexical.sqlite3 qpn-x-*.html`.
+`python3 -m names.validation.glossaries --lexical ../girsu-name-sources.sqlite3 qpn-x-*.html`.

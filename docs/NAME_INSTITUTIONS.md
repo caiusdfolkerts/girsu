@@ -15,20 +15,23 @@ checks the citation and both endpoints in
 the canonical and default readings. Inspecting the result retains the
 separate mentions and their accounting paths.
 
-[Notizia (2019), JCS 71, 11–34](https://doi.org/10.1086/703851) supplies
+[Palmiro Notizia, *How to “Institutionalize” a Household in Ur III Ĝirsu/Lagaš:
+The Case of the House of Ur-DUN*, JCS 71 (2019), 11–34](https://doi.org/10.1086/703851) supplies
 the English search label. [BDTNS 038828](https://bdtns.cesga.es/038828)
 credits his edition of P204404 on p. 27, no. 3. For P205975,
 [BDTNS 054648](https://bdtns.cesga.es/054648) credits his collation on
 p. 28 and numbers the expression line 5, where CDLI has line 4.
 The note on no. 6, obverse 4–5, cites PPAC 5, 578 as a parallel.
 The index marks this as a comparison. It leaves the identity of the
-estate and its owner open.
+estate and its owner open. Use the [search function](NAMES.md).
 
 ```sh
-python3 -m names search --category institution --name 'House of Ur-DUN'
-python3 -m names search --category institution --component Ur.DUN --status all
-python3 -m names search --category institution --pos TN
-python3 -m names search --source P204468 --category institution --component Ur.DUN --status candidate
+girsu_names search --category institution --name 'House of Ur-DUN' --count
+girsu_names search --category institution --component Ur.DUN --status all --source P113407
+girsu_names search --category institution --pos TN --reference george --limit 3
+girsu_names search --source P204468 --category institution --component Ur.DUN --status candidate
+girsu_names search --reference notizia --category institution --status all --count
+girsu_names search --reference year --category institution --count
 ```
 
 The second query also finds longer expressions such as
@@ -61,11 +64,16 @@ the annotation is Urduna[0]PN. This entry lists both `ur-dun` and
   [guide-word check](../names/institutions.py) leaves isolated occupational
   terms to vocabulary. An unsupported spelling stays a candidate.
   Class or edition disagreement stays visible, as with `e2-sukkal` tagged
-  PN in P102397. Missing, disjoint and partial-token spans remain open.
+  PN in P102397. A shortened final token needs the same published
+  base and explicit inflection. Disjoint pieces remain separate.
 - Additional TNs can be supported inside institutional mentions and in
   year formulas. A date formula gives no participation in a transaction.
   A second search finds é followed by PN, RN, DN, TN or SN on the same
-  line in both editions. Adjacency alone yields candidates.
+  line in both editions. Adjacency alone yields candidates. In 303
+  documents, 311 additional sequences have a full match to a reviewed
+  date, word offset, external year-name marking and catalogue year.
+  These include 214 with Šara, 92 with Puzrišdagan and five with Šulgir.
+  See [formula and passage checks](NAME_PASSAGES.md).
 - Search labels can coincide. In `e Namhani` the second word is a PN in
   P380103 and a TN in P206425. Check the word reference, tag and glossary
   entry before grouping results.
@@ -74,7 +82,7 @@ the annotation is Urduna[0]PN. This entry lists both `ur-dun` and
 
 [George's gazetteer in *House Most High*](https://www.academia.edu/105053982/House_Most_High_The_Temples_of_Ancient_Mesopotamia)
 is organized by ceremonial name. See his discussion of inclusion and
-multiple names at the start of Part Two. The [comparison table](../names/query.py)
+multiple names at the start of Part Two. The [comparison table](../names/references.py)
 uses full project headwords and cites catalogue numbers where legible
 in the digitized text. A lookup points to readings for comparison.
 It never transfers a location, owner, deity or building to a tablet.
@@ -114,6 +122,15 @@ words carry the ePSD2 year-name flag. The disagreement in P100958
 stays local to the annotated word. Elsewhere TN reports the ePSD2
 classification alone.
 
+The search filters distinguish `--reference george` for a complete
+headword, `--reference george-passage` for a cited passage and
+`--edition-scope temple_parallel --status all` for a separate royal
+parallel. Two publications of the Šulgi 10 composite, Q000964.7.1,
+give 92 comparisons for 46 candidates. They cannot settle each
+administrative reading. For a direct disagreement, see P110327.9.2.
+The noun `egula[prison]N` and the comparison with George no. 430
+and Borrelli remain visible together.
+
 ## Release checks
 
 The [author's copy](https://www.academia.edu/39755720/How_to_Institutionalize_a_Household_in_Ur_III_%C4%9Cirsu_Laga%C5%A1_The_Case_of_the_House_of_Ur_DUN)
@@ -143,20 +160,21 @@ ORACC words in this corpus. The XML and JSON entry identifiers differ
 for all 97, so this check compares the complete headword including guide word
 and class. The index retains the identifiers of the imported export.
 
-Of 5,818 institution mentions, 3,751 have supported correspondences,
-1,330 are candidates, 423 have conflicts and 314 remain unresolved.
-The 1,691 additional spans include 342 supported correspondences.
-The 431 supported whole TN words across these two groups have 21
-distinct Ur III headwords. Fourteen headwords, covering 424 of the
-431 occurrences, have references for comparison with George.
-Use `python3 -m names report` to separate methods and recalculate counts.
+Of 5,818 institution mentions, 4,119 have supported correspondences,
+1,026 are candidates, 411 have conflicts and 262 remain unresolved.
+The supported mentions include 98 TN words and 292 AN granary names,
+938 lexical analyses and 2,791 sequences. The 1,693 additional spans
+include 655 supported correspondences. Across both groups 438 supported
+whole TN words have 22 distinct Ur III headwords. Eighteen headwords,
+covering 434 occurrences, have references for comparison with George.
+Use `girsu_names report` to separate methods and recalculate counts.
 
 An independent scan of the witnesses found 100 adjacent, nondeleted
 pairs of `e2` and an attested spelling of `Ur.DUN[00]PN` on a numbered
-line in 99 source records. The index covers 66 as supported, 31 as
-candidates and 3 as conflicts. The test compares the exact set of
+line in 99 source records. The index covers 66 as supported, 30 as
+candidates and 4 as conflicts. The test compares the exact set of
 supported occurrences with the English name query.
-P202065 preserves the discrepancy `ur-dun` / `ur-DUN`.
+P202065 and P361969 preserve the discrepancy `ur-dun` / `ur-DUN`.
 P205955 reads `e2 <<e2>> ur-dun`. Both surviving words have contextual
 analyses in the place mention m1. The deletion interrupts the written
 pair, so it remains outside this count. Use

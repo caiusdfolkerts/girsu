@@ -33,6 +33,32 @@ The names database's `accounting` table materializes the same paths as `names.co
 
 Count entries by distinct source and entry ID within one view. Multiple paths can reach one entry. Group membership and a purpose reference confer no participant role. A `child_of` subject is the child. `seal_owner` identifies the owner named in a legend. Occupational vocabulary remains in the lexical layer.
 
+Search `--entry`, `--role`, `--kind` and `--path-qualification` together
+to require a single path. By default it must belong to the returned
+mention. Set `--anchor` to name a local mention and `--via` to follow
+the relation of the result to it. See the [search function](NAMES.md).
+
+```sh
+girsu_names search --source P100166 --anchor m18 --via evidence --pos FN
+girsu_names search --source P207512 --anchor m1 --via piece --role seal_owner
+girsu_names search --source P205975 --anchor m4 --via contains --entry entry2
+```
+
+* `equal`, `inside` and `contains` compare the returned span with
+  the anchor. Related paths retain the anchor's owner and scope.
+* `evidence` requires the exact full citation of a place assertion.
+  In P100166, m18 is shorter than the cited field name. The FN analysis
+  belongs to the wider expression and m18 keeps its conflict. Of 30,308
+  place paths, 30,055 have an exact single citation span.
+* `piece` finds a whole token of a discontinuous mention. P207512 m1
+  cites both the body and seal. The two word occurrences have distinct
+  references and no direct entry paths. The owner remains open.
+* `--qualification` selects a qualification of the returned mention.
+  `--path-qualification ambiguous` or `unresolved` selects a qualification
+  of the link or its scope. The default view retains qualifications on
+  4,440 paths. Inspect the field, record identifier and reasoning reference
+  before using any such link.
+
 `field_context` separately reports non-mention pointers covering an entire aligned token span. Scope `field` requires complete selected tokens. Scope `citation` records a code-only field's supporting passage. Neither assigns the field's role to a name within it. In P205975 the divine name at physical line 15, tokens [2, 3), occurs in the year formula. The date links cite the passage.
 
 ## Competing fields
@@ -45,16 +71,20 @@ attribute for sheep. These words have no separate Girsu name mention.
 
 The `other_field` method keeps a supplementary word open when the
 same contextual analysis covers a whole item, attribute, action, unit,
-native component or standard, month name, title or person status.
+native component or standard, month name, title or person status. It
+also checks purpose fields and unclassified participants and relations.
 Each result lists the corresponding field pointers in `other_fields`.
 This check excludes partial matches and spelling suggestions. It leaves
 intact separately designated mentions, such as the person in P100874 m1,
 and whole ORACC phrase annotations.
 
-The check yields 254 personal, 47 geographical and six divine candidates.
-One more word, P100908.14.2, retains a conflict between the PN tag and
-the manual MTAAC month tag. This is a precaution about the scope of
-name retrieval. It assigns no new meaning to the word.
+The check yields 463 personal, 53 geographical and six divine candidates.
+P100908.14.2 and P374252.4.1 retain disagreements with manual MTAAC tags.
+Other checks have distinct method names. For example, P130362 m3 names
+an office (`title`). Some additional PN words occupy a relationship or
+assessment (`local_term`). For `class_parallel` the same Ur III entry
+has an explicit contrary local designation and no personal mention.
+These cautions never assign a new meaning, occupation or identity.
 
 ## Validation
 

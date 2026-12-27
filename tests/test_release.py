@@ -58,6 +58,41 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unseen"):
             inspections.fresh_draw(pool, {p.source for p in chosen})
 
+    def test_round_exclusions_and_witnesses_are_replayed(self):
+        pool = [consistency.Profile(f"P{i}", f"v{i}", f"o{i}", "fresh", "complete", i, False)
+                for i in range(180)]
+        ordered = inspections.fresh_draw(pool, set(), len(pool))
+        initial = {("reading", 1): dict(source_id=ordered[0].source)}
+        expected = ["draw,position,source_id,version_hash,original_hash"]
+        skips = ["source_id,basis,round"]
+        for i in range(4):
+            start = 2 + i * 41
+            skips.append(f"{ordered[start].source},targeted,{i+1}")
+            for item in ordered[start+1:start+41]:
+                expected.append(f"holdout,{len(expected)},{item.source},{item.version},{item.original}")
+        with TemporaryDirectory() as output:
+            path = Path(output)
+            (path / "excluded.csv").write_text(f"source_id\n{ordered[1].source}\n")
+            holdout = path / "holdout.csv"
+            prior = path / "prior_readings.csv"
+            holdout.write_text("\n".join(expected))
+            prior.write_text("\n".join([skips[0], *reversed(skips[1:])]))
+            self.assertEqual(len(inspections.final_frame(path, pool, initial)), 161)
+            for extra, message in [(skips[1], "repeated"), ("missing,review,2", "unknown"),
+                                   (f"{ordered[3].source},named,3", "previously inspected"),
+                                   ("P1,review,5", "invalid"), ("P1,other,2", "invalid")]:
+                prior.write_text("\n".join(skips + [extra]))
+                with self.assertRaisesRegex(ValueError, message):
+                    inspections.final_frame(path, pool, initial)
+            prior.write_text("\n".join(skips))
+            holdout.write_text("\n".join(expected[:-1]))
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                inspections.final_frame(path, pool, initial)
+            expected[42] += "wrong"
+            holdout.write_text("\n".join(expected))
+            with self.assertRaisesRegex(ValueError, "holdout 42"):
+                inspections.final_frame(path, pool, initial)
+
     def test_original_cohort(self):
         baseline = dict(canonical=dict(state="accepted", work_kind="conversion", current_hash="v"),
                         current_decision={"decision": "ok"}, reconstruction91_origin=False)

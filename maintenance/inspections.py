@@ -1,4 +1,4 @@
-"""Reproduce the two reading frames against preserved versions and exact witnesses."""
+"""Reproduce the stratified reading and successive fresh draws against exact witnesses."""
 
 import csv
 import json
@@ -7,6 +7,9 @@ from pathlib import Path
 from girsu import Graph
 from . import consistency, provenance, registry
 from .storage import require, rows
+
+ROUNDS = 4
+BATCH = 40
 
 
 def baseline_profiles(root):
@@ -52,7 +55,7 @@ def original_frame(directory, profiles):
     return frame
 
 
-def fresh_draw(profiles, excluded, size=40):
+def fresh_draw(profiles, excluded, size=BATCH):
     """Skip prior readings in the frozen random order, without hand-picking replacements."""
     eligible = [p for p in profiles if p.source not in excluded]
     eligible.sort(key=lambda p: consistency.rank("girsu-v1.2-holdout-02", p.source))
@@ -61,16 +64,37 @@ def fresh_draw(profiles, excluded, size=40):
 
 
 def final_frame(directory, profiles, initial):
-    exclusions = _excluded(directory / "excluded.csv") | _excluded(directory / "prior_readings.csv")
+    excluded = _excluded(directory / "excluded.csv")
     frame = {k: row for k, row in initial.items() if k[0] == "reading"}
-    exclusions.update(row["source_id"] for row in frame.values())
+    excluded.update(row["source_id"] for row in frame.values())
+    prior = {n: [] for n in range(1, ROUNDS + 1)}
+    for row in _csv(directory / "prior_readings.csv"):
+        number = int(row["round"])
+        require(number in prior and row["basis"] in {"review", "named", "targeted"},
+                "invalid exclusion")
+        prior[number].append(row["source_id"])
     held = consistency.read_frame(directory / "holdout.csv")
-    require(len(held) == 40, "expected 40 fresh inspections")
-    for pos, item in enumerate(fresh_draw(profiles, exclusions), 1):
-        row = held["holdout", pos]
-        require(row["source_id"] == item.source and row["original_hash"] == item.original,
-                f"holdout {pos} does not reproduce")
+    pending = {item.source for item in profiles} - excluded
+    require(len(held) == ROUNDS * BATCH, "incomplete fresh inspection frame")
+    for number, removals in prior.items():
+        for sid in removals:
+            require(sid in pending, f"{sid}: repeated, unknown or previously inspected exclusion")
+            excluded.add(sid)
+            pending.remove(sid)
+        for pos, item in enumerate(fresh_draw(profiles, excluded), 1 + (number - 1) * BATCH):
+            row = held.get(("holdout", pos))
+            require(row and row["source_id"] == item.source and row["original_hash"] == item.original,
+                    f"holdout {pos} does not reproduce")
+            excluded.add(item.source)
+            pending.remove(item.source)
     return {**frame, **held}
+
+
+def selected_chain(graph, source_id):
+    source = graph.source(source_id)
+    steps = source["ledger"].get("maintenance", {}).get("steps", [])
+    return [provenance.baseline_source(source)["current_version_hash"],
+            *(step["version_hash"] for step in steps)]
 
 
 def followups(directory, graph):
@@ -82,8 +106,7 @@ def followups(directory, graph):
             require(note["assessment"] in {"defect", "divergent", "qualified", "supported", "unresolved"}
                     and note["note"].strip() and note["check"].strip() and note["pointers"],
                     f"incomplete inspection in {path}")
-            if note["assessment"] in {"defect", "unresolved"}:
-                problems[note["source_id"]] = note
+            problems[note["source_id"]] = note
     outcomes = {}
     for row in _csv(directory / "followups.csv"):
         sid = row["source_id"]
@@ -91,17 +114,15 @@ def followups(directory, graph):
         note = problems.pop(sid)
         old = note["version_hash"]
         new, result = row["version_hash"], row["result"]
-        change = "corrected" if note["assessment"] == "defect" else "clarified"
+        change = "clarified" if note["assessment"] == "unresolved" else "corrected"
         require(row["resolution"].strip() and result in {change, "reconsidered"}
                 and (result != change or old != new), f"{sid}: missing resolution")
-        source = graph.source(sid)
-        steps = source["ledger"].get("maintenance", {}).get("steps", [])
-        chain = [provenance.baseline_source(source)["current_version_hash"],
-                 *(step["version_hash"] for step in steps)]
+        chain = selected_chain(graph, sid)
         require(new in chain and old in chain and chain.index(new) >= chain.index(old),
                 f"{sid}: resolution outside the selected chain")
         outcomes[result] = outcomes.get(result, 0) + 1
-    require(not problems, f"unresolved sample findings: {sorted(problems)}")
+    outstanding = [s for s, note in problems.items() if note["assessment"] in {"defect", "unresolved"}]
+    require(not outstanding, f"unresolved sample findings: {sorted(outstanding)}")
     return outcomes
 
 
@@ -113,7 +134,15 @@ def validate(root):
     graph = Graph(root)
     counts, missing = consistency.verify_inspections(directory, frame, graph)
     require(not missing, f"unassessed sample positions: {sorted(missing)}")
+    for row in frame.values():
+        sid = row["source_id"]
+        require(row["version_hash"] in selected_chain(graph, sid), f"{sid}: unselected sample version")
     results = {draw: {label: n for (group, label), n in counts.items() if group == draw}
                for draw in ("reading", "holdout")}
-    return dict(results, followups=followups(directory, graph), replacements=sum(
-        row["source_id"] != initial[k]["source_id"] for k, row in frame.items()))
+    reserved = {row["source_id"] for (draw, _), row in initial.items() if draw == "holdout"}
+    first = {frame["holdout", i]["source_id"] for i in range(1, BATCH + 1)}
+    return dict(results, followups=followups(directory, graph), replacements=len(first - reserved))
+
+
+if __name__ == "__main__":
+    print(json.dumps(validate(Path(__file__).resolve().parents[1]), sort_keys=True))

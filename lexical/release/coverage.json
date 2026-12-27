@@ -1,0 +1,2766 @@
+{
+  "alignments": [
+    {
+      "external_words": 26272,
+      "groups": 24728,
+      "local_tokens": 27955,
+      "marked_groups": 2988,
+      "match": "conflict"
+    },
+    {
+      "external_words": 857816,
+      "groups": 857816,
+      "local_tokens": 857816,
+      "marked_groups": 54249,
+      "match": "exact"
+    },
+    {
+      "external_words": 44537,
+      "groups": 41732,
+      "local_tokens": 45692,
+      "marked_groups": 32133,
+      "match": "lost"
+    },
+    {
+      "external_words": 23938,
+      "groups": 15182,
+      "local_tokens": 22438,
+      "marked_groups": 1597,
+      "match": "segmented"
+    }
+  ],
+  "annotations": [
+    {
+      "defined": 0,
+      "kind": "mtaac",
+      "linked_forms": 0,
+      "nodes": 3281
+    },
+    {
+      "defined": 12461,
+      "kind": "psu",
+      "linked_forms": 12461,
+      "nodes": 12461
+    },
+    {
+      "defined": 639260,
+      "kind": "word",
+      "linked_forms": 639260,
+      "nodes": 957143
+    }
+  ],
+  "by_field": [
+    {
+      "expressions": 6,
+      "fields": 19,
+      "kind": "action",
+      "location": "ambiguous",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 0,
+      "fields": 124038,
+      "kind": "action",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 68,
+      "fields": 145,
+      "kind": "action",
+      "location": "localized",
+      "marked": 20,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 153,
+      "fields": 205,
+      "kind": "action",
+      "location": "localized",
+      "marked": 60,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 1334,
+      "fields": 4969,
+      "kind": "action",
+      "location": "localized",
+      "marked": 610,
+      "resolution": "context"
+    },
+    {
+      "expressions": 4,
+      "fields": 5,
+      "kind": "action",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 3,
+      "fields": 4,
+      "kind": "action",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 90,
+      "fields": 97,
+      "kind": "action",
+      "location": "localized",
+      "marked": 59,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 27,
+      "fields": 32,
+      "kind": "action",
+      "location": "localized",
+      "marked": 17,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 174,
+      "kind": "action",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 662,
+      "fields": 1019,
+      "kind": "action",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 0,
+      "fields": 410,
+      "kind": "attribute.age_class",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 26,
+      "fields": 108,
+      "kind": "attribute.age_class",
+      "location": "exact",
+      "marked": 27,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 6,
+      "fields": 18,
+      "kind": "attribute.age_class",
+      "location": "exact",
+      "marked": 1,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 84,
+      "fields": 873,
+      "kind": "attribute.age_class",
+      "location": "exact",
+      "marked": 47,
+      "resolution": "context"
+    },
+    {
+      "expressions": 10,
+      "fields": 284,
+      "kind": "attribute.age_class",
+      "location": "exact",
+      "marked": 7,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 17,
+      "fields": 169,
+      "kind": "attribute.age_class",
+      "location": "exact",
+      "marked": 13,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 14,
+      "fields": 78,
+      "kind": "attribute.age_class",
+      "location": "exact",
+      "marked": 6,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 8,
+      "fields": 31,
+      "kind": "attribute.age_class",
+      "location": "exact",
+      "marked": 2,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 26,
+      "kind": "attribute.age_class",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 0,
+      "fields": 290,
+      "kind": "attribute.grade",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 18,
+      "fields": 72,
+      "kind": "attribute.grade",
+      "location": "exact",
+      "marked": 12,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 38,
+      "fields": 173,
+      "kind": "attribute.grade",
+      "location": "exact",
+      "marked": 25,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 107,
+      "fields": 406,
+      "kind": "attribute.grade",
+      "location": "exact",
+      "marked": 55,
+      "resolution": "context"
+    },
+    {
+      "expressions": 11,
+      "fields": 60,
+      "kind": "attribute.grade",
+      "location": "exact",
+      "marked": 3,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 5,
+      "fields": 6,
+      "kind": "attribute.grade",
+      "location": "exact",
+      "marked": 1,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 46,
+      "fields": 172,
+      "kind": "attribute.grade",
+      "location": "exact",
+      "marked": 37,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 24,
+      "fields": 225,
+      "kind": "attribute.grade",
+      "location": "exact",
+      "marked": 20,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 10,
+      "kind": "attribute.grade",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 2,
+      "fields": 2,
+      "kind": "attribute.grade",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "attribute.material",
+      "location": "ambiguous",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 6,
+      "fields": 22,
+      "kind": "attribute.material",
+      "location": "exact",
+      "marked": 11,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 12,
+      "fields": 20,
+      "kind": "attribute.material",
+      "location": "exact",
+      "marked": 5,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 86,
+      "fields": 753,
+      "kind": "attribute.material",
+      "location": "exact",
+      "marked": 38,
+      "resolution": "context"
+    },
+    {
+      "expressions": 3,
+      "fields": 4,
+      "kind": "attribute.material",
+      "location": "exact",
+      "marked": 2,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "attribute.material",
+      "location": "exact",
+      "marked": 0,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 8,
+      "fields": 153,
+      "kind": "attribute.material",
+      "location": "exact",
+      "marked": 152,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "attribute.material",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "context"
+    },
+    {
+      "expressions": 0,
+      "fields": 2,
+      "kind": "attribute.material",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 4,
+      "fields": 31,
+      "kind": "attribute.material",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 97,
+      "fields": 524,
+      "kind": "attribute.quality",
+      "location": "exact",
+      "marked": 47,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 186,
+      "fields": 942,
+      "kind": "attribute.quality",
+      "location": "exact",
+      "marked": 84,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 568,
+      "fields": 3317,
+      "kind": "attribute.quality",
+      "location": "exact",
+      "marked": 184,
+      "resolution": "context"
+    },
+    {
+      "expressions": 9,
+      "fields": 23,
+      "kind": "attribute.quality",
+      "location": "exact",
+      "marked": 2,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 14,
+      "fields": 21,
+      "kind": "attribute.quality",
+      "location": "exact",
+      "marked": 3,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 48,
+      "fields": 180,
+      "kind": "attribute.quality",
+      "location": "exact",
+      "marked": 23,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 38,
+      "fields": 228,
+      "kind": "attribute.quality",
+      "location": "exact",
+      "marked": 40,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 3,
+      "fields": 7,
+      "kind": "attribute.quality",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "context"
+    },
+    {
+      "expressions": 0,
+      "fields": 27,
+      "kind": "attribute.quality",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 4,
+      "fields": 7,
+      "kind": "attribute.quality",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 6,
+      "fields": 42,
+      "kind": "attribute.sex",
+      "location": "exact",
+      "marked": 2,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 5,
+      "fields": 9,
+      "kind": "attribute.sex",
+      "location": "exact",
+      "marked": 1,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 91,
+      "fields": 2426,
+      "kind": "attribute.sex",
+      "location": "exact",
+      "marked": 121,
+      "resolution": "context"
+    },
+    {
+      "expressions": 8,
+      "fields": 121,
+      "kind": "attribute.sex",
+      "location": "exact",
+      "marked": 103,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 5,
+      "fields": 6,
+      "kind": "attribute.sex",
+      "location": "exact",
+      "marked": 4,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 1,
+      "kind": "attribute.sex",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 4,
+      "fields": 39,
+      "kind": "attribute.sex",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 3,
+      "fields": 5,
+      "kind": "attribute.species",
+      "location": "exact",
+      "marked": 1,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 2,
+      "fields": 2,
+      "kind": "attribute.species",
+      "location": "exact",
+      "marked": 2,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 22,
+      "fields": 123,
+      "kind": "attribute.species",
+      "location": "exact",
+      "marked": 4,
+      "resolution": "context"
+    },
+    {
+      "expressions": 2,
+      "fields": 2,
+      "kind": "attribute.species",
+      "location": "exact",
+      "marked": 0,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "attribute.species",
+      "location": "exact",
+      "marked": 1,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 3,
+      "kind": "attribute.species",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 114,
+      "fields": 253,
+      "kind": "attribute.status",
+      "location": "exact",
+      "marked": 24,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 224,
+      "fields": 485,
+      "kind": "attribute.status",
+      "location": "exact",
+      "marked": 85,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 1526,
+      "fields": 7710,
+      "kind": "attribute.status",
+      "location": "exact",
+      "marked": 684,
+      "resolution": "context"
+    },
+    {
+      "expressions": 21,
+      "fields": 88,
+      "kind": "attribute.status",
+      "location": "exact",
+      "marked": 5,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 58,
+      "fields": 237,
+      "kind": "attribute.status",
+      "location": "exact",
+      "marked": 12,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 199,
+      "fields": 368,
+      "kind": "attribute.status",
+      "location": "exact",
+      "marked": 152,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 50,
+      "fields": 142,
+      "kind": "attribute.status",
+      "location": "exact",
+      "marked": 96,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 1,
+      "fields": 2,
+      "kind": "attribute.status",
+      "location": "localized",
+      "marked": 2,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 0,
+      "fields": 21,
+      "kind": "attribute.status",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 7,
+      "fields": 9,
+      "kind": "attribute.status",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 0,
+      "fields": 124353,
+      "kind": "date_link",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 0,
+      "fields": 28,
+      "kind": "date_link",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 745,
+      "fields": 2715,
+      "kind": "item",
+      "location": "exact",
+      "marked": 560,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 2075,
+      "fields": 4799,
+      "kind": "item",
+      "location": "exact",
+      "marked": 753,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 8323,
+      "fields": 126624,
+      "kind": "item",
+      "location": "exact",
+      "marked": 8759,
+      "resolution": "context"
+    },
+    {
+      "expressions": 207,
+      "fields": 942,
+      "kind": "item",
+      "location": "exact",
+      "marked": 127,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 374,
+      "fields": 1186,
+      "kind": "item",
+      "location": "exact",
+      "marked": 105,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 1853,
+      "fields": 3307,
+      "kind": "item",
+      "location": "exact",
+      "marked": 1226,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 784,
+      "fields": 1623,
+      "kind": "item",
+      "location": "exact",
+      "marked": 1037,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 25832,
+      "kind": "item",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 1620,
+      "fields": 6112,
+      "kind": "mention",
+      "location": "exact",
+      "marked": 3614,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 2263,
+      "fields": 3725,
+      "kind": "mention",
+      "location": "exact",
+      "marked": 883,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 26165,
+      "fields": 125845,
+      "kind": "mention",
+      "location": "exact",
+      "marked": 13399,
+      "resolution": "context"
+    },
+    {
+      "expressions": 1615,
+      "fields": 3362,
+      "kind": "mention",
+      "location": "exact",
+      "marked": 1835,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 57,
+      "fields": 71,
+      "kind": "mention",
+      "location": "exact",
+      "marked": 43,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 1179,
+      "fields": 1407,
+      "kind": "mention",
+      "location": "exact",
+      "marked": 1035,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 4357,
+      "fields": 8907,
+      "kind": "mention",
+      "location": "exact",
+      "marked": 6920,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 12,
+      "fields": 19,
+      "kind": "month_name",
+      "location": "ambiguous",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 52,
+      "fields": 339,
+      "kind": "month_name",
+      "location": "localized",
+      "marked": 17,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 34,
+      "fields": 52,
+      "kind": "month_name",
+      "location": "localized",
+      "marked": 13,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 441,
+      "fields": 11096,
+      "kind": "month_name",
+      "location": "localized",
+      "marked": 465,
+      "resolution": "context"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "month_name",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 2,
+      "fields": 2,
+      "kind": "month_name",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 15,
+      "fields": 15,
+      "kind": "month_name",
+      "location": "localized",
+      "marked": 14,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 29,
+      "fields": 87,
+      "kind": "month_name",
+      "location": "localized",
+      "marked": 75,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 213,
+      "kind": "month_name",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 53,
+      "fields": 1429,
+      "kind": "month_name",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 8,
+      "fields": 59,
+      "kind": "native_component",
+      "location": "exact",
+      "marked": 41,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 3,
+      "fields": 84,
+      "kind": "native_component",
+      "location": "exact",
+      "marked": 16,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 42,
+      "fields": 543,
+      "kind": "native_component",
+      "location": "exact",
+      "marked": 34,
+      "resolution": "context"
+    },
+    {
+      "expressions": 2,
+      "fields": 8,
+      "kind": "native_component",
+      "location": "exact",
+      "marked": 1,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 1,
+      "fields": 6,
+      "kind": "native_component",
+      "location": "exact",
+      "marked": 0,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 1,
+      "fields": 31,
+      "kind": "native_component",
+      "location": "exact",
+      "marked": 31,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 251,
+      "fields": 11825,
+      "kind": "native_component",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 9,
+      "fields": 739,
+      "kind": "native_standard",
+      "location": "exact",
+      "marked": 547,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 3,
+      "fields": 4,
+      "kind": "native_standard",
+      "location": "exact",
+      "marked": 4,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 84,
+      "fields": 7015,
+      "kind": "native_standard",
+      "location": "exact",
+      "marked": 467,
+      "resolution": "context"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "native_standard",
+      "location": "exact",
+      "marked": 0,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 9,
+      "fields": 10,
+      "kind": "native_standard",
+      "location": "exact",
+      "marked": 3,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 7,
+      "fields": 14,
+      "kind": "native_standard",
+      "location": "exact",
+      "marked": 5,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 5,
+      "fields": 9,
+      "kind": "native_standard",
+      "location": "exact",
+      "marked": 7,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 783,
+      "kind": "occurrence",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "occurrence",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "occurrence",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "occurrence",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 0,
+      "fields": 18,
+      "kind": "occurrence",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 2,
+      "fields": 3,
+      "kind": "participant",
+      "location": "ambiguous",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 0,
+      "fields": 148048,
+      "kind": "participant",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 37,
+      "fields": 202,
+      "kind": "participant",
+      "location": "localized",
+      "marked": 13,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 62,
+      "fields": 117,
+      "kind": "participant",
+      "location": "localized",
+      "marked": 17,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 945,
+      "fields": 9586,
+      "kind": "participant",
+      "location": "localized",
+      "marked": 580,
+      "resolution": "context"
+    },
+    {
+      "expressions": 6,
+      "fields": 25,
+      "kind": "participant",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "participant",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 35,
+      "fields": 38,
+      "kind": "participant",
+      "location": "localized",
+      "marked": 29,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 31,
+      "fields": 46,
+      "kind": "participant",
+      "location": "localized",
+      "marked": 32,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 521,
+      "kind": "participant",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 2286,
+      "fields": 10645,
+      "kind": "participant",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 0,
+      "fields": 30330,
+      "kind": "place_link",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 0,
+      "fields": 49,
+      "kind": "place_link",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 39,
+      "fields": 83,
+      "kind": "purpose",
+      "location": "ambiguous",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 328,
+      "fields": 478,
+      "kind": "purpose",
+      "location": "localized",
+      "marked": 89,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 465,
+      "fields": 606,
+      "kind": "purpose",
+      "location": "localized",
+      "marked": 141,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 4604,
+      "fields": 10725,
+      "kind": "purpose",
+      "location": "localized",
+      "marked": 1048,
+      "resolution": "context"
+    },
+    {
+      "expressions": 19,
+      "fields": 22,
+      "kind": "purpose",
+      "location": "localized",
+      "marked": 7,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 286,
+      "fields": 430,
+      "kind": "purpose",
+      "location": "localized",
+      "marked": 60,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 910,
+      "fields": 1048,
+      "kind": "purpose",
+      "location": "localized",
+      "marked": 388,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 50,
+      "fields": 65,
+      "kind": "purpose",
+      "location": "localized",
+      "marked": 24,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 1,
+      "kind": "purpose",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 162,
+      "fields": 319,
+      "kind": "purpose",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 0,
+      "fields": 22951,
+      "kind": "purpose_link",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 0,
+      "fields": 34558,
+      "kind": "relation",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 0,
+      "fields": 4,
+      "kind": "relation",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 42,
+      "fields": 78,
+      "kind": "relation_label",
+      "location": "ambiguous",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 1486,
+      "fields": 2269,
+      "kind": "relation_label",
+      "location": "localized",
+      "marked": 734,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 3129,
+      "fields": 4847,
+      "kind": "relation_label",
+      "location": "localized",
+      "marked": 1185,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 12535,
+      "fields": 41106,
+      "kind": "relation_label",
+      "location": "localized",
+      "marked": 4535,
+      "resolution": "context"
+    },
+    {
+      "expressions": 95,
+      "fields": 187,
+      "kind": "relation_label",
+      "location": "localized",
+      "marked": 38,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 1131,
+      "fields": 1644,
+      "kind": "relation_label",
+      "location": "localized",
+      "marked": 223,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 5237,
+      "fields": 6556,
+      "kind": "relation_label",
+      "location": "localized",
+      "marked": 3322,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 974,
+      "fields": 2918,
+      "kind": "relation_label",
+      "location": "localized",
+      "marked": 2260,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 2,
+      "kind": "relation_label",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 11775,
+      "fields": 39321,
+      "kind": "relation_label",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 30,
+      "fields": 57,
+      "kind": "relation_value",
+      "location": "ambiguous",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 2949,
+      "fields": 4861,
+      "kind": "relation_value",
+      "location": "localized",
+      "marked": 1543,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 7202,
+      "fields": 10440,
+      "kind": "relation_value",
+      "location": "localized",
+      "marked": 2739,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 19352,
+      "fields": 86306,
+      "kind": "relation_value",
+      "location": "localized",
+      "marked": 9561,
+      "resolution": "context"
+    },
+    {
+      "expressions": 259,
+      "fields": 565,
+      "kind": "relation_value",
+      "location": "localized",
+      "marked": 127,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 2461,
+      "fields": 3652,
+      "kind": "relation_value",
+      "location": "localized",
+      "marked": 523,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 11938,
+      "fields": 15700,
+      "kind": "relation_value",
+      "location": "localized",
+      "marked": 6756,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 1452,
+      "fields": 4475,
+      "kind": "relation_value",
+      "location": "localized",
+      "marked": 3263,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 261,
+      "kind": "relation_value",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 1051,
+      "fields": 2258,
+      "kind": "relation_value",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 0,
+      "fields": 204194,
+      "kind": "unit",
+      "location": "code_only",
+      "marked": 0,
+      "resolution": "code_only"
+    },
+    {
+      "expressions": 39,
+      "fields": 878,
+      "kind": "unit",
+      "location": "exact",
+      "marked": 724,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 47,
+      "fields": 1617,
+      "kind": "unit",
+      "location": "exact",
+      "marked": 148,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 235,
+      "fields": 11630,
+      "kind": "unit",
+      "location": "exact",
+      "marked": 532,
+      "resolution": "context"
+    },
+    {
+      "expressions": 8,
+      "fields": 172,
+      "kind": "unit",
+      "location": "exact",
+      "marked": 131,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "unit",
+      "location": "exact",
+      "marked": 0,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 19,
+      "fields": 255,
+      "kind": "unit",
+      "location": "exact",
+      "marked": 22,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 20,
+      "fields": 250,
+      "kind": "unit",
+      "location": "exact",
+      "marked": 240,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "unit",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 2,
+      "fields": 11,
+      "kind": "unit",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "context"
+    },
+    {
+      "expressions": 0,
+      "fields": 23442,
+      "kind": "unit",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 3,
+      "fields": 7,
+      "kind": "unit",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    },
+    {
+      "expressions": 17,
+      "fields": 19,
+      "kind": "year_formula",
+      "location": "ambiguous",
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 248,
+      "fields": 512,
+      "kind": "year_formula",
+      "location": "localized",
+      "marked": 81,
+      "resolution": "ambiguous"
+    },
+    {
+      "expressions": 246,
+      "fields": 777,
+      "kind": "year_formula",
+      "location": "localized",
+      "marked": 140,
+      "resolution": "conflict"
+    },
+    {
+      "expressions": 2502,
+      "fields": 10953,
+      "kind": "year_formula",
+      "location": "localized",
+      "marked": 1415,
+      "resolution": "context"
+    },
+    {
+      "expressions": 1,
+      "fields": 1,
+      "kind": "year_formula",
+      "location": "localized",
+      "marked": 0,
+      "resolution": "dictionary"
+    },
+    {
+      "expressions": 25,
+      "fields": 29,
+      "kind": "year_formula",
+      "location": "localized",
+      "marked": 7,
+      "resolution": "mixed"
+    },
+    {
+      "expressions": 510,
+      "fields": 888,
+      "kind": "year_formula",
+      "location": "localized",
+      "marked": 308,
+      "resolution": "partial"
+    },
+    {
+      "expressions": 9,
+      "fields": 9,
+      "kind": "year_formula",
+      "location": "localized",
+      "marked": 5,
+      "resolution": "unresolved"
+    },
+    {
+      "expressions": 0,
+      "fields": 229,
+      "kind": "year_formula",
+      "location": "missing",
+      "marked": 0,
+      "resolution": "missing"
+    },
+    {
+      "expressions": 318,
+      "fields": 626,
+      "kind": "year_formula",
+      "location": "nonliteral",
+      "marked": 0,
+      "resolution": "nonliteral"
+    }
+  ],
+  "canonical_target": {
+    "all_context": 126624,
+    "all_context_unmarked": 117865,
+    "any_context": 134060,
+    "designations": 141196,
+    "expressions": 13762,
+    "types_with_complete_example": 8323,
+    "whole_context": 109506,
+    "with_compound": 480,
+    "with_determinative_variant": 765,
+    "with_dictionary": 4198,
+    "with_pos_only_component": 4922,
+    "with_sign_variant": 2154
+  },
+  "current_target": {
+    "all_context": 126624,
+    "all_context_unmarked": 117865,
+    "any_context": 134060,
+    "designations": 141196,
+    "expressions": 13762,
+    "types_with_complete_example": 8323,
+    "whole_context": 109506,
+    "with_compound": 480,
+    "with_determinative_variant": 765,
+    "with_dictionary": 4198,
+    "with_pos_only_component": 4922,
+    "with_sign_variant": 2154
+  },
+  "dictionary": [
+    {
+      "entries": 15940,
+      "namespace": "epsd2",
+      "oids": 15940
+    },
+    {
+      "entries": 1226,
+      "namespace": "epsd2/admin/lagash2/qpn",
+      "oids": 0
+    },
+    {
+      "entries": 820,
+      "namespace": "epsd2/admin/lagash2/sux",
+      "oids": 819
+    },
+    {
+      "entries": 8577,
+      "namespace": "epsd2/admin/oakk/qpn",
+      "oids": 0
+    },
+    {
+      "entries": 1536,
+      "namespace": "epsd2/admin/oakk/sux",
+      "oids": 1535
+    },
+    {
+      "entries": 29285,
+      "namespace": "qpn",
+      "oids": 0
+    },
+    {
+      "entries": 2716,
+      "namespace": "sux",
+      "oids": 2715
+    }
+  ],
+  "documents": {
+    "catalogue": 17784,
+    "current": 18409,
+    "oracc": 17784,
+    "with_bdtns_id": 16330,
+    "with_words": 17769
+  },
+  "examples": [
+    {
+      "expression": "GAN2",
+      "fields": 95,
+      "marked": 2,
+      "resolution": "ambiguous"
+    },
+    {
+      "expression": "GAN2",
+      "fields": 16,
+      "marked": 0,
+      "resolution": "conflict"
+    },
+    {
+      "expression": "GAN2",
+      "fields": 5609,
+      "marked": 113,
+      "resolution": "context"
+    },
+    {
+      "expression": "siki mug",
+      "fields": 57,
+      "marked": 0,
+      "resolution": "context"
+    },
+    {
+      "expression": "siki#-bi",
+      "fields": 420,
+      "marked": 420,
+      "resolution": "context"
+    },
+    {
+      "expression": "siki-gi",
+      "fields": 1,
+      "marked": 0,
+      "resolution": "conflict"
+    },
+    {
+      "expression": "siki-gi",
+      "fields": 114,
+      "marked": 0,
+      "resolution": "context"
+    },
+    {
+      "expression": "sze-bi",
+      "fields": 38,
+      "marked": 0,
+      "resolution": "ambiguous"
+    },
+    {
+      "expression": "sze-bi",
+      "fields": 1,
+      "marked": 0,
+      "resolution": "conflict"
+    },
+    {
+      "expression": "sze-bi",
+      "fields": 5242,
+      "marked": 5,
+      "resolution": "context"
+    },
+    {
+      "expression": "udu",
+      "fields": 60,
+      "marked": 2,
+      "resolution": "ambiguous"
+    },
+    {
+      "expression": "udu",
+      "fields": 3,
+      "marked": 0,
+      "resolution": "conflict"
+    },
+    {
+      "expression": "udu",
+      "fields": 3524,
+      "marked": 48,
+      "resolution": "context"
+    }
+  ],
+  "gaps": [
+    {
+      "example": "P102841",
+      "expression": "sze",
+      "fields": 537,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P106928",
+      "expression": "kasz saga",
+      "fields": 341,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P102521",
+      "expression": "[...]",
+      "fields": 282,
+      "resolution": "unresolved"
+    },
+    {
+      "example": "P100855",
+      "expression": "zi3",
+      "fields": 280,
+      "resolution": "dictionary"
+    },
+    {
+      "example": "P102400",
+      "expression": "gurusz u4 1(disz)-sze3",
+      "fields": 153,
+      "resolution": "partial"
+    },
+    {
+      "example": "P100939",
+      "expression": "tug2 nig2-lam2",
+      "fields": 135,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P100926",
+      "expression": "nig2-ar3-ra saga",
+      "fields": 132,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P100855",
+      "expression": "ninda",
+      "fields": 131,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P108486",
+      "expression": "tug2",
+      "fields": 130,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P100891",
+      "expression": "gu4 1(disz)",
+      "fields": 119,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P108585",
+      "expression": "tug2 3(disz)-kam us2",
+      "fields": 109,
+      "resolution": "partial"
+    },
+    {
+      "example": "P106963",
+      "expression": "kasz",
+      "fields": 103,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P113484",
+      "expression": "gurusz",
+      "fields": 102,
+      "resolution": "dictionary"
+    },
+    {
+      "example": "P110260",
+      "expression": "GAN2",
+      "fields": 95,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P108840",
+      "expression": "tug2 4(disz)-kam us2",
+      "fields": 91,
+      "resolution": "partial"
+    },
+    {
+      "example": "P100888",
+      "expression": "tug2 usz-bar",
+      "fields": 89,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P108486",
+      "expression": "tug2",
+      "fields": 88,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P102517",
+      "expression": "gu4",
+      "fields": 83,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P100941",
+      "expression": "ninda saga",
+      "fields": 77,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P100942",
+      "expression": "dida saga",
+      "fields": 76,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P108478",
+      "expression": "ab2 1(disz)",
+      "fields": 75,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P110512",
+      "expression": "u4 2(disz)-kam",
+      "fields": 72,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P108478",
+      "expression": "gu4 2(disz)",
+      "fields": 71,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P108478",
+      "expression": "ab2 2(disz)",
+      "fields": 66,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P105769",
+      "expression": "dug dida saga",
+      "fields": 64,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P105782",
+      "expression": "i3",
+      "fields": 63,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P105236",
+      "expression": "tug2 guz-za 4(disz)-kam us2",
+      "fields": 60,
+      "resolution": "partial"
+    },
+    {
+      "example": "P102777",
+      "expression": "udu",
+      "fields": 60,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P100900",
+      "expression": "masz2",
+      "fields": 58,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P102577",
+      "expression": "tug2 mug",
+      "fields": 54,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P113484",
+      "expression": "geme2",
+      "fields": 51,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P100166",
+      "expression": "x",
+      "fields": 50,
+      "resolution": "unresolved"
+    },
+    {
+      "example": "P100855",
+      "expression": "SZIM",
+      "fields": 48,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P105236",
+      "expression": "tug2 nig2-lam2 3(disz)-kam us2",
+      "fields": 48,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P107150",
+      "expression": "zi3-gu saga",
+      "fields": 47,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P106963",
+      "expression": "dabin",
+      "fields": 46,
+      "resolution": "dictionary"
+    },
+    {
+      "example": "P108852",
+      "expression": "u4 3(disz)-kam",
+      "fields": 45,
+      "resolution": "partial"
+    },
+    {
+      "example": "P108624",
+      "expression": "siki tug2 4(disz)-kam us2",
+      "fields": 43,
+      "resolution": "partial"
+    },
+    {
+      "example": "P108478",
+      "expression": "dur3 1(disz)",
+      "fields": 42,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P108478",
+      "expression": "ab2 3(disz)",
+      "fields": 41,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P109975",
+      "expression": "gu4-tug2-gur10",
+      "fields": 41,
+      "resolution": "conflict"
+    },
+    {
+      "example": "P108624",
+      "expression": "siki tug2 3(disz)-kam us2",
+      "fields": 39,
+      "resolution": "partial"
+    },
+    {
+      "example": "P101712",
+      "expression": "x [...]",
+      "fields": 39,
+      "resolution": "unresolved"
+    },
+    {
+      "example": "P105531",
+      "expression": "dur3 2(disz)",
+      "fields": 38,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P206511",
+      "expression": "sze-bi",
+      "fields": 38,
+      "resolution": "ambiguous"
+    },
+    {
+      "example": "P108982",
+      "expression": "1(disz) sila3",
+      "fields": 36,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P108839",
+      "expression": "[x]",
+      "fields": 35,
+      "resolution": "unresolved"
+    },
+    {
+      "example": "P108388",
+      "expression": "u4 3(u)-sze3",
+      "fields": 35,
+      "resolution": "partial"
+    },
+    {
+      "example": "P108478",
+      "expression": "ansze 1(disz)",
+      "fields": 33,
+      "resolution": "mixed"
+    },
+    {
+      "example": "P108399",
+      "expression": "sze-bi ($ blank space $)",
+      "fields": 33,
+      "resolution": "partial"
+    }
+  ],
+  "item_status": [
+    {
+      "expressions": 745,
+      "fields": 2715,
+      "marked": 560,
+      "resolution": "ambiguous",
+      "spans": 2339
+    },
+    {
+      "expressions": 2075,
+      "fields": 4799,
+      "marked": 753,
+      "resolution": "conflict",
+      "spans": 4575
+    },
+    {
+      "expressions": 8323,
+      "fields": 126624,
+      "marked": 8759,
+      "resolution": "context",
+      "spans": 102415
+    },
+    {
+      "expressions": 207,
+      "fields": 942,
+      "marked": 127,
+      "resolution": "dictionary",
+      "spans": 867
+    },
+    {
+      "expressions": 374,
+      "fields": 1186,
+      "marked": 105,
+      "resolution": "mixed",
+      "spans": 1176
+    },
+    {
+      "expressions": 1853,
+      "fields": 3307,
+      "marked": 1226,
+      "resolution": "partial",
+      "spans": 3170
+    },
+    {
+      "expressions": 784,
+      "fields": 1623,
+      "marked": 1037,
+      "resolution": "unresolved",
+      "spans": 1609
+    }
+  ],
+  "locations": [
+    {
+      "fields": 279,
+      "location": "ambiguous"
+    },
+    {
+      "fields": 689955,
+      "location": "code_only"
+    },
+    {
+      "fields": 334834,
+      "location": "exact"
+    },
+    {
+      "fields": 239158,
+      "location": "localized"
+    },
+    {
+      "fields": 50864,
+      "location": "missing"
+    },
+    {
+      "fields": 67537,
+      "location": "nonliteral"
+    }
+  ],
+  "mtaac": [
+    {
+      "aligned": 2200,
+      "outside_catalogue": 0,
+      "route": "mtaac_manual",
+      "sources": 64,
+      "words": 2357
+    },
+    {
+      "aligned": 888,
+      "outside_catalogue": 18,
+      "route": "mtaac_projected",
+      "sources": 74,
+      "words": 924
+    }
+  ],
+  "mtaac_links": [
+    {
+      "annotated_words": 1322,
+      "fields": 1217,
+      "links": 1971,
+      "route": "mtaac_manual",
+      "sources": 64
+    },
+    {
+      "annotated_words": 742,
+      "fields": 648,
+      "links": 987,
+      "route": "mtaac_projected",
+      "sources": 71
+    }
+  ],
+  "projects": {
+    "epsd2/admin/lagash2": 9,
+    "epsd2/admin/oakk": 1,
+    "epsd2/admin/ur3": 17774
+  },
+  "routes": [
+    {
+      "fields": 900,
+      "links": 10758,
+      "marked_links": 2724,
+      "route": "ambiguous",
+      "scope": "part"
+    },
+    {
+      "fields": 1922,
+      "links": 23033,
+      "marked_links": 4773,
+      "route": "ambiguous",
+      "scope": "whole"
+    },
+    {
+      "fields": 2338,
+      "links": 24667,
+      "marked_links": 2389,
+      "route": "conflict",
+      "scope": "part"
+    },
+    {
+      "fields": 1068,
+      "links": 4659,
+      "marked_links": 747,
+      "route": "conflict",
+      "scope": "whole"
+    },
+    {
+      "fields": 24819,
+      "links": 51161,
+      "marked_links": 3670,
+      "route": "context",
+      "scope": "part"
+    },
+    {
+      "fields": 109506,
+      "links": 109506,
+      "marked_links": 6989,
+      "route": "context",
+      "scope": "whole"
+    },
+    {
+      "fields": 2776,
+      "links": 3793,
+      "marked_links": 195,
+      "route": "dictionary",
+      "scope": "part"
+    },
+    {
+      "fields": 1432,
+      "links": 1432,
+      "marked_links": 166,
+      "route": "dictionary",
+      "scope": "whole"
+    },
+    {
+      "fields": 29,
+      "links": 71,
+      "marked_links": 5,
+      "route": "mtaac_manual",
+      "scope": "part"
+    },
+    {
+      "fields": 262,
+      "links": 262,
+      "marked_links": 18,
+      "route": "mtaac_manual",
+      "scope": "whole"
+    },
+    {
+      "fields": 6,
+      "links": 10,
+      "marked_links": 2,
+      "route": "mtaac_projected",
+      "scope": "part"
+    },
+    {
+      "fields": 3,
+      "links": 3,
+      "marked_links": 0,
+      "route": "mtaac_projected",
+      "scope": "whole"
+    },
+    {
+      "fields": 4532,
+      "links": 7891,
+      "marked_links": 432,
+      "route": "tag",
+      "scope": "part"
+    },
+    {
+      "fields": 390,
+      "links": 390,
+      "marked_links": 62,
+      "route": "tag",
+      "scope": "whole"
+    },
+    {
+      "fields": 2082,
+      "links": 2129,
+      "marked_links": 153,
+      "route": "variant",
+      "scope": "part"
+    },
+    {
+      "fields": 829,
+      "links": 829,
+      "marked_links": 70,
+      "route": "variant",
+      "scope": "whole"
+    }
+  ],
+  "sample_counts": [
+    {
+      "expression": "GAN2",
+      "fields": 5720,
+      "sources": 409,
+      "spans": 5281
+    },
+    {
+      "expression": "siki mug",
+      "fields": 57,
+      "sources": 27,
+      "spans": 54
+    },
+    {
+      "expression": "siki#-bi",
+      "fields": 420,
+      "sources": 4,
+      "spans": 4
+    },
+    {
+      "expression": "siki-gi",
+      "fields": 115,
+      "sources": 74,
+      "spans": 92
+    },
+    {
+      "expression": "sze-bi",
+      "fields": 5281,
+      "sources": 831,
+      "spans": 2503
+    },
+    {
+      "expression": "udu",
+      "fields": 3587,
+      "sources": 964,
+      "spans": 3445
+    }
+  ],
+  "supplements": {
+    "administrative_items": {
+      "expressions": 9644,
+      "fields": 130002,
+      "unmarked": 120865
+    },
+    "by_field": [
+      {
+        "basis": "combined",
+        "expressions": 1,
+        "fields": 2,
+        "kind": "action",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 25,
+        "fields": 29,
+        "kind": "action",
+        "marked": 6
+      },
+      {
+        "basis": "number_only",
+        "expressions": 1,
+        "fields": 1,
+        "kind": "action",
+        "marked": 0
+      },
+      {
+        "basis": "prefix",
+        "expressions": 1,
+        "fields": 1,
+        "kind": "action",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 32,
+        "fields": 289,
+        "kind": "attribute.age_class",
+        "marked": 21
+      },
+      {
+        "basis": "number_only",
+        "expressions": 17,
+        "fields": 322,
+        "kind": "attribute.age_class",
+        "marked": 8
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 7,
+        "fields": 11,
+        "kind": "attribute.age_class",
+        "marked": 1
+      },
+      {
+        "basis": "combined",
+        "expressions": 1,
+        "fields": 1,
+        "kind": "attribute.grade",
+        "marked": 1
+      },
+      {
+        "basis": "number",
+        "expressions": 41,
+        "fields": 165,
+        "kind": "attribute.grade",
+        "marked": 28
+      },
+      {
+        "basis": "number_only",
+        "expressions": 27,
+        "fields": 295,
+        "kind": "attribute.grade",
+        "marked": 13
+      },
+      {
+        "basis": "prefix",
+        "expressions": 2,
+        "fields": 2,
+        "kind": "attribute.grade",
+        "marked": 0
+      },
+      {
+        "basis": "saga",
+        "expressions": 7,
+        "fields": 121,
+        "kind": "attribute.grade",
+        "marked": 1
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 4,
+        "fields": 6,
+        "kind": "attribute.grade",
+        "marked": 2
+      },
+      {
+        "basis": "combined",
+        "expressions": 3,
+        "fields": 3,
+        "kind": "attribute.quality",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 39,
+        "fields": 179,
+        "kind": "attribute.quality",
+        "marked": 14
+      },
+      {
+        "basis": "number_only",
+        "expressions": 14,
+        "fields": 165,
+        "kind": "attribute.quality",
+        "marked": 10
+      },
+      {
+        "basis": "prefix",
+        "expressions": 2,
+        "fields": 2,
+        "kind": "attribute.quality",
+        "marked": 1
+      },
+      {
+        "basis": "saga",
+        "expressions": 28,
+        "fields": 596,
+        "kind": "attribute.quality",
+        "marked": 7
+      },
+      {
+        "basis": "combined",
+        "expressions": 3,
+        "fields": 5,
+        "kind": "attribute.status",
+        "marked": 1
+      },
+      {
+        "basis": "number",
+        "expressions": 153,
+        "fields": 465,
+        "kind": "attribute.status",
+        "marked": 36
+      },
+      {
+        "basis": "number_only",
+        "expressions": 7,
+        "fields": 53,
+        "kind": "attribute.status",
+        "marked": 2
+      },
+      {
+        "basis": "prefix",
+        "expressions": 10,
+        "fields": 10,
+        "kind": "attribute.status",
+        "marked": 0
+      },
+      {
+        "basis": "saga",
+        "expressions": 20,
+        "fields": 130,
+        "kind": "attribute.status",
+        "marked": 1
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 4,
+        "fields": 7,
+        "kind": "attribute.status",
+        "marked": 0
+      },
+      {
+        "basis": "combined",
+        "expressions": 46,
+        "fields": 125,
+        "kind": "item",
+        "marked": 20
+      },
+      {
+        "basis": "number",
+        "expressions": 1244,
+        "fields": 3193,
+        "kind": "item",
+        "marked": 348
+      },
+      {
+        "basis": "number_only",
+        "expressions": 109,
+        "fields": 211,
+        "kind": "item",
+        "marked": 9
+      },
+      {
+        "basis": "prefix",
+        "expressions": 130,
+        "fields": 557,
+        "kind": "item",
+        "marked": 20
+      },
+      {
+        "basis": "saga",
+        "expressions": 100,
+        "fields": 979,
+        "kind": "item",
+        "marked": 33
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 77,
+        "fields": 185,
+        "kind": "item",
+        "marked": 30
+      },
+      {
+        "basis": "number",
+        "expressions": 45,
+        "fields": 60,
+        "kind": "mention",
+        "marked": 4
+      },
+      {
+        "basis": "number_only",
+        "expressions": 3,
+        "fields": 3,
+        "kind": "mention",
+        "marked": 0
+      },
+      {
+        "basis": "prefix",
+        "expressions": 17,
+        "fields": 37,
+        "kind": "mention",
+        "marked": 2
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 1,
+        "fields": 2,
+        "kind": "mention",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 3,
+        "fields": 3,
+        "kind": "month_name",
+        "marked": 0
+      },
+      {
+        "basis": "number_only",
+        "expressions": 2,
+        "fields": 2,
+        "kind": "month_name",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 1,
+        "fields": 6,
+        "kind": "native_component",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 13,
+        "fields": 21,
+        "kind": "native_standard",
+        "marked": 7
+      },
+      {
+        "basis": "number_only",
+        "expressions": 1,
+        "fields": 1,
+        "kind": "native_standard",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 2,
+        "fields": 2,
+        "kind": "occurrence",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 1,
+        "fields": 1,
+        "kind": "participant",
+        "marked": 0
+      },
+      {
+        "basis": "combined",
+        "expressions": 8,
+        "fields": 9,
+        "kind": "purpose",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 771,
+        "fields": 1015,
+        "kind": "purpose",
+        "marked": 149
+      },
+      {
+        "basis": "prefix",
+        "expressions": 6,
+        "fields": 7,
+        "kind": "purpose",
+        "marked": 0
+      },
+      {
+        "basis": "saga",
+        "expressions": 3,
+        "fields": 3,
+        "kind": "purpose",
+        "marked": 0
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 83,
+        "fields": 98,
+        "kind": "purpose",
+        "marked": 17
+      },
+      {
+        "basis": "combined",
+        "expressions": 41,
+        "fields": 48,
+        "kind": "relation_label",
+        "marked": 10
+      },
+      {
+        "basis": "number",
+        "expressions": 3371,
+        "fields": 4624,
+        "kind": "relation_label",
+        "marked": 661
+      },
+      {
+        "basis": "number_only",
+        "expressions": 71,
+        "fields": 146,
+        "kind": "relation_label",
+        "marked": 5
+      },
+      {
+        "basis": "prefix",
+        "expressions": 40,
+        "fields": 63,
+        "kind": "relation_label",
+        "marked": 3
+      },
+      {
+        "basis": "saga",
+        "expressions": 29,
+        "fields": 110,
+        "kind": "relation_label",
+        "marked": 5
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 205,
+        "fields": 256,
+        "kind": "relation_label",
+        "marked": 30
+      },
+      {
+        "basis": "combined",
+        "expressions": 124,
+        "fields": 155,
+        "kind": "relation_value",
+        "marked": 27
+      },
+      {
+        "basis": "number",
+        "expressions": 8826,
+        "fields": 12345,
+        "kind": "relation_value",
+        "marked": 1857
+      },
+      {
+        "basis": "number_only",
+        "expressions": 146,
+        "fields": 439,
+        "kind": "relation_value",
+        "marked": 10
+      },
+      {
+        "basis": "prefix",
+        "expressions": 71,
+        "fields": 233,
+        "kind": "relation_value",
+        "marked": 13
+      },
+      {
+        "basis": "saga",
+        "expressions": 30,
+        "fields": 107,
+        "kind": "relation_value",
+        "marked": 5
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 755,
+        "fields": 1027,
+        "kind": "relation_value",
+        "marked": 168
+      },
+      {
+        "basis": "number",
+        "expressions": 14,
+        "fields": 237,
+        "kind": "unit",
+        "marked": 10
+      },
+      {
+        "basis": "number_only",
+        "expressions": 3,
+        "fields": 7,
+        "kind": "unit",
+        "marked": 0
+      },
+      {
+        "basis": "prefix",
+        "expressions": 1,
+        "fields": 10,
+        "kind": "unit",
+        "marked": 0
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 1,
+        "fields": 3,
+        "kind": "unit",
+        "marked": 0
+      },
+      {
+        "basis": "number",
+        "expressions": 316,
+        "fields": 629,
+        "kind": "year_formula",
+        "marked": 91
+      },
+      {
+        "basis": "number_only",
+        "expressions": 5,
+        "fields": 5,
+        "kind": "year_formula",
+        "marked": 0
+      },
+      {
+        "basis": "segmented_number",
+        "expressions": 6,
+        "fields": 6,
+        "kind": "year_formula",
+        "marked": 3
+      }
+    ],
+    "comparisons": [
+      {
+        "expressions": 341,
+        "fields": 6710,
+        "items": 651,
+        "rule": "attested"
+      },
+      {
+        "expressions": 128,
+        "fields": 1092,
+        "items": 304,
+        "rule": "group"
+      },
+      {
+        "expressions": 185,
+        "fields": 1171,
+        "items": 689,
+        "rule": "prefix"
+      },
+      {
+        "expressions": 122,
+        "fields": 2397,
+        "items": 1008,
+        "rule": "saga"
+      }
+    ]
+  },
+  "words": {
+    "aligned": 881754,
+    "paired": 952563,
+    "total": 957143,
+    "unpaired": 4580
+  }
+}

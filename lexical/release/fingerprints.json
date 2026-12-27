@@ -1,0 +1,78 @@
+{
+  "alignment": {
+    "rows": 939458,
+    "sha256": "997186df82cd5290ef276b024f38952a6254231c3b1a15b37ea90b0ebab42efa"
+  },
+  "analysis": {
+    "rows": 1394299,
+    "sha256": "2dc01f4620a3b6f2bc36ba6d156d8dc304d9a340e3e49dffd0dcb0842fdb9143"
+  },
+  "attestation": {
+    "rows": 5973,
+    "sha256": "fbad6083f288173cbd4b6cb51a6e91fd5c4f58a1e66c4a2390b8d4f9df0ef1c9"
+  },
+  "comparison": {
+    "rows": 3736,
+    "sha256": "225d2dca843a2d9da34bc985a065298684c103c979add2e1f62a0c269f984eab"
+  },
+  "completion": {
+    "rows": 29830,
+    "sha256": "c86c900801d0ca7703d9e691d8fcb275a479dc1b809a74b8d42c12cae24790e2"
+  },
+  "constituent": {
+    "rows": 25627,
+    "sha256": "62b492a37cddca9b1ad68d4d7c2cff234e5ee408d1a630aee1e2e14ed9af5958"
+  },
+  "document": {
+    "rows": 18409,
+    "sha256": "c6cfa8d101fc1eac0b523960ab9c715cba2eed0ba2e0c3cd8618dce4b289c45b"
+  },
+  "hit": {
+    "rows": 1361943,
+    "sha256": "85544f2f7cf05e730ea7c7e61ae2da37d2501b3bd8e4ea8d4f1bebf9bbeff2db"
+  },
+  "lex_entry": {
+    "rows": 60100,
+    "sha256": "55605a365643003133e042ee9847a8fa528e9d1d34c0f9b4cadbd8f950465f16"
+  },
+  "lex_form": {
+    "rows": 199008,
+    "sha256": "a0aff379155c37d0d1195b495bed6964443b9340569c6a69b381f3b2f758a193"
+  },
+  "lex_glossary": {
+    "rows": 7,
+    "sha256": "dc0ea43f064b1361934887b5de885fa3c54cbeec4115adbb59ed56adde5eed1b"
+  },
+  "lex_sense": {
+    "rows": 63529,
+    "sha256": "152a6bd15d3718700c4df59ebdf2aaccfda6631f1fc5ffd89e4946b36f70437e"
+  },
+  "lex_sense_form": {
+    "rows": 438738,
+    "sha256": "77886f105aaf1e340b3a0bd64e4d52100d81079b40d07afccbb7ff5af1a031c5"
+  },
+  "mtaac": {
+    "rows": 3281,
+    "sha256": "10a073348084f195181679c12676967cbe844bb3dbd4b7dfaa805516f424a644"
+  },
+  "passage": {
+    "rows": 3341842,
+    "sha256": "c055bdd3ac2d581b1bea99b62c108036bc7602d001ee18225fdacc3125ccd7b4"
+  },
+  "piece": {
+    "rows": 1005033,
+    "sha256": "5230f83c15e869e14c2f6a868ecc24a24b8f69cade83eb4d54f7b1bc2eee66e0"
+  },
+  "target": {
+    "rows": 1382835,
+    "sha256": "66d7e3a4a94d038d45bcdab27b86c4558bc0ddfbb1b58ee7ac459c558563bd14"
+  },
+  "variant": {
+    "rows": 18530,
+    "sha256": "2e09cd0821d34844b36a8d53fe90b487ad22b1e03862be0aa03cf2c1485c6f07"
+  },
+  "word": {
+    "rows": 957143,
+    "sha256": "9677a9ae2108c0121849738166335c527153db3089b920b5215714f9fd0f3266"
+  }
+}

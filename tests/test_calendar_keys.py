@@ -117,3 +117,38 @@ class CalendarKeyTests(TestCase):
         self.reason["evidence_refs"] = ["y"]
         with self.assertRaisesRegex(ValueError, "assessment"):
             calendar_keys.repair(self.record, [self.month], self.text)
+
+
+class CancellationTests(TestCase):
+    def setUp(self):
+        self.text = b"&P000001 = Example\n1. mu {<<d>>}en a-<<a>>-ba <<zu>>\n"
+        self.key = "mu {<<d>>}en a-<<a>>-ba <<zu>>"
+        self.date = dict(id="d", kind="calendar", year_formula=self.key, evidence=["e"])
+        ev = dict(id="e", spans=[dict(line=2, token_start=0, token_end=4)])
+        self.record = dict(document=dict(source_id="P000001", dates=[self.date], evidence=[ev],
+                           source_version=dict(bytes=len(self.text), sha256=digest(self.text))),
+                           qualifications=[], reasoning=[])
+        self.step = ["d", "year_formula", self.key, "mu en a-ba", "e", None, "Three cancellations."]
+
+    def test_literal_and_hold_evidence_survive(self):
+        from maintenance import calendar_deletions
+        from maintenance.validator import temporal
+        before = deepcopy(self.record["document"]["evidence"])
+        self.assertIn("deletion", next(temporal.errors(self.record, self.text)))
+        calendar_deletions.repair(self.record, [self.step], self.text)
+        self.assertEqual(self.date["year_formula"], "mu en a-ba")
+        self.assertEqual(self.record["document"]["evidence"], before)
+        q, = self.record["qualifications"]
+        self.assertEqual(q["reading_marks"], [dict(condition="editorial_deletion", evidence_ref="e")])
+        self.assertFalse(list(temporal.errors(self.record, self.text)))
+
+    def test_no_deletion_outside_marks_or_competing_assignment(self):
+        from maintenance import calendar_deletions
+        bad = self.step.copy()
+        bad[3] = "mu en ba"
+        with self.assertRaises(ValueError):
+            calendar_deletions.repair(self.record, [bad], self.text)
+        self.record["qualifications"].append(dict(id="held", support="ambiguous",
+            targets=[dict(record_id="d", field="/year_formula")]))
+        with self.assertRaises(ValueError):
+            calendar_deletions.repair(self.record, [self.step], self.text)

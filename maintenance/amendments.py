@@ -4,7 +4,8 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    annotations, calendar_keys, case_endings, classifications, closing_dates, correspondence, designations, durations,
+    annotations, calendar_deletions, calendar_keys, case_endings, classifications, closing_dates,
+    correspondence, designations, durations,
     held_spellings, identity_options, item_holds, local_designations, native_terms, oil, oil_denominations,
     oil_portions, option_rules, ordinals, rate_material, receipt_scopes,
 )
@@ -73,7 +74,8 @@ def plans():
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
         durations, case_endings, classifications, local_designations, ordinals, calendar_keys,
-        receipt_scopes, held_spellings, item_holds, identity_options, closing_dates, annotations, rate_material, native_terms,
+        receipt_scopes, held_spellings, item_holds, identity_options, closing_dates, annotations, rate_material,
+        native_terms, calendar_deletions,
     )
     passes = [
         ("item_labels", designations.apply, designations.decisions("item_labels.jsonl").items()),

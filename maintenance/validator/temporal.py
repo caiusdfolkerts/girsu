@@ -18,6 +18,8 @@ _MARKERS = {"/year_formula": "mu", "/month_name": "iti"}
 def _designation(key, field, value):
     if value is None:
         return
+    if "<<" in value or ">>" in value:
+        yield f"{key}{field}: preserve deletion notation in evidence, not the calendar search key"
     words = re.findall(r"[^\W_]+", value)
     if words and words[0] == _MARKERS[field]:
         words.pop(0)

@@ -87,3 +87,57 @@ class SharedAssertionTests(unittest.TestCase):
                 record["qualifications"] = [dict(alternatives=dict(options=[
                     dict(assignments=[dict(value="p2")])]))]
             self.assertEqual(list(redundant_purposes(record)), [], case)
+
+
+class QualifiedCopiesTests(unittest.TestCase):
+    def setUp(self):
+        for_side = ["a", "b"]
+        self.pair = ["purpose_" + k for k in for_side]
+        self.record = dict(
+            document=dict(purposes=[dict(id=k, evidence=["e"], category=None) for k in self.pair]),
+            entries=[dict(id=k, purposes=[dict(id="link_" + k, role="purpose",
+                                                   ref="purpose_" + k, evidence=[k])]) for k in for_side],
+            qualifications=[dict(id="q_" + k, support="unresolved", reasoning_ref="note_" + k,
+                targets=[dict(record_id="purpose_" + k, field="/category")]) for k in for_side],
+            reasoning=[dict(id="note_" + k, text="Heading damaged.", evidence_refs=["e"]) for k in for_side])
+
+    def repair(self):
+        from maintenance import attachments
+        return attachments.repair(self.record, [["purposes", self.pair]])
+
+    def test_exact_private_hold_is_kept_on_the_shared_assertion(self):
+        links = [dict(e["purposes"][0], ref=self.pair[0]) for e in self.record["entries"]]
+        before = deepcopy(self.record["qualifications"][0])
+        self.assertEqual(len(self.repair()), 1)
+        self.assertEqual(self.record["qualifications"], [before])
+        self.assertEqual(len(self.record["reasoning"]), 1)
+        self.assertEqual([e["purposes"][0] for e in self.record["entries"]], links)
+
+    def test_keep_independent_joint_claims(self):
+        for q, e in zip(self.record["qualifications"], self.record["entries"]):
+            q["targets"].append(dict(record_id=e["id"], field="/kind"))
+        self.repair()
+        self.assertEqual(len(self.record["qualifications"]), 2)
+        for q in self.record["qualifications"]:
+            self.assertEqual(q["targets"][0]["record_id"], self.pair[0])
+
+    def test_no_merge_of_disagreement_alternatives_or_external_use(self):
+        from maintenance import attachments
+        for change in ("reason", "different", "dependent", "option", "link"):
+            with self.subTest(change=change):
+                row = deepcopy(self.record)
+                q = row["qualifications"][-1]
+                if change == "different":
+                    q["support"] = "well_supported"
+                elif change == "reason":
+                    row["reasoning"][-1]["text"] = "Separate offering."
+                elif change == "dependent":
+                    row["reasoning"][0]["premise_refs"] = [q["id"]]
+                elif change == "link":
+                    q["targets"].append(dict(record_id="link_a", field="/role"))
+                else:
+                    q["alternatives"] = dict(options=[])
+                before = deepcopy(row)
+                with self.assertRaises(ValueError):
+                    attachments.repair(row, [["purposes", self.pair]])
+                self.assertEqual(row, before)

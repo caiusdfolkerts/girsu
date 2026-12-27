@@ -59,6 +59,18 @@ def redundant_purposes(record):
                     seen[scope] = link["id"]
 
 
+def redundant_mentions(record):
+    """One written occurrence can have many links, including across postings."""
+    anchors = {ev["id"]: ev["spans"] for ev in record["document"]["evidence"]}
+    seen = {}
+    for mention in record["mentions"]:
+        spans = [span for key in mention["evidence"] for span in anchors[key]]
+        signature = encode([_contents(mention, "evidence"), spans])
+        first = seen.setdefault(signature, mention["id"])
+        if first != mention["id"]:
+            yield f"duplicate mention occurrence {first} and {mention['id']}"
+
+
 def redundant_items(record):
     """Flag a bare copy of the same word and class with no independent use."""
     uses = None

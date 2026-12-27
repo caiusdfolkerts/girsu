@@ -1,7 +1,32 @@
 from copy import deepcopy
 import unittest
 
-from maintenance.attachments import redundant_items, redundant_purposes, share
+from maintenance.attachments import redundant_items, redundant_mentions, redundant_purposes, share
+
+
+class MentionOccurrenceTests(unittest.TestCase):
+    def setUp(self):
+        self.anchors = [dict(id=k, spans=[dict(line=23, token_start=1, token_end=2)])
+                        for k in ("a", "b")]
+        name = dict(literal="ur2-ra-dingir", kind="person", part_id="tablet",
+                    search_form="ur2-ra-dingir")
+        self.second = dict(name, id="m2", evidence=["b"])
+        self.record = dict(document=dict(evidence=self.anchors),
+                           mentions=[dict(name, id="m1", evidence=["a"]), self.second])
+
+    def test_same_token_under_two_evidence_ids(self):
+        self.assertEqual(list(redundant_mentions(self.record)),
+                         ["duplicate mention occurrence m1 and m2"])
+
+    def test_separate_words_parts_and_kinds(self):
+        for change in (dict(line=24), dict(token_start=2, token_end=3)):
+            self.anchors[1]["spans"][0] = {**self.anchors[0]["spans"][0], **change}
+            self.assertFalse(list(redundant_mentions(self.record)))
+        self.anchors[1]["spans"] = self.anchors[0]["spans"]
+        self.second["part_id"] = "legend"
+        self.assertFalse(list(redundant_mentions(self.record)))
+        self.second.update(part_id="tablet", kind="collective")
+        self.assertFalse(list(redundant_mentions(self.record)))
 
 
 class RepeatedItemTests(unittest.TestCase):

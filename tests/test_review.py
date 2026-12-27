@@ -95,7 +95,15 @@ class ReviewTests(unittest.TestCase):
                        repair="Preserve gap until the text can be collated.")
         self.decision.update(verdict="blocked", version_hash=review.digest(self.raw),
                              findings=[finding])
-        self.assertEqual(self.bind()["verdict"], "blocked")
+        bound = self.bind()
+        self.assertEqual(bound["verdict"], "blocked")
+        key = bound["source_id"], bound["version_hash"]
+        amended = dict(bound, verdict="correction", findings=[dict(finding, family="caption")])
+        self.assertEqual(review.check_withdrawals(
+            [dict(reviewer="reader", decision=self.decision)], {(*key, "reader"): amended},
+            {key: self.raw}, {(key[0], bound["original_hash"]): self.original}, set()), 1)
+        self.assertFalse(review.assessed(amended))
+        self.assertFalse(review.assessed(dict(bound, findings=amended["findings"])))
         for changed in [dict(span="L1"), dict(path="/document/coverage")]:
             self.decision["findings"] = [dict(finding, **changed)]
             with self.assertRaises(ValueError):

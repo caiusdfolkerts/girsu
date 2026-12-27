@@ -412,6 +412,13 @@ def _recovery(root):
     return rows, chains
 
 
+def assessed(decision):
+    """All supplied content passed review, with any external gap still blocking."""
+    return decision["verdict"] == "sound" or (
+        decision["verdict"] == "blocked" and bool(decision["findings"])
+        and all(f["family"] == "external_gap_only" for f in decision["findings"]))
+
+
 def check_withdrawals(withdrawn, decisions, records, originals, current):
     """Retain a mistaken initial judgment only alongside the same reviewer's correction."""
     seen = set()
@@ -421,7 +428,7 @@ def check_withdrawals(withdrawn, decisions, records, originals, current):
         key = sid, version, reviewer
         amended = decisions.get(key)
         require(key not in seen and (sid, version) not in current
-                and old["verdict"] == "sound" and amended and amended["verdict"] == "correction",
+                and assessed(old) and amended and amended["verdict"] == "correction",
                 f"{sid}: missing or inconsistent review amendment")
         seen.add(key)
         fresh(reviewer, old, records[sid, version], originals[sid, amended["original_hash"]])

@@ -26,7 +26,7 @@ The `data/reviews` table holds fresh version-specific decisions. Each reviewer s
 
 Some repairs preserve an unavoidable gap, such as a covered reverse. A reviewer can record `external_gap_only` when the entire supplied transcription and interpretation have been assessed and the only remaining obstacle is missing evidence. These findings name each gap by its exact pointer and cite lines from its evidence. Such a review stays blocked. It does not certify the missing text or remove a hold. Any additional problem precludes this designation.
 
-The [withdrawn judgments](../maintenance/evidence/reviews/withdrawn.jsonl) preserve two early positive assessments that failed a later mechanical check. P112980 cited the entire object designation for the copper determinative. An early proposal for P142593 made areas and rates direct additive members of a silver amount. The original reviewers rechecked both versions and recorded the defects. The corrected readings received separate checks. The review table uses the amended decisions on the old versions, and the original judgments have no approval effect.
+The [withdrawn judgments](../maintenance/evidence/reviews/withdrawn.jsonl) retain assessments amended by their original reviewers after later checks. These include a copper determinative anchored to an entire object name, mixed additive membership and tablet–envelope mappings without the required dependencies. The review table records the correction on the same bytes. Any replacement receives a separate review. A blocked draft stays blocked when an additional defect is found.
 
 ## Reproduction
 

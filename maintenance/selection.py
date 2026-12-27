@@ -58,11 +58,7 @@ def revision(row, author, reason, *, kind="research", edits=None):
 
 def reviewed(decisions, author):
     """Accept an assessed partial only with a documented, still-blocking gap."""
-    def assessed(d):
-        return d["verdict"] == "sound" or (
-            d["verdict"] == "blocked" and d["findings"]
-            and all(f["family"] == "external_gap_only" for f in d["findings"]))
-    return bool(decisions) and all(assessed(d) and d["reviewer"] != author for d in decisions)
+    return bool(decisions) and all(review.assessed(d) and d["reviewer"] != author for d in decisions)
 
 
 def reviewers(decisions):

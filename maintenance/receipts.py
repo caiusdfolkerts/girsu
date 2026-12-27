@@ -5,7 +5,7 @@ import gzip
 from importlib.metadata import version
 from pathlib import Path
 
-from . import registry, validator
+from . import registry, review, validator
 from .storage import canonical, compressed, decode, digest, encode, require, rows
 
 
@@ -36,9 +36,7 @@ def receipt(raw, original, *, witnesses, predecessor, runtime_hash):
 
 def reports(root, runtime_hash):
     witnesses, _ = registry.originals(root)
-    assessed = {d["version_hash"] for d in rows(root, "reviews")
-                if d["verdict"] == "sound" or (d["verdict"] == "blocked" and d["findings"]
-                    and all(f["family"] == "external_gap_only" for f in d["findings"]))}
+    assessed = {d["version_hash"] for d in rows(root, "reviews") if review.assessed(d)}
     saved = {r["version_hash"]: r["record_json"].encode()
              for name in ("records", "history") for r in rows(root, name)}
     for name in ("records", "history"):

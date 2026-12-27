@@ -8,6 +8,21 @@ At release `f22104f`, the 18,409 selected versions included 1,135 awaiting revie
 
 Only an audit whose anchor matches the examined version applies directly. A prior unverified anchor is still worth tracing. Of 1,155 partition histories, 26 had cleared audit status. Ten of 13 recovery holds had exact resolutions. P112859, P112877 and P116040 retained earlier holds without corresponding resolution fields. The 91 reconstruction origins and 848 equal author and reviewer labels on active finalizations describe provenance. Label equality can follow a reviewer repairing a predecessor. Neither fact alone decides the scientific merits of a record. The original status columns remain available in the source ledger.
 
+## Outcome in 1.2.0
+
+The [assessment checker](../maintenance/assessments.py) reconciles the overlapping queues once per source. It also examines other unresolved states, partial readings, additions and sources with new decisions or research revisions.
+
+| Evidence supporting the disposition | Five original queues | All cases including these queues |
+| --- | ---: | ---: |
+| New whole-source review | 2,434 | 4,483 |
+| Retained historical acceptance | 751 | 751 |
+| Blocked on missing evidence | 66 | 96 |
+| **Distinct current sources** | **3,251** | **5,330** |
+
+Of the 5,330 cases, 3,424 have an assessment on the selected version itself. For the other 1,906, a reproducible encoding revision intervened. The checker identifies the exact assessed predecessor. A change to the scope of a missing passage prevents automatic reliance on the earlier gap finding. The 96 blocks concern existing partial interpretations. The [175 drafts without current selections](COVERAGE.md) are counted separately.
+
+Across all versions, 8,633 new AI decisions comprise 4,777 sound assessments, 3,499 requests for correction and 357 blocks. A returned proposal and its successor have separate histories. These counts therefore differ from the source counts. The original delivery, audit and review flags remain in the ledger.
+
 ## Recovering the local partition
 
 The historical table [partition.jsonl.gz](../maintenance/evidence/reviews/partition.jsonl.gz) contains 1,460 decisions on 1,452 versions. Its `current` and `latest` refer only to the baseline above. Filter by exact source and version before using it. In particular, a previous acceptance can be followed by a request for correction on the same bytes. The table keeps seven such multiply decided baseline versions. Six ended in correction requests and one in acceptance.

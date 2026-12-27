@@ -3,6 +3,9 @@
 I'm trying to reconstruct Ur III from cuneiform accounting tablets. 
 
 This project is work in progress. If you have ideas for how I can scale this project, email me at caiusdfolkerts@gmail.com!
+
+[Corpus counts](#the-girsu-corpus-version-120) · [Getting started](#start-using-it) · [Validation and rebuilding](docs/VALIDATION.md)
+
 ## Some background
 
 First of all, here's some history:
@@ -32,7 +35,7 @@ But since interpreting (i.e. taking a cuneiform text, and translating / extracti
 
 Assyriology research could answer much more ambitious and interesting questions, and Assyriologists would be significantly more empowered, if we had a BDTNS-like database of structured interpretations for accounting tablets, extracting the objects (participants in a transaction, the goods delivered detailed in a receipt, etc.) in that tablet, their relationship to eachother and role in the accounting (eg. if the accounting total is four hundred sheep, it is often the case that the transaction has two hundred sheep coming from person A, fifty from person B, and 150 from person C, so a structured record needs to include such distinctions). What makes this problem so interesting is that the data is out there in BDTNS, and it's not a question of having to do fundamental archeological research. The problem is to extract the structure from the cuneiform record. That's the problem I've been trying to solve here. 
 
-I've been using AI (mostly GPT-5.6/6.1 Sol, though I experimented with open models) to interpret 19,000 texts from the Girsu site, and to put this intepretation into a canonical record that is sufficiently structured and reliable that we can run code (eg. for doing corpus-wide accounting) and do research over the space of canonical records, rather than the tablets. I'm currently reaching out to assyriologists to assess and improve the accuracy of these interpretations, so if you're an assyriologist and you're interested in this work, please contact me! (at caiusdfolkerts@gmail.com)
+I've been using AI (mostly GPT-5.6/6.1 Sol, though I experimented with open models) to interpret 19,000 texts from the Girsu site, and to put this interpretation into a canonical record that is sufficiently structured and reliable that we can run code (eg. for doing corpus-wide accounting) and do research over the space of canonical records, rather than the tablets. I'm currently reaching out to assyriologists to assess and improve the accuracy of these interpretations, so if you're an assyriologist and you're interested in this work, please contact me! (at caiusdfolkerts@gmail.com)
 
 ## How I'm doing it
 
@@ -66,30 +69,34 @@ The review workflow then asked a separate agent to examine the whole bound sourc
 
 Despite it being inefficient, mistakes were sent back to the researchers directly to correct themselves, again in hopes of inducing in-context learning and decreased rates of returns. This saw significant success, and led to a net speedup of the pipeline. 
 
-The data_dictionary.md file details the structure of the canonical records. 
-The prompts that were given to researchers and reviewers can be found in [prompts/](prompts/). 
+The original [research and review prompts](prompts/) and [V1 specification](docs/schema/SPECIFICATION_INDEX_V1.md) describe the conventions used to interpret the sources.
 
-## What have we done? 
+## The Girsu corpus, version 1.2.0
 
-I've run this research-review pipeline over ~18,412 CDLI database source texts from the Girsu site, taking roughly one-and-a-half months from the first to the last interpreted source. There was significant iteration to the pipeline during the work, and the pipeline described above was the running system for less than half of that time. 
-The structured interpretation and canonical records of all these sources can be found in this repo.
+The original six weeks of work produced 18,409 current interpretations and three archival selections. This revision adds 338 current interpretations, preserves all earlier selections and rebuilds the research defaults and graph from the selected evidence.
 
-The collection can be queried by documentary content: commodities, quantities, people as written occurrences, institutions, places, dates, roles and relationships. Results retain the source and field that produced them. You can move from a corpus-wide search to a particular assertion and then to the passage and reasoning that support it.
+| Population | Count |
+| --- | ---: |
+| Catalogue IDs | 30,256 |
+| Registered sources with ATF | 19,208 |
+| Current interpretations | 18,747 |
+| Registered sources without a current interpretation | 461 |
+| Archival selections, included in the 461 | 3 |
 
-The current canonical records contain 172,723 entries, 149,429 mentions, 171,251 relation objects and 165,959 measurements. They also contain 251,231 qualifications and 246,756 reasoning objects. 
+The current canonical records contain 182,623 entries, 156,780 mentions, 179,994 relations and 175,399 measurements. They carry 274,984 qualifications and 270,676 reasoning objects. A measurement can be a rate, a subtotal or part of a damaged expression. A mention identifies an occurrence within a text. Neither count measures independent historical transactions or people.
+
+The [coverage inventory](docs/COVERAGE.md) accounts for all 799 initial gaps. [Review evidence](docs/REVIEW.md) explains the original queues and the new AI assessments. The [consistency study](docs/CONSISTENCY.md) compares equivalent constructions across production groups and reports the separate checks of readings and large-scale corrections. These checks do not constitute independent human collation.
 
 ## Start using it
 
-Clone this repo, and you're off to the races! Reader requires Python 3.11 or later and only the standard library. 
+From this checkout, use Python 3.11 or later. The reader needs only the standard library.
 
 ```sh
-git clone https://github.com/caiusdfolkerts/girsu.git
-cd girsu
-python girsu.py verify
-python girsu.py record P105740
+python3 girsu.py verify
+python3 girsu.py record P105740
 ```
 
-From Python, open a record or inspect a particular field with its evidence and qualifications:
+Open a working record or inspect one field with its evidence and qualifications.
 
 ```python
 from girsu import Graph
@@ -104,3 +111,5 @@ print(field["branches"])
 ```
 
 The [query guide](docs/COOKBOOK.md) shows how to retrieve documents, dates, institution mentions, commodities, native relations and personal occurrences, and how to export the results without losing provenance. The [data dictionary](docs/DATA_DICTIONARY.md) describes the record structure. [Reading the graph](docs/SEMANTICS.md) explains quantities, nulls, dates, identity and documentary scope.
+
+For the exact transcription and interpretation behind a result, see [provenance](docs/PROVENANCE.md). To check a copy against the stored reports or regenerate the package offline, follow [validation and rebuilding](docs/VALIDATION.md).

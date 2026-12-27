@@ -6,28 +6,24 @@ The inspection files live under [maintenance/evidence/inspections](../maintenanc
 
 ## Reproduction
 
-Run from the repository root with Python 3.11 or later. Use an existing checkout of the baseline as the read-only input for the historical screens.
+From the repository root with the [maintenance dependency](VALIDATION.md) installed, check the exact readings and regenerate the matched comparisons. Choose an unused path for the CSV.
+
+```sh
+python3 -m maintenance.inspections
+python3 -m maintenance.comparisons --output /tmp/girsu-cues.csv
+```
+
+The [validation report](../data/VALIDATION.json) includes both summaries. The verifier checks the draws, line bounds, pointers and version chains, including superseded payloads. The judgments still require reading the source and interpretation together.
+
+To reproduce the initial screens, use a checkout of the baseline as read-only input.
 
 ```sh
 python3 maintenance/consistency.py /tmp/girsu-baseline \
   --root /path/to/baseline-checkout \
-  --exclude maintenance/evidence/inspections/excluded.csv \
-  --inspections maintenance/evidence/inspections
+  --exclude maintenance/evidence/inspections/excluded.csv
 cmp /tmp/girsu-baseline/sample.csv maintenance/evidence/inspections/sample.csv
 cmp /tmp/girsu-baseline/summary.json maintenance/evidence/inspections/summary.json
-python3 -m unittest discover -s tests -p test_consistency.py
 ```
-
-The current reader can check the pinned inspections directly, resolving superseded payloads through the historical index. For a final check on the 40 reserved sources, add `--current-holdout`. This writes `holdout.csv` with the same positions and original hashes, binding the contemporary version of each selected record. All stratum and size fields retain the baseline draw. The script stops on a changed witness.
-
-```sh
-python3 maintenance/consistency.py /tmp/girsu-inspection \
-  --frame maintenance/evidence/inspections/sample.csv \
-  --inspections maintenance/evidence/inspections \
-  --current-holdout
-```
-
-The verifier checks unique source IDs and draw positions, exact source and record bindings, line bounds and pointer resolution. It reports uninspected positions. The reading decisions still require examination of the original and the claim in context.
 
 ## Sampling
 
@@ -39,7 +35,43 @@ Give each occupied cell one position. For each additional position choose the el
 
 The 360 targeted inspections yielded 180 supported readings, 148 qualified readings, 13 divergences requiring contextual comparison, 18 defects and one unresolved check. The distribution describes the selected assertions. Different sampling fractions, purposeful choices within documents and earlier exclusions limit inferences about prevalence. A divergence can be an editorial choice. A qualified reading retains the limitations recorded in its evidence.
 
-## Corpus screens
+Four successive groups of 40 provided fresh checks. Before each draw, [previous readings](../maintenance/evidence/inspections/prior_readings.csv) removed known overlaps from the remaining population. Fourteen of the original 40 reserved positions needed replacements. The [actual draw](../maintenance/evidence/inspections/holdout.csv) preserves all 160 positions. These checks yielded 50 supported, 56 qualified, nine divergent and 45 defective readings. Across the 520 inspections, the recorded follow-ups include 63 corrections, one clarification and three reconsiderations. Different selection and inspection procedures preclude an error-rate trend from these totals.
+
+### Independent checks of corrections
+
+The [correction draw](../maintenance/interventions.py) excludes those 520 sources. It samples four different sources for each of 21 families, giving smaller families first choice and allowing each source only once. The four draws cover the family generally, a single change, the upper quarter by change count and another cohort where available. Positions are ranked by a family-specific SHA-256 seed. Each [assessment](../maintenance/evidence/interventions.jsonl) cites the transcription, a field before and after the change, and the effective default. The checker excludes the identified authors and reviewers of the sampled revision chain. AI readers found 68 supported and 16 qualified results. The draw tests for overcorrection, including loss of distinctions. It does not certify every change.
+
+## Matched comparisons
+
+The [comparison code](../maintenance/comparisons.py) finds cues in the ATF before inspecting the representation. It compares all 18,409 original current sources with their latest selections under the same default policy. The 338 additions and 461 unselected sources are tabulated separately. Each row below counts cues with the indicated representation, including cases where context justifies a different treatment.
+
+| Source cue and measured representation | Cues | Before | After | Mean gap between production routes, percentage points |
+| --- | ---: | ---: | ---: | ---: |
+| `ki …-ta`, source role | 6,077 | 6,018 | 6,054 | 0.42 → 0.24 |
+| Same construction, person search key ending in `-ta` | 6,077 | 749 | 17 | 22.24 → 0.32 |
+| Two-word `engar` line, general document party | 1,103 | 262 | 7 | 35.32 → 2.28 |
+| Count and name-shaped word, general document party | 3,276 | 740 | 122 | 12.97 → 3.02 |
+| Two-word `kiszib3` line, seal attribution | 3,043 | 2,454 | 2,908 | 10.88 → 4.09 |
+| `szu ba-ti`, completed receipt | 3,817 | 3,589 | 3,802 | 5.53 → 1.04 |
+| `zi-ga` or `zi-ga-am3`, multiple completed issues on the same cue | 2,996 | 876 | 156 | 18.62 → 7.50 |
+| `sze-bi` document, completed grain receipt and receipt on a personnel rate entry | 1,295 | 43 | 1 | 3.47 → 0.14 |
+| Numbered `gu4`, unclassified item | 2,077 | 242 | 356 | 2.79 → 4.41 |
+
+Compare like document types and lengths (up to 8, 9–20 and over 20 numbered lines). Average each document's hit fraction within its group. For each pair of groups with at least five documents each, weight the absolute gap by the size of the smaller group. Comparisons by day, period before or from 25 October 2026 UTC, author and reviewer also match on production route. Baseline labels exist for 3,584 authorship assignments and 16,610 review assignments. A missing comparison means insufficient matched coverage. The results are descriptive and depend on the mixture of texts within each group.
+
+## How to interpret the remaining differences
+
+* A copied closing action can turn a list of personnel rates into apparent deliveries. Check what the receipt actually governs, distinguish detail from balance and recap, and preserve a common scope when explicit. P203946 retains a receipt on mixed personnel and barley entries. Its closing `i3-dab5` concerns the barley allocation, with workers as its basis. Do not count the workers as goods transferred or the repeated action as separate receipts.
+* A counted word can designate an animal, product, institutional group or title. In the 3,276 count-shaped cues, person matches changed only from 2,790 to 2,788. The much larger change in document-party links chiefly concerns the role of a recorded person. A name in a purpose, journey, list or seal does not automatically identify a party to the whole document.
+* The `gu4` difference grew. A designation can identify cattle without fixing sex, age or use. Retain the native wording and any supported qualifier. The [livestock checks](../maintenance/cattle.py) protect this distinction. A smaller gap alone would give no grounds for preferring ox.
+* A dependent field can be held when a different field has competing assignments. Conversely, a recipient can be secure though completion remains open, as in P375059. In P142506 the next written expression survives a dispute about the preceding rate. The default still withholds an unsupported adopted amount.
+* Written totals and computed sums can disagree. In P107183 the rates would give 137 sila3 under the stated assumptions. The written closing quantity gives 141. Shared unit conventions, an attractive balance or a more common reading alone do not license a correction.
+
+### Reading cautions
+
+Some explanations use compressed wording. In the two composite seal records P464104 and P464106, `reason1` lists both damaged forms together. Read the first as `lugal-{d}[...]` and the second as `lu2-{d}nin-[...]` following line 7 of each witness. Neither is an alternative spelling for the other. In P120212, the second silver posting is contextual. Its reason cites line 7. The explicit `ku3-babbar` is anchored to the first posting on line 5.
+
+## Baseline corpus screens
 
 Each generated table can be joined on source ID to `structure.csv`, which records the exact hashes, cohort and counts of lines, entries, measurements, dates, mentions, relations and qualifications. `items.csv` holds 141,196 occurrences with a native term ID, a type and the source path. These counts concern recorded designations and exclude items with no native term ID. Repeated lexical designations can support different readings depending on their use.
 

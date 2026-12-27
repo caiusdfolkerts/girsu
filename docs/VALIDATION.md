@@ -8,14 +8,35 @@ Run these commands from the repository root with Python 3.11 or later.
 
 ```sh
 python3 girsu.py verify
+python3 -m venv ../girsu-env
+. ../girsu-env/bin/activate
 python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests
-python3 -m maintenance.release verify
+python3 -m maintenance.release verify --jobs 3
 ```
 
-The portable reader uses the standard library. Its `verify` command checks the files against `MANIFEST.json`. Compare the manifest's SHA-256 with the published digest when identifying a particular package. The tests and full maintenance verification also require the pinned schema dependency. With that dependency installed the checks run offline, without the original database or private workspace.
+The standard-library reader checks the files against `MANIFEST.json`. Compare its SHA-256 with the independently supplied digest to identify a specific package. Maintenance needs the pinned schema dependency. With that installed, verification and rebuilding both run offline. Use a single worker on memory-constrained machines by omitting `--jobs 3`.
 
-The [release verifier](../maintenance/release.py) recalculates the reports and compares their bytes with the shipped copies. It checks index positions and partition counts, source and witness bindings, review records, selection chains, graph data and materialized defaults. It also checks that the coverage, review and graph populations reconcile. Verification leaves the release files in place. The separate `rebuild` command writes to a new directory.
+The [release verifier](../maintenance/release.py) recalculates the reports and compares their bytes with the shipped copies. It checks index positions and partition counts, source and witness bindings, review records, selection chains, graph data and materialized defaults. It also checks that the coverage, review and graph populations reconcile. Verification leaves the release files in place.
+
+## Rebuilding and maintaining a copy
+
+Build into a new directory outside the checkout. The command carries forward the evidence, historical versions and decisions, recomputes the derived tables, runs the checks and creates a new manifest. An unchanged build should reproduce the original manifest byte for byte.
+
+```sh
+python3 -m maintenance.release rebuild --output ../girsu-rebuilt --jobs 3
+cmp MANIFEST.json ../girsu-rebuilt/MANIFEST.json
+```
+
+For a reviewed correction, add `--changes /path/to/changes` to the rebuild command. Supply these three inputs in that directory.
+
+| Path | Content |
+| --- | --- |
+| `versions/<sha256>.json` | Exact canonical bytes of each new proposal, including returned attempts. The file stem is their SHA-256. A successor identifies the selected predecessor and its bound witness. |
+| `decisions.jsonl` | One explicit [review](REVIEW.md) per line with `reviewer`, `source_id`, `version_hash`, `verdict`, `checks`, `assessment` and `findings`. See [the decision checks](../maintenance/review.py). |
+| `selections.jsonl` | One approved choice per line with `source_id`, `version_hash`, `author` and `reason`, in application order. An empty file leaves all proposals in history. |
+
+The [selection rules](../maintenance/selection.py) require a separate assessment and validate the predecessor. A returned or blocked draft cannot replace a current record by numerical version order. The original source population, exclusions and evidence minima are pinned. A future change to that population requires an explicit revision to the inventories and tests. Inspect both evidence and default, rerun the tests on the new tree and review its changes before adoption.
 
 ## Evidence and mechanical reports
 

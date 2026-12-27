@@ -1,6 +1,6 @@
 """Bounded V1 encoding repairs. Each changed record needs its own revision."""
 
-from . import documentary, fragments, populations, recaps, relationships
+from . import determinatives, documentary, fragments, populations, recaps, relationships
 from .annotations import date_notes, day_evidence, expression_targets, operand_order, year_evidence
 from .attachments import share
 from .cattle import repair_cattle
@@ -136,6 +136,7 @@ def successor(raw, original):
         edits["populations"] = rate_populations
     if lost_predicates:
         edits["fragments"] = lost_predicates
+    searches.extend(determinatives.repair(record, raw, original))
     if not any(edits.values()):
         return None
     d = record["document"]

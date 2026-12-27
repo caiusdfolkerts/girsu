@@ -1,7 +1,7 @@
 """Additional checks for new submissions and selected versions."""
 
 from . import endpoints, item_words, native, temporal
-from .. import cattle, documentary, fragments, populations, recaps, relationships
+from .. import cattle, determinatives, documentary, fragments, populations, recaps, relationships
 
 
 def errors(record, original):
@@ -14,4 +14,5 @@ def errors(record, original):
     yield from temporal.errors(record, original)
     yield from cattle.errors(record, original)
     yield from documentary.errors(record, original)
+    yield from determinatives.errors(record, original)
     yield from relationships.legend_errors(record)

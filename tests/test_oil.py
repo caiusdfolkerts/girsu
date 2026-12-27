@@ -26,9 +26,9 @@ class OilDecisions(unittest.TestCase):
 
     def test_pins(self):
         rows = oil.decisions()
-        self.assertEqual(len(rows), 33)
-        self.assertEqual(sum(len(plan) for _, plan in rows.values()), 145)
-        self.assertEqual(sum(len(step) == 5 for _, plan in rows.values() for step in plan), 2)
+        self.assertEqual(len(rows), 59)
+        self.assertEqual(sum(len(plan) for _, plan in rows.values()), 248)
+        self.assertEqual(sum(len(step) == 5 for _, plan in rows.values() for step in plan), 105)
         for version, _ in rows.values():
             self.assertRegex(version, r"^[0-9a-f]{64}$")
 
@@ -61,6 +61,24 @@ class OilDecisions(unittest.TestCase):
         record["qualifications"].append(dict(id="q1", targets=[dict(record_id="m", field="/adopted")]))
         with self.assertRaisesRegex(ValueError, "already qualified"):
             oil.repair(record, self.plan)
+
+    def test_reuse_dedicated_assessment(self):
+        record = example()
+        q = dict(id="q1", support="well_supported", reasoning_ref="why",
+                 targets=[dict(record_id="m", field="/adopted")])
+        reason = dict(id="why", text="Keep the native oil amount.", evidence_refs=["oil"],
+                      premise_refs=[])
+        record["qualifications"].append(q)
+        record["reasoning"].append(reason)
+        plan = [["m", "item", "count", ["n", "unit", "oil"], "q1"]]
+        q["targets"].append(dict(record_id="item", field="/type_id"))
+        with self.assertRaisesRegex(ValueError, "dedicated"):
+            oil.repair(record, plan)
+        q["targets"].pop()
+        oil.repair(record, plan)
+        self.assertEqual(len(record["qualifications"]), 1)
+        self.assertEqual(q["targets"], [dict(record_id="m", field="/adopted/dimension")])
+        self.assertEqual(reason["evidence_refs"], ["oil", "n", "unit"])
 
     def test_supported_extension_keeps_original_axis(self):
         record = example()

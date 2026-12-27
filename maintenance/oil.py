@@ -74,23 +74,31 @@ def _extend(sid, index, step):
 
 
 def _hold(record, index, step):
-    key, _, axis, refs = step
-    claim, reason, option = (f"oil_{kind}_{key}" for kind in ("q", "r", "option"))
+    key, _, axis, refs = step[:4]
     target = dict(record_id=key, field="/adopted/dimension")
+    option = f"oil_option_{key}"
+    if len(step) == 5:
+        q = index[step[4]]
+        reason = index[q["reasoning_ref"]]
+        refs = list(dict.fromkeys(reason["evidence_refs"] + refs))
+    else:
+        reason = dict(id=f"oil_r_{key}", premise_refs=[])
+        q = dict(id=f"oil_q_{key}", reasoning_ref=reason["id"])
+        record["qualifications"].append(q)
+        record["reasoning"].append(reason)
     index[key]["adopted"]["dimension"] = None
-    record["qualifications"].append(dict(
-        id=claim, targets=[target], reasoning_ref=reason, support="ambiguous",
-        null_reason="unresolved", impact=["meaning", "evidence_dependence", "permitted_use"],
-        alternatives=dict(exhaustive=False, options=[
-            dict(id=option, assignments=[dict(target=target, value=axis)])])))
+    q.update(targets=[target], support="ambiguous", null_reason="unresolved",
+             impact=["meaning", "evidence_dependence", "permitted_use"],
+             alternatives=dict(exhaustive=False, options=[
+                 dict(id=option, assignments=[dict(target=target, value=axis)])]))
     proposed = "capacity" if axis == "capacity" else "a count of filled portions"
     text = (f"The coefficient and id-gur2 identify the native oil portion. The prior "
             f"reading as {proposed} remains possible. The provision gives no separate "
             "volume comparison or explicit count of vessels to distinguish these "
             "interpretations. Keep the written amount on its native unit without "
             "a physical dimension or conversion.")
-    record["reasoning"].append(dict(id=reason, evidence_refs=refs, premise_refs=[], text=text))
-    return dict(id=key, assessment=claim, prior=axis, action="hold_dimension")
+    reason.update(evidence_refs=refs, text=text)
+    return dict(id=key, assessment=q["id"], prior=axis, action="hold_dimension")
 
 
 def repair(record, plan):
@@ -98,11 +106,22 @@ def repair(record, plan):
     sid = record["document"]["source_id"]
     index = local_index(record)
     targets = {t["record_id"] for q in record["qualifications"] for t in q["targets"]}
+    extensions = {"P122996", "P128530"}
     for step in plan:
         _check(index, step)
         key, item = step[:2]
-        require(not {key, item}.intersection(targets), f"{key}: already qualified")
+        if len(step) == 4 or sid in extensions:
+            require(not {key, item}.intersection(targets), f"{key}: already qualified")
+        else:
+            q = index[step[4]]
+            reason = index[q["reasoning_ref"]]
+            require(q["support"] == "well_supported" and "alternatives" not in q
+                    and "reading_marks" not in q and not reason["premise_refs"]
+                    and not reason.get("supporting_evidence_refs")
+                    and q["targets"] in ([dict(record_id=key, field="/adopted")],
+                                         [dict(record_id=key, field="/adopted/dimension")]),
+                    f"{key}: expected one dedicated oil assessment")
         require(all(f"oil_{kind}_{key}" not in index for kind in ("q", "r", "option")),
                 f"{key}: duplicate oil assessment")
-    return [_extend(sid, index, step) if len(step) == 5 else _hold(record, index, step)
+    return [_extend(sid, index, step) if sid in extensions else _hold(record, index, step)
             for step in plan]

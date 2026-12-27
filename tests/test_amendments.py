@@ -29,9 +29,9 @@ class AmendmentTests(unittest.TestCase):
         self.enterContext(patch.object(amendments, "plans", return_value=plans))
 
     def test_loss_and_fragments(self):
-        for key in ("x", "...", "…", "x x ...", "x-...", "...-x"):
+        for key in ("x", "...", "…", "x x ...", "x-...", "...-x", "x-x-x-x-ta", "...-x-ta"):
             self.assertTrue(search.loss_only(key))
-        for key in ("lu2-...", "x-x-ba", "ur-{d}lamma-x-gil", "n", None):
+        for key in ("lu2-...", "x-x-ba", "ur-{d}lamma-x-gil", "...-x-kal-...-ta", "n", None):
             self.assertFalse(search.loss_only(key))
         self.assertIn("m/search_form", next(search.errors(self.record)))
 

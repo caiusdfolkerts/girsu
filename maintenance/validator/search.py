@@ -11,8 +11,8 @@ from .common import conservative_search_form, local_index
 
 
 def loss_only(key):
-    """A fragment can contain gaps, but loss marks alone do not supply a spelling."""
-    return bool(key and re.fullmatch(r"(?:x|\.{3}|…)(?:[- ](?:x|\.{3}|…))*", key))
+    """Loss marks, even with the surviving source ending -ta, give no name."""
+    return bool(key and re.fullmatch(r"(?:x|\.{3}|…)(?:[- ](?:x|\.{3}|…))*(?:-ta)?", key))
 
 
 def errors(record):

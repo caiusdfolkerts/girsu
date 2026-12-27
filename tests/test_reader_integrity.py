@@ -167,6 +167,17 @@ class TinyRelease(unittest.TestCase):
         with self.assertRaises(ValueError):
             reader.Graph(self.root).record(SOURCE)
 
+    def test_metadata_change_only_rechecks_cached_content(self):
+        expected = self.graph.record(SOURCE)
+        path = self.root / 'data/default_records/index.json'
+        for file in (path, self.root / 'MANIFEST.json'):
+            previous = file.stat()
+            os.utime(file, ns=(previous.st_atime_ns, previous.st_mtime_ns + 1_000_000_000))
+        self.assertEqual(self.graph.record(SOURCE), expected)
+        path.write_bytes(path.read_bytes().replace(b'"rows": 1', b'"rows": 2'))
+        with self.assertRaisesRegex(ValueError, 'Manifest mismatch'):
+            self.graph.record(SOURCE)
+
     def test_inventory_and_manifest_change(self):
         self.graph.verify()
         self.write('docs/new.md', b'not indexed')

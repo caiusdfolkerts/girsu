@@ -124,7 +124,9 @@ class Graph:
         stamp = self._stamp(relative)
         if self._file_manifest is not None:
             if stamp != self._stamps[relative]:
-                raise ValueError('Manifest changed during use. Open a new Graph.')
+                if hashlib.sha256(self._path(relative).read_bytes()).hexdigest() != self._release:
+                    raise ValueError('Manifest changed during use. Open a new Graph.')
+                self._stamps[relative] = stamp
             return self._file_manifest
         raw = self._path(relative).read_bytes()
         manifest = _json(raw)
@@ -179,7 +181,9 @@ class Graph:
 
     def _check_cached(self, relative):
         if self._stamp(relative) != self._stamps[relative]:
-            raise ValueError('Release file changed during use: ' + relative)
+            # A filesystem may update metadata after a successful read.
+            # Reuse the cached decoding only for byte-identical content.
+            self._read(relative)
 
     def verify(self):
         """Check release inventory and every file against the pinned manifest."""

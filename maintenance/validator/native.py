@@ -66,16 +66,72 @@ def _options(record):
         for option in q.get("alternatives", {}).get("options", []):
             for a in option["assignments"]:
                 t = a["target"]
-                if t["field"] in ("/native_label", "/value", "/value/code", "/value/native_term"):
+                if t["field"] in ("/native_label", "/native_term", "/value", "/value/code", "/value/native_term"):
                     branch = (q["id"], option["id"])
                     affected[t["record_id"]][branch][t["field"]] = a["value"]
     return affected
+
+
+def _terms(record):
+    for i, purpose in enumerate(record["document"].get("purposes", [])):
+        yield f"/document/purposes/{i}", purpose, "/native_term", purpose["native_term"]
+    for i, rel in enumerate(record["relations"]):
+        if rel["type"] in {"title", "person_status"}:
+            yield f"/relations/{i}", rel, "/value/native_term", (rel.get("value") or {}).get("native_term")
+
+
+def _anchored(word, sources, *, assessed=False):
+    if attested(word, sources):
+        return True
+    # An adopted search spelling can retain the corrected sign in ti!(BAL).
+    readings = [re.sub(r"!\([^()]+\)", "", text).casefold() for text in sources]
+    if attested(word.casefold(), readings):
+        return True
+    # A proposed division of a damaged compound requires its own assessment.
+    return assessed and any(_text(word) in _text(text) for text in sources)
+
+
+def _variant(base, candidate, notes):
+    """An edition note may give only the replaced sign, following a compound."""
+    forms = (base or "").split("-")
+    parts = candidate.split("-")
+    if len(parts) != len(forms) or len(parts) < 2:
+        return False
+    substitutions = [b for a, b in zip(forms, parts) if a != b]
+    return len(substitutions) == 1 and any(
+        note.startswith("#") and substitutions[0] in note.split() for note in notes
+    )
+
+
+def _term_errors(record, ev, options):
+    claims = defaultdict(set)
+    notes = {note["id"]: note for note in record.get("reasoning", [])}
+    for q in record["qualifications"]:
+        for target in q.get("targets", []):
+            if target["field"] in {"/value", "/value/native_term", "/value/code", "/native_term"}:
+                claims[target["record_id"]].add(q["id"])
+    by_claim = {q["id"]: q for q in record["qualifications"]}
+    for path, obj, field, word in _terms(record):
+        key = obj["id"]
+        anchors = [ev[k] for k in obj["evidence"]]
+        if word and not _anchored(word, anchors, assessed=bool(claims[key])):
+            yield f"{path}{field}: unbound native term {word!r}"
+        for (qid, option), bundle in options.get(key, {}).items():
+            candidate = bundle.get(field) or (bundle.get("/value") or {}).get("native_term")
+            if not candidate:
+                continue
+            # A competing edition may be cited only on the alternative.
+            reason = notes[by_claim[qid]["reasoning_ref"]]
+            cited = [ev[k] for k in reason["evidence_refs"]]
+            if not _anchored(candidate, anchors + cited, assessed=True) and not _variant(word, candidate, cited):
+                yield f"{path}{field} in {qid}/{option}: unbound native term {candidate!r}"
 
 
 def errors(record, original):
     """Publication check. Ordinary evidence checks must already have passed."""
     ev, _ = _witness(record["document"], original)
     options = _options(record)
+    yield from _term_errors(record, ev, options)
     for path, obj in _objects(record):
         anchors = [ev[k] for k in obj["evidence"]]
         for field, text in _issues(obj, anchors):

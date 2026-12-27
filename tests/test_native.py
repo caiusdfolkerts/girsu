@@ -92,3 +92,70 @@ class NativeTests(unittest.TestCase):
         self.assertFalse(list(native._issues(attr, ["3(asz) sze gur lugal-ta"])))
         for text in ["gur lugal-mu", "gur", "lugal gur", "gur ur-dam lugal"]:
             self.assertIn(("value/code", "gur_lugal"), list(native._issues(attr, [text])))
+
+    def test_purpose_may_select_signs_but_not_english_explanation(self):
+        self.obj["native_label"] = "na-mu"
+        purpose = dict(id="purpose", native_term="na-mu provision", evidence=["name"])
+        self.rec["document"]["purposes"] = [purpose]
+        self.assertIn("unbound native term", next(native.errors(self.rec, self.original)))
+        purpose["native_term"] = "na-mu"
+        self.assertFalse(list(native.errors(self.rec, self.original)))
+
+    def test_candidate_office_can_cite_the_alternate_edition_only_in_its_reason(self):
+        self.obj["native_label"] = "na-mu"
+        self.rec["document"]["evidence"].append(dict(id="other", spans=[self.first]))
+        self.rec["relations"] = [dict(id="r", type="title", value=None, evidence=["name"])]
+        target = dict(record_id="r", field="/value")
+        alt = dict(target=target, value=dict(code="unclassified", native_term="kiszib3"))
+        self.rec["qualifications"] = [dict(id="q", targets=[target], reasoning_ref="note",
+            alternatives=dict(options=[dict(id="choice", assignments=[alt])]))]
+        self.rec["reasoning"] = [dict(id="note", evidence_refs=["other"])]
+        self.assertFalse(list(native.errors(self.rec, self.original)))
+        alt["value"]["native_term"] = "unrelated office"
+        self.assertIn("q/choice", next(native.errors(self.rec, self.original)))
+
+    def test_require_the_bound_term_and_preserve_every_purpose_link(self):
+        from maintenance import native_terms
+        purpose = dict(id="a", category="other", native_term="na-mu provision", evidence=["name"])
+        self.rec["document"]["purposes"] = [purpose]
+        postings = self.rec["entries"]
+        postings[0]["purposes"] = [dict(id="link", role="purpose", ref="a", evidence=["name"])]
+        before = deepcopy(postings)
+        edit = ["purpose", "a", "na-mu provision", "na-mu", ["name"], "Retain the designation."]
+        for new, evidence in [("unrelated", ["name"]), ("na-mu", [])]:
+            bad = [*edit[:3], new, evidence, edit[-1]]
+            with self.assertRaises(ValueError):
+                native_terms.repair(self.rec, [bad], self.original)
+        native_terms.repair(self.rec, [edit], self.original)
+        self.assertEqual(purpose["native_term"], "na-mu")
+        self.assertEqual(postings, before)
+        with self.assertRaises(ValueError):
+            native_terms.repair(self.rec, [edit], self.original)
+
+    def test_only_the_proposed_title_receives_the_office_code(self):
+        from maintenance import native_terms
+        self.original += b"# edition has ensi2\n"
+        self.rec["document"]["source_version"] = dict(bytes=len(self.original), sha256=digest(self.original))
+        self.rec["document"]["evidence"].append(dict(id="other", spans=[
+            dict(line=4, token_start=0, token_end=4)]))
+        rel = dict(id="r", type="title", value=None, evidence=["name"])
+        self.rec["relations"] = [rel]
+        target = dict(record_id="r", field="/value")
+        alt = dict(target=target, value=dict(code="unclassified", native_term="ensi2"))
+        self.rec["qualifications"] = [dict(id="q", support="ambiguous", targets=[target], reasoning_ref="note",
+            alternatives=dict(options=[dict(id="choice", assignments=[alt])]))]
+        self.rec["reasoning"] = [dict(id="note", evidence_refs=["other"])]
+        step = ["option", "r", "q", "choice", "ensi2", "Second edition reads ensi2."]
+        native_terms.repair(self.rec, [step], self.original)
+        self.assertEqual(alt["value"], dict(code="governor", native_term="ensi2"))
+        self.assertIsNone(rel["value"])
+        self.assertEqual(self.rec["qualifications"][0]["support"], "ambiguous")
+
+    def test_partial_edition_reading_changes_just_the_cited_sign(self):
+        basis = "esz3-esz3 e2-u4-7(disz)?"
+        candidate = "esz3-esz3 e2-u4-8(disz)"
+        note = ["# edition has 8(disz)"]
+        self.assertTrue(native._variant(basis, candidate, note))
+        self.assertFalse(native._variant(basis, candidate.replace("e2", "e3"), note))
+        self.assertFalse(native._variant(basis, candidate, ["other 8(disz)"]))
+        self.assertFalse(native._variant(basis, candidate, ["# edition has 18(disz)"]))

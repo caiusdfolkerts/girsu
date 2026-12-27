@@ -82,15 +82,18 @@ def followups(directory, graph):
             require(note["assessment"] in {"defect", "divergent", "qualified", "supported", "unresolved"}
                     and note["note"].strip() and note["check"].strip() and note["pointers"],
                     f"incomplete inspection in {path}")
-            if note["assessment"] == "defect":
-                problems[note["source_id"]] = note["version_hash"]
+            if note["assessment"] in {"defect", "unresolved"}:
+                problems[note["source_id"]] = note
     outcomes = {}
     for row in _csv(directory / "followups.csv"):
         sid = row["source_id"]
-        old = problems.pop(sid)
+        require(sid in problems, f"{sid}: unexpected or repeated sample resolution")
+        note = problems.pop(sid)
+        old = note["version_hash"]
         new, result = row["version_hash"], row["result"]
-        require(row["resolution"].strip() and result in {"corrected", "reconsidered"}
-                and (result != "corrected" or old != new), f"{sid}: missing resolution")
+        change = "corrected" if note["assessment"] == "defect" else "clarified"
+        require(row["resolution"].strip() and result in {change, "reconsidered"}
+                and (result != change or old != new), f"{sid}: missing resolution")
         source = graph.source(sid)
         steps = source["ledger"].get("maintenance", {}).get("steps", [])
         chain = [provenance.baseline_source(source)["current_version_hash"],

@@ -45,7 +45,7 @@ class CorpusTests(unittest.TestCase):
         with patch.object(release.coverage, "reconcile", return_value=bad):
             with self.assertRaisesRegex(ValueError, "excluded"):
                 release.population(Path.cwd())
-            bad.update(now_current_by_scope=dict(research=331, blocked=6), current=18739)
+            bad.update(now_current_by_scope=dict(research=331, blocked=7), current=18747)
             with self.assertRaisesRegex(ValueError, "registered"):
                 release.population(Path.cwd())
 
@@ -66,6 +66,28 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(consistency.cohort(revised), "conversion")
         baseline["canonical"]["current_hash"] = None
         self.assertEqual(consistency.cohort(revised), "added")
+
+    def test_sample_resolution_requires_a_selected_version(self):
+        graph = Mock()
+        graph.source.return_value = dict(current_version_hash="a", ledger={})
+        with TemporaryDirectory() as output:
+            path = Path(output)
+            (path / "checks.jsonl").write_text(
+                '{"source_id":"P1","version_hash":"a","assessment":"unresolved",'
+                '"note":"date","check":"scope","pointers":["/document"]}\n')
+            follow = path / "followups.csv"
+            header = "source_id,version_hash,result,resolution\n"
+            for value, error in [
+                ("", "unresolved sample"),
+                ("P1,a,clarified,Same head", "missing resolution"),
+                ("P1,b,clarified,Unselected", "outside the selected chain"),
+                ("P2,a,reconsidered,Other", "unexpected"),
+            ]:
+                follow.write_text(header + value)
+                with self.assertRaisesRegex(ValueError, error):
+                    inspections.followups(path, graph)
+            follow.write_text(header + "P1,a,reconsidered,The closing year applies to both.\n")
+            self.assertEqual(inspections.followups(path, graph), {"reconsidered": 1})
 
 
 class IndependentLinksTests(unittest.TestCase):

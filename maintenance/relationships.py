@@ -10,13 +10,15 @@ from .validator.common import local_index
 
 
 @cache
-def decisions():
+def decisions(table="relationships"):
     result = defaultdict(dict)
-    path = Path(__file__).with_name("evidence") / "relationships.tsv"
+    actions = {"relationships": {"name", "native", "roster"},
+               "legends": {"parent", "native", "present"}}
+    path = Path(__file__).with_name("evidence") / f"{table}.tsv"
     for row in path.read_text(encoding="utf-8").splitlines():
         sid, key, action, pin = row.split("\t")
         require(key not in result[sid], f"{sid}/{key}: repeated relationship decision")
-        require(action in {"name", "native", "roster"}, f"{sid}/{key}: unknown correction")
+        require(action in actions[table], f"{sid}/{key}: unknown correction")
         result[sid][key] = action, pin
     return result
 
@@ -73,3 +75,53 @@ def repair(record, original):
             rel.update(type="unclassified", native_label=label)
         edits.append(dict(id=key, path=f"/relations/{i}", action=action, prior=old, result=rel.copy()))
     return edits
+
+
+def _legend_links(record):
+    doc = record["document"]
+    plan = decisions("legends").get(doc["source_id"])
+    if not plan:
+        return
+    index = local_index(record)
+    for entry in record["entries"]:
+        part = entry["part_id"]
+        if index[part]["kind"] not in {"seal", "composite_seal_legend"}:
+            continue
+        for link in entry.get("participants", []):
+            key = link["id"]
+            if key not in plan or link["role"] != "referenced_document_party":
+                continue
+            action, pin = plan[key]
+            spans = [index[k]["spans"] for k in link["evidence"]]
+            binding = [doc["source_version"], part, entry["id"], link, index[link["ref"]], spans]
+            if digest(encode(binding)) == pin:
+                yield entry, link, action
+
+
+def legend_errors(record):
+    for entry, link, _ in _legend_links(record):
+        yield f"{entry['id']}/{link['id']}: own legend cited as another document"
+
+
+def legends(record):
+    """Keep the current legend separate from references to other documents."""
+    changes = []
+    for entry, link, action in list(_legend_links(record)):
+        changes.append(dict(entry=entry["id"], prior=link.copy(), action=action))
+        if action == "present":
+            link["role"] = "document_party"
+            continue
+        # A parent or complement with its own relation is not also a
+        # documentary party merely because the legend mentions it.
+        predicate = "child_of" if action == "parent" else "unclassified"
+        require(any(r["type"] == predicate and r["object_id"] == link["ref"]
+                    for r in record["relations"] if "object_id" in r),
+                f"{link['id']}: missing independent {predicate} link")
+        protected = {link["id"], entry["id"]}
+        require(not any(t["record_id"] in protected for q in record["qualifications"]
+                        for t in q["targets"] if t["field"] in {"/role", "/ref", "/participants"}),
+                f"{link['id']}: inspect qualified legend party")
+        entry["participants"].remove(link)
+        if not entry["participants"]:
+            del entry["participants"]
+    return changes

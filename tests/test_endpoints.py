@@ -81,3 +81,24 @@ class EndpointTests(TestCase):
             self.assertFalse(relationships.repair(self.record, self.text))
         self.assertEqual(self.rel, dict(before, type='unclassified', native_label='e2 lu2-kal-la'))
         self.assertFalse(list(endpoints.errors(self.record)))
+
+    def test_parent_mentioned_in_current_seal_does_not_cite_another_document(self):
+        from maintenance.storage import encode
+        doc = self.record['document']
+        doc['parts'] = [dict(id='part', kind='seal')]
+        party = dict(id='p', ref='m', role='referenced_document_party', evidence=['ev'])
+        entry = dict(id='e', part_id='part', participants=[party])
+        self.record['entries'] = [entry]
+        spans = doc['evidence'][0]['spans']
+        pin = digest(encode([doc['source_version'], 'part', 'e', party, self.person, [spans]]))
+        with patch.object(relationships, 'decisions',
+                          return_value={'P123456': {'p': ('parent', pin)}}):
+            self.assertTrue(list(relationships.legend_errors(self.record)))
+            with self.assertRaisesRegex(ValueError, 'missing independent'):
+                relationships.legends(self.record)
+            self.rel['type'] = 'child_of'
+            self.house['kind'] = 'person'
+            self.assertTrue(relationships.legends(self.record))
+            self.assertNotIn('participants', entry)
+            self.assertEqual(self.rel['object_id'], 'm')
+            self.assertFalse(relationships.legends(self.record))

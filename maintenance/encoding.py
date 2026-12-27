@@ -121,6 +121,7 @@ def successor(raw, original):
                  dates=year_evidence(record, original), attachments=share(record),
                  cattle=repair_cattle(record, original),
                  relationships=relationships.repair(record, original),
+                 legends=relationships.legends(record),
                  attributions=documentary.attribute(record, original))
     if not any(edits.values()):
         return None

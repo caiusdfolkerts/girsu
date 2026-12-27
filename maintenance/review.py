@@ -15,10 +15,14 @@ import json
 from pathlib import Path
 import re
 import tarfile
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "maintenance/evidence/reviews"
 BASE = "f22104f3deb148b2a05964afe0cff5b50e683e0d"
+# Logical digests independent of the regenerated file manifest.
+PARTITION = "276ec49c7fb0fb82b5ac3699d1d0b80ae8da888773ce1aa53ea5d02344d64734"
+INTAKE = "7b392277ca42e4249b7bb605d56c4f9a9e7a85aa2a7b569481f87105ee781e4e"
 RECOVERY = {
     "cf_partition_review_evidence.jsonl.gz":
         "f348c6594e5dac4c10b95db6c413188cb77ba3744f73f7604601b7c019b8948d",
@@ -333,6 +337,25 @@ def _check_path(record, path):
             node = node[key]
 
 
+def actor(label):
+    """Compare actor labels without granting independence for case or spacing."""
+    require(isinstance(label, str) and label and label == label.strip()
+            and all(c.isprintable() for c in label), "missing or malformed actor label")
+    return " ".join(unicodedata.normalize("NFKC", label).casefold().split())
+
+
+def span_lines(span, nlines):
+    """Parse physical line ranges. The bound can be omitted on an already checked review."""
+    lines = set()
+    for part in span.split(","):
+        match = re.fullmatch(r"L?(\d+)(?:-L?(\d+))?", part.strip())
+        require(match, f"bad source span {part!r}")
+        start, end = int(match[1]), int(match[2] or match[1])
+        require(1 <= start <= end and (nlines is None or end <= nlines), f"bad source span {part!r}")
+        lines.update(range(start, end + 1))
+    return lines
+
+
 def fresh(reviewer, decision, raw_record_bytes, original_bytes):
     """Bind a submitted judgment. A mechanical check never creates a verdict."""
     required = {"source_id", "version_hash", "verdict", "checks", "assessment", "findings"}
@@ -340,7 +363,7 @@ def fresh(reviewer, decision, raw_record_bytes, original_bytes):
     sid = decision["source_id"]
     bound = bindings(sid, decision["version_hash"], raw_record_bytes, original_bytes)
     record = json.loads(raw_record_bytes)
-    require(isinstance(reviewer, str) and reviewer.strip(), "missing reviewer")
+    actor(reviewer)
     verdict = decision["verdict"]
     require(verdict in {"sound", "correction", "blocked"}, f"{sid} unknown verdict")
     checks = decision["checks"]
@@ -365,12 +388,7 @@ def fresh(reviewer, decision, raw_record_bytes, original_bytes):
         paths = {path.strip() for path in item["path"].split(",")}
         for path in paths:
             _check_path(record, path)
-        lines = set()
-        for part in item["span"].split(","):
-            match = re.fullmatch(r"L?(\d+)(?:-L?(\d+))?", part.strip())
-            require(match and 1 <= int(match[1]) <= int(match[2] or match[1]) <= nlines,
-                    f"{sid} bad source span {part!r}")
-            lines.update(range(int(match[1]), int(match[2] or match[1]) + 1))
+        lines = span_lines(item["span"], nlines)
         if item["family"] == "external_gap_only":
             doc = record["document"]
             require(verdict == "blocked" and set(checks) == allowed and
@@ -395,6 +413,7 @@ def _recovery(root):
     folder = Path(root) / "maintenance/evidence/reviews"
     rows = list(stream(folder / "partition.jsonl.gz"))
     metadata = json.loads((folder / "calibration.json").read_bytes())
+    require(digest(encode([rows, metadata])) == PARTITION, "altered historical review projection")
     require(metadata["inputs"] == RECOVERY and metadata["baseline"] == BASE, "recovery provenance")
     check_partition(rows, metadata["cases"])
     scopes = {r["version_hash"]: r for r in rows}
@@ -425,14 +444,23 @@ def check_withdrawals(withdrawn, decisions, records, originals, current):
     for item in withdrawn:
         old, reviewer = item["decision"], item["reviewer"]
         sid, version = old["source_id"], old["version_hash"]
-        key = sid, version, reviewer
+        key = sid, version, actor(reviewer)
         amended = decisions.get(key)
-        require(key not in seen and (sid, version) not in current
-                and assessed(old) and amended and amended["verdict"] == "correction",
+        require(key not in seen and (sid, version) not in current and assessed(old) and amended
+                and amended["reviewer"] == reviewer and amended["verdict"] == "correction",
                 f"{sid}: missing or inconsistent review amendment")
         seen.add(key)
         fresh(reviewer, old, records[sid, version], originals[sid, amended["original_hash"]])
     return len(seen)
+
+
+def check_intake(expected, versions, decisions, withdrawn):
+    """Keep the original intake even when a proposal and its only vote are superseded."""
+    actual = dict(versions=versions, decisions=decisions,
+                  withdrawn={digest(encode(row)) for row in withdrawn})
+    for kind, saved in actual.items():
+        missing = set(expected[kind]) - saved
+        require(not missing, f"lost {kind} from the review intake: {sorted(missing)[:3]}")
 
 
 def validate(root):
@@ -451,10 +479,11 @@ def validate(root):
             require(digest(original) == x["sha256"], f"{key} original hash")
             originals[key] = original
     require(originals.keys() == witnesses, "review witness missing")
-    records, current = {}, set()
+    records, current, versions = {}, set(), set()
     for name in ("records", "history"):
         for x in rows(root, name):
             key = x["source_id"], x["version_hash"]
+            versions.add(key[1])
             if key in required:
                 raw = x["record_json"].encode()
                 require(digest(raw) == key[1], f"{key} record hash")
@@ -471,19 +500,23 @@ def validate(root):
         for finding in r["findings"]:
             require(all(finding[k] == r[k] for k in ("source_id", "version_hash", "original_hash")),
                     f"{sid} historical finding mismatch")
-    decisions = {}
+    decisions, fingerprints = {}, set()
     for r in submitted:
         sid, v = r["source_id"], r["version_hash"]
-        identity = sid, v, r["reviewer"]
+        identity = sid, v, actor(r["reviewer"])
         require(identity not in decisions, f"{sid} duplicate fresh review")
         decisions[identity] = r
         fields = {k: r[k] for k in ("source_id", "version_hash", "verdict", "checks",
                                      "assessment", "findings")}
         expected = fresh(r["reviewer"], fields, records[sid, v], originals[sid, r["original_hash"]])
         require(encode(r) == encode(expected), f"{sid} fresh review binding")
-    path = root / "maintenance/evidence/reviews/withdrawn.jsonl"
-    withdrawn = check_withdrawals(map(json.loads, path.read_bytes().splitlines()),
-                                  decisions, records, originals, current)
+        fingerprints.add(digest(encode([r["reviewer"], fields])))
+    folder = root / "maintenance/evidence/reviews"
+    prior = list(map(json.loads, (folder / "withdrawn.jsonl").read_bytes().splitlines()))
+    withdrawn = check_withdrawals(prior, decisions, records, originals, current)
+    intake = json.loads(gzip.decompress((folder / "intake.json.gz").read_bytes()))
+    require(digest(encode(intake)) == INTAKE, "altered review intake")
+    check_intake(intake, versions, fingerprints, prior)
     return dict(historical_decisions=len(archived), historical_versions=len(
         {x["version_hash"] for x in archived}), successor_chains=len(chains),
         latest_partition=dict(Counter(x["verdict"] for x in archived if x["latest"])),

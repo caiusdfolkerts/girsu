@@ -69,7 +69,8 @@ class SelectionTests(unittest.TestCase):
         v = row['version_hash']
         sound = dict(verdict='sound', reviewer='independent')
         versions = {self.version: self.prior, v: row}
-        for votes in ([], [dict(sound, reviewer='author')], [dict(sound, verdict='correction')],
+        for votes in ([], [dict(sound, reviewer='author')], [dict(sound, reviewer='Author')],
+                      [dict(sound, verdict='correction')],
                       [sound, dict(sound, verdict='blocked', findings=[dict(family='title')])]):
             with self.assertRaisesRegex(ValueError, 'independent'):
                 selection.check_steps(self.base, [change], versions, self.atf,

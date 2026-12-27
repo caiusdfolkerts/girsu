@@ -58,7 +58,9 @@ def revision(row, author, reason, *, kind="research", edits=None):
 
 def reviewed(decisions, author):
     """Accept an assessed partial only with a documented, still-blocking gap."""
-    return bool(decisions) and all(review.assessed(d) and d["reviewer"] != author for d in decisions)
+    owner = review.actor(author)
+    return bool(decisions) and all(review.assessed(d) and review.actor(d["reviewer"]) != owner
+                                   for d in decisions)
 
 
 def reviewers(decisions):
@@ -190,7 +192,7 @@ class Inventory:
     def decide(self, reviewer, decision):
         sid, v = decision["source_id"], decision["version_hash"]
         row = self.archive.get(v) or self.records[sid]
-        require(not any(d["reviewer"] == reviewer for d in self.decisions[v]),
+        require(not any(review.actor(d["reviewer"]) == review.actor(reviewer) for d in self.decisions[v]),
                 f"{sid}: duplicate decision on {v}")
         bound = review.fresh(reviewer, decision, row["record_json"].encode(), self.witness(row))
         self.decisions[v].append(bound)

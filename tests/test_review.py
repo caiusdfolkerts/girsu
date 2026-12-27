@@ -1,5 +1,8 @@
 import copy
+import gzip
+import json
 import unittest
+from unittest.mock import patch
 
 from maintenance import review
 
@@ -23,6 +26,30 @@ class ReviewTests(unittest.TestCase):
 
     def bind(self):
         return review.fresh("reader", self.decision, self.raw, self.original)
+
+    def test_only_distinct_actors_supply_independence(self):
+        for label in (" reader", "reader ", "reader\u200b", "\t"):
+            with self.assertRaisesRegex(ValueError, "actor label"):
+                review.fresh(label, self.decision, self.raw, self.original)
+        self.assertEqual(review.actor("Reader"), review.actor("reader"))
+
+    def test_unselected_evidence_cannot_disappear_in_a_rebuild(self):
+        item = {"reviewer": "reader", "decision": self.decision}
+        required = dict(versions=["old"], decisions=["v"], withdrawn=[review.digest(review.encode(item))])
+        review.check_intake(required, {"old", "new"}, {"v", "later"}, [item])
+        for args in [({"new"}, {"v"}, [item]), ({"old"}, {"later"}, [item]),
+                     ({"old"}, {"v"}, []), ({"new"}, {"later"}, [])]:
+            with self.assertRaisesRegex(ValueError, "review intake"):
+                review.check_intake(required, *args)
+        inventory = json.loads(gzip.decompress((review.OUT / "intake.json.gz").read_bytes()))
+        self.assertEqual(review.digest(review.encode(inventory)), review.INTAKE)
+
+    def test_changed_text_cannot_reuse_historical_payload_hash(self):
+        rows, _ = review._recovery(review.ROOT)
+        rows[0]["assessment"] += " Changed."
+        with patch.object(review, "stream", return_value=rows):
+            with self.assertRaisesRegex(ValueError, "historical review projection"):
+                review._recovery(review.ROOT)
 
     def test_exact_input_binding(self):
         self.assertEqual(self.bind()["original_hash"], review.digest(self.original))

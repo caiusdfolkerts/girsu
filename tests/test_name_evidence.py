@@ -9,9 +9,51 @@ from names import build
 from names.authorities import instances
 from names.bases import boundaries
 from names.query import Index, editorial_marks, selection
+from names.validation.cdl import method_counts
 
 
 class EvidenceRules(unittest.TestCase):
+    def test_summary_separates_views_and_does_not_double_count_review_totals(self):
+        readings = [
+            dict(
+                category='place',
+                method='exact',
+                origin=origin,
+                status=status,
+                occurrences=n,
+                conditional=marked,
+            )
+            for origin, status, n, marked in (
+                ('mention', 'supported', 2, 0),
+                ('text', 'supported', 1, 0),
+                ('mention', 'candidate', 3, 2),
+            )
+        ]
+        contexts = {'place/exact': {'line': 1, 'line+neighbor': 1, 'edited+neighbor': 1, 'edited': 1}}
+        reviews = {
+            'all': dict(total=2),
+            '1': dict(total=1),
+            '1/place/exact': dict(total=1, transcription=1, decision=0),
+            '2/place/exact': dict(total=1, transcription=1, decision=1),
+        }
+        counts = method_counts(readings, contexts, reviews)
+        self.assertEqual(
+            counts['place', 'exact'],
+            Counter(
+                mention_supported=2,
+                text_supported=1,
+                mention_candidate=3,
+                reported=2,
+                traced_union=4,
+                line_agrees=2,
+                neighbor_only=1,
+                neither=1,
+                reviewed=2,
+                transcription_agrees=2,
+                decision_agrees=1,
+            ),
+        )
+
     def test_require_complete_explicit_prefix_and_inflection(self):
         def test(written='ab-ba-ta', norm='Aba,ta', morph='~,ta'):
             return boundaries('ab-ba', written, 'Aba', norm, morph)

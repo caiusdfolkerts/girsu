@@ -16,6 +16,7 @@ validate_names() {
   python3 -m "names.validation.$module" --db "$db" --lexical "$lex" "$@"
 }
 validate_names cdl --resources "$res" --examples
+validate_names cdl --resources "$res" --tsv > ../coverage.tsv
 validate_names master --resources "$res" --examples
 validate_names agreements --resources "$res"
 validate_names accounting
@@ -25,6 +26,13 @@ validate_names places
 validate_names reviews
 python3 -m names.validation.spelling --lexical "$lex"
 ```
+
+In `coverage.tsv` the first eight counts partition default-view mentions
+and additional spans by status. `reported` is a subset of candidates.
+`traced_union` counts supported rows in either view once. The next three
+columns partition those rows by line agreement. The two final agreement
+counts use only the selected `reviewed` cases. A zero sample gives no
+decision evidence for that method.
 
 ## Coverage and changes
 

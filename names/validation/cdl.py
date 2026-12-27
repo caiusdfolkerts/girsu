@@ -7,9 +7,11 @@ a transmission check, not an estimate of correctness of the ancient reading.
 
 import argparse
 import base64
+import csv
 import hashlib
 import json
 import sqlite3
+import sys
 from collections import Counter, defaultdict
 from contextlib import ExitStack, closing
 from itertools import groupby
@@ -452,12 +454,64 @@ def audit(db, archives, examples=False):
     return result
 
 
+def method_counts(methods, traced, reviews):
+    """Keep default coverage, source checks across both views and masked cases separate."""
+    counts = defaultdict(Counter)
+    for row in methods:
+        group = row['category'], row['method']
+        counts[group][row['origin'] + '_' + row['status']] += row['occurrences']
+        counts[group]['reported'] += row['conditional']
+    for name, contexts in traced.items():
+        group = tuple(name.split('/'))
+        counts[group]['traced_union'] = sum(contexts.values())
+        counts[group]['line_agrees'] = contexts.get('line', 0) + contexts.get('line+neighbor', 0)
+        counts[group]['neighbor_only'] = contexts.get('edited+neighbor', 0)
+        counts[group]['neither'] = contexts.get('edited', 0)
+    for label, result in reviews.items():
+        if '/' in label:
+            _, category, method = label.split('/')
+            bucket = counts[category, method]
+            bucket['reviewed'] += result['total']
+            bucket['transcription_agrees'] += result['transcription']
+            bucket['decision_agrees'] += result['decision']
+    return counts
+
+
+def write_methods(index, traced, stream):
+    from names.report import report
+    from names.validation.reviews import check
+
+    methods = report(index.db)['methods']
+    counts = method_counts(methods, traced, check(index)['agreement'])
+    columns = [
+        f'{origin}_{status}'
+        for origin in ('mention', 'text')
+        for status in ('supported', 'candidate', 'conflict', 'unresolved')
+    ]
+    columns += [
+        'reported',
+        'traced_union',
+        'line_agrees',
+        'neighbor_only',
+        'neither',
+        'reviewed',
+        'transcription_agrees',
+        'decision_agrees',
+    ]
+    writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
+    writer.writerow(['category', 'method', *columns])
+    for group, results in sorted(counts.items()):
+        writer.writerow([*group, *(results[c] for c in columns)])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db', type=Path, default=Path('girsu-names.sqlite3'))
     parser.add_argument('--lexical', type=Path, default=Path('girsu-lexical.sqlite3'))
     parser.add_argument('--resources', type=Path, default=Path('oracc'))
-    parser.add_argument('--examples', action='store_true', help='also draw contextual samples')
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument('--examples', action='store_true', help='also draw contextual samples')
+    output.add_argument('--tsv', action='store_true', help='summarize coverage and checks by method')
     args = parser.parse_args()
     with closing(sqlite3.connect(args.db.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         db.execute('ATTACH DATABASE ? AS lex', (args.lexical.resolve().as_uri() + '?mode=ro',))
@@ -471,7 +525,14 @@ def main():
                     require(checksum(path) == digest, f'wrong ORACC archive {name}')
                     project = path.stem.replace('-', '/')
                     archives[project] = stack.enter_context(ZipFile(path))
-            print(json.dumps(audit(db, archives, args.examples), sort_keys=True, ensure_ascii=False))
+            result = audit(db, archives, args.examples)
+    if args.tsv:
+        from names.query import Index
+
+        with Index(args.db, args.lexical) as index:
+            write_methods(index, result['by_method'], sys.stdout)
+    else:
+        print(json.dumps(result, sort_keys=True, ensure_ascii=False))
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 """Rebuild or independently verify the complete portable corpus."""
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import nullcontext
 import json
 from pathlib import Path
@@ -140,11 +140,15 @@ def checks(root, *, jobs, write):
     results = {}
     with (ProcessPoolExecutor(jobs) if jobs > 1 else nullcontext()) as pool:
         if pool:
-            futures = {k: pool.submit(fn, root, **kwargs) for k, (fn, kwargs) in tasks.items()}
-        for name, (fn, kwargs) in tasks.items():
-            results[name] = futures[name].result() if pool else fn(root, **kwargs)
+            pending = {pool.submit(fn, root, **kwargs): name
+                       for name, (fn, kwargs) in tasks.items()}
+            finished = ((pending[f], f.result()) for f in as_completed(pending))
+        else:
+            finished = ((name, fn(root, **kwargs)) for name, (fn, kwargs) in tasks.items())
+        for name, result in finished:
+            results[name] = result
             print(f"Checked {name}", file=sys.stderr, flush=True)
-    return results
+    return {name: results[name] for name in tasks}
 
 
 def reconcile(result):

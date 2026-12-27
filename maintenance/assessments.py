@@ -8,6 +8,7 @@ from .storage import require, rows
 
 
 QUEUES = ("awaiting_review", "paused_unverified", "self_check", "revoked", "blocked")
+REVIEW_HOLDS = {"P132359", "P133097", "P133493"}  # Missing GRAIN33 controls.
 OTHER = ("unverified", "prior_unverified", "researching", "in_review",
          "mapped_requires_acceptance", "needs_correction", "partial")
 
@@ -33,6 +34,7 @@ def disposition(source, findings, archived, coverage):
             status = "reviewed"
         elif coverage == "partial" and all(
                 d["verdict"] == "blocked" and d["findings"]
+                and set(d["checks"]) == {"original", "meaning", "qualifications"}
                 and all(f["family"] in {"external_gap_only", "source_access", "nonlinguistic"}
                         for f in d["findings"]) for d in votes):
             status = "blocked_missing_evidence"
@@ -115,12 +117,16 @@ def check_draft(item, observation, history, decisions):
     require(reviewed(votes, item["author"]), f"{sid}: unresolved draft assessment")
     doc = json.loads(record["record_json"])["document"]
     scope = doc["coverage"]["status"]
+    require((scope == "complete") == (sid in REVIEW_HOLDS),
+            f"{sid}: unexpected draft coverage for this hold")
     if scope == "partial":
         require(all(v["verdict"] == "blocked" for v in votes), f"{sid}: missing draft block")
     else:
         require(observation["scope"] == "blocked" and all(v["verdict"] == "sound" for v in votes),
                 f"{sid}: draft cannot resolve missing evidence")
     prior = item.get("recovered_version_hash")
+    if doc["supersedes"]:
+        require(prior == doc["supersedes"]["sha256"], f"{sid}: undeclared recovered draft")
     if prior:
         old = history.get(prior)
         require(old and old["source_id"] == sid and old["original_hash"] == record["original_hash"]

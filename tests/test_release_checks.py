@@ -35,9 +35,14 @@ class DecisionScopeTests(unittest.TestCase):
 
     def test_blocker_stays_blocked(self):
         votes = {"b": [dict(reviewer="checker", verdict="blocked",
+                            checks=["original", "meaning", "qualifications"],
                             findings=[dict(family="external_gap_only")])]}
         d = assessments.disposition(self.source, votes, {}, "partial")
         self.assertEqual(d["status"], "blocked_missing_evidence")
+        votes["b"][0]["checks"].pop()
+        d = assessments.disposition(self.source, votes, {}, "partial")
+        self.assertEqual(d["status"], "unresolved_findings")
+        votes["b"][0]["checks"].append("qualifications")
         votes["b"][0]["findings"].append(dict(family="quantity"))
         d = assessments.disposition(self.source, votes, {}, "partial")
         self.assertEqual(d["status"], "unresolved_findings")
@@ -147,6 +152,21 @@ class HeldDraftTests(unittest.TestCase):
             assessments.check_draft(*self.case)
         vote.update(verdict="blocked", findings=[dict(family="unread_posting")])
         with self.assertRaisesRegex(ValueError, "assessment"):
+            assessments.check_draft(*self.case)
+
+    def test_missing_source_and_missing_review_are_distinct(self):
+        item, observation, history, votes = self.case
+        doc = dict(coverage=dict(status="complete"), supersedes=None)
+        history["v"]["record_json"] = encode(dict(document=doc)).decode()
+        observation["scope"] = "blocked"
+        votes["v"][0].update(verdict="sound", findings=[])
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            assessments.check_draft(*self.case)
+        item["source_id"] = history["v"]["source_id"] = "P132359"
+        self.assertEqual(assessments.check_draft(*self.case), "complete")
+        doc["supersedes"] = dict(sha256="prior")
+        history["v"]["record_json"] = encode(dict(document=doc)).decode()
+        with self.assertRaisesRegex(ValueError, "undeclared"):
             assessments.check_draft(*self.case)
 
     def test_scientifically_assessed_draft_must_pass_mechanical_checks(self):

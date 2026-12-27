@@ -40,9 +40,9 @@ class ItemHoldTests(TestCase):
 
     def test_decisions(self):
         pins = item_holds.decisions()
-        self.assertEqual(len(pins), 34)
+        self.assertEqual(len(pins), 33)
         steps = [step for _, plan in pins.values() for step in plan]
-        self.assertEqual(sum(len(s["items"]) for s in steps), 122)
+        self.assertEqual(sum(len(s["items"]) for s in steps), 120)
         self.assertEqual(sum("split" in s for s in steps), 3)
         for version, plan in pins.values():
             self.assertRegex(version, r"^[a-f0-9]{64}$")

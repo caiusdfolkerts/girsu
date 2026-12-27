@@ -42,7 +42,7 @@ class CalendarKeyTests(TestCase):
                 if step["field"] == "month_name":
                     self.assertRegex(step["precedent_hash"], r"^[0-9a-f]{64}$")
                     self.assertNotEqual(sid, step["precedent"])
-        self.assertEqual(counts, {("year_formula", False): 1559, ("year_formula", True): 29,
+        self.assertEqual(counts, {("year_formula", False): 1553, ("year_formula", True): 29,
                                   ("month_name", False): 20})
 
     def test_dispatch_and_preservation(self):

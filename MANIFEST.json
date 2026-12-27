@@ -21,8 +21,8 @@
     },
     {
       "path": "data/MECHANICAL_REPORTS.jsonl.gz",
-      "bytes": 4297940,
-      "sha256": "834565241a330ff33659a03b14a6cdb3f172bd425e77b3b6ebcfb6c901dcd8a1"
+      "bytes": 4298298,
+      "sha256": "36a26e3738901fe7b7bd0b54a2922373cd36fd1774802e8ee9195f1a879b5f45"
     },
     {
       "path": "data/PROJECTION_CHANGES.jsonl.gz",
@@ -37,7 +37,7 @@
     {
       "path": "data/VALIDATION.json",
       "bytes": 35137,
-      "sha256": "2026a627286cdda6bed9c6e6958385180eabedc979ee1b1a8922ea171a13f4d1"
+      "sha256": "3509cd53c5a29accbc2fdd87bb1d6ed4a4af0842bad74d60a1cc3044102a67cc"
     },
     {
       "path": "data/admission/index.json",
@@ -3361,8 +3361,8 @@
     },
     {
       "path": "maintenance/accounts.py",
-      "bytes": 27970,
-      "sha256": "45aa595389dc2b5f8846dd40495e2d000e7a4684fb7a3b47e428092870fbfb70"
+      "bytes": 28146,
+      "sha256": "0fcd96b0d315196643caecae72e658a986c9b72b37fc59ecfb80b65d5116113e"
     },
     {
       "path": "maintenance/alternatives.py",
@@ -4131,8 +4131,8 @@
     },
     {
       "path": "tests/test_accounts.py",
-      "bytes": 11322,
-      "sha256": "5835f3abfbaffa48cac43e9152401ca6bf4dfefa54af48d8e38df42ce5314e19"
+      "bytes": 11931,
+      "sha256": "1689814181b60d1a6acf45f929367cfecdd5f5645549155f2f735501b2cdb22f"
     },
     {
       "path": "tests/test_alternatives.py",
@@ -4415,8 +4415,8 @@
       "sha256": "1219d57489ce20a7ce0cbaf965f3a4322d2bac473160c3feae9c821ecf80bf7c"
     }
   ],
-  "total_bytes_excluding_manifest": 444476774,
-  "max_file_bytes": 4297940,
+  "total_bytes_excluding_manifest": 444477917,
+  "max_file_bytes": 4298298,
   "identity_resolution_included": false,
   "build_tools_included": true,
   "semantics": "Canonical evidence, exact witnesses and version-bound defaults.",

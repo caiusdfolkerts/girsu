@@ -496,7 +496,9 @@ def _check_scope(measurements, memberships, relations, dependencies, errors):
         return
     for target, members in parents.items():
         used = set()
-        for member in members:
+        # The first overlap is part of the stored diagnostic. Traverse both
+        # levels in a fixed order even when several operands overlap.
+        for member in sorted(members):
             branch = set()
             pending = [member]
             while pending:
@@ -508,7 +510,7 @@ def _check_scope(measurements, memberships, relations, dependencies, errors):
                     continue
                 branch.add(node)
                 branch.update(repeats.get(node, ()))
-                pending.extend(parents.get(node, ()))
+                pending.extend(sorted(parents.get(node, ()), reverse=True))
             used.update(branch)
 
 

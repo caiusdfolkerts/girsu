@@ -1030,7 +1030,7 @@
   },
   "mechanical": {
     "jsonl_bytes": 23606756,
-    "jsonl_sha256": "5aae0ab48f608988f99d06906c64a6975d2ede3203f5e4027411c6ee00661169",
+    "jsonl_sha256": "70173d3e40df529f9edaa6b6e596b93d2014ad621beca1aed9803052dab0301b",
     "reports": {
       "historical_with_diagnostics": 203,
       "history": 25070,
@@ -1050,7 +1050,7 @@
         "docs/schema/SPECIFICATION_INDEX_V1.md": "9d61c1fe771141765e53417d37634260f2628fe67b58cc4bb064509efabcd28e",
         "docs/schema/TEMPORAL_PURPOSE_CONVENTIONS_V1.md": "85b29d9ca0e957c83e615a6694d7cf65baf37d087650b3a3a22319f2079fc4ce",
         "maintenance/__init__.py": "f7e35ea5da8dba1c0107afb52fa47d6f2fc9b1986f2060fe2d12b54517daafbd",
-        "maintenance/accounts.py": "45aa595389dc2b5f8846dd40495e2d000e7a4684fb7a3b47e428092870fbfb70",
+        "maintenance/accounts.py": "0fcd96b0d315196643caecae72e658a986c9b72b37fc59ecfb80b65d5116113e",
         "maintenance/alternatives.py": "4578f1a2fcfcbeeb24c599027905c94279af09ce378e837e14075418916684ff",
         "maintenance/receipts.py": "f5f331a0d3053df31cc2915ccda169279121b43d02b6a35753845bafb7f38f6b",
         "maintenance/storage.py": "7e69d770c08efb08e50da1b3f20f5deb43bb3d1a25f2d0a204b991de977216ef",
@@ -1069,7 +1069,7 @@
       },
       "jsonschema_rs": "0.67.0"
     },
-    "runtime_sha256": "bf0c900c8c3cded8386c58e43a0f815ec798e2fb3c44a9ed09404adb4f539e47"
+    "runtime_sha256": "5a83c95df36f4906473a5d37e460efa5032c94577bebb812bf5b568bfe00c846"
   },
   "pointers": {
     "accounting_proof_references": 207,

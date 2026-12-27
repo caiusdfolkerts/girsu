@@ -220,6 +220,15 @@ class AccountingTests(unittest.TestCase):
         self.assertTrue(any(error.startswith("overlapping_members") for error in
                             validate_accounting(record, evidence)))
 
+    def test_multiple_overlaps_have_a_stable_diagnostic(self):
+        version = "8bc28951025863607975558f226eebba0b4d9bcebe6f210a9d832653afb87413"
+        record = self.graph.resolve_record_pointer(
+            version, source_id="P110590", include_history=True)["value"]
+        lines = source_lines(self.graph._source_original(record))
+        evidence = {a["id"]: extract_evidence(a, lines) for a in record["document"]["evidence"]}
+        self.assertEqual(sorted(validate_accounting(record, evidence)),
+                         ["member_order membership12", "overlapping_members measure74: measure27"])
+
 
 if __name__ == "__main__":
     unittest.main()

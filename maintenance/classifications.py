@@ -94,7 +94,8 @@ def repair(record, changes, original):
                 f"{key}: changed or disputed {field}")
         if kind == "role":
             host = roles[key]
-            require(old in {"document_party", "associated_person"}
+            require((old in {"document_party", "associated_person"} or
+                     (old == "referenced_document_party" and new == "associated_person"))
                     and new in {"associated_person", "beneficiary", "intermediary", "supervisor", "source"}
                     and obj["ref"] and (key, "ref") not in protected
                     and (host["id"], "participants") not in protected

@@ -63,6 +63,16 @@ class ClassificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "competing"):
             self.apply()
 
+    def test_local_association_replaces_unsupported_external_party_only(self):
+        self.role["role"] = "referenced_document_party"
+        self.changes = [["role", "p", self.role["role"], "beneficiary", "account",
+                         "Local account caption."]]
+        with self.assertRaisesRegex(ValueError, "competing"):
+            self.apply()
+        self.changes[0][3] = "associated_person"
+        self.apply()
+        self.assertEqual(self.role, dict(id="p", role="associated_person", ref="m"))
+
     def test_role_wording_cannot_change_independent_claims(self):
         self.q["reasoning_ref"] = "note"
         self.record["reasoning"] = [dict(id="note", text="Association")]

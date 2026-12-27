@@ -6,6 +6,21 @@ from maintenance import comparisons as c
 
 
 class CueComparisonTests(unittest.TestCase):
+    def test_receipt_rate_comparison_counts_documents_independent_of_entry_count(self):
+        body = "1. [sze]-bi\n2. sze-bi\n"
+        receipt = dict(type="receipt", state="source_asserts_completed", evidence=[])
+        grain = dict(kind="total", action=receipt, items=[dict(type_id="barley")])
+        labor = dict(kind="detail", items=[dict(type_id="personnel")],
+                     measurements=[dict(function="rate")], action=receipt)
+        self.record["entries"] = [labor, grain, grain]
+        self.assertEqual(c.observations(body, self.record), {
+            (1, 0, "grain_receipt_with_rate"): 1, (1, 0, "receipt_on_rate"): 1})
+        del labor["action"]
+        self.assertEqual(c.observations(body, self.record), {
+            (1, 0, "grain_receipt_with_rate"): 1, (1, 0, "receipt_on_rate"): 0})
+        grain["kind"] = "calculation"
+        self.assertFalse(any(c.observations(body, self.record).values()))
+
     def setUp(self):
         self.text = ("&P000001 = Example\r\n"
                      "1. ki lu2-ta\r\n2. zi-ga\r\n3. iti szu-numun\r\n"

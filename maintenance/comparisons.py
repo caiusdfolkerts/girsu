@@ -21,9 +21,19 @@ from .storage import require, rows
 def cues(original):
     """Select the comparison population from the witness, without reading its record."""
     previous = ()
+    counterpart = False
     for n, words in consistency.numbered_lines(original):
         if not words:
             continue
+        # A payroll can cover many grain panels. Count each source once at
+        # its first counterpart, including a marked or supplied occurrence.
+        if not counterpart:
+            for j, word in enumerate(words):
+                if re.sub(r"[\[\]#!?<>]", "", word) == "sze-bi":
+                    counterpart = True
+                    yield n, j, "grain_receipt_with_rate"
+                    yield n, j, "receipt_on_rate"
+                    break
         if not consistency.MARKED.search(" ".join(words)):
             if len(words) == 2:
                 if words[0] == "ki" and words[1].endswith("-ta"):
@@ -63,8 +73,26 @@ def cues(original):
         previous = words
 
 
+def _receipt_scope(entries):
+    """Report co-occurrence, without assuming that two actions have identical scope."""
+    grain = workers = applied = False
+    for entry in entries:
+        if entry["kind"] == "calculation":
+            continue
+        action = entry.get("action") or {}
+        receipt = action.get("type") == "receipt" and action.get("state") == "source_asserts_completed"
+        types = {x["type_id"] for x in entry.get("items") or []}
+        rate = any(m["function"] == "rate" for m in entry.get("measurements") or [])
+        if "personnel" in types and rate:
+            workers = True
+            applied |= receipt
+        elif "barley" in types and "personnel" not in types and not rate and receipt:
+            grain = True
+    return {"grain_receipt_with_rate": grain and workers, "receipt_on_rate": grain and applied}
+
+
 def observations(original, record):
-    """Test direct physical bindings. Do not silently inherit through a neighboring line."""
+    """Test direct physical bindings and the explicitly document-wide payroll indicators."""
     signals = list(cues(original))
     if not signals:
         return {}
@@ -137,11 +165,12 @@ def observations(original, record):
                         mark("oil", term)
     hits["shared_issue"] = {p for p, count in completed.items() if count > 1}
     hits["occasion_link"].update(hits["occasion"])
+    scope = _receipt_scope(record["entries"]) if any(k == "receipt_on_rate" for _, _, k in signals) else {}
     result = {}
     for n, pos, name in signals:
         prefix = name.partition("_")[0]
         field = prefix if prefix in {"unclassified", "oil"} else name
-        result[n, pos, name] = int((n, pos) in hits[field])
+        result[n, pos, name] = int(scope[name] if name in scope else (n, pos) in hits[field])
     return result
 
 

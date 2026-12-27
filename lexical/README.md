@@ -15,6 +15,10 @@ python3 -m lexical --db "$db" search --kind item --expression 'siki mug' --accou
 
 `search` writes one JSON object per matching (source, field pointer) in source partition order. `matched_by` lists the successful evidence routes for each required reading. `inspect` returns the complete accounting context, cited anchors and original lines, selected pieces, alignment groups, alternative readings, compound members, catalogue, resource hashes and, in the default view, graph evidence, qualifications and neighbours where available. To retrieve an entire original record, use [Graph](../docs/COOKBOOK.md).
 
+## Administrative numbers and alternate spellings
+
+See [conventions, counts and worked examples](CONVENTIONS.md) for the supplementary searches. Add `--completion administrative` to select fully annotated fields allowing explicit administrative numeral tags. Use `--route number`, `saga`, `prefix`, `group`, `attested` or `aform` to examine a specific kind of evidence. The spelling comparisons are opt-in. The default readings, original resolution and original coverage figures are unchanged.
+
 ## Search
 
 ```sh
@@ -57,7 +61,7 @@ with Index("../girsu-lexical.sqlite3") as index:
 
 ## What qualifies as evidence
 
-A query with reading filters defaults to unmarked contextual evidence. Field-only queries inventory all matching fields, including held nulls and marked spellings. `--marked` admits marked hits, including restorations. An unmarked word can occur inside an otherwise marked expression. Inspect the field and hit flags separately.
+A query with reading filters defaults to unmarked contextual evidence. Field-only queries without a completion filter inventory all matching fields, including held nulls and marked spellings. `--marked` admits marked hits, including restorations. An unmarked word can occur inside an otherwise marked expression. Inspect the field and hit flags separately.
 
 | Single `--route` | Meaning |
 | --- | --- |
@@ -98,6 +102,6 @@ Run `update` after each new Girsu export with its regenerated manifest and parti
 
 Builds use a temporary file beside the destination, check bindings and relational integrity and install it atomically. Allow space for both copies and SQLite temporary files. Use a separate path outside `data/`. An unexpected archive checksum stops the import. Keep the pinned ZIPs even if the public URLs later change. To adopt a new edition, review its format, attribution, identifiers and joins, update the pins in [build.py](build.py), rebuild and repeat [validation](validation/README.md). Never substitute a live file for a pinned edition.
 
-`verify` recomputes input and table digests, verifies the schema, provenance, foreign keys, source hashes and occurrence constraints. The table digests use primary-key order. Compare those across SQLite versions because physical database layouts can differ. Opening `Index` checks source partitions and schema without rescanning every derived row. For raw SQL, open read-only and use `current_target` or `canonical_target`, joining `hit` to `analysis` and `piece` to `alignment` separately to avoid multiplying results. See [schema.sql](schema.sql), [indexes.sql](indexes.sql) and the glossary tables in [oracc.py](oracc.py). Cite source, view, version, original and default hashes, pointer and slices, plus the ORACC project, archive digest and node or the MTAAC path and row ID. Integer row IDs are local to one build.
+`verify` recomputes input and table digests, verifies the schema, provenance, foreign keys, source hashes and occurrence constraints. The table digests use primary-key order. For supplementary evidence join `completion` on target and `comparison` on analysis. Query `attestation` with EXISTS to avoid multiplying one reading by the number of supporting glossaries. Compare those across SQLite versions because physical database layouts can differ. Opening `Index` checks source partitions and schema without rescanning every derived row. For raw SQL, open read-only and use `current_target` or `canonical_target`, joining `hit` to `analysis` and `piece` to `alignment` separately to avoid multiplying results. See [schema.sql](schema.sql), [indexes.sql](indexes.sql) and the glossary tables in [oracc.py](oracc.py). Cite source, view, version, original and default hashes, pointer and slices, plus the ORACC project, archive digest and node or the MTAAC path and row ID. Integer row IDs are local to one build.
 
 [Sources and alignment](SOURCES.md) · [Validation and measurements](validation/README.md)

@@ -9,7 +9,7 @@ import shutil
 import sys
 
 from girsu import GRAPH_DATASETS, SOURCE_DATASETS, Graph, manifest_paths, resolve_pointer
-from . import (assessments, coverage, defaults, derive, graph, inspections, links,
+from . import (assessments, comparisons, coverage, defaults, derive, graph, inspections, links,
                provenance, receipts, registry, review, selection, storage)
 from .storage import decode, encode, require, rows, write_json
 
@@ -135,6 +135,7 @@ def checks(root, *, jobs, write):
         "dispositions": (assessments.validate, {}),
         "drafts": (assessments.drafts, {}),
         "inspections": (inspections.validate, {}),
+        "comparisons": (comparisons.validate, {}),
     }
     results = {}
     with (ProcessPoolExecutor(jobs) if jobs > 1 else nullcontext()) as pool:
@@ -155,6 +156,11 @@ def reconcile(result):
             == result["pointers"]["connected"]["records"], "record population mismatch")
     require(records["current"] == result["policy"]["current"]["records"]
             == result["population"]["current"], "current population mismatch")
+    compared = result["comparisons"]["sources"]
+    require(compared["paired"] + compared["added"] == records["current"]
+            and compared["unselected"] == result["population"]["without_current"]
+            and compared["added"] == sum(result["population"]["now_current_by_scope"].values())
+            and sum(compared.values()) == tables["sources"], "comparison population mismatch")
     current, archival = records["current_objects"], records["archival_objects"]
     decisions = result["policy"]["decisions"]
     require(current["alternative_sets"] + archival.get("alternative_sets", 0) ==

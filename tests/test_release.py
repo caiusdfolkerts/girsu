@@ -17,9 +17,16 @@ class CorpusTests(unittest.TestCase):
                           archival_objects=dict(alternative_sets=1)),
             pointers=dict(connected=dict(records=2), documentary=dict(exact=0, unresolved=1)),
             policy=dict(current=dict(records=1), decisions=dict(typed_selected=1, typed_held=2)),
-            population=dict(current=1), reviews=dict(fresh_decisions=2),
+            population=dict(current=1, without_current=1, now_current_by_scope={}),
+            comparisons=dict(sources=dict(paired=1, added=0, unselected=1)),
+            reviews=dict(fresh_decisions=2),
             mechanical=dict(reports=dict(records=2, history=2)))
         release.reconcile(fixture)
+        for name in fixture["comparisons"]["sources"]:
+            fixture["comparisons"]["sources"][name] += 1
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "comparison"):
+                release.reconcile(fixture)
+            fixture["comparisons"]["sources"][name] -= 1
         for name in tables:
             tables[name] = 3
             with self.subTest(name=name), self.assertRaises(ValueError):

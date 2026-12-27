@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 
 from maintenance import interventions as checks
 
@@ -30,6 +31,17 @@ class InterventionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checks._check_paths(note, old, old, new)
         checks._check_paths(note, old, new, new)
+
+    def test_changed_pointer_on_the_same_record_is_not_the_reviewed_claim(self):
+        path = Path(checks.__file__).with_name("evidence") / "interventions.jsonl"
+        raw = path.read_bytes()
+        notes = checks._assessments(raw)
+        self.assertEqual(len(notes), 84)
+        note = next(n for n in notes if n["source_id"] == "P111593")
+        altered = raw.replace(('"default":"' + note["default"] + '"').encode(),
+                              b'"default":"/document/edition"')
+        with self.assertRaisesRegex(ValueError, "changed correction"):
+            checks._assessments(altered)
 
     def test_edited_field_controls_classification_family(self):
         step = dict(edits=dict(classifications=[dict(field="role"), dict(field="kind"),

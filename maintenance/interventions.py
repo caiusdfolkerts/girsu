@@ -6,6 +6,12 @@ from pathlib import Path
 from girsu import Graph, digest, resolve_pointer
 from . import consistency, review
 from .storage import canonical, require, rows
+from .storage import digest as byte_digest
+
+
+# Pin the readers' exact choice of paths and evidence, including the cases
+# where the default exposes a different field from the one that changed.
+ASSESSMENTS = "05c8f658bba73124dc2b668ab8228827b21b0e000d995a6b06159597ae5e43f5"
 
 
 # Keep changes that could directly alter counts, actions or roles distinct from
@@ -108,12 +114,17 @@ def _check_paths(note, before, after, projected):
     resolve_pointer(projected, note["default"])
 
 
+def _assessments(raw):
+    require(byte_digest(raw) == ASSESSMENTS, "changed correction assessments")
+    return [canonical(line) for line in raw.splitlines(keepends=True)]
+
+
 def validate(root, excluded):
     """Check the draw, distinct readers, cited change and contemporary default."""
     root = Path(root)
     graph = Graph(root)
     path = root / "maintenance/evidence/interventions.jsonl"
-    notes = [canonical(line) for line in path.read_bytes().splitlines(keepends=True)]
+    notes = _assessments(path.read_bytes())
     reviewers = defaultdict(set)
     for row in rows(root, "reviews"):
         reviewers[row["version_hash"]].add(review.actor(row["reviewer"]))

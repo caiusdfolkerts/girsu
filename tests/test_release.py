@@ -141,6 +141,20 @@ class CorpusTests(unittest.TestCase):
 
 
 class IndependentLinksTests(unittest.TestCase):
+    def test_held_scope_and_separate_positive_fields(self):
+        record = dict(document=dict(source_id="P1"), entry=dict(kind="detail", other=None))
+        paths = {"e": "/entry"}
+        fields = [dict(record_id="e", field="/" + name) for name in ("kind", "other")]
+        choice = dict(assignments=[dict(target=fields[1], value="candidate")])
+        q = dict(id="q1", targets=fields, alternatives=dict(options=[choice]))
+        targets = ["/entry/kind", "/entry/other"]
+        self.assertEqual(list(links.unassigned_holds(record, paths, q, targets)),
+                         [["P1", "q1", "e", "/kind"]])
+        with self.assertRaisesRegex(ValueError, "scope differs"):
+            list(links.unassigned_holds(record, paths, q, targets[1:]))
+        choice["assignments"].append(dict(target=fields[0], value="balance"))
+        self.assertEqual(list(links.unassigned_holds(record, paths, q, targets)), [])
+
     def test_detached_assignment(self):
         target = dict(field="/role", record_id="x")
         actual = dict(value="source", target=target)

@@ -190,10 +190,23 @@ def validate(root):
                 connected_assignments=connections(root, lookup), **proofs(root))
 
 
+def unassigned_holds(record, paths, q, targets):
+    """Report a screening lead when a hold masks an unassigned positive field."""
+    declared = [paths[t["record_id"]] + t["field"] for t in q["targets"]]
+    require(declared == targets, f"{q['id']}: default hold scope differs from canonical targets")
+    assigned = {(a["target"]["record_id"], a["target"]["field"])
+                for opt in q["alternatives"]["options"] for a in opt["assignments"]}
+    for target, path in zip(q["targets"], declared):
+        pair = target["record_id"], target["field"]
+        if pair not in assigned and resolve_pointer(record, path) is not None:
+            yield [record["document"]["source_id"], q["id"], *pair]
+
+
 def default_policy(root):
     """Check exact targets and withheld fields without invoking the preference parser."""
     counts = Counter()
     current = Counter()
+    indirect = []
     canonical = {r["version_hash"]: r["record_json"] for r in rows(root, "records")}
     for row in rows(root, "default_records"):
         v = row["version_hash"]
@@ -230,6 +243,8 @@ def default_policy(root):
                                          json_pointer=branch["evidence_pointer"] + "/alternatives"),
                         f"{source}: missing evidence pointer")
             if branch["status"] == "held":
+                if typed and row["current"]:
+                    indirect.extend(unassigned_holds(record, paths, q, branch["targets"]))
                 for path in branch["targets"]:
                     require(held_null(out, path), f"{source}: held target active {path}")
                     counts["held_targets"] += 1
@@ -253,7 +268,7 @@ def default_policy(root):
                 require(branch["choice"] == "current" and all(resolve_pointer(out, p) ==
                         resolve_pointer(record, p) for p in branch["targets"]), f"{source}: retention")
     require(not canonical, "missing default rows")
-    return dict(decisions=dict(counts), current=dict(current))
+    return dict(decisions=dict(counts), current=dict(current), unassigned_holds=sorted(indirect))
 
 
 def held_null(record, path):

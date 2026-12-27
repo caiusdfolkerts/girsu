@@ -1,21 +1,11 @@
 """Expose specific readings already identified in isolated V1 assessments."""
 
-from functools import cache
-from pathlib import Path
-
-from .storage import canonical, require
+from .storage import decisions_for, require
 from .validator.common import local_index
 
 
-@cache
 def decisions():
-    result = {}
-    with Path(__file__).with_name("evidence").joinpath("identity_options.jsonl").open("rb") as f:
-        for raw in f:
-            sid, version, rows = canonical(raw)
-            require(sid not in result and rows, f"{sid}: missing or duplicate identity decisions")
-            result[sid] = version, rows
-    return result
+    return decisions_for("identity_options", key=0)
 
 
 def _tokens(index, refs):

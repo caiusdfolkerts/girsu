@@ -5,28 +5,16 @@ construction, grounds). These are decisions about specified occurrences.
 A recurring word or the most frequent label is insufficient to make one.
 """
 
-from functools import cache
-from pathlib import Path
 import re
 from urllib.parse import unquote
 
-from .storage import canonical, require
+from .storage import decisions_for, require
 from .validator import _witness, local_index, native_term_id
 from .validator.titles import TITLE_CODES
 
 
-@cache
 def decisions():
-    path = Path(__file__).with_name("evidence") / "classifications.jsonl"
-    result = {}
-    with path.open("rb") as stream:
-        for raw in stream:
-            sid, version, changes = canonical(raw)
-            require(sid not in result and changes, f"{sid}: missing or duplicate classifications")
-            require(len({step[1] for step in changes}) == len(changes),
-                    f"{sid}: repeated classification")
-            result[sid] = version, changes
-    return result
+    return decisions_for("classifications", key=1)
 
 
 def _extend_role(index, link, claim):

@@ -8,25 +8,14 @@ general rule about -bi, shared headings, or the denotation of a commodity.
 """
 
 from collections import defaultdict
-from functools import cache
-from pathlib import Path
 import re
 
-from .storage import canonical, digest, encode, require
+from .storage import decisions_for, digest, encode, require
 from .validator import _witness, line_tokens, local_index, native_term_id
 
 
-@cache
 def decisions():
-    pins = {}
-    path = Path(__file__).with_name("evidence") / "local_designations.jsonl"
-    with path.open("rb") as stream:
-        for raw in stream:
-            sid, prior, plan = canonical(raw)
-            require(sid not in pins and plan and len({p[0] for p in plan}) == len(plan),
-                    f"{sid}: missing or duplicate local designation")
-            pins[sid] = prior, plan
-    return pins
+    return decisions_for("local_designations", key=0)
 
 
 def _tokens(index, references):

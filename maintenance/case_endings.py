@@ -5,26 +5,14 @@ the mention ID, prior key, lexical key, evidence IDs and the construction that
 supports the boundary. The caller checks the prior digest before any pass.
 """
 
-from functools import cache
-from pathlib import Path
 import re
 
-from .storage import canonical, require
+from .storage import decisions_for, require
 from .validator import _witness, conservative_search_form, line_tokens, local_index
 
 
-@cache
 def decisions():
-    path = Path(__file__).with_name("evidence") / "case_endings.jsonl"
-    result = {}
-    with path.open("rb") as stream:
-        for raw in stream:
-            sid, version, plan = canonical(raw)
-            require(sid not in result and plan, f"{sid}: conflicting or empty name plan")
-            require(len({item[0] for item in plan}) == len(plan),
-                    f"{sid}: repeated name selection")
-            result[sid] = version, plan
-    return result
+    return decisions_for("case_endings", key=0)
 
 
 # The non-source constructions require a separately written local stem. These

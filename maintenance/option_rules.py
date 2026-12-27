@@ -1,24 +1,13 @@
 """Bind a complete conditional quantity to its own V1 evaluation rule."""
 
-from functools import cache
-from pathlib import Path
-
 from .accounts import expression_components
 from .alternatives import _project
-from .storage import canonical, digest, encode, require
+from .storage import decisions_for, digest, encode, require
 from .validator.common import local_index
 
 
-@cache
 def decisions():
-    path = Path(__file__).with_name("evidence") / "option_rules.jsonl"
-    result = {}
-    with path.open("rb") as stream:
-        for raw in stream:
-            sid, version, plan = canonical(raw)
-            require(sid not in result and plan, f"{sid}: conflicting or empty option rules")
-            result[sid] = version, plan
-    return result
+    return decisions_for("option_rules")
 
 
 def _check(record, index, claim, option_id, key, rule):

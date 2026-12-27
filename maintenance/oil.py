@@ -4,26 +4,13 @@ The caller supplies the version check and revision metadata. A native oil
 quantity can be retained even when its physical dimension is disputed.
 """
 
-from functools import cache
-from pathlib import Path
-
 from .accounts import expression_components
-from .storage import canonical, require
+from .storage import decisions_for, require
 from .validator.common import local_index
 
 
-@cache
 def decisions():
-    path = Path(__file__).with_name("evidence") / "oil.jsonl"
-    result = {}
-    with path.open("rb") as stream:
-        for raw in stream:
-            sid, version, plan = canonical(raw)
-            require(sid not in result and plan, f"{sid}: conflicting or empty oil plan")
-            require(len({step[0] for step in plan}) == len(plan),
-                    f"{sid}: repeated oil measurement")
-            result[sid] = version, plan
-    return result
+    return decisions_for("oil", key=0)
 
 
 def _check(index, step):

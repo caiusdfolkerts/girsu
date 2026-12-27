@@ -1,6 +1,7 @@
 """Portable source and graph partitions, with indexes derived from actual rows."""
 
 from collections import defaultdict
+from functools import cache
 import gzip
 from hashlib import sha256
 from io import BytesIO
@@ -44,6 +45,23 @@ def canonical(raw):
                         parse_float=_invalid, parse_constant=_invalid)
     require(encode(record) == raw, "noncanonical UTF-8 JSON")
     return record
+
+
+@cache
+def decisions_for(name, key=None):
+    """Load one nonempty list of decisions per exact input version."""
+    path = Path(__file__).with_name("evidence") / (name + ".jsonl")
+    result = {}
+    with path.open("rb") as stream:
+        for raw in stream:
+            sid, prior, plan = canonical(raw)
+            require(sid not in result and isinstance(plan, list) and plan,
+                    f"{sid}: missing or duplicate {name} decisions")
+            if key is not None:
+                require(len({step[key] for step in plan}) == len(plan),
+                        f"{sid}: repeated {name} decision")
+            result[sid] = prior, plan
+    return result
 
 
 def compressed(raw):

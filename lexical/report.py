@@ -58,7 +58,7 @@ def supplements(db):
     item = next(rows(db, """
         WITH items AS (
             SELECT t.expression, t.marked,
-                t.resolution='context' OR coalesce(c.basis='number',0) AS administrative
+                t.resolution='context' OR coalesce(c.basis IN ('number','segmented_number'),0) AS administrative
             FROM current_target t LEFT JOIN completion c ON c.target=t.id
             WHERE t.kind='item' AND t.expression IS NOT NULL)
         SELECT sum(administrative) AS fields,

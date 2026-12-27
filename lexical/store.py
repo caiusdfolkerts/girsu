@@ -119,6 +119,12 @@ def import_text(db, text, lexicon, links, resolver, signs):
                 rules[ids[a.id]] = 'word'
             elif a.pos == 'n':
                 rules[ids[a.id]] = 'number'
+        elif link.match == 'segmented':
+            # A different word division is admissible only when every
+            # external word is lexical. Never split off a numeral by guess.
+            if all(len(w.analyses) == 1 and w.analyses[0].cf for w in words):
+                for w in words:
+                    rules[ids[w.analyses[0].id]] = 'segmented'
         elif link.match == 'conflict':
             local = [resolver.tokens[p] for p in positions(link)]
             result = conventions.comparison(lexicon.project, local, words, signs)

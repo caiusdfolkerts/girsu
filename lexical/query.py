@@ -149,7 +149,7 @@ def _selection(*, layer='default', level=None, route=None, marked=False,
 
     if completion is not None:
         if completion == 'administrative':
-            terms.append("(t.resolution='context' OR t.id IN (SELECT target FROM completion WHERE basis='number'))")
+            terms.append("(t.resolution='context' OR t.id IN (SELECT target FROM completion WHERE basis IN ('number','segmented_number')))")
         elif completion in COMPLETIONS:
             terms.append('t.id IN (SELECT target FROM completion WHERE basis=?)')
             args.append(completion)

@@ -5,7 +5,7 @@ from .align import key, technical
 from .oracc import PROJECT
 from .variants import correspondence
 
-COMPLETIONS = ('number', 'number_only', 'saga', 'prefix', 'combined')
+COMPLETIONS = ('number', 'segmented_number', 'number_only', 'saga', 'prefix', 'combined')
 
 
 def comparison(project, local, words, signs):
@@ -56,7 +56,9 @@ def completion(hits, rules, size):
         return None
     if used == {'number'}:
         return 'number_only'
-    used.discard('word')
+    if used - {'word'} == {'number', 'segmented'}:
+        return 'segmented_number'
+    used.difference_update(('word', 'segmented'))
     if len(used) > 1:
         return 'combined'
     return next(iter(used), None)

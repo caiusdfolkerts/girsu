@@ -20,7 +20,9 @@ def _designation(key, field, value):
         return
     if "<<" in value or ">>" in value:
         yield f"{key}{field}: preserve deletion notation in evidence, not the calendar search key"
-    words = re.findall(r"[^\W_]+", value)
+    # A surviving place or deity determinative cannot name a lost event.
+    lexical = re.sub(r"\{(?:ki|d)[#?!]*\}", " ", value)
+    words = re.findall(r"[^\W_]+", lexical)
     if words and words[0] == _MARKERS[field]:
         words.pop(0)
     if all(word == "x" for word in words):

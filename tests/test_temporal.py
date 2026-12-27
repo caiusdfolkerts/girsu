@@ -23,12 +23,13 @@ class TemporalTests(unittest.TestCase):
         date = record["document"]["dates"][0]
         for field, value in [("year_formula", "mu# [...]"), ("year_formula", "[mu ...] x [(x)]"),
                              ("year_formula", "[mu] x x [...]"), ("month_name", "[iti? ...]"),
+                             ("year_formula", "[...]{ki#} [...]"), ("year_formula", "mu {d}x"),
                              ("month_name", "x x x")]:
             date[field] = value
             self.assertIn(field, next(temporal.errors(record, original)))
             date[field] = None
             self.assertFalse(list(temporal.errors(record, original)))
-        date.update(year_formula="mu en [...] x", month_name="iti gu4# [...]")
+        date.update(year_formula="mu en [...] x{ki}", month_name="iti gu4# [...]")
         self.assertFalse(list(temporal.errors(record, original)))
         change = dict(target=dict(record_id="d", field="/year_formula"), value="mu x")
         option = dict(id="o", assignments=[change])

@@ -4,21 +4,26 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    absence, account_repeats, action_nulls, annotations, attachments, attribution, balance_links, bearers,
-    boat_replay, branch_nulls, bundle_rates, calendar_adoptions, calendar_deletions, calendar_keys,
-    caption_assessments, caption_only, captions, case_endings, citations, classifications, clauses,
-    closing_dates, collective_places, commodity_occurrences, correspondence, crew_roles, day_roles,
-    designations, document_contexts, documentary, durations, equid_classes, farmer_sources, feed_replay,
-    field_counterparts, grain_panels, hearings, held_recaps, held_spellings, identity_options,
-    intermediaries, item_codes, item_context, item_holds, item_support, jurisdictions, legend_parents,
-    lexical, listed_totals, local_designations, marker_scope, named_objects, native_terms, nominal_links,
-    oaths, office_codes, office_holders, oil, oil_choices, oil_denominations, oil_portions, operator_links,
-    option_rules, ordinals, parents, period_guards, periods, phase_items, physical, portions, predicates,
-    purpose_links, rate_material, recap_classes, recap_types, recaps, receipt_scopes, reference_years,
-    repeat_use, reused_occurrences, reverse_fragment, reviewed_premises, role_nulls, roster_classes,
-    roster_predicates, route_occurrences, schedules, seal_pairs, sealing, sex_attributes, shared_choices,
-    silver_rates, standard_claims, stock_panels, subtractions, supplied, takings, territories,
-    work_equivalents, worker_scopes,
+    absence, account_parties, account_repeats, action_nulls, annotations, attachments, attribution,
+    balance_links, basket_receipts, bearers, boat_replay, branch_nulls, bundle_rates, calendar_adoptions,
+    calendar_deletions, calendar_keys, caption_assessments, caption_only, captions, case_endings, citations,
+    classifications, clauses, closing_dates, collective_places, commodity_occurrences, component_support,
+    continuations, copper_weights, correspondence, crew_roles, custody_bearers, day_roles, designations,
+    document_contexts, documentary, durations, equid_classes, family_panels, farmer_sources, feed_replay,
+    field_counterparts, field_parties, food_qualities, giri_scope, grain_panels, granaries, hearings,
+    held_recaps, held_spellings, identity_options, intermediaries, interval_occurrences, item_codes,
+    item_context, item_holds, item_support, joint_allocations, jurisdictions, legend_parents, lexical,
+    listed_totals, local_designations, local_durations, marker_scope, mass_captions, mixed_day_roles,
+    month_boundaries, named_objects, native_terms, nominal_links, oaths, office_affiliations, office_codes,
+    office_holders, oil, oil_choices, oil_denominations, oil_portions, opening_grain, operator_context,
+    operator_links, option_rules, ordinals, panel_parties, panel_roles, parents, party_keys, period_guards,
+    periods, phase_items, physical, portions, posting_dates, predicates, profile_parties, purpose_links,
+    rate_material, recap_classes, recap_types, recaps, receipt_scopes, reference_years, repeat_use,
+    restatements, reused_occurrences, reverse_fragment, reviewed_premises, role_nulls, role_scope,
+    roleanchors, roster_classes, roster_predicates, route_occurrences, schedules, seal_pairs, sealing,
+    sex_attributes, shared_choices, shared_food, shared_heading, silver_rates, silver_words, standard_claims,
+    stock_panels, subtractions, supplied, takings, territories, textile_grades, unnamed_bearers,
+    work_equivalents, work_grades, worker_scopes, year_introductions,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -99,8 +104,15 @@ def plans():
         crew_roles, roster_predicates, route_occurrences, reused_occurrences, commodity_occurrences,
         equid_classes, sex_attributes, silver_rates, bundle_rates, operator_links, work_equivalents,
         territories, collective_places,
+        restatements, granaries, joint_allocations, continuations, opening_grain, roleanchors, party_keys,
+        basket_receipts, component_support, operator_context, textile_grades, work_grades,
+        interval_occurrences, local_durations, mixed_day_roles, month_boundaries, panel_parties, panel_roles,
+        profile_parties, custody_bearers, field_parties, account_parties, food_qualities, year_introductions,
+        posting_dates, giri_scope, role_scope, family_panels, silver_words, copper_weights, mass_captions,
+        office_affiliations, unnamed_bearers, shared_food, shared_heading,
     )
     passes = [
+        ("panel_extensions", recaps.bind_members, decisions_for("panel_extensions", key="target").items()),
         ("counted_stock", classifications.counted_stock, decisions_for("counted_stock", key=1).items()),
         ("compared_offices", office_codes.compared, decisions_for("compared_offices", key=0, group=0).items()),
         ("status_people", classifications.status, decisions_for("status_people", key=0, group=0).items()),
@@ -151,6 +163,8 @@ def plans():
         ("recap_cases", recaps.reclassify, decisions_for("recap_cases", key=0).items()),
     ]
     passes.extend((m.__name__.rsplit(".", 1)[-1], m.repair, m.decisions().items()) for m in modules)
+    passes.append(("duplicate_relations", attachments.remove_redundant_relations,
+                   decisions_for("duplicate_relations", key=0).items()))
     for kind, repair, rows in passes:
         for sid, (version, plan) in rows:
             actions = result.setdefault((sid, version), {})

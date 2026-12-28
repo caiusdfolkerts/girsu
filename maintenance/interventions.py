@@ -51,7 +51,7 @@ def edits(step):
     return counts
 
 
-def candidates(sources, excluded):
+def candidates(sources, excluded, families=FAMILIES):
     """Use one opportunity per source and family, even if a revision repeats a rule."""
     groups = defaultdict(dict)
     for row in sources:
@@ -62,7 +62,7 @@ def candidates(sources, excluded):
             if step["kind"] != "encoding":
                 continue
             counts = edits(step)
-            for family, kinds in FAMILIES.items():
+            for family, kinds in families.items():
                 count = sum(counts[kind] for kind in kinds)
                 if count:
                     groups[family].setdefault(sid, dict(

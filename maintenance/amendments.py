@@ -11,6 +11,7 @@ from . import (
     item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms,
     oaths, office_codes, office_holders, oil, oil_choices, oil_denominations, oil_portions,
     option_rules, ordinals, period_guards, periods, rate_material, recaps, receipt_scopes,
+    parents, portions, reviewed_premises, worker_scopes,
     role_nulls, sealing, shared_choices, standard_claims, subtractions, supplied, takings,
 )
 from .storage import canonical, decisions_for, digest, encode, require
@@ -83,6 +84,7 @@ def plans():
         jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied, takings,
         branch_nulls, role_nulls, action_nulls, shared_choices, oaths, citations, item_codes, bearers,
         farmer_sources, office_holders, oil_choices, standard_claims,
+        parents, portions, reviewed_premises, worker_scopes,
     )
     passes = [
         ("lost", absence.losses, decisions_for("lost", key=0).items()),

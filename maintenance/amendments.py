@@ -4,7 +4,7 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    absence, account_parties, account_receipt, account_repeats, action_nulls, agency_links,
+    absence, account_captions, account_parties, account_receipt, account_repeats, action_nulls, agency_links,
     allotment_captions, allowance_receipts, amount_restrictions, annotations, assessed_counterparts,
     assigned_charges, attachments, attribution, balance_links, basket_receipts, bearers, boat_replay,
     body_markers, branch_nulls, bundle_rates, calendar_adoptions, calendar_boundaries, calendar_deletions,
@@ -30,21 +30,21 @@ from . import (
     option_rules, ordinals, outer_cases, paired_applications, paired_weights, panel_applications, panel_days,
     panel_designations, panel_minima, panel_parties, panel_roles, parallel_offices, parallel_spellings,
     parents, partitive_balances, partitive_scopes, party_keys, performed_oaths, period_guards,
-    period_introductions, periods, personal_keys, phase_items, physical, place_channels, place_phrases,
-    portions, posting_attributions, posting_dates, posting_references, predicates, product_equivalents,
-    profile_parties, proposed_keys, proposed_readings, provision_routes, provision_spellings,
-    purpose_functions, purpose_links, purpose_scope, rate_denominators, rate_material, rate_periods,
-    ration_actions, recap_classes, recap_types, recaps, receipt_clauses, receipt_layers, receipt_scopes,
-    reciprocal_roles, reference_years, register_heads, registered_balances, repayment_clauses, repeat_use,
-    restatements, return_days, return_scopes, reused_occurrences, reverse_fragment, reviewed_premises,
-    role_nulls, role_scope, roleanchors, roster_classes, roster_predicates, roster_spellings,
-    route_occurrences, royal_contexts, royal_years, schedules, scope_companions, seal_correspondence,
-    seal_pairs, sealing, sex_attributes, shared_choices, shared_food, shared_heading, silver_rates,
-    silver_words, source_runs, standard_claims, stated_conditions, stock_panels, store_sites, subtractions,
-    supplied, supplied_parties, support_paths, takings, temporal_options, territories, textile_grades,
-    travel_contexts, unit_readings, unnamed_bearers, vessel_counts, witness_absence, witness_use,
-    work_amounts, work_counterparts, work_equivalents, work_grades, worker_days, worker_facets,
-    worker_scopes, year_extensions, year_introductions,
+    period_introductions, period_words, periods, personal_keys, phase_items, physical, place_channels,
+    place_phrases, portions, posting_attributions, posting_dates, posting_references, predicates,
+    product_equivalents, profile_parties, proposed_keys, proposed_readings, provision_routes,
+    provision_spellings, purpose_functions, purpose_links, purpose_scope, rate_denominators, rate_material,
+    rate_periods, ration_actions, recap_classes, recap_types, recaps, receipt_clauses, receipt_layers,
+    receipt_scopes, reciprocal_roles, reference_years, register_heads, registered_balances,
+    repayment_clauses, repeat_use, restatements, return_days, return_scopes, reused_occurrences,
+    reverse_fragment, reviewed_premises, role_nulls, role_scope, roleanchors, roster_classes,
+    roster_predicates, roster_spellings, route_occurrences, royal_contexts, royal_years, schedules,
+    scope_companions, seal_correspondence, seal_pairs, sealing, sex_attributes, shared_choices, shared_food,
+    shared_heading, silver_rates, silver_words, source_runs, standard_claims, stated_conditions,
+    stock_panels, store_sites, subtractions, suckling_classes, supplied, supplied_parties, support_paths,
+    takings, temporal_options, territories, textile_grades, travel_contexts, unit_readings, unnamed_bearers,
+    vessel_counts, witness_absence, witness_use, work_amounts, work_counterparts, work_equivalents,
+    work_grades, worker_days, worker_facets, worker_scopes, year_extensions, year_introductions,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -154,6 +154,7 @@ def plans():
         rate_periods, performed_oaths, receipt_clauses, source_runs, vessel_counts, return_scopes,
         allotment_captions, panel_days, epithets, panel_applications, carried_materials, work_counterparts,
         store_sites, supplied_parties, royal_years, movement_contexts, movement_direction,
+        suckling_classes, account_captions, period_words,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

@@ -54,3 +54,16 @@ class ClosingDateTests(unittest.TestCase):
         self.entry["measurements"] = [dict(id="amount")]
         with self.assertRaises(ValueError):
             self.apply()
+
+    def test_assessed_measured_posting_needs_its_own_documentary_scope(self):
+        self.entry.update(kind="detail", measurements=[dict(id="measure")])
+        with self.assertRaises(ValueError):
+            self.apply()
+        plan = [["journey", "d", "The dated statement also covers this posting."]]
+        self.scope["part_id"] = "envelope"
+        with self.assertRaisesRegex(ValueError, "same witness"):
+            closing_dates.measurements(self.record, plan, None)
+        self.scope["part_id"] = "tablet"
+        closing_dates.measurements(self.record, plan, None)
+        self.assertEqual(self.entry["dates"][0]["role"], "document_date")
+        self.assertEqual(self.entry["measurements"], [dict(id="measure")])

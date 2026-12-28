@@ -66,7 +66,7 @@ def _balance(entry, context, lines, index):
     line = int(match[1])
     marker = int(match[3] or line)
     words = line_tokens(lines[marker - 1]) if marker <= len(lines) else []
-    if not words or words[0].strip("<>[]!?#") != match[2]:
+    if not words or words[0].replace("<la2>-", "la2-").strip("<>[]!?#") != match[2]:
         return False
     if marker > line:
         refs = set(entry["evidence"])
@@ -78,10 +78,32 @@ def _balance(entry, context, lines, index):
             return False
     if any(not line_tokens(row) for row in lines[min(marker, line) - 1:max(marker, line)]):
         return False
+    return _written_amount(entry, index, line)
+
+
+def _written_amount(entry, index, line):
     return any(span["line"] == line
                for m in entry.get("measurements") or () if m["function"] == "amount"
                for t in (m.get("expression") or {}).get("terms", ()) if not t.get("deleted")
                for ref in t["evidence"] for span in index[ref]["spans"])
+
+
+def _linked_balance(entry, context, lines, index, evidence, protected):
+    """The native deficit or surplus marker can close several different postings."""
+    line, marker, word = context["posting"], context["line"], context["word"]
+    key, refs = context["relation"], context["refs"]
+    rel = index[key]
+    if not (1 <= marker <= len(lines) and 1 <= line <= len(lines)):
+        return False
+    tokens = line_tokens(lines[marker - 1])
+    return (word in {"diri", "la2-ia3", "la2-ia3-am3"} and tokens
+            and tokens[-1 if marker == line else 0] == word
+            and rel["type"] == "unclassified" and word in rel["native_label"].split()
+            and (entry["id"] == rel.get("subject_id") or entry["id"] in (rel.get("scope_refs") or []))
+            and not any(k == key for k, field in protected)
+            and refs == [k for k in rel["evidence"] if any(s["line"] == marker for s in index[k]["spans"])]
+            and any(word in evidence[k].split() for k in refs)
+            and _written_amount(entry, index, line))
 
 
 def repair(record, changes, original):
@@ -121,7 +143,8 @@ def repair(record, changes, original):
                 _extend_role(index, obj, context.removeprefix("implicit_"))
         elif kind == "balance":
             require(old == "detail" and new == "balance" and obj in entries
-                    and _balance(obj, context, lines, index),
+                    and (_linked_balance(obj, context, lines, index, evidence, protected)
+                         if isinstance(context, dict) else _balance(obj, context, lines, index)),
                     f"{key}: expected a marked account balance")
         elif kind == "state":
             words = " ".join(evidence[a] for a in obj["evidence"])

@@ -8,7 +8,11 @@ def decisions():
     return decisions_for("closing_dates", key=0)
 
 
-def repair(record, plan, original=None):
+def measurements(record, plan, original):
+    return repair(record, plan, original, measured=True)
+
+
+def repair(record, plan, original=None, *, measured=False):
     index = local_index(record)
     entries = {e["id"]: e for e in record["entries"]}
     dates = {d["id"]: d for d in record["document"]["dates"]}
@@ -25,9 +29,12 @@ def repair(record, plan, original=None):
         entry, date = entries[key], dates[ref]
         action = entry.get("action") or {}
         name = "closing_" + key
-        require(reason.strip() and name not in index and not entry.get("dates")
-                and not entry.get("measurements") and action.get("state") in {"stated", "intended", "owed"}
-                and not held.intersection((key, ref, action["id"])),
+        if measured:
+            eligible = entry["kind"] in {"detail", "group"} and entry.get("measurements")
+        else:
+            eligible = not entry.get("measurements") and action.get("state") in {"stated", "intended", "owed"}
+        require(eligible and reason.strip() and name not in index and not entry.get("dates")
+                and not held.intersection((key, ref, action.get("id"))),
                 f"{key}: changed or disputed statement")
         require(date["kind"] in {"calendar", "relative"}
                 and (entry["part_id"], ref) in documented and max(lines(entry)) < min(lines(date)),

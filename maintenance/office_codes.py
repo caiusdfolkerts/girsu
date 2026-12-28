@@ -9,7 +9,12 @@ def decisions():
     return decisions_for("office_codes", key=0)
 
 
-def repair(record, plan, original):
+def marked(record, plan, original):
+    """The same V1 codes apply to accepted, explicitly qualified edition readings."""
+    return repair(record, plan, original, marked_reading=True)
+
+
+def repair(record, plan, original, *, marked_reading=False):
     index = local_index(record)
     evidence, _ = _witness(record["document"], original)
     held, disputed = set(), set()
@@ -44,6 +49,10 @@ def repair(record, plan, original):
                 and anchors and anchors == {ref: evidence[ref] for ref in obj["evidence"]},
                 f"{key}: expected unchanged, adopted title evidence")
         office = "nu-banda3" if term == "nu-[banda3]" else term
+        if marked_reading:
+            office = term.translate(str.maketrans("", "", "[]#!?<>"))
+            require(office != term and term in " ".join(anchors.values()) and "<<" not in term,
+                    f"{key}: changed marked title")
         require((old == "unclassified" or (old, term) == ("administrator", "nu-banda3"))
                 and code and TITLE_CODES.get(office) == code,
                 f"{key}: unsupported office classification")

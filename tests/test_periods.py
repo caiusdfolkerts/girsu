@@ -119,3 +119,19 @@ class PeriodTests(unittest.TestCase):
         for sid, mid in (("P114493", "measure49"), ("P210108", "measure55")):
             _, plan = plans[sid]
             self.assertIsNone(next(step[5] for step in plan if step[0] == mid))
+
+    def test_length_role_requires_the_existing_authority(self):
+        self.apply(self.extent)
+        link, = self.owner["dates"]
+        link["role"] = "entry_date"
+        plan = [["posting", link["id"], "period_extent", "basis", "entry_date", "duration", "Six months."]]
+        with self.assertRaisesRegex(ValueError, "unsupported duration"):
+            periods.attachments(self.record, plan, self.raw)
+        plan[0][3] = "extent"
+        link["evidence"] = ["one"]
+        with self.assertRaisesRegex(ValueError, "unsupported duration"):
+            periods.attachments(self.record, plan, self.raw)
+        link["evidence"] = ["six"]
+        periods.attachments(self.record, plan, self.raw)
+        self.assertEqual(link["role"], "duration")
+        self.assertEqual(link["ref"], "period_extent")

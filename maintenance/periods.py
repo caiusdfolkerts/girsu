@@ -96,3 +96,25 @@ def repair(record, plan, original):
         edits.append(dict(id=key, date=date, created=not existing, entry=target,
                           link=link, evidence=refs, reason=reason))
     return edits
+
+
+def attachments(record, plan, original):
+    """A measure of elapsed time accompanies a separate date or its own duration entry."""
+    index = local_index(record)
+    assessed = {t["record_id"] for q in record["qualifications"] for t in q["targets"]}
+
+    def cells(obj):
+        return set().union(*(_cells(index[k]) for k in obj["evidence"]))
+
+    edits = []
+    for host, key, date, measure, prior, result, reason in plan:
+        link, authority = index[key], index[date]
+        require(link in index[host]["dates"] and link["ref"] == date and key not in assessed
+                and prior == link["role"] and prior in {"entry_date", "document_date"}
+                and result == "duration" and reason.strip()
+                and authority["kind"] == "duration" and authority["measurement_ref"] == measure
+                and index[measure]["function"] == "duration" and cells(link) & cells(authority),
+                f"{key}: changed or unsupported duration attachment")
+        link["role"] = result
+        edits.append(dict(id=key, prior=prior, result=result, ref=date, reason=reason))
+    return edits

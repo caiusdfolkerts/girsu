@@ -257,3 +257,21 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(edit["assessment"], claim["id"])
         self.assertEqual(claim["targets"], [dict(record_id="a", field="/state")])
         self.assertIn("permitted_use", claim["impact"])
+
+    def test_a_postposed_deficit_needs_explicit_scope(self):
+        self.text = b"&P000001 = Test\n1. 1(disz)\n2. la2-ia3-am3\n3. ugula\n"
+        self.record["document"]["source_version"] = dict(sha256=digest(self.text), bytes=len(self.text))
+        self.entry.update(kind="detail", evidence=["e2"], measurements=[
+            dict(function="amount", expression=dict(terms=[dict(number="1", evidence=["e2"])]))])
+        rel = dict(id="c", type="unclassified", native_label="la2-ia3-am3", evidence=["e3"],
+                   scope_refs=["detail"])
+        self.record["relations"].append(rel)
+        context = dict(posting=2, line=3, word="la2-ia3-am3", relation="c", refs=["e3"])
+        self.changes = [["balance", "detail", "detail", "balance", context, "Deficit under c."]]
+        for field, value in [("scope_refs", []), ("evidence", ["e4"]), ("native_label", "diri")]:
+            original, rel[field] = rel[field], value
+            with self.assertRaisesRegex(ValueError, "marked account balance"):
+                self.apply()
+            rel[field] = original
+        self.apply()
+        self.assertEqual(self.entry["kind"], "balance")

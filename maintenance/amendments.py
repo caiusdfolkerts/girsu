@@ -4,7 +4,7 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    absence, annotations, attachments, calendar_deletions, calendar_keys, case_endings, classifications,
+    absence, annotations, attachments, attribution, calendar_deletions, calendar_keys, captions, case_endings, classifications,
     closing_dates, correspondence, designations, durations, held_spellings, identity_options,
     item_context, item_holds, jurisdictions, legend_parents, local_designations, native_terms, office_codes, oil,
     oil_denominations, oil_portions, option_rules, ordinals, periods, rate_material, receipt_scopes, recaps,
@@ -74,7 +74,7 @@ def plans():
     result = {}
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
-        durations, case_endings, classifications, local_designations, ordinals, calendar_keys,
+        durations, case_endings, classifications, attribution, local_designations, ordinals, calendar_keys,
         receipt_scopes, held_spellings, item_holds, identity_options, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods,
         jurisdictions, legend_parents, subtractions, supplied,
@@ -93,6 +93,14 @@ def plans():
         ("institutions", case_endings.institutions, decisions_for("institutions", key=0).items()),
         ("stock", classifications.stock, decisions_for("stock", key=1).items()),
         ("surveys", recaps.surveys, decisions_for("surveys", key="target").items()),
+        ("caption_scopes", captions.scopes, decisions_for("caption_scopes", key="relation").items()),
+        ("custody", captions.custody, decisions_for("custody", key="entry").items()),
+        ("time_roles", periods.attachments, decisions_for("time_roles", key=1).items()),
+        ("dated_postings", closing_dates.measurements, decisions_for("dated_postings", key=0).items()),
+        ("closing_links", closing_dates.repair, decisions_for("closing_links", key=0).items()),
+        ("balances", classifications.repair, decisions_for("balances", key=1).items()),
+        ("marked_offices", office_codes.marked, decisions_for("marked_offices", key=0).items()),
+        ("marked_terms", item_context.repair, decisions_for("marked_terms", key=0, group="items").items()),
         ("panels", recaps.bind_members, decisions_for("panels", key="target").items()),
         ("recap_cases", recaps.reclassify, decisions_for("recap_cases", key=0).items()),
     ]

@@ -30,6 +30,80 @@ _CONTEXT = {
 }
 
 
+def _personal(item, index, evidence, lines, links, blocked, qualified):
+    key, old, new, refs, representative = item
+    obj = index[key]
+    anchor, = obj["evidence"]
+    span, = index[anchor]["spans"]
+    pos, line = span["token_start"], span["line"]
+    words = line_tokens(lines[line - 1])
+    tag, *ids = representative.split(":")
+    stem, _, suffix = old.rpartition("-")
+    require(obj["kind"] == "person" and key not in blocked | qualified
+            and anchor == refs[0] and evidence[anchor] == obj["literal"] == conservative_search_form(old) == old
+            and "character_start" not in span and span["token_end"] == pos + 1 and words[pos] == old
+            and not re.search(r"\?|\.\.\.|(?:^|-)x(?:-|$)", old)
+            and stem == new and new and old != "tul2-ta",
+            f"{key}: changed or qualified personal name")
+    expected = [anchor]
+    if tag == "plural":
+        require(suffix == "me" and words == ["dumu", old] and len(ids) >= 2
+                and len(set(ids)) == len(ids), f"{key}: missing plural dumu clause")
+        children = []
+        for rel_id in ids:
+            rel = index[rel_id]
+            child = rel.get("subject_id")
+            require(rel_id not in blocked and rel["type"] == "child_of"
+                    and rel["object_id"] == key and child not in blocked
+                    and index[child]["kind"] == "person" and child not in children
+                    and any(evidence[ref] == "dumu " + old for ref in rel["evidence"]),
+                    f"{key}: changed child of plural clause")
+            children.append(child)
+            expected.extend(rel["evidence"])
+            expected.extend(index[child]["evidence"])
+        preceding = [index[index[child]["evidence"][0]]["spans"][0]["line"] for child in children]
+        require(sorted(preceding) == list(range(line - len(ids), line)),
+                f"{key}: nonadjacent plural group")
+        context = f"the plural dumu clause following {len(ids)} separately listed children"
+    else:
+        link_id, *kin = ids
+        link = links[link_id]
+        owner = link["ref"]
+        require(link_id not in blocked and owner not in blocked and index[owner]["kind"] == "person",
+                f"{key}: changed or held endpoint")
+        if kin:
+            rel_id, = kin
+            rel = index[rel_id]
+            require(rel_id not in blocked and rel["type"] in ("child_of", "sibling_of")
+                    and {rel["subject_id"], rel["object_id"]} == {owner, key}
+                    and (rel["type"] == "sibling_of" or rel["object_id"] == key)
+                    and words[pos - 2:pos] == [index[owner]["literal"],
+                                               "dumu" if rel["type"] == "child_of" else "szesz"]
+                    and any(old in evidence[ref] for ref in rel["evidence"]),
+                    f"{key}: changed kin phrase")
+            expected.extend(rel["evidence"])
+        else:
+            require(owner == key, f"{key}: changed participant")
+        expected.extend(link["evidence"])
+        if tag == "kin_source":
+            require(suffix == "ta" and link["role"] == "source" and kin and pos >= 3
+                    and words[pos - 3] == "ki" and pos == len(words) - 1
+                    and any(" ".join(words[pos - 3:pos + 1]) in evidence[ref] for ref in link["evidence"]),
+                    f"{key}: changed source heading")
+            context = f"the full source phrase on {link_id} ending with the kin designation"
+        else:
+            require(tag == "receiver" and suffix == "ke4" and link["role"] == "recipient"
+                    and any(old in evidence[ref] for ref in link["evidence"])
+                    and any("szu ba-ti" in evidence[ref] and any(
+                        p["line"] in (line, line + 1, line + 2) for p in index[ref]["spans"])
+                        for ref in link["evidence"]),
+                    f"{key}: changed receipt")
+            context = f"the subject of szu ba-ti on {link_id}"
+    require(refs == list(dict.fromkeys(expected)), f"{key}: changed evidence")
+    return (f"L{line} {old} occurs in {context}. The final -{suffix} belongs to that clause. "
+            f"The personal key retains {new}.")
+
+
 def _reason(item, index, evidence, lines, links, blocked):
     key, old, new, refs, scope = item
     mention = index[key]
@@ -66,7 +140,66 @@ def _reason(item, index, evidence, lines, links, blocked):
     return f"{text} Only the final -{suffix} falls outside the lexical key {new}."
 
 
-def _direction(item, index, evidence, endpoints, blocked, qualified, kind):
+def _place_context(item, index, evidence, lines, links, blocked, span, anchor):
+    key, old, new, refs, representative = item
+    suffix = old.rsplit("-", 1)[-1]
+    label, _, bound = representative.partition(":")
+    tokens = line_tokens(lines[span["line"] - 1])
+    if label == "route":
+        rel = index[bound]
+        label = old + " du-ni"
+        pos = span["token_start"]
+        require(not links and new.endswith("{ki}") and " " not in new
+                and suffix in ("sze3", "ta") and span["token_end"] == pos + 1
+                and bound not in blocked and rel["type"] == "unclassified"
+                and rel.get("object_id") == key and rel.get("native_label") == label
+                and tokens[pos:pos + 2] == [old, "du-ni"]
+                and refs == [anchor, *rel["evidence"]]
+                and any(label in evidence[r] and any(
+                    p["line"] == span["line"] and p["token_start"] <= pos
+                    and p["token_end"] >= pos + 2 for p in index[r]["spans"])
+                    for r in rel["evidence"]),
+                f"{key}: changed route clause")
+        direction = "destination" if suffix == "sze3" else "origin"
+        return (f"L{span['line']} {label} identifies the {direction} in {bound}. "
+                f"The outer -{suffix} marks direction. The place key retains {new}.")
+    require(" ".join(tokens[span["token_start"]:span["token_end"]]) == old
+            and span["token_end"] == len(tokens)
+            and all(any(p["line"] == span["line"] for p in index[r]["spans"]) for r in refs),
+            f"{key}: changed local phrase")
+    if label == "office":
+        rel = index[bound]
+        require(suffix in ("ta", "sze3") and not links and bound not in blocked and rel["type"] == "affiliation"
+                and rel["object_id"] == key and new.endswith("{ki}") and " " not in new
+                and tokens[-2] in ("ensi2", "sanga", "aga3-us2")
+                and tokens[0] == {"ta": "ki", "sze3": "mu"}[suffix]
+                and set(refs) == {anchor, *rel["evidence"]}
+                and any(" ".join(tokens[-2:]) in evidence[r] for r in rel["evidence"]),
+                f"{key}: changed office or purpose phrase")
+        context = "the enclosing " + tokens[0] + " clause of " + bound
+    else:
+        require(links and links[0]["id"] == bound
+                and all(p["role"] in ("storage_location", "reference_location")
+                        and p["id"] not in blocked and any(old in evidence[r] for r in p["evidence"])
+                        for p in links)
+                and set(refs) == {anchor, *links[0]["evidence"]},
+                f"{key}: changed local reference")
+        if label == "seed":
+            require(suffix == "sze3" and new.startswith("a-sza3 ")
+                    and tokens[:span["token_start"]] in (["sze-numun"], ["sze", "numun"]),
+                    f"{key}: missing seed caption")
+            context = "the seed field caption"
+        else:
+            require(label == "granary" and suffix == "ta"
+                    and (tokens[0] == "i3-dub" and span["token_start"] in (0, 1)
+                         or tokens[:2] == ["sze-numun-sze3", "i3-dub"] and span["token_start"] == 2),
+                    f"{key}: missing granary caption")
+            context = "the granary caption"
+    return (f"L{span['line']} {' '.join(tokens)} retains {new} in {context}. "
+            f"The outer -{suffix} belongs to that clause. The indexed place retains its written stem.")
+
+
+def _direction(item, index, evidence, lines, endpoints, blocked, qualified, kind):
     key, old, new, refs, representative = item
     obj = index[key]
     anchor, = obj["evidence"]
@@ -76,6 +209,12 @@ def _direction(item, index, evidence, endpoints, blocked, qualified, kind):
             and evidence[anchor] == obj["literal"] == conservative_search_form(old) == old
             and "character_start" not in span and refs[0] == anchor,
             f"{key}: changed or qualified {kind}")
+    stem, _, suffix = old.rpartition("-")
+    excluded = ("-ta", "-sze3") if kind == "institution" else ("-ka", "-ma", "-ta", "-sze3")
+    require(new and new == stem and not new.endswith(excluded),
+            f"{key}: unsupported {kind} boundary")
+    if kind == "place" and representative.startswith(("route:", "office:", "seed:", "granary:")):
+        return _place_context(item, index, evidence, lines, links, blocked, span, anchor)
     roles = {"ta": "source"} if kind == "institution" else {"ta": "origin", "sze3": "destination"}
     role = roles.get(old.rsplit("-", 1)[-1])
     require(role and links and representative == links[0]["id"]
@@ -83,10 +222,6 @@ def _direction(item, index, evidence, endpoints, blocked, qualified, kind):
             and all(any(old in evidence[x] for x in p["evidence"]) for p in links)
             and set(refs) == {anchor, *(x for x in links[0]["evidence"] if old in evidence[x])},
             f"{key}: changed direction or scope")
-    stem, _, suffix = old.rpartition("-")
-    excluded = ("-ta", "-sze3") if kind == "institution" else ("-ka", "-ma", "-ta", "-sze3")
-    require(new and new == stem and not new.endswith(excluded),
-            f"{key}: unsupported {kind} boundary")
     return (f"L{span['line']} {old} marks the {role} on {representative}. "
             f"The outer -{suffix} marks direction. The {kind} key retains {new}.")
 
@@ -102,8 +237,8 @@ def repair(record, plan, original, *, endpoint=None):
     if endpoint:
         field = "participants" if endpoint == "institution" else "places"
         endpoints = [p for e in record["entries"] for p in e.get(field) or []]
-        qualified = {t["record_id"] for q in record["qualifications"]
-                     for t in q["targets"] if t["field"] == "/search_form"}
+    qualified = {t["record_id"] for q in record["qualifications"]
+                 for t in q["targets"] if t["field"] == "/search_form"}
     pending = []
     for item in plan:
         key, old, new, refs, _ = item
@@ -114,7 +249,9 @@ def repair(record, plan, original, *, endpoint=None):
         require(mention["search_form"] == old and claim not in index and reason not in index,
                 f"{key}: changed key or conflicting assessment ID")
         if endpoint:
-            text = _direction(item, index, evidence, endpoints, blocked, qualified, endpoint)
+            text = _direction(item, index, evidence, lines, endpoints, blocked, qualified, endpoint)
+        elif item[-1].startswith(("kin_source:", "plural:", "receiver:")):
+            text = _personal(item, index, evidence, lines, links, blocked, qualified)
         else:
             text = _reason(item, index, evidence, lines, links, blocked)
         pending.append((key, old, new, refs, claim, reason, text))

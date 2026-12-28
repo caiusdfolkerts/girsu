@@ -166,3 +166,110 @@ class DirectionalPlaces(unittest.TestCase):
         self.assertEqual(edit["new"], "i3-dub sa6")
         self.assertEqual(self.place["literal"], "i3-dub sa6-ta")
         self.assertFalse(apply(self.record, self.plan, self.text))
+
+
+class ContextualPlaceTests(unittest.TestCase):
+    def setUp(self):
+        from maintenance.author import RecordBuilder
+        self.raw = b"&P999998 = Example\n1. szuszin{ki}-ta du-ni\n"
+        builder = RecordBuilder("P999998", self.raw)
+        mention = builder.anchor(2, 0, 1)
+        phrase = builder.anchor(2, 0, 2)
+        key = builder.mention("place", [mention], "body", "szuszin{ki}-ta")
+        self.record = builder.record
+        self.rel = dict(id="route", native_label="szuszin{ki}-ta du-ni", type="unclassified",
+                        object_id=key, evidence=[phrase])
+        self.record["relations"].append(self.rel)
+        self.plan = [[key, "szuszin{ki}-ta", "szuszin{ki}", [mention, phrase], "route:route"]]
+
+    def apply(self):
+        return case_endings.place_keys(self.record, self.plan, self.raw)
+
+    def test_preserve_direction_on_native_clause(self):
+        old = deepcopy(self.rel)
+        edit, = self.apply()
+        self.assertEqual(edit["new"], "szuszin{ki}")
+        self.assertEqual(self.rel, old)
+        self.assertIn("origin", self.record["reasoning"][0]["text"])
+
+    def test_do_not_strip_ambiguous_mismatched_or_layered_ending(self):
+        self.rel["object_id"] = "other"
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.rel["object_id"] = self.plan[0][0]
+        self.record["qualifications"] = [dict(support="ambiguous", targets=[
+            dict(record_id="route", field="/object_id")])]
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.record["qualifications"] = []
+        self.plan[0][-1] = "granary:no_link"
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.assertEqual(self.record["mentions"][0]["search_form"], "szuszin{ki}-ta")
+
+
+class PersonalClauseTests(unittest.TestCase):
+    def make_clause(self, *clauses):
+        lines = [f"{i}. {clause}" for i, clause in enumerate(clauses, 1)]
+        self.raw = ("&P000001 = Test\n" + "\n".join(lines) + "\n").encode()
+        self.r = dict(document=dict(source_id="P000001", evidence=[],
+                                    source_version=dict(sha256=digest(self.raw), bytes=len(self.raw))),
+                      entries=[], relations=[], mentions=[], qualifications=[], reasoning=[])
+        for i, clause in enumerate(clauses, 1):
+            self.anchor("a" + str(i), i, 0, len(clause.split()))
+
+    def anchor(self, key, line, left, right):
+        self.r["document"]["evidence"].append(dict(
+            id=key, spans=[dict(line=line + 1, token_start=left, token_end=right)]))
+
+    def name(self, key, word, ref):
+        self.r["mentions"].append(dict(id=key, literal=word, search_form=word, kind="person", evidence=[ref]))
+
+    def apply(self):
+        return case_endings.repair(self.r, [self.step], self.raw)
+
+    def test_source_suffix_is_on_the_kin_phrase(self):
+        self.make_clause("ki lu2 dumu ur-mes-ta")
+        self.anchor("owner", 1, 1, 2)
+        self.anchor("parent", 1, 3, 4)
+        self.name("son", "lu2", "owner")
+        self.name("m", "ur-mes-ta", "parent")
+        p = dict(id="p", role="source", ref="son", evidence=["a1"])
+        self.r["entries"].append(dict(participants=[p]))
+        self.r["relations"].append(dict(id="r", type="child_of", subject_id="son", object_id="m", evidence=["a1"]))
+        self.step = ["m", "ur-mes-ta", "ur-mes", ["parent", "a1"], "kin_source:p:r"]
+        p["role"] = "recipient"
+        with self.assertRaisesRegex(ValueError, "source heading"):
+            self.apply()
+        p["role"] = "source"
+        self.assertEqual(self.apply()[0]["new"], "ur-mes")
+        self.assertEqual(self.r["mentions"][1]["literal"], "ur-mes-ta")
+
+    def test_multiple_children_are_required_for_plural(self):
+        self.make_clause("lu2", "ba-zi", "dumu ab-ba-me")
+        self.anchor("parent", 3, 1, 2)
+        self.name("m", "ab-ba-me", "parent")
+        for i, word in enumerate(("lu2", "ba-zi"), 1):
+            self.name(f"c{i}", word, f"a{i}")
+            self.r["relations"].append(dict(id=f"r{i}", type="child_of", subject_id=f"c{i}",
+                                            object_id="m", evidence=["a3"]))
+        self.step = ["m", "ab-ba-me", "ab-ba", ["parent", "a3", "a1", "a2"], "plural:r1:r1"]
+        with self.assertRaisesRegex(ValueError, "plural dumu"):
+            self.apply()
+        self.step[-1] = "plural:r1:r2"
+        self.assertEqual(self.apply()[0]["new"], "ab-ba")
+
+    def test_receipt_requires_a_local_predicate_and_a_live_name(self):
+        self.make_clause("ur-mes-ke4", "szu ba-ti")
+        self.name("m", "ur-mes-ke4", "a1")
+        p = dict(id="p", role="recipient", ref="m", evidence=["a1"])
+        self.r["entries"].append(dict(participants=[p]))
+        self.step = ["m", "ur-mes-ke4", "ur-mes", ["a1", "a2"], "receiver:p"]
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            self.apply()
+        p["evidence"].append("a2")
+        self.r["qualifications"].append(dict(support="ambiguous", targets=[dict(record_id="m", field="/kind")]))
+        with self.assertRaisesRegex(ValueError, "qualified personal"):
+            self.apply()
+        self.r["qualifications"].clear()
+        self.assertEqual(self.apply()[0]["new"], "ur-mes")

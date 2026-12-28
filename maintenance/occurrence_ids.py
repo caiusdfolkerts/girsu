@@ -18,7 +18,7 @@ _SCALAR = {"id", "ref", "record_id", "reasoning_ref", "subject_id", "object_id",
            "start_ref", "end_ref", "part_id", "parent_id", "evidence_ref",
            "target_measurement_ref", "left_item_id", "right_item_id"}
 _ARRAY = {"important_uncertainty", "premise_refs", "scope_refs", "members", "group_members",
-          "evidence", "designation", "evidence_refs", "supporting_evidence_refs",
+          "evidence", "unit_evidence", "designation", "evidence_refs", "supporting_evidence_refs",
           "entity_refs", "member_measurement_ids", "input_measurement_ids", "context_relation_refs"}
 
 
@@ -28,7 +28,8 @@ def rekey(record, mapping):
         if isinstance(obj, dict):
             if field == "unit_evidence":
                 return {k: visit(v, "evidence") for k, v in obj.items()}
-            target = obj.get("target", {}).get("field", "").rsplit("/", 1)[-1]
+            pointer = obj.get("target", {}).get("field", "")
+            target = "unit_evidence" if "/unit_evidence/" in pointer else pointer.rsplit("/", 1)[-1]
             return {k: visit(v, target if k == "value" else k) for k, v in obj.items()}
         if isinstance(obj, list):
             if field in _ARRAY and all(isinstance(k, str) for k in obj):

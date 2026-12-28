@@ -60,6 +60,16 @@ class OccurrenceTests(TestCase):
         with self.assertRaisesRegex(ValueError, "pinned"):
             occurrence_ids.repair(self.record, self.plan, self.text)
 
+    def test_unit_evidence_in_terms_vectors_and_assignments(self):
+        target = dict(record_id="m1", field="/adopted/unit_evidence/atf:gur")
+        term = dict(unit_evidence=["ev1"])
+        vector = dict(unit_evidence={"atf:gur": ["ev1"]})
+        option = dict(target=target, value=["ev1"])
+        revised = occurrence_ids.rekey([term, vector, option], {"ev1": "ev1_r3"})
+        self.assertEqual(revised, [dict(unit_evidence=["ev1_r3"]),
+                                   dict(unit_evidence={"atf:gur": ["ev1_r3"]}),
+                                   dict(target=target, value=["ev1_r3"])])
+
     def test_require_exact_version_source_and_reference(self):
         for place, value in (("fresh", "q11"), ("fresh", "bad"), ("ancestor", "no"),
                              ("basis", " "), ("pointer", "/entries/0")):

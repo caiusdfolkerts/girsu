@@ -98,3 +98,17 @@ class JurisdictionTests(TestCase):
         for sid in ("P204342", "P205831", "P202628"):
             self.assertNotIn(sid, decisions)
         self.assertEqual(len(decisions["P432286"][1]), 10)
+
+    def test_only_the_reviewed_spelling_may_be_held(self):
+        target = dict(record_id="m", field="/search_form")
+        assignment = dict(target=target, value="al-la")
+        self.record["qualifications"] = [dict(
+            id="name", support="ambiguous", targets=[target],
+            alternatives=dict(options=[dict(assignments=[assignment])]))]
+        plan = [dict(self.plan[0], spelling="name")]
+        jurisdictions.repair(deepcopy(self.record), plan, self.text)
+        with self.assertRaises(ValueError):
+            jurisdictions.repair(self.record, self.plan, self.text)
+        assignment["target"] = dict(record_id="t", field="/subject_id")
+        with self.assertRaises(ValueError):
+            jurisdictions.repair(self.record, plan, self.text)

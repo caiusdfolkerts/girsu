@@ -4,7 +4,7 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    absence, action_nulls, annotations, attachments, attribution, branch_nulls, calendar_deletions,
+    absence, action_nulls, annotations, attachments, attribution, bearers, branch_nulls, calendar_deletions,
     calendar_keys, captions, case_endings, citations, classifications,
     clauses, closing_dates, correspondence, day_roles, designations, documentary, durations, grain_panels, held_spellings,
     identity_options, intermediaries,
@@ -80,7 +80,7 @@ def plans():
         receipt_scopes, held_spellings, item_holds, identity_options, intermediaries, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods, period_guards,
         jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied, takings,
-        branch_nulls, role_nulls, action_nulls, shared_choices, oaths, citations, item_codes,
+        branch_nulls, role_nulls, action_nulls, shared_choices, oaths, citations, item_codes, bearers,
     )
     passes = [
         ("lost", absence.losses, decisions_for("lost", key=0).items()),
@@ -113,6 +113,8 @@ def plans():
         ("balances", classifications.repair, decisions_for("balances", key=1).items()),
         ("shared_purposes", native_terms.shared, decisions_for("shared_purposes", key=0).items()),
         ("office_complements", office_codes.repair, decisions_for("office_complements", key=0).items()),
+        ("office_links", jurisdictions.repair, decisions_for("office_links", key="affiliation").items()),
+        ("matched_names", citations.matches, decisions_for("matched_names", key="reason").items()),
         ("marked_offices", office_codes.marked, decisions_for("marked_offices", key=0).items()),
         ("marked_terms", item_context.repair, decisions_for("marked_terms", key=0, group="items").items()),
         ("panels", recaps.bind_members, decisions_for("panels", key="target").items()),

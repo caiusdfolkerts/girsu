@@ -69,3 +69,25 @@ def repair(record, plan, original):
         require("text" not in step, f"{key}: preserve existing reasoning")
     prior.extend(edit["added"])
     return [edit]
+
+def matches(record, plan, original):
+    """Cite local spelling parallels without equating their bearers."""
+    literal, _ = _witness(record["document"], original)
+    index = local_index(record)
+    edits = []
+    for step in plan:
+        key = step["reason"]
+        reason = index[key]
+        claims = [q for q in record["qualifications"] if q["reasoning_ref"] == key]
+        require(len(claims) == 1 and claims[0]["id"] == step["claim"]
+                and any(t["field"] == "/search_form" for t in claims[0]["targets"])
+                and reason["text"] == step["before"] and reason["evidence_refs"] == step["prior"],
+                f"{key}: changed name assessment")
+        refs = step["refs"]
+        changes = set(refs) ^ set(step["prior"])
+        require(len(refs) == len(set(refs)) and changes and step["text"].strip()
+                and {k: literal[k] for k in changes} == step["literals"],
+                f"{key}: changed comparison")
+        reason.update(text=step["text"], evidence_refs=refs)
+        edits.append(dict(id=key, prior=step["prior"], result=refs, reworded=step["before"] != step["text"]))
+    return edits

@@ -12,10 +12,17 @@ def decisions():
     return decisions_for("jurisdictions", key="affiliation")
 
 
-def _held(record):
+def _held(record, spelling=None):
     held = set()
     for q in record["qualifications"]:
         if q["support"] == "well_supported" and "alternatives" not in q:
+            continue
+        if spelling and q.get("id") == spelling:
+            # Search-key uncertainty need not dispute the inscribed office.
+            target, = q["targets"]
+            require(target["field"] == "/search_form"
+                    and all(a["target"] == target for op in q["alternatives"]["options"]
+                            for a in op["assignments"]), "not restricted to spelling")
             continue
         for target in q["targets"]:
             # An unnamed office holder can lack a name key without
@@ -43,7 +50,16 @@ def _check_phrase(step, office, place, lines, index):
     require(start >= 0 and words[start:start + len(phrase)] == phrase
             and phrase[:len(office.split())] == office.split(),
             "changed jurisdiction phrase")
-    written = " ".join(phrase[1:])
+    if "coordinated" in step:
+        peer = index[step["coordinated"]]
+        require(peer["type"] == "affiliation" and peer["object_id"] == step["place"]
+                and peer["subject_id"] != step["bearer"] and phrase[len(office.split())] == "u3",
+                "different coordinated office")
+        written = phrase[-1]
+    else:
+        # Some titles include the complement in their native wording.
+        start = 1 if phrase == office.split() else len(office.split())
+        written = " ".join(phrase[start:])
     require(written in {place, place + "-ta", place + "-sze3", place + "-ma", place + "-ma-ke4"},
             "wrong office complement")
 
@@ -51,19 +67,26 @@ def _check_phrase(step, office, place, lines, index):
 def repair(record, plan, original):
     _, lines = _witness(record["document"], original)
     index = local_index(record)
-    held = _held(record)
     entries = {e["id"] for e in record["entries"]}
     edits = []
     for step in plan:
         key, title_id = step["affiliation"], step["title"]
         link, title = index[key], index[title_id]
         bearer, place = index[step["bearer"]], index[step["place"]]
+        held = _held(record, step.get("spelling"))
+        if "spelling" in step:
+            require(index[step["spelling"]]["targets"] == [
+                dict(record_id=bearer["id"], field="/search_form")], "different spelling claim")
+        if "coordinated" in step:
+            require(any(t["affiliation"] == step["coordinated"]
+                        and step["phrase"] == step["office"] + " u3 " + t["phrase"]
+                        and t["lines"] == step["lines"] for t in plan), "missing paired office")
         prior = link.get("scope_refs", [])
         require(link["type"] == "affiliation" and title["type"] == "title"
                 and link["subject_id"] == title["subject_id"] == bearer["id"]
                 and link["object_id"] == place["id"]
                 and bearer["kind"] in {"person", "unnamed_role_holder", "collective"}
-                and place["kind"] in {"place", "institution"}
+                and place["kind"] in {"place", "institution", "person", "unnamed_role_holder", "collective"}
                 and title["value"]["native_term"] == step["office"]
                 and title["value"]["code"] and bearer["literal"] == step["name"]
                 and place["literal"] == step["complement"]

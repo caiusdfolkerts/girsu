@@ -72,3 +72,17 @@ class CitationTests(TestCase):
         self.raw += b"\n"
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             self.apply()
+
+    def test_comparison_adds_only_the_reviewed_evidence(self):
+        self.claim["targets"] = [dict(record_id="m", field="/search_form")]
+        step = dict(reason="why", claim="q", before=self.reason["text"], prior=["a"],
+                    refs=["a", "b"], text="The other spelling occurs in the receipt.",
+                    literals={"b": "szu ba-ti"})
+        for change in (dict(literals={"b": "other"}), dict(prior=["c"]), dict(refs=["a", "b", "b"]),
+                       dict(text=" "), dict(claim="other"), dict(before="other")):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                citations.matches(deepcopy(self.r), [dict(step, **change)], self.raw)
+        claims = deepcopy(self.r["qualifications"])
+        citations.matches(self.r, [step], self.raw)
+        self.assertEqual(self.reason["evidence_refs"], ["a", "b"])
+        self.assertEqual(self.r["qualifications"], claims)

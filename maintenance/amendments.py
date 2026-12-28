@@ -39,10 +39,11 @@ from . import (
     reverse_fragment, reviewed_premises, role_nulls, role_scope, roleanchors, roster_classes,
     roster_predicates, roster_spellings, route_occurrences, royal_contexts, schedules, scope_companions,
     seal_correspondence, seal_pairs, sealing, sex_attributes, shared_choices, shared_food, shared_heading,
-    silver_rates, silver_words, standard_claims, stated_conditions, stock_panels, subtractions, supplied,
-    support_paths, takings, temporal_options, territories, textile_grades, travel_contexts, unit_readings,
-    unnamed_bearers, vessel_counts, witness_absence, witness_use, work_amounts, work_equivalents,
-    work_grades, worker_days, worker_facets, worker_scopes, year_extensions, year_introductions,
+    silver_rates, silver_words, source_runs, standard_claims, stated_conditions, stock_panels, subtractions,
+    supplied, support_paths, takings, temporal_options, territories, textile_grades, travel_contexts,
+    unit_readings, unnamed_bearers, vessel_counts, witness_absence, witness_use, work_amounts,
+    work_equivalents, work_grades, worker_days, worker_facets, worker_scopes, year_extensions,
+    year_introductions,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -149,7 +150,7 @@ def plans():
         posting_references, paired_applications, allowance_receipts, account_receipt, assessed_counterparts,
         coefficient_words, editorial_words, document_genres, day_extents, conditional_dates,
         companion_repeats, caption_mentions, purpose_functions, proposed_readings,
-        rate_periods, performed_oaths, receipt_clauses, vessel_counts, return_scopes,
+        rate_periods, performed_oaths, receipt_clauses, source_runs, vessel_counts, return_scopes,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

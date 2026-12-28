@@ -5,7 +5,7 @@ import json
 
 from ..provenance import BASE
 from ..storage import decode, digest, require
-from .connected import walk, relation_value, escape
+from .connected import CHILDREN, walk, relation_value, escape
 
 
 CONCEPTS = {
@@ -48,6 +48,8 @@ def assignment_feature(assignment, owners):
     field = target["field"]
     if field == "/value/code":
         kind = relation_value(owner)
+    elif kind == "item" and field.startswith("/attributes/") and field.endswith("/value"):
+        kind = CHILDREN["item_attributes"][field.split("/")[2]]
     elif field == "/adopted/dimension":
         kind = "quantity"
     return feature(kind, field.rsplit("/", 1)[-1], assignment["value"])

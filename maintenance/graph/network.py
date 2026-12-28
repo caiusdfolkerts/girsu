@@ -69,7 +69,10 @@ class Network:
                 entry = record["entries"][int(pointer.split("/")[2])]["id"]
                 self.entry_of[local] = entry
                 self.scopes[entry].add(local)
-                if kind in {"entry", "measurement"}:
+                # Keep the qualification targets on the objects copied into
+                # entry rows. A link does not import its referent's assertions.
+                if kind in {"entry", "measurement", "action", "item", "participant",
+                            "date_link", "place_link", "purpose_link"}:
                     self.entry_targets[entry].add(local)
             if kind == "measurement":
                 self.measurements[local] = obj

@@ -155,9 +155,9 @@ def references(obj, kind):
             role = "evidence"
         elif kind == "assignment" and key == "value":
             field = obj["target"]["field"]
-            if field != "/scope_refs" and REFERENCE_ROLES.get(field.rsplit("/", 1)[-1]) != "encoded_endpoint":
+            role = REFERENCE_ROLES.get(field.rsplit("/", 1)[-1])
+            if role not in {"scope", "encoded_endpoint"}:
                 continue
-            role = "encoded_endpoint"
         else:
             role = REFERENCE_ROLES.get(key)
             if role is None:

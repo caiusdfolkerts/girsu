@@ -101,5 +101,70 @@ class GraphReconstruction(unittest.TestCase):
         self.assertNotEqual(self.reader.evidence_record("P100144")["document"]["edition"], "Example")
 
 
+class GraphFieldScope(unittest.TestCase):
+    def test_candidate_scope_is_distinct_from_endpoint(self):
+        from maintenance.graph.connected import references
+
+        def edge(field):
+            assignment = {"target": {"record_id": "r", "field": field}, "value": ["e"]}
+            return list(references(assignment, "assignment"))
+
+        self.assertEqual(edge("/scope_refs"), [("reference:scope:value", "/value/0", "e")])
+        self.assertEqual(edge("/members"), [("reference:encoded_endpoint:value", "/value/0", "e")])
+        self.assertEqual(edge("/native_label"), [])
+
+    def test_candidate_attribute_needs_another_source(self):
+        from maintenance.graph.shared import Hubs
+
+        target = {"record_id": "i", "field": "/attributes/material/value"}
+        item = {"id": "i", "attributes": {"material": {"value": None}}}
+        option = {"id": "o", "assignments": [{"target": target, "value": "atf:siki"}]}
+        q = {"id": "q", "targets": [target], "alternatives": {"exhaustive": False, "options": [option]}}
+        candidate = {"entries": [{"id": "e", "items": [item]}], "relations": [], "reasoning": [],
+                     "qualifications": [q]}
+        observed = {"entries": [{"id": "e", "items": [{"id": "i", "native_term_id": "atf:siki"}]}],
+                    "relations": [], "reasoning": [], "qualifications": []}
+        hubs = Hubs()
+        hubs.add(candidate)
+        hubs.finish()
+        self.assertEqual(hubs.hubs(), [])
+        hubs.add(observed)
+        hubs.finish()
+        self.assertEqual(hubs.hubs(), [{"id": 1, "kind": "exact_lexical_feature", "namespace": "native_id",
+                                       "value": "atf:siki", "records": 2, "incidences": 2}])
+        row = {"source_id": "P100000", "version_hash": "fixture", "record_no": 1}
+        owner = "/qualifications/0/alternatives/options/0"
+        assignment = owner + "/assignments/0"
+        self.assertEqual(hubs.incidences(row, candidate)["incidences"],
+                         [[1, owner, assignment + "/value", "value",
+                           {"assignment": assignment, "target": "/entries/0/items/0/attributes/material/value"}]])
+        self.assertIsNone(item["attributes"]["material"]["value"])
+
+    def test_account_entry_preserves_local_qualification_scope(self):
+        from maintenance.graph.network import Network
+
+        def target(key, field):
+            return {"record_id": key, "field": field}
+
+        entry = {"id": "e", "kind": "detail", "action": {"id": "a", "type": None},
+                 "participants": [{"id": "p", "role": None, "ref": "m"}],
+                 "dates": [{"id": "d", "role": None, "ref": "t"}],
+                 "places": [{"id": "l", "ref": None}], "purposes": [{"id": "u", "ref": None}],
+                 "items": [{"id": "i", "attributes": {"sex": {"value": None}}}]}
+        local = [target("a", "/type"), target("p", "/role"), target("d", "/role"),
+                 target("l", "/ref"), target("u", "/ref"), target("i", "/attributes/sex/value")]
+        quals = [{"id": f"q{n}", "targets": [t]} for n, t in enumerate(local)]
+        quals.append({"id": "joint", "targets": local[:2]})
+        other = [{"id": key, "targets": [t]} for key, t in (
+            ("mention", target("m", "/kind")), ("date", target("t", "/day")),
+            ("adjacent", target("e2", "/kind")))]
+        record = {"document": {"dates": [{"id": "t", "day": None}]}, "mentions": [{"id": "m", "kind": None}],
+                  "entries": [entry, {"id": "e2", "kind": "detail"}], "relations": [],
+                  "reasoning": [], "qualifications": quals + other}
+        account = Network(record, {"source_id": "P100000", "version_hash": "fixture"}).build()
+        self.assertEqual(account["entries"][0]["qualifications"], quals)
+        self.assertEqual(account["entries"][1]["qualifications"], other[-1:])
+
+
 if __name__ == "__main__":
     unittest.main()

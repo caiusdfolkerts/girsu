@@ -152,3 +152,32 @@ class CancellationTests(TestCase):
             targets=[dict(record_id="d", field="/year_formula")]))
         with self.assertRaises(ValueError):
             calendar_deletions.repair(self.record, [self.step], self.text)
+
+
+class MonthControlTests(TestCase):
+    def setUp(self):
+        from maintenance.author import RecordBuilder
+        self.text = b"&P999998 = Example\n1. iti sze-sag11-ku5\n2. iti GAN2-masz\n"
+        b = RecordBuilder("P999998", self.text)
+        self.date = dict(kind="calendar", month_name="sze-sag11-ku5", evidence=[b.anchor(2, 0, 2)])
+        self.key = b.add("dates", self.date)
+        self.other = b.anchor(3, 0, 2)
+        self.r = b.record
+
+    def check(self, key=None, source="P999998", version=None, value="sze-sag11-ku5"):
+        raw = encode(self.r)
+        h = digest(raw)
+        row = dict(source_id=source, record_json=raw.decode(), original_hash=digest(self.text))
+        controls = [(version or h, key or self.key, value)]
+        calendar_keys.check_precedents("P999998", controls, {h: row},
+                                      {("P999998", digest(self.text)): self.text})
+
+    def test_exact_record_and_evidence(self):
+        self.check()
+        for change in (dict(version="a"*64), dict(source="P999997"), dict(key="d2"),
+                       dict(value="sze-sag11")):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.check(**change)
+        self.r["document"]["dates"][0]["evidence"] = [self.other]
+        with self.assertRaisesRegex(ValueError, "unattested"):
+            self.check()

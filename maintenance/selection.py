@@ -2,7 +2,8 @@
 
 from collections import Counter, defaultdict
 
-from . import amendments, coverage, encoding, occurrence_ids, provenance, registry, review
+from . import (amendments, calendar_keys, coverage, encoding, occurrence_ids, provenance,
+               registry, review, year_introductions)
 from .storage import canonical, digest, encode, require, rows
 from .validator import publication
 
@@ -123,6 +124,8 @@ def validate(root):
     sources = registry.unique(rows(root, "sources"), "source_id")
     observations = coverage.baseline()
     versions = registry.unique(rows(root, "history"), "version_hash")
+    controls = {module: module.precedent_checks(amendments.plans())
+                for module in (calendar_keys, year_introductions)}
     pending = set(amendments.plans())
     counts = Counter()
     for row in rows(root, "records"):
@@ -162,7 +165,11 @@ def validate(root):
         require(encode(source) == encode(expected), f"{sid}: release ledger mismatch")
         if decisions[v]:
             counts["directly_reviewed"] += 1
+        for module, checks in controls.items():
+            module.check_precedents(sid, checks.pop(sid, ()), versions, witnesses)
         del versions[v]
+    for checks in controls.values():
+        require(not checks, f"unavailable calendar comparison sources: {sorted(checks)}")
     require(not pending, f"unapplied amendments: {sorted(pending)[:10]}")
     return dict(counts)
 

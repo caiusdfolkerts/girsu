@@ -9,7 +9,7 @@ from collections import defaultdict
 from functools import cache
 from pathlib import Path
 
-from .storage import canonical, require
+from .storage import canonical, digest, require
 from .validator import _witness, conservative_search_form
 
 
@@ -115,3 +115,33 @@ def repair(record, plan, original):
     for node, attr, step in changes:
         node[attr] = step["new"]
     return [dict(step) for _, _, step in changes]
+
+
+def precedent_checks(plans):
+    """Group spelling controls by the independent witness they actually cite."""
+    checks = defaultdict(set)
+    for edits in plans.values():
+        for step in edits.get("calendar_keys", (None, ()))[1]:
+            if step["field"] == "month_name":
+                checks[step["precedent"]].add((step["precedent_hash"], step["precedent_id"], step["new"]))
+        for step in edits.get("month_boundaries", (None, ()))[1]:
+            sid, key, version = step["control"]
+            checks[sid].add((version, key, step["new"]))
+    return checks
+
+
+def check_precedents(sid, checks, versions, witnesses):
+    """Resolve the cited version even when the comparison source has since changed."""
+    for version, key, month in checks:
+        row = versions.get(version)
+        require(row and row["source_id"] == sid, f"{sid}: missing calendar precedent")
+        raw = row["record_json"].encode()
+        doc = canonical(raw)["document"]
+        require(digest(raw) == version and doc["source_id"] == sid,
+                f"{sid}: wrong calendar precedent version")
+        date = next((d for d in doc["dates"] if d["id"] == key), None)
+        require(date and date["kind"] == "calendar" and date.get("month_name") == month,
+                f"{sid}/{key}: calendar precedent mismatch")
+        text, _ = _witness(doc, witnesses[sid, row["original_hash"]])
+        phrase = conservative_search_form(" ".join(text[k] for k in date["evidence"]))
+        require(f" {month} " in f" {phrase} ", f"{sid}/{key}: unattested calendar precedent")

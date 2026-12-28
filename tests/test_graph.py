@@ -102,6 +102,38 @@ class GraphReconstruction(unittest.TestCase):
 
 
 class GraphFieldScope(unittest.TestCase):
+    def test_quantity_features_are_shared_on_rate_components_too(self):
+        from maintenance.graph.shared import assignment_feature
+
+        owners = {"m": ("measurement", {})}
+        for path in ("/adopted", "/adopted/numerator", "/adopted/denominator"):
+            for key, value, expected in (
+                ("dimension", "mass", ("controlled_concept", "quantity.dimension", "mass")),
+                ("standard_ref", "s", ("controlled_reference", "interpreted_standard", "s")),
+            ):
+                target = {"record_id": "m", "field": path + "/" + key}
+                with self.subTest(path=path, key=key):
+                    self.assertEqual(assignment_feature({"target": target, "value": value}, owners), expected)
+
+    def test_candidate_occurrence_uses_the_same_feature_as_the_attribute(self):
+        from maintenance.graph.shared import assignment_feature
+
+        target = {"record_id": "d", "field": "/occurrence/value"}
+        for value, expected in ((2, None), ("atf:min", ("exact_lexical_feature", "native_id", "atf:min"))):
+            self.assertEqual(assignment_feature({"target": target, "value": value}, {"d": ("date", {})}),
+                             expected)
+
+    def test_candidate_population_is_an_item_or_group(self):
+        from maintenance.graph.alternatives import endpoint_error
+
+        def invalid(owner_kind, **fields):
+            return endpoint_error(("measurement", {}), "population_ref", (owner_kind, fields))
+
+        self.assertFalse(invalid("item"))
+        self.assertFalse(invalid("entry", kind="group"))
+        self.assertTrue(invalid("entry", kind="detail"))
+        self.assertTrue(invalid("measurement"))
+
     def test_candidate_scope_is_distinct_from_endpoint(self):
         from maintenance.graph.connected import references
 

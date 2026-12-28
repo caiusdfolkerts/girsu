@@ -15,7 +15,7 @@ def endpoint_error(owner, field, target):
     kind, obj = owner
     target_kind, endpoint = target
     if field == "population_ref":
-        return target_kind not in {"item", "measurement"} and not (
+        return target_kind != "item" and not (
             target_kind == "entry" and endpoint["kind"] == "group")
     if kind != "relation" or field not in {"subject_id", "object_id"}:
         return False

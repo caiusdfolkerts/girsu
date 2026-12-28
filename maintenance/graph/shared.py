@@ -50,8 +50,11 @@ def assignment_feature(assignment, owners):
         kind = relation_value(owner)
     elif kind == "item" and field.startswith("/attributes/") and field.endswith("/value"):
         kind = CHILDREN["item_attributes"][field.split("/")[2]]
-    elif field == "/adopted/dimension":
+    elif kind == "measurement" and field.rsplit("/", 1)[0] in {
+            "/adopted", "/adopted/numerator", "/adopted/denominator"}:
         kind = "quantity"
+    elif kind in {"entry", "date"} and field == "/occurrence/value":
+        kind = "ordinal_attribute"
     return feature(kind, field.rsplit("/", 1)[-1], assignment["value"])
 
 

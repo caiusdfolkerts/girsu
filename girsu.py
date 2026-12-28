@@ -84,6 +84,20 @@ def resolve_pointer(value, pointer):
             raise KeyError(pointer)
     return value
 
+
+def _value_or_held(record, pointer):
+    """Distinguish a field that is null from one beneath a held subtree."""
+    try:
+        return resolve_pointer(record, pointer), None
+    except (KeyError, IndexError):
+        parts = pointer.split('/')[1:]
+        for end in range(1, len(parts)):
+            prefix = '/' + '/'.join(parts[:end])
+            if resolve_pointer(record, prefix) is None:
+                return None, prefix
+        raise
+
+
 class Graph:
     def __init__(self, root=None):
         self.root = Path(root or Path(__file__).parent).resolve()
@@ -610,21 +624,10 @@ class Graph:
 
     def research_value(self, source_id, pointer='', current_only=True):
         working, context, evidence = self._research_context(source_id, current_only, captions=True)
-        ancestor_pointer = None
-        try:
-            value = resolve_pointer(working, pointer)
-        except (KeyError, IndexError):
-            # Only a field that exists in the source can inherit a held-null ancestor.
+        value, ancestor_pointer = _value_or_held(working, pointer)
+        if ancestor_pointer is not None:
+            # Only actual source fields can inherit a held-null ancestor.
             resolve_pointer(evidence, pointer)
-            pieces = pointer.split('/')[1:]
-            for end in range(1, len(pieces)):
-                prefix = '/' + '/'.join(pieces[:end])
-                if resolve_pointer(working, prefix) is None:
-                    ancestor_pointer = prefix
-                    value = None
-                    break
-            if ancestor_pointer is None:
-                raise
         return dict(self._scope(context, pointer), value=value, json_pointer=pointer,
                     value_status='null_due_to_unresolved_ancestor' if ancestor_pointer is not None
                     else ('null' if value is None else 'present'),
@@ -863,10 +866,21 @@ class Graph:
                 matches = by_id.get(target.get('record_id'), [])
                 base_pointer = original_local_ids.get(target.get('record_id'))
                 resolved = base_pointer + target.get('field', '') if base_pointer is not None else None
+                resolution = 'unresolved_target'
+                if resolved is not None:
+                    try:
+                        _, ancestor = _value_or_held(record, resolved)
+                    except (KeyError, IndexError):
+                        pass
+                    else:
+                        if ancestor is not None:
+                            resolution = 'source_target_under_null_default'
+                        elif len(matches) == 1 and nodes[matches[0]][0] == base_pointer:
+                            resolution = 'source_local'
                 qualification_targets.append({'qualification_id': q.get('id'),
                     'qualification_pointer': '/qualifications/' + str(qi),
                     'target_pointer': resolved, 'support': q.get('support'),
-                    'resolution': 'source_local' if len(matches) == 1 else ('source_target_under_null_default' if resolved is not None else 'unresolved_target')})
+                    'resolution': resolution})
         return {'binding': dict(baseline['binding'], value_layer='source_preferred_research_default', ledger_lookup="Graph.source(source_id)['ledger']"),
             'nodes': nodes, 'incidences': incidences, 'convention_edges': [],
             'convention_edges_note': 'Evidence-only conventions available via evidence_connected; not working identity or edges.',

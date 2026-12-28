@@ -109,6 +109,19 @@ class Reader(unittest.TestCase):
   self.assertIsNone(r['evidence_value']);self.assertFalse(r['evidence_pointer_exists'])
   with self.assertRaises((KeyError,TypeError)):
    self.g.inspect('P102673','/entries/44/measurements/0/adopted/components/COUNTTYPO')
+ def test_connected_field_below_a_held_rate(self):
+  record = {'measurements': [{'id': 'm1', 'adopted': None}],
+            'qualifications': [
+             {'id': q, 'targets': [{'record_id': 'm1', 'field': field}]}
+             for q,field in [('q8','/adopted'),('q2','/adopted/time_basis_ref'),
+                             ('q3','/adopted/numerator/standard_ref'),('q4','/missing')]]}
+  baseline = {'nodes': [['/measurements/0','m1','measurement','encoded','record']], 'binding': {}}
+  context = {'has_branches': True, 'branches': [], 'diagnostics': []}
+  rows = self.g._connected(record, context, baseline)['qualification_targets']
+  self.assertEqual([row['resolution'] for row in rows],
+                   ['source_local','source_target_under_null_default',
+                    'source_target_under_null_default','unresolved_target'])
+  self.assertEqual(rows[1]['target_pointer'], '/measurements/0/adopted/time_basis_ref')
  def test_pointer_syntax(self):
   for p in ('bad','/~2','/entries/00'):
    with self.assertRaises((ValueError,KeyError)):m.resolve_pointer({},p)

@@ -98,12 +98,12 @@ def check_history(previous, versions, moves):
     require(not pending, f"{sid}: occurrence outside the selected history")
 
 
-def check_additions(old, new, archive):
-    """Check proposed selections only, leaving immutable historical decisions intact."""
+def check_additions(old, new, archive, *, historical_returns=()):
+    """Check added IDs against the available selected chain, excluding side drafts."""
     sid = old["source_id"]
     before = decode(old["record_json"].encode())
     after = decode(new["record_json"].encode())
-    added = local_index(after).keys() - local_index(before).keys()
+    added = local_index(after).keys() - local_index(before).keys() - set(historical_returns)
     link = before["document"]["supersedes"]
     while added and link:
         cursor = link["sha256"]

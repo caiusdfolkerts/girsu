@@ -1,7 +1,7 @@
 """Regression cases for selected-chain-only occurrence checks."""
 from unittest import TestCase
 
-from maintenance import occurrence_ids
+from maintenance import occurrence_ids, selection
 from maintenance.storage import digest, encode
 
 
@@ -54,3 +54,23 @@ class HistoryTests(TestCase):
         self.versions.pop(self.first)
         self.assertEqual(occurrence_ids.check_additions(old, self.versions[fresh], self.versions),
                          self.first)
+
+    def test_replay_rejects_reuse_even_with_an_independent_decision(self):
+        def row(version):
+            item = self.versions[version]
+            return dict(item, version_hash=version, original_hash=digest(b"text"))
+
+        known = {version: row(version) for version in self.versions}
+        base = dict(source_id="P999999", current_version_hash=self.gap,
+                    ledger={"canonical": {"original_hash": digest(b"text")}})
+
+        def replay(version):
+            step = selection.revision(known[version], "author", "Independent revision")
+            votes = {version: [dict(reviewer="reader", verdict="sound")]}
+            return selection.check_steps(base, [step], known, b"text", votes, {})
+
+        with self.assertRaisesRegex(ValueError, "retired ID"):
+            replay(self.head)
+        new = self.put(["link1", "link7_r3"], self.gap)
+        known[new] = row(new)
+        self.assertEqual(replay(new), new)

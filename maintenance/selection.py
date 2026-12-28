@@ -68,6 +68,22 @@ def reviewers(decisions):
     return sorted(d["reviewer"] for d in decisions if d["verdict"] == "sound")
 
 
+# These immutable, already reviewed e000b36 versions contain historical
+# ID returns. Keep the original payloads without allowing reuse on any later
+# version, even for the same source. The version hash binds the entire record.
+_HISTORICAL_ID_RETURNS = {
+    "43c60e60ad5681adeeb051e821c3b770753231b579a5d8e9d5aeea7ce7e2f67a": ('reason3', 'reason4', 'reason5'),  # P108440
+    "1852d9892d134dbb13efcb74c7a520b3bc0a7f3df63a69f405b8172f9e41a7df": ('action66',),  # P117120
+    "5e7a587602190f110704400d35056433796865da288638a9023b1a809739e9eb": ('m42',),  # P124611
+    "b00b4b65ff753ca22f23ca1f146d5850879f9cb878fd11097c4022d0e8672655": ('link57',),  # P127702
+    "b2bcc6f3b1490d78ae7898997ca868a4ab6ca368f5957730f0f5c06e351e864e": ('link17',),  # P128322
+    "76717a47ba98ebcf0186f54b4c63917278d6e550999bb96f5fc440600e1d398e": ('link5',),  # P128462
+    "800b75b351e006f0ab1f54043adfdca546fc999419814ab22f28cbb27b95b4da": ('link24',),  # P145493
+    "2f102acf38847df9aeec9117ccd7833a317a7d23913724456e516626668c4b0d": ('q14',),  # P205718
+    "a5f5776a3625ae6c84df824e7f1b977dc309416b771d399b7653511e720bea39": ('e11', 'link28'),  # P315517
+}
+
+
 def check_steps(source, steps, versions, original, decisions, recovery):
     """Walk the declared chain and replay every purely mechanical transformation."""
     sid = source["source_id"]
@@ -102,6 +118,10 @@ def check_steps(source, steps, versions, original, decisions, recovery):
                     and all(x in versions for x in chain), f"{sid}: broken recovery chain")
         else:
             require(reviewed(decisions[v], author), f"{sid}: missing independent check of {v}")
+        if previous is not None and kind != "recovery":
+            occurrence_ids.check_additions(
+                versions[previous], row, versions,
+                historical_returns=_HISTORICAL_ID_RETURNS.get(v, ()))
         previous = v
     return previous
 

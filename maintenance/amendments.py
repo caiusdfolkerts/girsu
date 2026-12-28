@@ -5,7 +5,8 @@ from pathlib import Path
 
 from . import (
     absence, annotations, attachments, attribution, calendar_deletions, calendar_keys, captions, case_endings, classifications,
-    closing_dates, correspondence, designations, durations, held_spellings, identity_options, intermediaries,
+    closing_dates, correspondence, day_roles, designations, durations, grain_panels, held_spellings,
+    identity_options, intermediaries,
     item_context, item_holds, jurisdictions, legend_parents, local_designations, native_terms, office_codes, oil,
     oil_denominations, oil_portions, option_rules, ordinals, period_guards, periods, rate_material, receipt_scopes, recaps, sealing,
     subtractions, supplied,
@@ -77,7 +78,7 @@ def plans():
         durations, case_endings, classifications, attribution, sealing, local_designations, ordinals, calendar_keys,
         receipt_scopes, held_spellings, item_holds, identity_options, intermediaries, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods, period_guards,
-        jurisdictions, legend_parents, subtractions, supplied,
+        jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied,
     )
     passes = [
         ("item_labels", designations.apply, designations.decisions("item_labels.jsonl").items()),

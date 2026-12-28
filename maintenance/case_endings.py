@@ -256,6 +256,38 @@ def repair(record, plan, original, *, endpoint=None):
             text = _reason(item, index, evidence, lines, links, blocked)
         pending.append((key, old, new, refs, claim, reason, text))
 
+    return _publish(record, index, pending)
+
+
+def exact(record, plan, original):
+    """Separate an assessed case ending on a specifically bound spelling."""
+    index = local_index(record)
+    evidence, _ = _witness(record["document"], original)
+    pending = []
+    for key, old, new, anchor, literal, line, basis in plan:
+        mention = index[key]
+        claim, reason = "q_case_" + key, "reason_case_" + key
+        slot = dict(record_id=key, field="/search_form")
+        require(mention in record["mentions"] and mention["evidence"] == [anchor]
+                and mention["literal"] == evidence[anchor] == literal
+                and {p["line"] for p in index[anchor]["spans"]} == {line}
+                and mention["search_form"] == old == conservative_search_form(literal),
+                f"{key}: changed lexical evidence")
+        stem, _, suffix = old.rpartition("-")
+        require(new and new == stem and old != "tul2-ta"
+                and suffix in {"ta", "sze3", "da", "ke4"} and basis.strip(),
+                f"{key}: expected one grammatical ending")
+        require(all(slot not in q["targets"] for q in record["qualifications"])
+                and claim not in index and reason not in index, f"{key}: already assessed")
+        refs = [anchor]
+        if new == "ur-{d}ba-ba6" and not old.endswith("-ta"):
+            refs.extend(ev for m in record["mentions"] if m["literal"] == new for ev in m["evidence"])
+            require(len(refs) > 1, f"{key}: missing local stem")
+        pending.append((key, old, new, refs, claim, reason, basis))
+    return _publish(record, index, pending)
+
+
+def _publish(record, index, pending):
     changes = []
     for key, old, new, refs, claim, reason, text in pending:
         index[key]["search_form"] = new

@@ -101,6 +101,19 @@ class AssessedPanels(TestCase):
     def apply(self):
         return recaps.bind_members(self.record, [self.step], self.text)
 
+    def test_single_member_accepted_only_for_assessed_summary(self):
+        self.step["members"] = []
+        with self.assertRaisesRegex(ValueError, "members"):
+            self.apply()
+        self.step["members"] = ["m1"]
+        host = self.record["entries"][-1]
+        host["kind"] = "detail"
+        with self.assertRaisesRegex(ValueError, "members"):
+            recaps.surveys(self.record, [self.step], self.text)
+        host["kind"] = "subtotal"
+        self.apply()
+        self.assertEqual(host["membership"]["member_measurement_ids"], ["m1"])
+
     def test_record_a_scope_without_forcing_closure(self):
         before = deepcopy(self.record["entries"])
         edit, = self.apply()

@@ -38,6 +38,23 @@ def _extend(index, claim, targets, marks):
             reason["evidence_refs"].append(mark["evidence_ref"])
 
 
+def _assessed(index, step, marks):
+    """An existing positive assessment can itself depend on a supplied predicate."""
+    claim = step["extend"]
+    q = index[claim]
+    require(set(step) == {"assessed", "marks", "targets", "extend"}
+            and step["assessed"] and not step["targets"]
+            and all(m["condition"] == "restored" for m in marks)
+            and "evidence_dependence" not in q["impact"] and not q.get("reading_marks"),
+            f"{claim}: expected previously unmarked predicate")
+    for key, path, value in step["assessed"]:
+        target = dict(record_id=key, field=path)
+        require(target in q["targets"] and value is not None
+                and resolve_target(index, target) == value, f"{key}{path}: changed predicate")
+    _extend(index, claim, [], marks)
+    return dict(id=claim, targets=[], marks=marks)
+
+
 def repair(record, plan, original):
     editor = RecordBuilder._for_edit(record, original)
     index = local_index(record)
@@ -47,6 +64,9 @@ def repair(record, plan, original):
             assessed[target["record_id"], target["field"]].append(q)
     edits = []
     for step in plan:
+        if "assessed" in step:
+            edits.append(_assessed(index, step, _marks(editor, step["marks"])))
+            continue
         targets, prior = [], set()
         for key, path, value in step["targets"]:
             target = dict(record_id=key, field=path)

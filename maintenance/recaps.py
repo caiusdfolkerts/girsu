@@ -150,7 +150,8 @@ def bind_members(record, plan, original, *, survey=False):
         kinds = {"detail"} if survey else {"total", "subtotal"}
         require(key not in claimed and host["kind"] in kinds and "membership" not in host,
                 f"{key}: changed or already assigned summary")
-        require(len(set(members)) == len(members) >= 2 and key not in members
+        minimum = 2 if survey else 1
+        require(len(set(members)) == len(members) >= minimum and key not in members
                 and all(owners[m]["part_id"] == host["part_id"]
                         and owners[m]["kind"] in {"detail", "subtotal"} for m in members),
                 f"{key}: invalid or cross-part members")

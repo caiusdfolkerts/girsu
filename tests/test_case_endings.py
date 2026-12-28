@@ -273,3 +273,38 @@ class PersonalClauseTests(unittest.TestCase):
             self.apply()
         self.r["qualifications"].clear()
         self.assertEqual(self.apply()[0]["new"], "ur-mes")
+
+
+class MarkedEndingTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = b"&P999998 = Example\n1. ki lu2-<ta>\n"
+        self.plan = [["m", "lu2-ta", "lu2", "ev", "lu2-<ta>", 2,
+                      "The inserted ablative is external to the name."]]
+        self.record = dict(
+            document=dict(source_id="P999998", source_version=dict(sha256=digest(self.raw), bytes=len(self.raw)),
+                          evidence=[dict(id="ev", spans=[dict(line=2, token_start=1, token_end=2)])]),
+            mentions=[dict(id="m", literal="lu2-<ta>", evidence=["ev"], search_form="lu2-ta")],
+            qualifications=[], reasoning=[])
+
+    def test_outer_mark_preserved(self):
+        case_endings.exact(self.record, self.plan, self.raw)
+        mention, = self.record["mentions"]
+        self.assertEqual(mention["literal"], "lu2-<ta>")
+        self.assertEqual(mention["search_form"], "lu2")
+        self.assertEqual(self.record["qualifications"][0]["targets"], [dict(record_id="m", field="/search_form")])
+        with self.assertRaises(ValueError):
+            case_endings.exact(self.record, self.plan, self.raw)
+
+    def test_existing_hold_wrong_evidence_or_internal_change(self):
+        change = self.plan[0]
+        change[2] = "lu"
+        with self.assertRaisesRegex(ValueError, "ending"):
+            case_endings.exact(self.record, self.plan, self.raw)
+        change[2] = "lu2"
+        change[5] = 3
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            case_endings.exact(self.record, self.plan, self.raw)
+        change[5] = 2
+        self.record["qualifications"].append(dict(id="hold", targets=[dict(record_id="m", field="/search_form")]))
+        with self.assertRaisesRegex(ValueError, "assessed"):
+            case_endings.exact(self.record, self.plan, self.raw)

@@ -1,7 +1,7 @@
 """Limit V1 null reasons to withheld fields without changing the assessed readings."""
 
 from .storage import decisions_for, require
-from .validator.common import local_index, resolve_target
+from .validator import _witness, extract_evidence, local_index, resolve_target, source_lines
 
 
 def decisions():
@@ -58,3 +58,35 @@ def repair(record, plan, original=None):
             require(resolve_target(index, target) is None, f"{key}: missing underlying null")
         edits.append(dict(id=key, prior=cause, target=field))
     return edits
+
+
+def losses(record, plan, original):
+    """Distinguish specific losses from fields absent in a legible passage."""
+    _witness(record["document"], original)
+    index = local_index(record)
+    lines = source_lines(original)
+    changes = []
+    for key, old, new, targets, anchors, text in plan:
+        claim = index[key]
+        require(claim in record["qualifications"] and claim.get("null_reason") == old == "not_written"
+                and new == "unreadable" and claim["support"] == "unresolved"
+                and "alternatives" not in claim, f"{key}: changed or conditional assessment")
+        require(claim["targets"] == [dict(record_id=k, field=f) for k, f in targets]
+                and all(resolve_target(index, x) is None for x in claim["targets"]),
+                f"{key}: changed or positive targets")
+        reason = index[claim["reasoning_ref"]]
+        require(reason["text"] == text and reason["evidence_refs"] == [k for k, _, _ in anchors],
+                f"{key}: changed reason or anchor")
+        for ref, line, literal in anchors:
+            span = index[ref]["spans"]
+            require(len(span) == 1 and span[0]["line"] == line
+                    and extract_evidence(index[ref], lines) == literal,
+                    f"{key}: mismatched loss anchor")
+        if record["document"]["source_id"] == "P111716":
+            require(lines[4].strip() == "$ rest broken" and anchors[0][1] == 6,
+                    f"{key}: no broken lead-in")
+        else:
+            require(any("[...]" in literal for _, _, literal in anchors), f"{key}: no literal loss")
+        claim["null_reason"] = new
+        changes.append(dict(id=key, prior=old, result=new, targets=targets))
+    return changes

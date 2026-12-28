@@ -46,6 +46,22 @@ class Restorations(TestCase):
         self.assertEqual(q["impact"], ["meaning", "evidence_dependence"])
         self.assertEqual(q["targets"][-1], self.target)
 
+    def test_assess_already_qualified_target_once(self):
+        claim = self.b.qualify([self.target], "well_supported", ["meaning"],
+                               "The personal name is supplied.", [self.anchor])
+        self.step = dict(extend=claim, targets=[], assessed=self.step["targets"], marks=self.step["marks"])
+        self.step["assessed"][0][2] = "ki"
+        with self.assertRaisesRegex(ValueError, "changed predicate"):
+            self.apply()
+        self.step["assessed"][0][2] = "ur-ki"
+        self.apply()
+        q, = self.b.record["qualifications"]
+        self.assertEqual(q["targets"], [self.target])
+        self.assertEqual(q["impact"], ["meaning", "evidence_dependence"])
+        self.assertEqual(q["reading_marks"], [dict(evidence_ref=self.anchor, condition="restored")])
+        with self.assertRaisesRegex(ValueError, "unmarked"):
+            self.apply()
+
     def test_wrong_form_mark_or_original(self):
         self.step["marks"][0][-1] = "queried"
         with self.assertRaisesRegex(ValueError, "notation"):

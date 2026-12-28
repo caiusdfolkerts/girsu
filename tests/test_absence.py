@@ -2,6 +2,7 @@ from copy import deepcopy
 import unittest
 
 from maintenance import absence
+from maintenance.author import RecordBuilder
 
 
 class NullReasonTests(unittest.TestCase):
@@ -44,3 +45,37 @@ class NullReasonTests(unittest.TestCase):
         absence.repair(self.record, [["q", "unreadable", "/member_measurement_ids"]])
         self.assertEqual(self.target, dict(record_id="group", field="/member_measurement_ids"))
         self.assertFalse(list(absence.errors(self.record)))
+
+
+class LostValueTests(unittest.TestCase):
+    def setUp(self):
+        self.source = b"&P999998 = Example\n1. 2(disz) [...]\n"
+        b = RecordBuilder("P999998", self.source)
+        ref = b.anchor(2, 0, 2)
+        text = "The designation after two is lost."
+        self.record = b.record
+        self.item = dict(id="item", type_id=None)
+        self.record["entries"].append(dict(id="entry", items=[self.item]))
+        self.record["reasoning"].append(dict(id="why", text=text, evidence_refs=[ref]))
+        self.record["qualifications"].append(dict(
+            id="q", support="unresolved", reasoning_ref="why", null_reason="not_written",
+            targets=[dict(record_id="item", field="/type_id")]))
+        self.plan = [["q", "not_written", "unreadable", [["item", "/type_id"]],
+                      [[ref, 2, "2(disz) [...]"]], text]]
+
+    def test_loss_does_not_restore_a_value(self):
+        expected = deepcopy(self.record)
+        expected["qualifications"][0]["null_reason"] = "unreadable"
+        absence.losses(self.record, self.plan, self.source)
+        self.assertEqual(self.record, expected)
+        with self.assertRaises(ValueError):
+            absence.losses(self.record, self.plan, self.source)
+
+    def test_damage_elsewhere_is_insufficient(self):
+        self.item["type_id"] = "barley"
+        with self.assertRaisesRegex(ValueError, "positive"):
+            absence.losses(self.record, self.plan, self.source)
+        self.item["type_id"] = None
+        self.plan[0][4][0][1] = 3
+        with self.assertRaisesRegex(ValueError, "anchor"):
+            absence.losses(self.record, self.plan, self.source)

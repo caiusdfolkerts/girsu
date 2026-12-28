@@ -29,7 +29,7 @@ class PurposeLinksTests(TestCase):
         self.town = dict(id="town", evidence=["c"], kind="place", literal="nibru{ki}")
         deity = dict(id="deity", evidence=["f"], kind="deity", literal="{d}ba-ba6")
         self.place = dict(id="where", ref="town", role="origin", evidence=["b"])
-        links = [dict(id="use"+key, ref=key, role="purpose", evidence=[anchor])
+        links = [dict(id="use" + key, ref=key, role="purpose", evidence=[anchor])
                  for key, anchor in (("road", "a"), ("route", "b"), ("rite", "e"))]
         self.entry = dict(id="posting", places=[self.place], purposes=links)
         self.r = dict(document=doc, mentions=[self.town, deity], entries=[self.entry],
@@ -38,7 +38,7 @@ class PurposeLinksTests(TestCase):
         def step(p, at, add):
             return dict(purpose=p["id"], term=p["native_term"], category=p["category"],
                         refs=[], evidence=p["evidence"].copy(), at=at, add=add,
-                        links=[["posting", "use"+p["id"]]], reason="Direct caption.")
+                        links=[["posting", "use" + p["id"]]], reason="Direct caption.")
         self.select = step(self.road, [5, 3], [])
         self.select["select"] = "kaskal-sze3"
         self.ref = step(self.route, [6, 0], [["town", "place", "nibru{ki}", 0, "origin"]])

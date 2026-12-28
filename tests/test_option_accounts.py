@@ -56,6 +56,28 @@ class OptionAccounts(unittest.TestCase):
         self.assertEqual(list(errors(record)), [])
         self.assertIsNone(index["measure3"]["adopted"])
 
+    def test_held_result_does_not_authorize_repeated_addend(self):
+        record = source("P132255")
+        index = local_index(record)
+        targets = [dict(record_id="calc1", field=field)
+                   for field in ("/operation", "/input_measurement_ids")]
+        index["q4"]["targets"].extend(targets)
+        option = index["candidate2"]
+        option["assignments"] = [dict(target=targets[0], value="add"),
+                                 dict(target=targets[1], value=["measure1", "measure1"])]
+        self.assertIsNone(index["measure3"]["adopted"])
+        self.assertTrue(any("duplicate additive operand" in issue for issue in errors(record)))
+
+    def test_conditional_operand_checks_existing_membership(self):
+        record = source("P102224")
+        index = local_index(record)
+        target = dict(record_id="measure2", field="/function")
+        index["q34"]["targets"].append(target)
+        index["option34"]["assignments"] = [dict(target=target, value="rate")]
+        self.assertTrue(any("membership_rate_member membership7: measure2" in issue
+                            for issue in errors(record)))
+        self.assertEqual(index["measure2"]["function"], "amount")
+
     def test_independent_dimensions(self):
         # One physical interpretation cannot choose another option on the
         # other operand. Neither option proposes an evaluated quotient.

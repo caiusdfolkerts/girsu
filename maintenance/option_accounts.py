@@ -60,11 +60,15 @@ def _check(view, targets):
                    for m in e.get("measurements") or ())
     for k, recipe in recipes.items():
         value = measures[k]["adopted"]
-        if not value or changed.isdisjoint((k, recipe["id"], recipe.get("membership_id"))):
+        if changed.isdisjoint((k, recipe["id"], recipe.get("membership_id"))):
             continue
-        quantity = value.get("numerator", value)
         try:
+            # Even a held output cannot license a duplicate additive input.
+            # An open operand can still leave the calculation unevaluated.
             expected = evaluate_recipe(recipe, measures, groups)
+            if not value:
+                continue
+            quantity = value.get("numerator", value)
             if expected != (*_axis(quantity), quantity["components"]):
                 issues.append(f"{k}: proposed result differs from recipe or lacks inputs")
         except ValueError as exc:
@@ -78,8 +82,13 @@ def errors(record):
                for o in q.get("alternatives", {}).get("options", ())]
     if not options:
         return
-    relevant = {g["id"] for e in record["entries"] if (g := e.get("membership"))}
+    relevant = {r["id"] for r in record["relations"] if r["type"] == "repeated_representation"}
     for entry in record["entries"]:
+        if group := entry.get("membership"):
+            # A proposed member function or dimension can invalidate an
+            # otherwise unchanged additive scope.
+            relevant.update((group["id"], group["target_measurement_ref"]))
+            relevant.update(group["member_measurement_ids"] or ())
         for m in entry.get("measurements") or ():
             if "derivation" in m:
                 relevant.update((m["id"], m["derivation"]["id"]))

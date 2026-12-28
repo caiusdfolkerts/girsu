@@ -125,6 +125,24 @@ class DefaultTests(unittest.TestCase):
                 self.assertIn(diagnostics["measure44"]["pointer"],
                               diagnostics["measure47"]["changed_dependencies"])
 
+    def test_held_measurements_hide_recipe_as_well_as_value(self):
+        envelope, original = self.inputs("P132255")
+        record = json.loads(envelope["record_json"])
+        entry = record["entries"][1]
+        q = next(q for q in record["qualifications"] if q["id"] == "q4")
+        option, = q["alternatives"]["options"]
+        target = dict(record_id=entry["id"], field="/measurements")
+        measurement = dict(entry["measurements"][0], id="replacement",
+                           adopted=option["assignments"][0]["value"])
+        measurement["derivation"] = dict(measurement["derivation"], id="new_calc")
+        q["targets"].append(target)
+        option["assignments"] = [dict(target=target, value=[measurement])]
+        result = self.rebuild(envelope, original, record)
+        self.assertIsNone(result["record"]["entries"][1]["measurements"])
+        self.assertEqual(result["record"]["entries"][0]["measurements"],
+                         record["entries"][0]["measurements"])
+        self.assertEqual(entry["measurements"][0]["id"], "measure3")
+
     def test_withheld_joint_authority(self):
         envelope, original = self.inputs("P102673")
         record = json.loads(envelope["record_json"])

@@ -522,6 +522,10 @@ def _diagnostics(record, ids, changed, selections, recipes=None):
                                for mid, (_, inputs) in recipes.items()})
     for mid in order.static_order():
         members, inputs = recipes[mid]
+        # Withholding a whole measurement list removes its calculations
+        # too. The list pointer still invalidates downstream dependencies.
+        if any(ids[mid].startswith(path + "/") for path in changed):
+            continue
         pointer = ids[mid] + "/adopted"
         affected = sorted(p for p in changed if _overlap(p, pointer) or
                           any(_overlap(p, field) for field in inputs))

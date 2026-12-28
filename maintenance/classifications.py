@@ -183,9 +183,13 @@ def repair(record, changes, original):
     return edits
 
 
-def provisions(record, changes, original):
+def personal_provisions(record, changes, original):
+    return provisions(record, changes, original, namespace="provision")
+
+
+def provisions(record, changes, original, *, namespace=None):
     """Keep the basis of an inferred provision role on its own endpoint."""
-    editor = RecordBuilder._for_edit(record, original)
+    editor = RecordBuilder._for_edit(record, original, namespace=namespace)
     hosts = {p["id"]: (e, p) for e in record["entries"] for p in e.get("participants") or []}
     groups = {}
     edits = repair(record, changes, original)
@@ -254,3 +258,46 @@ def stock(record, plan, original):
             changes.append(dict(id=key, field="state", prior="source_asserts_completed",
                                 result="stated", assessment=claim, context=context))
     return changes
+
+
+def status(record, plan, original):
+    """Classify a roster status independently of its subject and any dated event."""
+    items, text = plan
+    editor = RecordBuilder._for_edit(record, original, namespace="roster")
+    evidence, _ = _witness(record["document"], original)
+    index = local_index(record)
+    targets, refs = [], []
+    expected = {"usz2": "deceased", "ba-usz2": "deceased", "ba-usz2-sze3": "deceased", "zah3": "absent"}
+    for key, subject, term, old, new, anchors, line, prior in items:
+        rel = index[key]
+        claims = [q for q in record["qualifications"] if any(t["record_id"] == key for t in q["targets"])]
+        require([q["id"] for q in claims] == prior
+                and all("alternatives" not in q and (q["support"] == "well_supported" or
+                        all(t["field"] == "/subject_id" for t in q["targets"])) for q in claims),
+                f"{key}: changed or disputed status")
+        require(rel["type"] == "person_status" and subject and rel["subject_id"] == subject
+                and rel["value"] == dict(native_term=term, code=old)
+                and old == "unclassified" and expected.get(term) == new and text.strip()
+                and set(rel["evidence"]) <= set(anchors) <= evidence.keys()
+                and any(term in evidence[k] and any(s["line"] == line for s in index[k]["spans"])
+                        for k in rel["evidence"]), f"{key}: changed status or source wording")
+        refs.extend(anchors)
+        targets.append(dict(record_id=key, field="/value/code"))
+        rel["value"]["code"] = new
+    qid = editor.qualify(targets, "well_supported", ["meaning", "evidence_dependence", "permitted_use"],
+                         text, list(dict.fromkeys(refs)))
+    return [dict(id=k, prior=old, result=new, assessment=qid) for k, _, _, old, new, *_ in items]
+
+
+def counted_stock(record, plan, original):
+    """Preserve the following comparison, age or status wording in a head count."""
+    amounts = {m["subject_ref"] for e in record["entries"] for m in e.get("measurements") or ()
+               if m["function"] == "amount" and (m.get("adopted") or {}).get("dimension") == "count"
+               and not m.get("derivation")}
+    classes = {"gu4-gesz": "ox", "ansze": "donkey", "kir11": "lamb"}
+    for kind, key, old, new, label, _ in plan:
+        if kind != "wording":
+            require(kind == "item" and key in amounts and old == "unclassified"
+                    and new == classes.get(label.split()[0]) and "hi-a" not in label.split(),
+                    f"{key}: changed counted class")
+    return repair(record, plan, original)

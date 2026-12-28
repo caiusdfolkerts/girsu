@@ -354,12 +354,15 @@ def reviewed_keys(record, plan, original):
         target = dict(record_id=key, field="/search_form")
         claims = [q for q in record["qualifications"] if target in q["targets"]]
         stem, _, ending = old.rpartition("-")
-        require(stem == new and new and old != "tul2-ta" and ending in {"ta", "sze3", "ke4"}
+        genitive = ending == "ka" and m["kind"] in {"deity", "institution"}
+        require(stem == new and new and old != "tul2-ta" and (genitive or ending in {"ta", "sze3", "ke4"})
                 and m["search_form"] == conservative_search_form(literal) == old
                 and m["literal"] == literal and m in record["mentions"]
                 and set(m["evidence"]) <= set(refs) <= evidence.keys() and text.strip()
                 and roles == [p for p, link in links.items() if link["ref"] == key]
-                and all(links[p]["role"] == "source" for p in roles)
+                and (genitive or all(links[p]["role"] == "source" for p in roles))
+                and (not genitive or (not prior and m["literal"] == old and
+                                      (old.startswith("{d}") or old.startswith("e2 "))))
                 and [q["id"] for q in claims] == ([prior] if prior else [])
                 and not any(q.get("alternatives") for q in claims),
                 f"{key}: changed name, source role or assessment")

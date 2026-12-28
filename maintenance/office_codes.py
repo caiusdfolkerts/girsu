@@ -63,3 +63,24 @@ def repair(record, plan, original, *, marked_reading=False):
         obj["value"]["code"] = code
         edits.append(dict(id=key, field="value/code", prior=old, result=code, reason=grounds))
     return edits
+
+
+def compared(record, plan, original):
+    """Cite the parallel office and retain the actual marks on both readings."""
+    titles, assessments = plan
+    edits = marked(record, titles, original)
+    index = local_index(record)
+    for edit, (qid, prior, refs, marks) in zip(edits, assessments, strict=True):
+        q = index[qid]
+        reason = index[q["reasoning_ref"]]
+        key = edit["id"]
+        require(digest(encode([q, reason])) == prior and q["support"] == "well_supported"
+                and q["targets"] == [dict(record_id=key, field="/value")]
+                and set(reason["evidence_refs"]) <= set(refs) and marks
+                and all(m in marks for m in q.get("reading_marks", []))
+                and all(m["evidence_ref"] in index[key]["evidence"] and m["evidence_ref"] in refs
+                        for m in marks), f"{key}: changed office or assessment")
+        reason.update(text=edit["reason"], evidence_refs=refs)
+        q["reading_marks"] = marks
+        edit["assessment"] = qid
+    return edits

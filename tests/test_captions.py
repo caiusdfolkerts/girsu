@@ -55,6 +55,61 @@ class CaptionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "directional"):
             captions.scopes(self.record, [self.scope], self.text)
 
+    def core(self, prior, extents, keep, **kw):
+        for e in self.record["entries"]:
+            e["part_id"] = "tablet"
+        self.rel.update(type="unclassified", subject_id="holding", scope_refs=prior)
+        options = [dict(id=f"o{i}", assignments=[dict(target=self.q["targets"][0], value=v)])
+                   for i, v in enumerate(extents)]
+        self.q["alternatives"] = dict(exhaustive=False, options=options)
+        return dict(relation="rel", subject="holding", q="q1", prior=prior, line=3,
+                    keep=keep, options=[o["id"] for o in options], support="ambiguous", **kw)
+
+    def test_common_statement_without_choosing_an_extension(self):
+        plan = self.core(["a", "holding"], [["b", "holding"]], ["holding"],
+                         option="preceding", text="The phrase stands between two lots.")
+        first = deepcopy(self.q["alternatives"]["options"][0])
+        captions.cores(self.record, [plan], self.text)
+        self.assertEqual(self.rel["scope_refs"], ["holding"])
+        left, right = self.q["alternatives"]["options"]
+        self.assertEqual(first, left)
+        self.assertEqual(right["assignments"], [dict(target=self.q["targets"][0], value=["a", "holding"])])
+        self.assertFalse(self.q["alternatives"]["exhaustive"])
+        with self.assertRaisesRegex(ValueError, "changed caption"):
+            captions.cores(self.record, [plan], self.text)
+
+    def test_common_posting_preserved_or_only_the_caption_when_disjoint(self):
+        plan = self.core(["a", "b"], [["a", "b"], ["b"]], ["b"])
+        options = deepcopy(self.q["alternatives"])
+        captions.cores(self.record, [plan], self.text)
+        self.assertEqual(self.rel["scope_refs"], ["b"])
+        self.assertEqual(options, self.q["alternatives"])
+        plan = self.core(["a"], [["a"], ["b"]], ["holding"])
+        captions.cores(self.record, [plan], self.text)
+        self.assertEqual(self.rel["scope_refs"], ["holding"])
+
+    def test_do_not_turn_a_union_into_a_third_candidate(self):
+        plan = self.core(["a", "b"], [["a"], ["b"]], ["holding"], option="union")
+        with self.assertRaisesRegex(ValueError, "composite reading"):
+            captions.cores(self.record, [plan], self.text)
+        del plan["option"]
+        with self.assertRaisesRegex(ValueError, "losing"):
+            captions.cores(self.record, [plan], self.text)
+
+    def test_reject_cross_part_coupled_or_changed_readings(self):
+        plan = self.core(["a"], [["a"], ["b"]], ["holding"])
+        for attr, change in [("line", 2), ("keep", ["b"]), ("options", ["o0"]), ("support", "unresolved")]:
+            with self.subTest(attr=attr), self.assertRaises(ValueError):
+                captions.cores(self.record, [{**plan, attr: change}], self.text)
+        self.record["entries"][-1]["part_id"] = "envelope"
+        with self.assertRaisesRegex(ValueError, "cross-witness"):
+            captions.cores(self.record, [plan], self.text)
+        self.record["entries"][-1]["part_id"] = "tablet"
+        self.q["alternatives"]["options"][0]["assignments"].append(dict(
+            target=dict(record_id="link", field="/role"), value="recipient"))
+        with self.assertRaisesRegex(ValueError, "coupled"):
+            captions.cores(self.record, [plan], self.text)
+
     def test_custodian_has_an_act_without_distributing_it(self):
         before = deepcopy(self.rel)
         edit, = captions.custody(self.record, [self.act], self.text)

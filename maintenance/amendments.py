@@ -9,7 +9,7 @@ from . import (
     identity_options, intermediaries,
     item_context, item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms, office_codes, oil,
     oil_denominations, oil_portions, option_rules, ordinals, period_guards, periods, rate_material, receipt_scopes, recaps, sealing,
-    subtractions, supplied,
+    subtractions, supplied, takings,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -78,7 +78,7 @@ def plans():
         durations, case_endings, classifications, attribution, marker_scope, sealing, local_designations, ordinals, calendar_keys,
         receipt_scopes, held_spellings, item_holds, identity_options, intermediaries, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods, period_guards,
-        jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied,
+        jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied, takings,
     )
     passes = [
         ("item_labels", designations.apply, designations.decisions("item_labels.jsonl").items()),
@@ -97,6 +97,7 @@ def plans():
         ("stock", classifications.stock, decisions_for("stock", key=1).items()),
         ("surveys", recaps.surveys, decisions_for("surveys", key="target").items()),
         ("caption_scopes", captions.scopes, decisions_for("caption_scopes", key="relation").items()),
+        ("caption_cores", captions.cores, decisions_for("caption_cores", key="relation").items()),
         ("custody", captions.custody, decisions_for("custody", key="entry").items()),
         ("time_roles", periods.attachments, decisions_for("time_roles", key=1).items()),
         ("dated_postings", closing_dates.measurements, decisions_for("dated_postings", key=0).items()),

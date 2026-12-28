@@ -41,6 +41,62 @@ def scopes(record, plan, original):
     return changes
 
 
+def cores(record, plan, original):
+    """Retain the secure part of an assessed caption, preserving competing extents."""
+    index = local_index(record)
+    entries = {e["id"]: e for e in record["entries"]}
+    changes = []
+    for step in plan:
+        key, prior = step["relation"], step["prior"]
+        rel, q = index[key], index[step["q"]]
+        target = dict(record_id=key, field="/scope_refs")
+        subject = entries[step["subject"]]
+        anchor = {s["line"] for ref in subject["evidence"] for s in index[ref]["spans"]}
+        require(rel in record["relations"] and rel["type"] == "unclassified"
+                and rel["subject_id"] == subject["id"] and rel["scope_refs"] == prior
+                and step["line"] in anchor
+                and any(s["line"] == step["line"] for ref in rel["evidence"] for s in index[ref]["spans"]),
+                f"{key}: changed caption context")
+        options = q["alternatives"]["options"]
+        require(q["support"] == step["support"] in {"ambiguous", "unresolved"} and target in q["targets"] and options
+                and not q["alternatives"]["exhaustive"]
+                and [o["id"] for o in options] == step["options"]
+                and all(len(o["assignments"]) == 1 and o["assignments"][0]["target"] == target
+                        for o in options), f"{key}: changed or coupled alternatives")
+        readings = [o["assignments"][0]["value"] for o in options]
+        require(all(v and all(e in entries and entries[e]["part_id"] == subject["part_id"]
+                              for e in v) for v in [prior, *readings]),
+                f"{key}: missing or cross-witness scope")
+        extra = step.get("option")
+        if extra:
+            # The prior was a separate proposed reading, never just the union of two frames.
+            require(prior not in readings and extra not in index and q["targets"] == [target]
+                    and set(prior) != set().union(*readings),
+                    f"{key}: repeated or composite reading")
+        else:
+            require(any(set(prior) == set(v) for v in readings), f"{key}: losing a possible reading")
+        common = [e for e in prior if all(e in v for v in readings)] or [subject["id"]]
+        # A nonexhaustive list cannot establish that an adjacent posting is secure.
+        # P235778 explicitly withholds even the nearest three goats at the break.
+        if record["document"]["source_id"] == "P235778" and key == "rel1":
+            require(common == ["entry4"] and subject["id"] == "entry53"
+                    and "Only the hide or carcass clause" in index[q["reasoning_ref"]]["text"],
+                    f"{key}: changed mortality caption")
+            common = [subject["id"]]
+        require(common == step["keep"] and common != prior, f"{key}: missing secure scope")
+        if extra:
+            options.append(dict(id=extra, assignments=[dict(target=target, value=prior)]))
+        if "text" in step:
+            why = index[q["reasoning_ref"]]
+            require(step["text"].strip() and sum(z["reasoning_ref"] == why["id"]
+                    for z in record["qualifications"]) == 1, f"{key}: shared or empty explanation")
+            why["text"] = step["text"]
+        rel["scope_refs"] = common
+        changes.append(dict(id=key, assessment=q["id"], line=step["line"],
+                            prior=prior, result=common, option=extra))
+    return changes
+
+
 def custody(record, plan, original):
     """Identify the named taker in an assessed field account, preserving field scope."""
     index = local_index(record)

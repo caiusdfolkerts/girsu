@@ -8,7 +8,7 @@ from collections import defaultdict
 from fractions import Fraction
 from itertools import groupby
 import re
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 from .validator import correspondence
 from .validator.common import (
@@ -267,10 +267,45 @@ def _check_quantities(record, known, evidence, errors, conditional):
         _check_vector(obj, path, units, errors, denominator=path[-1:] == ("denominator",))
 
 
-def _check_term(term, rule, known, literal, targets, errors):
+def _local_unit(unit, measure, term, spans, evidence):
+    """Match the exact unit anchor inside a term or its enclosing amount.
+
+    A proposed unit alone cannot add an absent unit_evidence field. Its
+    unadopted amount can still have an exact local unit witness.
+    """
+    # Number signs such as 1/2(asz@c) can themselves carry the native unit.
+    name = unquote(unit[4:])
+    if not name or "atf:" + quote(name, safe="-._~") != unit:
+        return False
+    for ref in term["evidence"]:
+        if any(word == name or f"({name})" in word for word in evidence[ref].split()):
+            return True
+    context = [s for ref in measure["evidence"] + term["evidence"] for s in spans[ref]]
+
+    def covered(piece):
+        return any(s == piece or ("character_start" not in s and s["line"] == piece["line"]
+                   and s["token_start"] <= piece["token_start"] and piece["token_end"] <= s["token_end"])
+                   for s in context)
+
+    return any(native_term_id([ref], evidence) == unit and all(map(covered, pieces))
+               for ref, pieces in spans.items())
+
+
+def _check_units(measure, known, evidence, spans, errors, *, proposal=False):
+    expression = measure["expression"]
+    for term in expression["terms"]:
+        unit = term["unit"]
+        if unit is None or unit in known:
+            continue
+        if not unit.startswith("atf:") or (expression["rule"] != "unresolved"
+                                           and not (proposal and measure["adopted"] is None)):
+            errors.append(f"unknown_unit {term['id']}: {unit}")
+        elif evidence is not None and not _local_unit(unit, measure, term, spans, evidence):
+            errors.append(f"native_unit_evidence {term['id']}: {unit}")
+
+
+def _check_term(term, literal, targets, errors):
     key, unit = term["id"], term["unit"]
-    if unit is not None and unit not in known and not (rule == "unresolved" and unit.startswith("atf:")):
-        errors.append(f"unknown_unit {key}: {unit}")
     if term.get("deleted"):
         if not re.search(r"<<.*?>>", literal, re.S):
             errors.append(f"deletion_notation {key}")
@@ -283,7 +318,7 @@ def _check_term(term, rule, known, literal, targets, errors):
         errors.append(f"numeral_fidelity {key}")
 
 
-def _check_terms(expression, known, evidence, targets, errors, *, duplicates_only=False):
+def _check_terms(expression, evidence, targets, errors, *, duplicates_only=False):
     # One compound token may support several explicitly qualified operands.
     # Check each component in order, never the whole token against each one.
     seen = set()
@@ -301,8 +336,7 @@ def _check_terms(expression, known, evidence, targets, errors, *, duplicates_onl
                     errors.append(f"duplicate_operand {term['id']}")
                 seen.add(operand)
             if not duplicates_only:
-                _check_term(term, expression["rule"], known, pieces[i] if split else literal,
-                            targets, errors)
+                _check_term(term, pieces[i] if split else literal, targets, errors)
 
 
 def _royal_evidence(anchors, evidence, spans):
@@ -377,7 +411,8 @@ def _check_measurement(measurement, items, measurements, memberships, known,
             item = items.get(measurement["subject_ref"], {})
             if item.get("type_id") in {"barley", "oil", "beer", "flour", "silver", "land"}:
                 errors.append(f"count_subject {key}")
-        _check_terms(expression, known, evidence, targets, errors)
+        _check_units(measurement, known, evidence, spans, errors)
+        _check_terms(expression, evidence, targets, errors)
     if recipe:
         expected = evaluate_recipe(recipe, measurements, memberships)
     else:

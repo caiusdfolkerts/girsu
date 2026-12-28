@@ -69,6 +69,44 @@ class Alternatives(unittest.TestCase):
             option["assignments"] = [dict(target=target, value=value)]
             self.assertTrue(any(message in d["detail"] for d in validate_alternatives(record)))
 
+    def test_native_candidate_requires_local_unit_evidence(self):
+        record = self.record("P105796")
+        lines = source_lines(self.graph._source_original(record))
+        anchors = record["document"]["evidence"]
+        evidence = {e["id"]: extract_evidence(e, lines) for e in anchors}
+        proposal, = local_index(record)["opt14"]["assignments"]
+        self.assertEqual(proposal["value"], "atf:dug")
+        self.assertEqual(validate_alternatives(record, evidence), [])
+        for spelling in ("atf:sila3", "atf:bushel", "atf:%64ug"):
+            with self.subTest(unit=spelling):
+                proposal["value"] = spelling
+                self.assertTrue(any("native_unit_evidence term4" in issue["detail"]
+                                    for issue in validate_alternatives(record, evidence)))
+
+    def test_native_sign_without_a_registered_quantity(self):
+        record = self.record("P100902")
+        lines = source_lines(self.graph._source_original(record))
+        evidence = {e["id"]: extract_evidence(e, lines) for e in record["document"]["evidence"]}
+        term = local_index(record)["term4"]
+        self.assertEqual(term["unit"], "atf:asz%40c")
+        self.assertEqual(validate_alternatives(record, evidence), [])
+        term["unit"] = "atf:asz"
+        self.assertTrue(any("native_unit_evidence term4" in issue["detail"]
+                            for issue in validate_alternatives(record, evidence)))
+
+    def test_unit_candidate_without_whole_amount(self):
+        record = self.record("P133012")
+        index = local_index(record)
+        target = dict(record_id="term2", field="/unit")
+        index["q12"]["targets"].append(target)
+        assignment = dict(target=target, value="bushel")
+        index["opt4"]["assignments"] = [assignment]
+        self.assertIsNone(index["measure2"]["adopted"])
+        self.assertTrue(any("unknown_unit term2" in issue["detail"]
+                            for issue in validate_alternatives(record)))
+        assignment["value"] = "sila3"
+        self.assertEqual(validate_alternatives(record), [])
+
     def test_assignment_target_and_nonmutation(self):
         record = self.record("P135669")
         option = local_index(record)["option1"]

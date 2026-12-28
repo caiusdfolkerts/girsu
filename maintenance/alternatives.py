@@ -69,12 +69,20 @@ def _project(record, qualification, option):
 def _candidate_errors(clone, targets, evidence, qualification):
     """Check population endpoints and expression caches of affected measurements."""
     from .accounts import (
-        UNITS, _check_ratio, _check_standard, _check_terms, _check_vector,
+        UNITS, _check_ratio, _check_standard, _check_terms, _check_units, _check_vector,
         _native_bindings, _qualifications, expression_components,
     )
 
     index = local_index(clone)
     known = UNITS
+
+    def units_for(keys, errors):
+        nonlocal known
+        if known is UNITS and any(key is not None and key not in known for key in keys):
+            measures = {m["id"]: m for e in clone["entries"] for m in e.get("measurements") or ()}
+            known = _native_bindings(clone, measures, evidence, errors)
+        return known
+
     assessments = _qualifications(clone)
     spans = {a["id"]: a["spans"] for a in clone["document"]["evidence"]}
     subjects = {entry["id"] for entry in clone["entries"] if entry["kind"] == "group"}
@@ -90,8 +98,13 @@ def _candidate_errors(clone, targets, evidence, qualification):
                     obj["id"] for _, obj in walk(measure) if "id" in obj):
                 continue
             errors = []
-            if evidence is not None and expression:
-                _check_terms(expression, None, evidence, assessments, errors, duplicates_only=True)
+            if expression:
+                # A proposed unit can stand alone on a held amount. No
+                # component vector exists to check its vocabulary below.
+                units = units_for((term["unit"] for term in expression["terms"]), errors)
+                _check_units(measure, units, evidence, spans, errors, proposal=True)
+                if evidence is not None:
+                    _check_terms(expression, evidence, assessments, errors, duplicates_only=True)
             yield from errors
             if not value:
                 continue
@@ -113,11 +126,8 @@ def _candidate_errors(clone, targets, evidence, qualification):
                                 and quantity["components"].keys() == {"gin2"})
             for part in (quantity, value.get("denominator")):
                 if part:
-                    if known is UNITS and not part["components"].keys() <= known.keys():
-                        measures = {m["id"]: m for e in clone["entries"]
-                                    for m in e.get("measurements") or []}
-                        known = _native_bindings(clone, measures, evidence, errors)
-                    _check_vector(part, key, known, errors, denominator=part is not quantity,
+                    units = units_for(part["components"], errors)
+                    _check_vector(part, key, units, errors, denominator=part is not quantity,
                                   oil_alternatives=oil_alternatives and part is quantity)
                     if affected:
                         _check_standard(measure, part, evidence, spans, errors)

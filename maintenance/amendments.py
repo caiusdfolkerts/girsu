@@ -5,13 +5,13 @@ from pathlib import Path
 
 from . import (
     absence, account_parties, account_receipt, account_repeats, action_nulls, agency_links,
-    allowance_receipts, amount_restrictions, annotations, assessed_counterparts, assigned_charges,
-    attachments, attribution, balance_links, basket_receipts, bearers, boat_replay, body_markers,
-    branch_nulls, bundle_rates, calendar_adoptions, calendar_boundaries, calendar_deletions, calendar_keys,
-    calendar_occurrences, calendar_scope, calendar_words, calf_facets, cancelled_allowances,
+    allotment_captions, allowance_receipts, amount_restrictions, annotations, assessed_counterparts,
+    assigned_charges, attachments, attribution, balance_links, basket_receipts, bearers, boat_replay,
+    body_markers, branch_nulls, bundle_rates, calendar_adoptions, calendar_boundaries, calendar_deletions,
+    calendar_keys, calendar_occurrences, calendar_scope, calendar_words, calf_facets, cancelled_allowances,
     caption_assessments, caption_candidates, caption_mentions, caption_only, caption_values, captions,
-    carried_standards, case_endings, citations, class_rates, classifications, clauses, closing_dates,
-    coefficient_words, collective_places, column_parties, commodity_occurrences, common_acts,
+    carried_materials, carried_standards, case_endings, citations, class_rates, classifications, clauses,
+    closing_dates, coefficient_words, collective_places, column_parties, commodity_occurrences, common_acts,
     companion_repeats, competing_keys, component_support, composite_keys, conditional_dates,
     conditional_endpoints, conditional_parties, conditional_scope, contextual_units, continuations,
     copper_weights, correspondence, counterpart_offices, counterpart_use, crew_roles, custody_bearers,
@@ -42,8 +42,8 @@ from . import (
     silver_rates, silver_words, source_runs, standard_claims, stated_conditions, stock_panels, subtractions,
     supplied, support_paths, takings, temporal_options, territories, textile_grades, travel_contexts,
     unit_readings, unnamed_bearers, vessel_counts, witness_absence, witness_use, work_amounts,
-    work_equivalents, work_grades, worker_days, worker_facets, worker_scopes, year_extensions,
-    year_introductions,
+    work_counterparts, work_equivalents, work_grades, worker_days, worker_facets, worker_scopes,
+    year_extensions, year_introductions,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -151,6 +151,7 @@ def plans():
         coefficient_words, editorial_words, document_genres, day_extents, conditional_dates,
         companion_repeats, caption_mentions, purpose_functions, proposed_readings,
         rate_periods, performed_oaths, receipt_clauses, source_runs, vessel_counts, return_scopes,
+        allotment_captions, carried_materials, work_counterparts,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

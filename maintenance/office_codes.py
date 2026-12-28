@@ -49,6 +49,10 @@ def repair(record, plan, original, *, marked_reading=False):
                 and anchors and anchors == {ref: evidence[ref] for ref in obj["evidence"]},
                 f"{key}: expected unchanged, adopted title evidence")
         office = "nu-banda3" if term == "nu-[banda3]" else term
+        if term in {"sagi\n{d}gu3-de2-a", "sagi {d}nin-gir2-su"}:
+            require(term == "\n".join(evidence[k] for k in obj["evidence"]),
+                    f"{key}: changed title complement")
+            office = "sagi"
         if marked_reading:
             office = term.translate(str.maketrans("", "", "[]#!?<>"))
             require(office != term and term in " ".join(anchors.values()) and "<<" not in term,

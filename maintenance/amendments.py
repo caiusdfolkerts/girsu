@@ -8,7 +8,7 @@ from . import (
     calendar_keys, captions, case_endings, citations, classifications,
     clauses, closing_dates, correspondence, day_roles, designations, documentary, durations, grain_panels, held_spellings,
     identity_options, intermediaries,
-    item_context, item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms, oaths, office_codes, oil,
+    item_codes, item_context, item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms, oaths, office_codes, oil,
     oil_denominations, oil_portions, option_rules, ordinals, period_guards, periods, rate_material, receipt_scopes, recaps, sealing,
     role_nulls, shared_choices, subtractions, supplied, takings,
 )
@@ -80,7 +80,7 @@ def plans():
         receipt_scopes, held_spellings, item_holds, identity_options, intermediaries, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods, period_guards,
         jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied, takings,
-        branch_nulls, role_nulls, action_nulls, shared_choices, oaths, citations,
+        branch_nulls, role_nulls, action_nulls, shared_choices, oaths, citations, item_codes,
     )
     passes = [
         ("lost", absence.losses, decisions_for("lost", key=0).items()),
@@ -111,6 +111,8 @@ def plans():
         ("date_extensions", closing_dates.statements, decisions_for("date_extensions", key=0).items()),
         ("closing_links", closing_dates.repair, decisions_for("closing_links", key=0).items()),
         ("balances", classifications.repair, decisions_for("balances", key=1).items()),
+        ("shared_purposes", native_terms.shared, decisions_for("shared_purposes", key=0).items()),
+        ("office_complements", office_codes.repair, decisions_for("office_complements", key=0).items()),
         ("marked_offices", office_codes.marked, decisions_for("marked_offices", key=0).items()),
         ("marked_terms", item_context.repair, decisions_for("marked_terms", key=0, group="items").items()),
         ("panels", recaps.bind_members, decisions_for("panels", key="target").items()),

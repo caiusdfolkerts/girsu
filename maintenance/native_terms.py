@@ -24,6 +24,22 @@ def _conditional(index, ev, rel, claim, choice, term):
     return dict(id=choice, claim=claim, prior="unclassified", result=TITLE_CODES[term])
 
 
+def shared(record, plan, original):
+    """Shorten a shared purpose to its attested common cue, keeping every original anchor."""
+    (key, old, cue, ref, line, count, reason), = plan
+    index = local_index(record)
+    evidence, _ = _witness(record["document"], original)
+    purpose = index[key]
+    refs = purpose["evidence"]
+    links = [link for entry in record["entries"] for link in entry.get("purposes") or []
+             if link["ref"] == key]
+    require(len(links) == count > 1 and not purpose["entity_refs"]
+            and ref in refs and index[ref]["spans"][0]["line"] == line
+            and cue in evidence[ref].split() and cue in old.split(),
+            f"{key}: changed purpose links or common term")
+    return repair(record, [["purpose", key, old, cue, refs, reason]], original)
+
+
 def repair(record, plan, original):
     index = local_index(record)
     ev, _ = _witness(record["document"], original)

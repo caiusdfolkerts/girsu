@@ -18,7 +18,7 @@ class NativeTests(unittest.TestCase):
         self.obj = dict(id="p", role="unclassified", native_label="kiszib3",
                         ref="m", evidence=["name"])
         self.rec = dict(document=doc, entries=[dict(id="e", participants=[self.obj])],
-                        mentions=[], relations=[], qualifications=[])
+                        mentions=[], relations=[], qualifications=[], reasoning=[])
 
     def test_attestation(self):
         source = ["kiszib3# lu2-{d}utu", "[ib2]-ra"]

@@ -83,6 +83,8 @@ def plans():
         ("item_labels", designations.apply, designations.decisions("item_labels.jsonl").items()),
         ("unreadable", _unreadable, _unreadable_plans()),
         ("year_occurrences", ordinals.repair, ordinals.year_decisions().items()),
+        ("documentary_statements", closing_dates.repair,
+         decisions_for("documentary_statements", key=0).items()),
         ("duration_links", periods.repair, decisions_for("duration_links", key=0).items()),
         ("pairings", correspondence.repair, decisions_for("pairings", key=0).items()),
         ("beneficiaries", classifications.repair, decisions_for("beneficiaries", key=1).items()),

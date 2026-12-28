@@ -7,7 +7,7 @@ from . import (
     absence, annotations, attachments, attribution, calendar_deletions, calendar_keys, captions, case_endings, classifications,
     closing_dates, correspondence, designations, durations, held_spellings, identity_options,
     item_context, item_holds, jurisdictions, legend_parents, local_designations, native_terms, office_codes, oil,
-    oil_denominations, oil_portions, option_rules, ordinals, periods, rate_material, receipt_scopes, recaps,
+    oil_denominations, oil_portions, option_rules, ordinals, periods, rate_material, receipt_scopes, recaps, sealing,
     subtractions, supplied,
 )
 from .storage import canonical, decisions_for, digest, encode, require
@@ -74,7 +74,7 @@ def plans():
     result = {}
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
-        durations, case_endings, classifications, attribution, local_designations, ordinals, calendar_keys,
+        durations, case_endings, classifications, attribution, sealing, local_designations, ordinals, calendar_keys,
         receipt_scopes, held_spellings, item_holds, identity_options, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods,
         jurisdictions, legend_parents, subtractions, supplied,

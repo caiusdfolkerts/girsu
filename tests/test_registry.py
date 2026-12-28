@@ -58,6 +58,14 @@ class RegistryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 registry.originals(self.root)
 
+    def test_concatenated_original_after_rehash(self):
+        combined = self.atf + b"&P123457\n1. sze\n"
+        witness = dict(self.witness, sha256=digest(combined),
+                       original_bytes_b64=b64encode(combined).decode())
+        write_dataset(self.root, 'originals', [witness])
+        with self.assertRaisesRegex(ValueError, 'header'):
+            registry.originals(self.root)
+
     def test_wrong_bytes_even_after_rehash(self):
         self.doc['source_version']['bytes'] -= 1
         raw = encode(dict(document=self.doc))

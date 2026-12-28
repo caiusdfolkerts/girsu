@@ -9,6 +9,7 @@ from hashlib import sha256
 import re
 from urllib.parse import quote
 
+from ..storage import check_header
 from .common import (
     conservative_search_form, exact_rational, extract_evidence, line_tokens, local_index,
     native_term_id, reference_errors, resolve_target, schema, source_lines, walk,
@@ -24,8 +25,7 @@ def _witness(source, raw):
     if len(raw) != binding["bytes"] or sha256(raw).hexdigest() != binding["sha256"]:
         raise ValueError(f"{sid}: original byte count or SHA-256 mismatch")
     lines = source_lines(raw)
-    if not any(re.match(r"^&" + re.escape(sid) + r"(?:\s|=|$)", line) for line in lines):
-        raise ValueError(f"{sid}: original header mismatch")
+    check_header(lines, sid)
     literals = {}
     for anchor in source["evidence"]:
         try:

@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 import re
 
-from .storage import canonical, decode, digest, encode, require, rows
+from .storage import canonical, check_header, decode, digest, encode, require, rows
 
 
 def unique(table, key):
@@ -26,8 +26,7 @@ def originals(root):
         raw = b64decode(row["original_bytes_b64"], validate=True)
         require(b64encode(raw).decode() == row["original_bytes_b64"] and digest(raw) == h,
                 f"{sid}: corrupt witness")
-        require(re.match(r"^&" + re.escape(sid) + r"(?:[\s=]|$)", raw.decode("utf-8")),
-                f"{sid}: wrong ATF header")
+        check_header(raw.decode("utf-8").split("\n"), sid)
         witnesses[sid, h] = raw
         kinds[sid, kind] = h
     return witnesses, kinds

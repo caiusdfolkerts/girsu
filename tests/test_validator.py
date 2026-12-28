@@ -115,6 +115,14 @@ class ValidatorTests(unittest.TestCase):
         self.doc["source_version"] = version(raw)
         self.fails("decode", raw)
 
+    def test_concatenated_witness_cannot_bind_either_tablet(self):
+        raw = ORIGINAL + b"&P000002 = other\n1. udu\n"
+        self.doc["source_version"] = version(raw)
+        for sid in ("P000001", "P000002"):
+            with self.subTest(source_id=sid):
+                self.doc["source_id"] = sid
+                self.fails("header", raw)
+
     def test_schema_and_integer_spelling(self):
         self.doc["revision"] = 1.0
         self.fails("floating-point")

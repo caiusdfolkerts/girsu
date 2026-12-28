@@ -7,9 +7,20 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 
 from girsu import GRAPH_DATASETS, manifest_paths
+
+
+_HEADER = re.compile(r"^&(P[0-9]{6})(?:\s|=|$)")
+
+
+def check_header(lines, sid):
+    """Each Girsu witness contains one source header at its start."""
+    first = lines and _HEADER.match(lines[0])
+    if not first or first[1] != sid or any(map(_HEADER.match, lines[1:])):
+        raise ValueError(f"{sid}: original header mismatch")
 
 
 def require(condition, message):

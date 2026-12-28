@@ -5,16 +5,20 @@ from pathlib import Path
 
 from . import (
     absence, account_repeats, action_nulls, annotations, attachments, attribution, balance_links, bearers,
-    boat_replay, branch_nulls, calendar_adoptions, calendar_deletions, calendar_keys, caption_assessments,
-    captions, case_endings, citations, classifications, clauses, closing_dates, correspondence, day_roles,
-    designations, document_contexts, documentary, durations, farmer_sources, field_counterparts,
-    grain_panels, held_recaps, held_spellings, identity_options, intermediaries, item_codes, item_context,
-    item_holds, item_support, jurisdictions, legend_parents, lexical, local_designations, marker_scope,
-    native_terms, oaths, office_codes, office_holders, oil, oil_choices, oil_denominations, oil_portions,
+    boat_replay, branch_nulls, bundle_rates, calendar_adoptions, calendar_deletions, calendar_keys,
+    caption_assessments, caption_only, captions, case_endings, citations, classifications, clauses,
+    closing_dates, collective_places, commodity_occurrences, correspondence, crew_roles, day_roles,
+    designations, document_contexts, documentary, durations, equid_classes, farmer_sources, feed_replay,
+    field_counterparts, grain_panels, hearings, held_recaps, held_spellings, identity_options,
+    intermediaries, item_codes, item_context, item_holds, item_support, jurisdictions, legend_parents,
+    lexical, listed_totals, local_designations, marker_scope, named_objects, native_terms, nominal_links,
+    oaths, office_codes, office_holders, oil, oil_choices, oil_denominations, oil_portions, operator_links,
     option_rules, ordinals, parents, period_guards, periods, phase_items, physical, portions, predicates,
     purpose_links, rate_material, recap_classes, recap_types, recaps, receipt_scopes, reference_years,
-    repeat_use, reverse_fragment, reviewed_premises, role_nulls, schedules, seal_pairs, sealing,
-    shared_choices, standard_claims, stock_panels, subtractions, supplied, takings, worker_scopes,
+    repeat_use, reused_occurrences, reverse_fragment, reviewed_premises, role_nulls, roster_classes,
+    roster_predicates, route_occurrences, schedules, seal_pairs, sealing, sex_attributes, shared_choices,
+    silver_rates, standard_claims, stock_panels, subtractions, supplied, takings, territories,
+    work_equivalents, worker_scopes,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -91,6 +95,10 @@ def plans():
         lexical, physical, reference_years, stock_panels,
         held_recaps, balance_links, document_contexts, field_counterparts, phase_items, predicates,
         purpose_links, recap_types, repeat_use, schedules, seal_pairs,
+        feed_replay, caption_only, roster_classes, listed_totals, nominal_links, named_objects, hearings,
+        crew_roles, roster_predicates, route_occurrences, reused_occurrences, commodity_occurrences,
+        equid_classes, sex_attributes, silver_rates, bundle_rates, operator_links, work_equivalents,
+        territories, collective_places,
     )
     passes = [
         ("counted_stock", classifications.counted_stock, decisions_for("counted_stock", key=1).items()),
@@ -164,6 +172,7 @@ def successor(raw, original):
     for kind, (repair, plan) in actions.items():
         edits[kind] = repair(record, plan, original)
         require(edits[kind], f"{sid}: empty {kind} amendment")
+    doc = record["document"]
     documentary.check_dependencies(record, version, edits.get("attribution"))
     important = {q["id"] for q in record["qualifications"]
                  if q["support"] in {"ambiguous", "unresolved"} and q["impact"]}

@@ -77,6 +77,8 @@ class AuthorTests(unittest.TestCase):
         self.assertEqual(finding["decoded_number"], "9")
         self.assertEqual(finding["status"], "embedded_operator_review_required")
         self.assertEqual(measure["expression"]["terms"], [term])
+        with self.assertRaisesRegex(ValueError, "separate operands"):
+            b.build()
 
     def test_withheld_amount_preserves_standard_and_requires_qualification(self):
         original = b"&P999999 = Example\n@tablet\n1. x sze gur lugal\n"

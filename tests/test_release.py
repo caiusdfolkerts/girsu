@@ -54,6 +54,16 @@ class CorpusTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "version file"):
                 release.apply_changes(Mock(), directory)
 
+    def test_check_published_successor_after_import(self):
+        store = Mock(records={"P1": "reviewed draft"})
+        store.amend.side_effect = lambda: store.records.update(P1="successor")
+        store.witness.return_value = b"witness"
+        with patch.object(release, "apply_changes", return_value={"P1"}), \
+                patch.object(release.selection, "check_publication", side_effect=ValueError("invalid")) as check:
+            with self.assertRaisesRegex(ValueError, "invalid"):
+                release.prepare(store, Path("changes"))
+        check.assert_called_once_with("successor", b"witness")
+
     def test_missing_and_excluded_sources(self):
         bad = dict(registered=19208, current=18740, without_current=468,
                    now_current_by_scope=dict(research=330, alias=1))

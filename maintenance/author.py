@@ -7,7 +7,7 @@ from copy import deepcopy
 from hashlib import sha256
 import re
 
-from . import accounts, validator
+from . import accounts, subtractions, validator
 from .validator.common import walk
 
 
@@ -324,14 +324,8 @@ class RecordBuilder:
             if not {"op", "number", "unit", "evidence"} <= obj.keys():
                 continue
             literal = " ".join(self.literal([ev]) for ev in obj["evidence"])
-            tokens = literal.split()
             unit = obj["unit"]
-            positions = [i for i, t in enumerate(tokens) if re.sub(r"[\[\]#?!]", "", t) == "la2"]
-            if not any(
-                validator.written_coefficient(" ".join(tokens[:i]), unit) is not None
-                and validator.written_coefficient(" ".join(tokens[i + 1:]), unit) is not None
-                for i in positions
-            ):
+            if not subtractions.embedded(literal, unit):
                 continue
             decoded = validator.written_coefficient(literal, unit)
             expected = str(decoded) if decoded is not None else None

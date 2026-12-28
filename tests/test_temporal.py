@@ -18,6 +18,20 @@ def dated(phrase, day):
 
 
 class TemporalTests(unittest.TestCase):
+    def test_calendar_signs_do_not_make_a_second_count(self):
+        record, original = dated("u4 2(u) 6(disz)-kam", 26)
+        span = dict(line=2, token_start=1, token_end=3)
+        record["document"]["evidence"].append(dict(id="n", spans=[span]))
+        value = dict(dimension=None, components=dict(count="26"))
+        measure = dict(adopted=value, expression=dict(terms=[dict(id="t", evidence=["n"])]))
+        record["entries"] = [dict(measurements=[measure])]
+        self.assertIn("calendar day", next(temporal.errors(record, original)))
+        measure["adopted"] = None
+        self.assertFalse(list(temporal.errors(record, original)))
+        measure["adopted"] = value
+        record["document"]["dates"][0]["day"] = None
+        self.assertFalse(list(temporal.errors(record, original)))
+
     def test_loss_signs_are_not_calendar_designations(self):
         record, original = dated("mu# [...]", None)
         date = record["document"]["dates"][0]

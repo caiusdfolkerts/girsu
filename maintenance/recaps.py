@@ -7,20 +7,23 @@ from .storage import digest, require
 from .validator import _witness, line_tokens, source_lines
 
 
+_MARKERS = {"szunigin", "szunigin2", "szu-nigin", "szu-nigin2"}
+
+
 def errors(record, original):
-    """The amount immediately after an intact szunigin cannot be ordinary detail."""
-    if b"szunigin" not in original:
+    """A leading intact summary marker governs the immediately following figure."""
+    if b"nigin" not in original:
         return
     lines = source_lines(original)
     markers = {i for i, line in enumerate(lines, 1)
-               if "szunigin" in line and line_tokens(line)[:1] == ["szunigin"]}
+               if "nigin" in line and (tokens := line_tokens(line)) and tokens[0] in _MARKERS}
     spans = {ev["id"]: ev["spans"] for ev in record["document"]["evidence"]}
     for entry in record["entries"]:
         if entry["kind"] != "detail":
             continue
         for measure in entry.get("measurements") or ():
             terms = (measure.get("expression") or {}).get("terms")
-            if not terms or measure["function"] != "amount" or terms[0].get("deleted"):
+            if not terms or measure["function"] not in {"amount", "relative_work"} or terms[0].get("deleted"):
                 continue
             if any(s["line"] in markers and s["token_start"] == 1
                    for key in terms[0]["evidence"] for s in spans[key]):

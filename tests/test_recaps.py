@@ -27,11 +27,21 @@ class RecapTests(TestCase):
         self.amount["function"] = "rate"
         self.assertFalse(list(recaps.errors(self.record, self.text)))
         self.amount["function"] = "amount"
-        for marker in (b"[szunigin]", b"szunigin2", b"szunigin#", b"u4 szunigin"):
+        for marker in (b"[szunigin]", b"szunigin#", b"u4 szunigin"):
             text = self.text.replace(b"szunigin", marker)
             self.assertFalse(list(recaps.errors(self.record, text)))
         self.record["document"]["evidence"][0]["spans"][0].update(token_start=3, token_end=4)
         self.assertFalse(list(recaps.errors(self.record, self.text)))
+
+    def test_summary_variants_and_worker_days(self):
+        for marker in (b"szunigin", b"szunigin2", b"szu-nigin", b"szu-nigin2"):
+            text = self.text.replace(b"szunigin", marker)
+            for function in ("relative_work", "amount"):
+                self.amount["function"] = function
+                self.assertIn("detail", next(recaps.errors(self.record, text)))
+            self.entry["kind"] = "subtotal"
+            self.assertFalse(list(recaps.errors(self.record, text)))
+            self.entry["kind"] = "detail"
 
     def test_no_invented_operands_or_results(self):
         original = deepcopy(self.record)

@@ -19,6 +19,30 @@ def decisions():
     return decisions_for("subtractions", key=0)
 
 
+def embedded(literal, unit):
+    """Distinguish a subtraction inside a coefficient from a leading operator."""
+    tokens = literal.split()
+    return any(re.sub(r"[\[\]#?!]", "", token) == "la2"
+               and written_coefficient(" ".join(tokens[:i]), unit) is not None
+               and written_coefficient(" ".join(tokens[i + 1:]), unit) is not None
+               for i, token in enumerate(tokens))
+
+
+def errors(record, original):
+    """A decoded net cannot replace two written operands of one expression."""
+    if b"la2" not in original:
+        return
+    evidence, _ = _witness(record["document"], original)
+    for entry in record["entries"]:
+        for measure in entry.get("measurements") or ():
+            for term in (measure.get("expression") or {}).get("terms", ()):
+                if term.get("deleted") or term["number"] is None:
+                    continue
+                literal = " ".join(evidence[key] for key in term["evidence"])
+                if "la2" in literal and embedded(literal, term["unit"]):
+                    yield f"{term['id']}: preserve the separate operands of la2"
+
+
 def _anchor(key, line, start, end):
     return dict(id=key, spans=[dict(line=line, token_start=start, token_end=end)])
 

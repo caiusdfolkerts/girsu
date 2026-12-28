@@ -84,12 +84,26 @@ def apply_changes(store, directory):
     for line in (directory / "decisions.jsonl").read_bytes().splitlines():
         decision = decode(line)
         store.decide(decision.pop("reviewer"), decision)
+    selected = set()
     for line in (directory / "selections.jsonl").read_bytes().splitlines():
         choice = decode(line)
         row = store.archive[choice["version_hash"]]
         require(choice["source_id"] == row["source_id"], "selection source mismatch")
-        selection.check_publication(row, store.witness(row))
         store.select(row, choice["author"], choice["reason"])
+        selected.add(row["source_id"])
+    return selected
+
+
+def prepare(store, changes):
+    """Replay changes before checking the versions chosen for publication."""
+    selected = apply_changes(store, changes) if changes else ()
+    store.normalize()
+    store.amend()
+    # A reviewed revision can itself have a pinned encoding successor.
+    # Check the final selection before writing any revised corpus tables.
+    for sid in sorted(selected):
+        row = store.records[sid]
+        selection.check_publication(row, store.witness(row))
 
 
 def rebuild(base, output, changes=None):
@@ -108,10 +122,7 @@ def rebuild(base, output, changes=None):
     for name in STATIC:
         storage.write_dataset(output, name, rows(base, name))
     store = selection.Inventory(base)
-    if changes:
-        apply_changes(store, changes)
-    store.normalize()
-    store.amend()
+    prepare(store, changes)
     for name, stream in store.tables():
         storage.write_dataset(output, name, stream)
     del store

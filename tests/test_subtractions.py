@@ -52,6 +52,14 @@ class SubtractionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.apply()
 
+    def test_net_check_distinguishes_leading_operator_and_balance_label(self):
+        self.assertIn("separate operands", next(subtractions.errors(self.record, self.raw)))
+        self.apply()
+        self.assertFalse(list(subtractions.errors(self.record, self.raw)))
+        for phrase in ("la2 1(disz)", "gur la2 1(disz)", "2(u) la2-ia3 1(disz)", "2(u) la2 x"):
+            self.assertFalse(subtractions.embedded(phrase, "count"))
+        self.assertTrue(subtractions.embedded("[5(u) la2] 2(disz)#", None))
+
     def test_reject_held_referenced_and_inconsistent_values(self):
         self.record["qualifications"] = [dict(targets=[dict(record_id="term", field="/number")])]
         with self.assertRaises(ValueError):

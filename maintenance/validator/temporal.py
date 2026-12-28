@@ -44,7 +44,7 @@ def _days(dates, evidence):
             yield f"{date['id']}: day {date['day']} disagrees with {match[0]} ({value})"
 
 
-def _occurrences(record, occurrences, lines):
+def _ordinal_counts(record, occurrences, dates, lines):
     anchors = {a["id"]: a["spans"] for a in record["document"]["evidence"]}
 
     def positions(obj):
@@ -57,13 +57,30 @@ def _occurrences(record, occurrences, lines):
     # the numeral as ordinal. Equal signs elsewhere have independent readings.
     ordinals = {(line, pos) for occ in occurrences for line, pos in positions(occ)
                 if re.fullmatch(r"[1-9]\((?:disz(?:@t)?|u)\)-kam", line_tokens(lines[line - 1])[pos])}
-    for entry in record["entries"]:
+    days = set()
+    for date in dates:
+        for ref in date["evidence"]:
+            for span in anchors[ref]:
+                line = span["line"]
+                tokens = line_tokens(lines[line - 1])
+                if (_ORDINAL.fullmatch(" ".join(tokens)) and span["token_start"] == 0
+                        and span["token_end"] == len(tokens)):
+                    days.update((line, i) for i, t in enumerate(tokens) if "(" in t)
+    if not ordinals and not days:
+        return
+    for entry in record.get("entries", ()):
         for measure in entry.get("measurements") or []:
-            if (measure["adopted"] or {}).get("dimension") != "count":
+            value = measure["adopted"] or {}
+            if value.get("dimension") != "count" and "count" not in value.get("components", {}):
                 continue
             for term in (measure["expression"] or {}).get("terms", []):
-                if not ordinals.isdisjoint(positions(term)):
+                if term.get("deleted"):
+                    continue
+                used = set(positions(term))
+                if ordinals & used:
                     yield f"{term['id']}: occurrence ordinal also adopted as a count"
+                if days & used:
+                    yield f"{term['id']}: calendar day also adopted as a count"
 
 
 def errors(record, original):
@@ -85,5 +102,4 @@ def errors(record, original):
     if dates or occurrences:
         evidence, lines = _witness(doc, original)
         yield from _days(dates, evidence)
-        if occurrences:
-            yield from _occurrences(record, occurrences, lines)
+        yield from _ordinal_counts(record, occurrences, dates, lines)

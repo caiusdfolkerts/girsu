@@ -41,6 +41,20 @@ def example():
 
 
 class AuthorTests(unittest.TestCase):
+    def test_edited_record_respects_retired_ids_on_its_own_chain(self):
+        from unittest.mock import patch
+
+        record = example().build()
+        record["document"]["supersedes"] = {"sha256": "a" * 64}
+        reservations = {"P999999": ("a" * 64, ["q1", "q3"])}
+        with patch("maintenance.author.decisions_for", return_value=reservations):
+            editor = RecordBuilder._for_edit(record, SOURCE)
+            self.assertEqual(editor.new_id("q"), "q2")
+            self.assertEqual(editor.new_id("q"), "q4")
+            record["document"]["supersedes"] = {"sha256": "b" * 64}
+            other = RecordBuilder._for_edit(record, SOURCE)
+            self.assertEqual(other.new_id("q"), "q1")
+
     def test_exact_view_and_anchor_interning(self):
         b = example()
         view = b.original_view("ki lu2-iri-mu-ta")

@@ -8,6 +8,7 @@ from hashlib import sha256
 import re
 
 from . import accounts, subtractions, validator
+from .storage import decisions_for
 from .validator.common import walk
 
 
@@ -67,6 +68,11 @@ class RecordBuilder:
         validator._witness(doc, original)
         editor = cls(doc["source_id"], original)
         editor.record = record
+        # A hole in the current numbering may be occupied in an older version.
+        prior = (doc.get("supersedes") or {}).get("sha256")
+        binding, retired = decisions_for("retired_ids").get(doc["source_id"], (None, ()))
+        if binding == prior:
+            editor._reserved_ids.update(retired)
         return editor
 
     def original_view(self, query=None):

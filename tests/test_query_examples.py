@@ -63,4 +63,36 @@ class Queries(unittest.TestCase):
    return result
   self.g.research=held
   r=self.rows('institution','szabra')[0];self.assertIsNone(r['value']['search_form']);self.assertTrue(r['has_branches']);self.assertTrue(r['has_ambiguity']);self.assertEqual(r['branches'][0]['null_cause'],'unranked')
+
+class TemporalContext(unittest.TestCase):
+    def test_calendar_and_elapsed_positions(self):
+        rows = list(query(m.Graph(ROOT), 'date', 'amar-a-a-si', ['P100160', 'P380037']))
+        direct, elapsed = rows
+        self.assertEqual(direct['value']['day'], 20)
+        self.assertTrue(direct['context']['date_applicability'])
+        self.assertEqual(direct['context']['dependent_dates'], [])
+        context = elapsed['context']
+        self.assertEqual(context['date_applicability'], [])
+        start, offset = context['dependent_dates']
+        self.assertEqual(start['value']['relation'], 'at_start')
+        self.assertEqual(offset['value']['base_ref'], start['value']['id'])
+        self.assertEqual(offset['value']['offset'], {'value': '20', 'unit': 'day'})
+        for link in context['dependent_date_links']:
+            self.assertEqual(link['value']['ref'], offset['value']['id'])
+            self.assertIn(link['pointer'], context['branches_by_pointer'])
+        self.assertTrue(context['dependent_date_links'])
+        self.assertIn(offset['pointer'], context['qualifications_by_pointer'])
+
+    def test_unresolved_bases_and_shared_endpoints(self):
+        from query_examples import _date_context
+        dates = [dict(id='span', start_ref='a', end_ref='b'), dict(id='b', base_ref='a'),
+                 dict(id='a'), dict(id='orphan', base_ref=None)]
+        record = dict(document=dict(dates=dates), entries=[dict(dates=[
+            dict(ref='span'), dict(ref='orphan'), dict(ref=None)])])
+        context = _date_context(record, 'a')
+        self.assertEqual([x['value']['id'] for x in context['dependent_dates']], ['span', 'b'])
+        self.assertEqual([x['value']['ref'] for x in context['dependent_date_links']], ['span'])
+        self.assertEqual(context['date_applicability'], [])
+
+
 if __name__=='__main__':unittest.main()

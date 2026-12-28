@@ -21,7 +21,15 @@ Repeat `--source` to inspect several exact IDs, or omit it for a streaming corpu
 
 A genre query such as `genre receipt` matches the exact default controlled genre and returns one row per document. `genre null` matches an actual null rather than the string “null”, returning documents whose default genre is null.
 
-The `date mu` recipe matches a literal substring in a calendar year formula or month name. Each row represents one calendar expression and includes its entry applicability. This recipe does not search intervals, durations, or relative dates, and it supplies no absolute chronology.
+The `date mu` recipe matches text in a calendar year formula or month name. Each row represents one matching calendar expression. Its `date_applicability` lists direct entry links. The context also includes relative dates and intervals that depend on the expression through one or more explicit bases or endpoints. Read `dependent_date_links` against `dependent_dates` by local ID. An interval with two matched endpoints can occur in two rows.
+
+For example, compare the same month and elapsed wording in two sources.
+
+```sh
+python query_examples.py date amar-a-a-si --root . --source P100160 --source P380037
+```
+
+P100160 records day 20. P380037 links its posting to an offset of 20 days from the start of the named month. Preserve the two readings of `ba-zal`. Neither supplies an automatic day increment. In P380028, day one is the base of an offset, so counting it as a separate posting would double count. A month search cannot find an offset whose base is unresolved, as in P123118. For a census of day expressions, inspect all default `document.dates` for `calendar.day` and `relative.offset` with unit `day`, including those without a named month. Follow actual entry links and check the wording. A duration has a separate measurement authority.
 
 The institution and person recipes match literal substrings in a mention's literal or search form. Each row represents a mention occurrence, not a uniquely identified historical institution or person. Matching both forms of the same mention still produces one row. A literal can match even when its interpreted search form is null; the output retains that null and its explanation. Personal occurrences must not be read as a count of people.
 

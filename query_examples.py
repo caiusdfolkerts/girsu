@@ -35,6 +35,33 @@ def contains(value, text):
     return isinstance(value, str) and text.casefold() in value.casefold()
 
 
+def _date_context(record, calendar):
+    """Keep entry links to dependent temporal expressions separate from direct links."""
+    dates = record['document']['dates']
+    children = {}
+    for date in dates:
+        for field in ('base_ref', 'start_ref', 'end_ref'):
+            if date.get(field):
+                children.setdefault(date[field], []).append(date['id'])
+    pending = [calendar]
+    reached = {calendar}
+    while pending:
+        for child in children.get(pending.pop(), ()):
+            if child not in reached:
+                reached.add(child)
+                pending.append(child)
+    context = {'date_applicability': [], 'dependent_date_links': [],
+               'dependent_dates': [{'pointer': f'/document/dates/{i}', 'value': date}
+                                   for i, date in enumerate(dates)
+                                   if date['id'] != calendar and date['id'] in reached]}
+    for i, entry in enumerate(record['entries']):
+        for j, link in enumerate(entry.get('dates') or ()):
+            if link['ref'] in reached:
+                key = 'date_applicability' if link['ref'] == calendar else 'dependent_date_links'
+                context[key].append({'pointer': f'/entries/{i}/dates/{j}', 'value': link})
+    return context
+
+
 def query(graph, mode, text, source_ids=None, include_archival=False):
     """Yield occurrence rows, preserving one default reading and field context.
 
@@ -69,10 +96,8 @@ def query(graph, mode, text, source_ids=None, include_archival=False):
         elif mode == 'date':
             for i, value in enumerate(record['document']['dates']):
                 if value.get('kind') == 'calendar' and any(contains(value.get(k), text) for k in ('year_formula', 'month_name')):
-                    links = [{'pointer': f'/entries/{ei}/dates/{di}', 'value': link}
-                             for ei, entry in enumerate(record['entries'])
-                             for di, link in enumerate(entry.get('dates') or []) if link.get('ref') == value['id']]
-                    candidates.append((f'/document/dates/{i}', value, value, {'date_applicability': links}))
+                    context = _date_context(record, value['id'])
+                    candidates.append((f'/document/dates/{i}', value, value, context))
         elif mode in ('institution', 'person'):
             for i, value in enumerate(record['mentions']):
                 if value.get('kind') == mode and any(contains(value.get(k), text) for k in ('search_form', 'literal')):
@@ -110,7 +135,9 @@ def query(graph, mode, text, source_ids=None, include_archival=False):
         for pointer, obj, value, context in candidates:
             # Include separately scoped context qualification rows; never assert
             # that a participant or quantity qualification belongs to the item.
-            context_pointers = [v['pointer'] for key in ('endpoints', 'scope', 'measurements', 'date_applicability') for v in context.get(key, [])]
+            fields = ('endpoints', 'scope', 'measurements', 'date_applicability',
+                      'dependent_dates', 'dependent_date_links')
+            context_pointers = [v['pointer'] for key in fields for v in context.get(key, [])]
             def qs(p):
                 selected = []
                 for q in result['qualifications']:

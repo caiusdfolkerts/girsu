@@ -70,6 +70,7 @@ def repair(record, plan, original):
     prior.extend(edit["added"])
     return [edit]
 
+
 def matches(record, plan, original):
     """Cite local spelling parallels without equating their bearers."""
     literal, _ = _witness(record["document"], original)
@@ -91,3 +92,20 @@ def matches(record, plan, original):
         reason.update(text=step["text"], evidence_refs=refs)
         edits.append(dict(id=key, prior=step["prior"], result=refs, reworded=step["before"] != step["text"]))
     return edits
+
+
+def context(record, plan, original):
+    """Correct a template's assertion only on the assessed local clause."""
+    literals, _ = _witness(record["document"], original)
+    index = local_index(record)
+    changes = []
+    for key, old, text, before, refs in plan:
+        reason = index[key]
+        require(reason in record["reasoning"] and reason["text"] == old
+                and reason["evidence_refs"] == before and text.strip() and text != old
+                and set(before) <= set(refs) <= literals.keys() and len(set(refs)) == len(refs),
+                f"{key}: changed wording or citation set")
+        changes.append(dict(id=key, prior=old, result=text, before=before, refs=refs))
+    for edit in changes:
+        index[edit["id"]].update(text=edit["result"], evidence_refs=edit["refs"])
+    return changes

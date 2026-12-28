@@ -6,23 +6,27 @@ from .validator import line_tokens, local_index
 
 
 def decisions():
-    return decisions_for("portions", key="cue")
+    return decisions_for("portions")
 
 
-def _marker(lines, line):
+def _marker(lines, line, token):
     require(1 <= line <= len(lines), "partitive outside source")
     marks = str.maketrans("", "", "[]#!<>?*")
-    positions = [n for n, token in enumerate(line_tokens(lines[line - 1]))
+    words = line_tokens(lines[line - 1])
+    if token is not None:
+        require(0 <= token < len(words) and words[token] == "sza3", "changed account reference")
+        return token
+    positions = [n for n, token in enumerate(words)
                  if token.translate(marks) in {"sza3-ba", "sza3-bi", "sza3-bi-ta"}]
     require(len(positions) == 1, "expected one partitive in this clause")
     return positions[0]
 
 
-def _first_line(measure, index):
+def _start(measure, index):
     terms = (measure.get("expression") or {}).get("terms")
     require(terms and measure["function"] == "amount" and measure["adopted"]
             and measure["adopted"]["components"], "expected a written adopted amount")
-    return min(span["line"] for term in terms for key in term["evidence"]
+    return min((span["line"], span["token_start"]) for term in terms for key in term["evidence"]
                for span in index[key]["spans"])
 
 
@@ -32,21 +36,29 @@ def repair(record, plan, original):
     hosts = {m["id"]: e for e in record["entries"] for m in e.get("measurements") or ()}
     evidence = {ev["id"] for ev in record["document"]["evidence"]}
     reasons = {r["id"] for r in record["reasoning"]}
-    require(plan and len({d["cue"] for d in plan}) == len(plan), "missing or repeated clause")
+    clauses = {(d["cue"], tuple(sorted(d["whole"]))) for d in plan}
+    require(plan and len(clauses) == len(plan), "missing or repeated clause")
     prepared = []
     for step in plan:
         line = step["cue"]
-        pos = _marker(editor.lines, line)
+        pos = _marker(editor.lines, line, step.get("token"))
         whole, dependent = step["whole"], step["dependent"]
         keys = whole + dependent
         require(whole and dependent and len(set(keys)) == len(keys) and set(keys) <= hosts.keys()
                 and {hosts[k]["id"] for k in whole}.isdisjoint(hosts[k]["id"] for k in dependent)
                 and len({hosts[k]["part_id"] for k in keys}) == 1, "changed account levels")
-        starts = {k: _first_line(index[k], index) for k in keys}
+        starts = {k: _start(index[k], index) for k in keys}
         # An inclusive panel can continue or close after the marked subgroup.
-        require(min(starts[k] for k in whole) <= line <= min(starts[k] for k in dependent)
-                and len({index[k]["adopted"]["dimension"] for k in keys}) == 1,
-                "changed amount sequence or dimension")
+        if "token" in step:
+            # Bare sza3 introduces the reference figure after the smaller posting.
+            require(all(starts[k] < (line, pos) for k in dependent)
+                    and all(starts[k][0] == line and starts[k][1] > pos for k in whole),
+                    "changed reverse comparison")
+        else:
+            require(min(starts[k][0] for k in whole) <= line <= min(starts[k][0] for k in dependent),
+                    "changed amount sequence")
+        require(len({index[k]["adopted"]["dimension"] for k in keys}) == 1,
+                "changed amount dimension")
         require(step["text"].strip() and step["refs"] and set(step["refs"]) <= evidence
                 and set(step.get("premises", ())) <= reasons, "missing local basis")
         prepared.append((step, pos, keys))

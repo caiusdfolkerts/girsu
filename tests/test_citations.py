@@ -86,3 +86,16 @@ class CitationTests(TestCase):
         citations.matches(self.r, [step], self.raw)
         self.assertEqual(self.reason["evidence_refs"], ["a", "b"])
         self.assertEqual(self.r["qualifications"], claims)
+
+    def test_correct_template_keeps_earlier_evidence(self):
+        old = self.reason["text"]
+        text = "The receipt predicate on the second line is intact."
+        for refs in (["b"], ["a", "missing"], ["a", "a"]):
+            with self.assertRaises(ValueError):
+                citations.context(self.r, [["why", old, text, ["a"], refs]], self.raw)
+        step = ["why", old, text, ["a"], ["a", "b"]]
+        citations.context(self.r, [step], self.raw)
+        self.assertEqual(self.reason["text"], text)
+        self.assertEqual(self.reason["evidence_refs"], ["a", "b"])
+        with self.assertRaises(ValueError):
+            citations.context(self.r, [step], self.raw)

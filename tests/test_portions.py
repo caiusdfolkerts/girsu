@@ -47,3 +47,17 @@ class PortionTests(TestCase):
         with self.assertRaises(ValueError):
             portions.repair(self.record, [self.step, self.step], self.raw)
         self.assertFalse(self.record["reasoning"])
+
+    def test_bare_reference_follows_the_smaller_posting(self):
+        raw = b"&P999998 = Example\n1. 2(disz) udu\n2. sza3 4(disz) udu\n"
+        for entry, value in zip(self.record["entries"], (2, 4), strict=True):
+            entry["measurements"][0]["adopted"]["components"][0]["value"] = value
+        self.record["document"]["source_version"] = RecordBuilder("P999998", raw).record[
+            "document"]["source_version"]
+        step = dict(self.step, token=0, dependent=["amt1"], whole=["amt2"],
+                    text="The opening two are part of the four cited next.")
+        for bad in (dict(step, token=1), dict(self.step, token=0)):
+            with self.assertRaises(ValueError):
+                portions.repair(self.record, [bad], raw)
+        edit, = portions.repair(self.record, [step], raw)
+        self.assertEqual(edit["measurements"], ["amt2", "amt1"])

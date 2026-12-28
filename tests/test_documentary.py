@@ -49,6 +49,36 @@ class AttributionTests(TestCase):
                                        for path in ('/scope_refs', '/subject_id')])
         self.assertFalse(list(native.errors(rec, raw)))
 
+    def test_a_participant_array_only_is_not_implicit_permission_to_transfer(self):
+        raw, rec = example()
+        rec['entries'][0]['participants'].append(dict(id='other_link', ref='other_party',
+                                                     role='source', evidence=['other']))
+        targets = [dict(record_id='e', field='/participants')]
+        rec['qualifications'].append(dict(id='q', targets=targets))
+        changes = documentary.attribute(rec, raw)
+        with self.assertRaisesRegex(ValueError, 'indirect documentary attribution'):
+            documentary.check_dependencies(rec, 'previous', changes)
+        targets.append(dict(record_id='other_link', field='/role'))
+        with self.assertRaisesRegex(ValueError, 'indirect documentary attribution'):
+            documentary.check_dependencies(rec, 'previous', changes)
+        targets.append(dict(record_id='p', field='/role'))
+        documentary.check_dependencies(rec, 'previous', changes)
+
+    def test_indirect_approval_must_match_prior_and_marker(self):
+        from unittest.mock import patch
+        raw, rec = example()
+        targets = [dict(record_id='e', field='/participants')]
+        rec['qualifications'].append(dict(id='q', targets=targets))
+        changes = documentary.attribute(rec, raw)
+        pairs = [['q', changes[0]['id']]]
+        with patch.object(documentary, '_dependencies', return_value={'P100000': ('old', pairs)}):
+            documentary.check_dependencies(rec, 'old', changes)
+            with self.assertRaisesRegex(ValueError, 'indirect documentary attribution'):
+                documentary.check_dependencies(rec, 'new', changes)
+            pairs[0][1] = 'other_marker'
+            with self.assertRaisesRegex(ValueError, 'indirect documentary attribution'):
+                documentary.check_dependencies(rec, 'old', changes)
+
     def test_entry_phrase_alone_does_not_name_party(self):
         raw, rec = example()
         rel = dict(id='r', subject_id='e', type='unclassified', native_label='kiszib3',

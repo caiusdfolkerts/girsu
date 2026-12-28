@@ -5,9 +5,9 @@ from pathlib import Path
 
 from . import (
     absence, annotations, attachments, attribution, calendar_deletions, calendar_keys, captions, case_endings, classifications,
-    closing_dates, correspondence, day_roles, designations, durations, grain_panels, held_spellings,
+    clauses, closing_dates, correspondence, day_roles, designations, documentary, durations, grain_panels, held_spellings,
     identity_options, intermediaries,
-    item_context, item_holds, jurisdictions, legend_parents, local_designations, native_terms, office_codes, oil,
+    item_context, item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms, office_codes, oil,
     oil_denominations, oil_portions, option_rules, ordinals, period_guards, periods, rate_material, receipt_scopes, recaps, sealing,
     subtractions, supplied,
 )
@@ -75,7 +75,7 @@ def plans():
     result = {}
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
-        durations, case_endings, classifications, attribution, sealing, local_designations, ordinals, calendar_keys,
+        durations, case_endings, classifications, attribution, marker_scope, sealing, local_designations, ordinals, calendar_keys,
         receipt_scopes, held_spellings, item_holds, identity_options, intermediaries, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods, period_guards,
         jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied,
@@ -88,6 +88,8 @@ def plans():
          decisions_for("documentary_statements", key=0).items()),
         ("duration_links", periods.repair, decisions_for("duration_links", key=0).items()),
         ("pairings", correspondence.repair, decisions_for("pairings", key=0).items()),
+        ("mothers", clauses.mothers, decisions_for("mothers", key="parentage").items()),
+        ("speakers", clauses.speakers, decisions_for("speakers", key="entry").items()),
         ("beneficiaries", classifications.provisions, decisions_for("beneficiaries", key=1).items()),
         ("place_keys", case_endings.place_keys, decisions_for("place_keys", key=0).items()),
         ("terminatives", case_endings.repair, decisions_for("terminatives", key=0).items()),
@@ -100,6 +102,7 @@ def plans():
         ("dated_postings", closing_dates.measurements, decisions_for("dated_postings", key=0).items()),
         ("queried_operands", supplied.queries, decisions_for("queried_operands", key="term").items()),
         ("context_dates", closing_dates.statements, decisions_for("context_dates", key=0).items()),
+        ("date_extensions", closing_dates.statements, decisions_for("date_extensions", key=0).items()),
         ("closing_links", closing_dates.repair, decisions_for("closing_links", key=0).items()),
         ("balances", classifications.repair, decisions_for("balances", key=1).items()),
         ("marked_offices", office_codes.marked, decisions_for("marked_offices", key=0).items()),
@@ -129,6 +132,7 @@ def successor(raw, original):
     for kind, (repair, plan) in actions.items():
         edits[kind] = repair(record, plan, original)
         require(edits[kind], f"{sid}: empty {kind} amendment")
+    documentary.check_dependencies(record, version, edits.get("attribution"))
     important = {q["id"] for q in record["qualifications"]
                  if q["support"] in {"ambiguous", "unresolved"} and q["impact"]}
     if important != set(doc.get("important_uncertainty", ())):

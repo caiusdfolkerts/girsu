@@ -126,6 +126,8 @@ def successor(raw, original):
                  relationships=relationships.repair(record, original),
                  legends=relationships.legends(record),
                  attributions=documentary.attribute(record, original))
+    if edits["attributions"]:
+        documentary.check_dependencies(record, digest(raw), edits["attributions"])
     summaries = recaps.repair(record, raw, original)
     if summaries:
         edits["recaps"] = summaries

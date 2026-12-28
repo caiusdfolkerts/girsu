@@ -1,9 +1,10 @@
 """Distinguish composite legends, physical parts and named documentary attributions."""
 
 from collections import defaultdict
+from functools import cache
 import re
 
-from .storage import require
+from .storage import decisions_for, require
 from .validator import _witness
 from .validator.common import line_tokens
 
@@ -117,6 +118,34 @@ def errors(record, original):
         yield f"{part['id']}: CDLI composite seal requires composite_seal_legend"
     for _, line, _, ref, links, _ in _missing(record, original):
         yield f"{links[0][1]['id']}: kiszib3 at L{line} lacks scoped attribution to {ref}"
+
+
+@cache
+def _dependencies():
+    return decisions_for("marker_dependencies")
+
+
+def check_dependencies(record, version, changes):
+    """An entry-level qualification may concern a different party on the same row.
+
+    Replay the assessed historical transfers. New indirect links require review
+    against the actual qualification and the named parties, even on a known ID.
+    """
+    if not changes:
+        return
+    targets = {q["id"]: q["targets"] for q in record["qualifications"]}
+    for change in changes:
+        if not change.get("inherited"):
+            continue
+        key = change["id"]
+        for q in set(change["inherited"]):
+            if (dict(record_id=key, field="/scope_refs") in targets[q]
+                    and not any(t["field"] == "/role" and t["record_id"] in change["links"]
+                                for t in targets[q])):
+                sid = record["document"]["source_id"]
+                prior, pairs = _dependencies().get(sid, (None, ()))
+                require(prior == version and [q, key] in pairs,
+                        f"{sid}: inspect indirect documentary attribution from {q} to {key}")
 
 
 def attribute(record, original):

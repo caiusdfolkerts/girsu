@@ -17,7 +17,7 @@ def decisions():
     return decisions_for("attribution", key="mention")
 
 
-# The two body contexts exclude quotations, further documents and sealing
+# The body contexts exclude quotations, further documents and sealing
 # predicates. The positive evidence must still be verified independently.
 _EXCLUDE = re.compile(
     r"pisan[- ]dub|gaba-ri|tum3-dam|de6-dam|zi-re-dam|ib2-ra|i3-bi2-ra|"
@@ -27,6 +27,9 @@ _REASONS = {
     "legend": "The sole body kiszib3 names the documentary party. "
               "The separate legend has the same spelling. Its ownership and the "
               "question of personal identity remain separate.",
+    "body": "The intact name and kiszib3 belong to the present posting. "
+            "The separate legend has a compatible assessed reading. Its damage "
+            "does not alter the written body name or identify an imprinter.",
     "closing": "The sole kiszib3 follows the stated ki source and closes this "
                "posting before its date. Preserve the party independently of "
                "any legend, receipt or actual sealing.",
@@ -122,10 +125,11 @@ def _context(record, index, entries, rows, line, name):
         adjacent = (kinds == [index[part]["kind"], "seal"]
                     or (kinds == ["tablet", "envelope", "seal"]
                         and index[part]["kind"] == "envelope"))
-        if (seal and seal["kind"] == "seal"
-                and (seal["parent_id"] == part or (seal["parent_id"] is None and adjacent))
-                and owner and owner["part_id"] == seal["id"] and owner["kind"] == "person"
-                and owner["literal"] == name["search_form"] == owner["search_form"]):
+        same_part = (seal and seal["kind"] == "seal"
+                     and (seal["parent_id"] == part or (seal["parent_id"] is None and adjacent))
+                     and owner and owner["part_id"] == seal["id"] and owner["kind"] == "person"
+                     and owner["search_form"] == name["search_form"])
+        if same_part and owner["literal"] == name["search_form"]:
             pos = index[owner["evidence"][0]]["spans"][0]
             require(pos["line"] > line
                     and rows[pos["line"]].split()[pos["token_start"]] == owner["literal"],
@@ -133,6 +137,25 @@ def _context(record, index, entries, rows, line, name):
             return ("marked_name" if marked else "legend"), rel["id"]
     require(not marked, "marked body spelling without an intact legend")
     close = _closing(index, entries, rows, line)
+    if not close and len(owners) == 1 and same_part:
+        # A supplied legend cannot independently restore a body reading.
+        # The intact attribution stands in the body before its own closure.
+        literal = owner["literal"]
+        readings = [q for q in record["qualifications"] if any(
+            t["record_id"] == owner["id"] and t["field"] == "/search_form"
+            for t in q["targets"])]
+        pos = index[owner["evidence"][0]]["spans"][0]
+        require(re.sub(r"[#\[\]]", "", literal) == name["literal"]
+                and re.search(r"[a-zA-Z]", re.sub(r"\[[^]]*\]", "", literal))
+                and readings and all(q["support"] == "well_supported" and not q.get("alternatives")
+                                     for q in readings)
+                and pos["line"] > line
+                and rows[pos["line"]].split()[pos["token_start"]] == literal
+                and any(line < n < pos["line"] and rows[n].startswith(("iti ", "mu "))
+                        and any(_on(index, date, n) and date["kind"] == "calendar"
+                                for date in doc["dates"]) for n in rows),
+                "check the body, closing date and assessed legend")
+        return "body", rel["id"]
     require(close, "no matching intact legend or source and date frame")
     return ("closing" if len(close) == 2 else "intermediary"), close
 

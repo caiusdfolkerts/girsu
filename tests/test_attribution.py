@@ -110,3 +110,26 @@ class AttributionTests(TestCase):
         attribution.repair(self.r, [self.plan], text)
         self.assertEqual(self.party["literal"], "ba-[zi]")
         self.assertEqual(self.link["role"], "document_party")
+
+    def test_partial_legend_requires_independent_body_and_closure(self):
+        self.legend()
+        self.plan["context"] = "body"
+        owner = self.r["mentions"][1]
+        owner["literal"] = "ba-[zi]"
+        self.doc["evidence"][-1]["spans"][0].update(line=5, token_end=1)
+        self.doc["evidence"].append(dict(id="close", spans=[dict(line=4, token_start=0, token_end=2)]))
+        self.doc["dates"].append(dict(kind="calendar", id="d", evidence=["close"]))
+        source = b"&P123456 = Test\n1. ki ur-mes-ta\n2. kiszib3 ba-zi\n3. iti szu-numun\n4. ba-[zi] dub-sar\n"
+        self.doc["source_version"] = dict(bytes=len(source), sha256=digest(source))
+        with self.assertRaises(ValueError):
+            attribution.repair(self.r, [self.plan], source)
+        self.r["qualifications"].append(dict(id="q", support="well_supported",
+                                             targets=[dict(record_id="second", field="/search_form")]))
+        dates = self.doc.pop("dates")
+        self.doc["dates"] = []
+        with self.assertRaises(ValueError):
+            attribution.repair(self.r, [self.plan], source)
+        self.doc["dates"] = dates
+        attribution.repair(self.r, [self.plan], source)
+        self.assertEqual(self.link["role"], "document_party")
+        self.assertEqual(owner["literal"], "ba-[zi]")

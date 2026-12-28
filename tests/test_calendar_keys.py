@@ -48,7 +48,7 @@ class CalendarKeyTests(TestCase):
     def test_dispatch_and_preservation(self):
         prior = encode(self.record)
         plan = [self.year, self.month]
-        pins = {"P000001": (digest(prior), {"calendar_keys": (calendar_keys.repair, plan)})}
+        pins = {("P000001", digest(prior)): {"calendar_keys": (calendar_keys.repair, plan)}}
         with patch.object(amendments, "plans", return_value=pins):
             raw, edits = amendments.successor(prior, self.text)
             self.assertIsNone(amendments.successor(raw, self.text))

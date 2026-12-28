@@ -54,7 +54,7 @@ class ItemHoldTests(TestCase):
 
     def test_shared_hold_preserves_measurement_and_native_designation(self):
         raw = encode(self.record)
-        plans = {"P000001": (digest(raw), {"item_holds": (item_holds.repair, self.plan)})}
+        plans = {("P000001", digest(raw)): {"item_holds": (item_holds.repair, self.plan)}}
         with patch.object(amendments, "plans", return_value=plans):
             updated, edits = amendments.successor(raw, self.text)
             self.assertIsNone(amendments.successor(updated, self.text))

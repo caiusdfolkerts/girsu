@@ -84,9 +84,8 @@ def plans():
     passes.extend((m.__name__.rsplit(".", 1)[-1], m.repair, m.decisions().items()) for m in modules)
     for kind, repair, rows in passes:
         for sid, (version, plan) in rows:
-            expected, actions = result.setdefault(sid, (version, {}))
-            require(version == expected and kind not in actions,
-                    f"{sid}: conflicting {kind} amendments")
+            actions = result.setdefault((sid, version), {})
+            require(kind not in actions, f"{sid}: conflicting {kind} amendments")
             actions[kind] = repair, plan
     return result
 
@@ -95,12 +94,13 @@ def successor(raw, original):
     record = canonical(raw)
     doc = record["document"]
     sid = doc["source_id"]
-    selection = plans().get(sid)
-    if not selection or selection[0] != digest(raw):
+    version = digest(raw)
+    actions = plans().get((sid, version))
+    if not actions:
         return None
     _witness(doc, original)
     edits = {}
-    for kind, (repair, plan) in selection[1].items():
+    for kind, (repair, plan) in actions.items():
         edits[kind] = repair(record, plan, original)
         require(edits[kind], f"{sid}: empty {kind} amendment")
     important = {q["id"] for q in record["qualifications"]
@@ -108,6 +108,6 @@ def successor(raw, original):
     if important != set(doc.get("important_uncertainty", ())):
         doc["important_uncertainty"] = sorted(important)
     doc["supersedes"] = dict(source_id=sid, revision=doc["revision"], bytes=len(raw),
-                             sha256=selection[0])
+                             sha256=version)
     doc["revision"] += 1
     return encode(record), edits

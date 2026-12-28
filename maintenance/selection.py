@@ -148,8 +148,9 @@ def validate(root):
             for step in steps:
                 counts[step["kind"]] += 1
                 if step["kind"] == "encoding" and step["author"] == "maintenance.amendments":
-                    require(sid in pending, f"{sid}: duplicate or unknown amendment")
-                    pending.remove(sid)
+                    key = sid, step["predecessor"]
+                    require(key in pending, f"{sid}: duplicate or unknown amendment")
+                    pending.remove(key)
                 if step["kind"] == "recovery":
                     require(approved[step["version_hash"]]["author"] == step["author"],
                             f"{sid}: recovery author")
@@ -240,17 +241,21 @@ class Inventory:
                             kind="encoding", edits=edits)
 
     def amend(self):
-        for sid, (version, _) in amendments.plans().items():
-            if any(step["predecessor"] == version and step["author"] == "maintenance.amendments"
-                   for step in self.steps[sid]):
-                continue
-            row = self.records[sid]
-            result = amendments.successor(row["record_json"].encode(), self.witness(row))
-            require(result, f"{sid}: amendment predecessor has changed")
-            raw, edits = result
-            self.select(envelope(raw), "maintenance.amendments",
-                        "Apply the scoped corrections to the reconciled interpretation.",
-                        kind="encoding", edits=edits)
+        """Apply each pending batch to its exact predecessor, in chain order."""
+        pending = defaultdict(set)
+        for sid, version in amendments.plans():
+            pending[sid].add(version)
+        for sid, versions in pending.items():
+            versions.difference_update(step["predecessor"] for step in self.steps[sid]
+                                       if step["kind"] == "encoding" and step["author"] == amendments.__name__)
+            while versions:
+                row = self.records[sid]
+                require(row["version_hash"] in versions, f"{sid}: amendment predecessor has changed")
+                versions.remove(row["version_hash"])
+                raw, edits = amendments.successor(row["record_json"].encode(), self.witness(row))
+                self.select(envelope(raw), amendments.__name__,
+                            "Apply the scoped corrections to the reconciled interpretation.",
+                            kind="encoding", edits=edits)
 
     def tables(self):
         sources = {}

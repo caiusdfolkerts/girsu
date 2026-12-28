@@ -45,7 +45,7 @@ class HeldSpellingTests(TestCase):
 
     def test_dispatch_preserves_hold_and_evidence(self):
         prior = encode(self.record)
-        plans = {"P000001": (digest(prior), {"held_spellings": (held_spellings.repair, [self.step])})}
+        plans = {("P000001", digest(prior)): {"held_spellings": (held_spellings.repair, [self.step])}}
         with patch.object(amendments, "plans", return_value=plans):
             final, edits = amendments.successor(prior, self.text)
             self.assertIsNone(amendments.successor(final, self.text))

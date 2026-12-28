@@ -49,7 +49,7 @@ class DurationTests(TestCase):
 
     def test_replay_preserves_native_amount_period_and_recipient(self):
         raw = encode(self.record)
-        plan = {"P000001": (digest(raw), {"durations": (durations.repair, self.plan)})}
+        plan = {("P000001", digest(raw)): {"durations": (durations.repair, self.plan)}}
         with patch.object(amendments, "plans", return_value=plan):
             result, edits = amendments.successor(raw, self.text)
             self.assertIsNone(amendments.successor(result, self.text))

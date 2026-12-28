@@ -25,7 +25,7 @@ class AmendmentTests(unittest.TestCase):
         plan = dict(retained={}, keys=[dict(mention="m", claim="q2", reason="why2", refs=["e"],
                                               text="No name survives after dumu.")])
         self.actions = {"unreadable": (amendments._unreadable, plan)}
-        plans = {"P000001": (digest(self.raw), self.actions)}
+        plans = {("P000001", digest(self.raw)): self.actions}
         self.enterContext(patch.object(amendments, "plans", return_value=plans))
 
     def test_loss_and_fragments(self):
@@ -76,3 +76,30 @@ class AmendmentTests(unittest.TestCase):
         step["edits"]["unreadable"][0]["id"] = "other"
         with self.assertRaisesRegex(ValueError, "reproduce"):
             selection.check_steps(*args)
+
+    def test_multiple_amendments_follow_the_version_chain(self):
+        def label(record, text, original):
+            record["reasoning"][0]["text"] = text
+            return [text]
+
+        first, _ = amendments.successor(self.raw, self.text)
+        later = {("P000001", digest(first)): {"label": (label, "Updated explanation.")}}
+        # Register in reverse order. The predecessor, not file order, controls.
+        registry = {**later, **amendments.plans()}
+        store = selection.Inventory.__new__(selection.Inventory)
+        store.steps = {"P000001": []}
+        store.records = {"P000001": selection.envelope(self.raw, number=1)}
+        store.sources = {"P000001": {"ledger": {"canonical": {"original_hash": digest(self.text)}}}}
+        store.witnesses = {("P000001", digest(self.text)): self.text}
+        store.archive = {}
+        with patch.object(amendments, "plans", return_value=registry):
+            store.amend()
+            store.amend()
+            self.assertEqual([s["predecessor"] for s in store.steps["P000001"]],
+                             [digest(self.raw), digest(first)])
+            self.assertEqual(len(store.archive), 2)
+            self.assertEqual(canonical(store.records["P000001"]["record_json"].encode())
+                             ["reasoning"][0]["text"], "Updated explanation.")
+            registry[("P000001", "f" * 64)] = self.actions
+            with self.assertRaisesRegex(ValueError, "predecessor"):
+                store.amend()

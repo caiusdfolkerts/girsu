@@ -4,7 +4,7 @@ from .accounts import (
     _axis, _check_membership_axes, _check_order, _check_scope, evaluate_recipe, recipe_inputs,
 )
 from .alternatives import _project
-from .recaps import _partial_operands
+from .recaps import _partial_operands, _unwritten_positions
 from .storage import decisions_for, require
 from .validator.common import cycle_nodes, local_index
 
@@ -52,6 +52,7 @@ def _check(view, targets):
     _check_scope(measures, groups, view["relations"], deps, issues)
     _check_membership_axes(entries, measures, issues)
     _check_order(view, measures, groups, issues)
+    issues.extend(_unwritten_positions(view))
     issues.extend(_partial_operands(entries))
     # A proposed scalar alone does not choose all the open inputs of a
     # different calculation. Check the results the option itself supplies.

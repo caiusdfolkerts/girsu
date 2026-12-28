@@ -12,6 +12,49 @@ from .validator import _witness, line_tokens, local_index, source_lines
 _MARKERS = {"szunigin", "szunigin2", "szu-nigin", "szu-nigin2"}
 
 
+def _row_order(record, measurements, members):
+    """Return the physical order only for disjoint, single-line member anchors."""
+    anchors = {a["id"]: a["spans"] for a in record["document"]["evidence"]}
+    rows = []
+    for key in members:
+        m = measurements[key]
+        if m.get("derivation") or not m["evidence"]:
+            return None
+        spans = [s for a in m["evidence"] for s in anchors[a]]
+        lines = {s["line"] for s in spans}
+        if len(lines) != 1:
+            return None
+        line, = lines
+        left = min(s["token_start"] for s in spans)
+        right = max(s["token_end"] for s in spans)
+        if m["expression"]:
+            first = anchors[m["expression"]["terms"][0]["evidence"][0]][0]
+            if first["line"] != line or not left <= first["token_start"] < right:
+                return None
+        rows.append((line, left, right, key))
+    rows.sort()
+    if any((line, end) > (next_line, start)
+           for (line, _, end, _), (next_line, start, _, _) in zip(rows, rows[1:])):
+        return None
+    return [key for _, _, _, key in rows]
+
+
+def _unwritten_positions(record):
+    """Check mixed lists for which term positions alone leave gaps."""
+    measures = None
+    for entry in record["entries"]:
+        group = entry.get("membership")
+        if not group or not (members := group["member_measurement_ids"]):
+            continue
+        if measures is None:
+            measures = {m["id"]: m for e in record["entries"] for m in e.get("measurements") or ()}
+        if all(measures[k]["expression"] for k in members):
+            continue
+        ordered = _row_order(record, measures, members)
+        if ordered is not None and ordered != members:
+            yield f"member_order {group['id']}"
+
+
 def _partial_operands(entries):
     """A known part of an amount cannot be a rate without its multiplier."""
     measures = None
@@ -29,6 +72,7 @@ def _partial_operands(entries):
 
 def errors(record, original):
     """Check selected operands and distinguish written summaries from details."""
+    yield from _unwritten_positions(record)
     yield from _partial_operands(record["entries"])
     if b"nigin" not in original:
         return

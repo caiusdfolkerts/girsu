@@ -41,12 +41,12 @@ from . import (
     reverse_fragment, reviewed_premises, role_nulls, role_scope, roleanchors, roster_classes, roster_links,
     roster_predicates, roster_spellings, route_occurrences, royal_contexts, royal_years, schedules,
     scope_companions, seal_correspondence, seal_pairs, sealing, sex_attributes, shared_choices, shared_food,
-    shared_heading, silver_rates, silver_words, source_runs, standard_claims, stated_conditions,
-    stock_panels, store_sites, subtractions, suckling_classes, supplied, supplied_parties, support_paths,
-    takings, temporal_options, territories, textile_grades, travel_contexts, unit_readings, unnamed_bearers,
-    value_pairs, vessel_counts, witness_absence, witness_use, work_amounts, work_counterparts,
-    work_equivalents, work_grades, worker_days, worker_facets, worker_scopes, year_extensions,
-    year_introductions,
+    shared_heading, silver_rates, silver_words, source_runs, standard_claims, standing_order,
+    stated_conditions, stock_panels, store_sites, subtractions, suckling_classes, supplied, supplied_parties,
+    support_paths, takings, temporal_options, territories, textile_grades, travel_contexts, unit_readings,
+    unnamed_bearers, value_pairs, vessel_counts, witness_absence, witness_use, work_amounts,
+    work_counterparts, work_equivalents, work_grades, worker_days, worker_facets, worker_scopes,
+    year_extensions, year_introductions,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -159,6 +159,7 @@ def plans():
         suckling_classes, pending_stages, value_pairs, caption_places, docket_parties, repeated_parties,
         person_scope, roster_links, contract_dates, account_frames, restored_materials, parcel_groups,
         account_captions, period_words,
+        standing_order,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

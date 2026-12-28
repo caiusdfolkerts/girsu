@@ -8,6 +8,7 @@ A recurring word or the most frequent label is insufficient to make one.
 import re
 from urllib.parse import unquote
 
+from .author import RecordBuilder
 from .storage import decisions_for, require
 from .validator import _witness, line_tokens, local_index, native_term_id
 from .validator.titles import TITLE_CODES
@@ -156,4 +157,34 @@ def repair(record, changes, original):
                     f"{key}: expected a linked road provision")
         parent[name] = new
         edits.append(dict(id=key, field=field, prior=old, result=new, context=context, reason=reason))
+    return edits
+
+
+def provisions(record, changes, original):
+    """Keep the basis of an inferred provision role on its own endpoint."""
+    editor = RecordBuilder._for_edit(record, original)
+    hosts = {p["id"]: (e, p) for e in record["entries"] for p in e.get("participants") or []}
+    groups = {}
+    edits = repair(record, changes, original)
+    for edit in edits:
+        if edit["field"] == "text":
+            continue
+        key = edit["id"]
+        require(edit["field"] == "role" and edit["result"] == "beneficiary" and hosts[key][0].get("measurements"),
+                f"{key}: expected a quantified provision")
+        groups.setdefault(edit["reason"], []).append(edit)
+    for text, group in groups.items():
+        targets, refs = [], []
+        for edit in group:
+            key = edit["id"]
+            host, link = hosts[key]
+            targets.append(dict(record_id=key, field="/role"))
+            refs.extend(link["evidence"])
+            refs.extend(host["evidence"])
+            for m in host["measurements"]:
+                refs.extend(m["evidence"])
+        claim = editor.qualify(targets, "well_supported", ["meaning", "evidence_dependence"],
+                               text, list(dict.fromkeys(refs)))
+        for edit in group:
+            edit["assessment"] = claim
     return edits

@@ -8,7 +8,7 @@ from . import (
     closing_dates, correspondence, designations, durations, held_spellings, identity_options,
     item_context, item_holds, jurisdictions, legend_parents, local_designations, native_terms, office_codes, oil,
     oil_denominations, oil_portions, option_rules, ordinals, periods, rate_material, receipt_scopes, recaps,
-    subtractions,
+    subtractions, supplied,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -77,7 +77,7 @@ def plans():
         durations, case_endings, classifications, local_designations, ordinals, calendar_keys,
         receipt_scopes, held_spellings, item_holds, identity_options, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods,
-        jurisdictions, legend_parents, subtractions,
+        jurisdictions, legend_parents, subtractions, supplied,
     )
     passes = [
         ("item_labels", designations.apply, designations.decisions("item_labels.jsonl").items()),
@@ -87,7 +87,10 @@ def plans():
          decisions_for("documentary_statements", key=0).items()),
         ("duration_links", periods.repair, decisions_for("duration_links", key=0).items()),
         ("pairings", correspondence.repair, decisions_for("pairings", key=0).items()),
-        ("beneficiaries", classifications.repair, decisions_for("beneficiaries", key=1).items()),
+        ("beneficiaries", classifications.provisions, decisions_for("beneficiaries", key=1).items()),
+        ("place_keys", case_endings.place_keys, decisions_for("place_keys", key=0).items()),
+        ("terminatives", case_endings.repair, decisions_for("terminatives", key=0).items()),
+        ("panels", recaps.bind_members, decisions_for("panels", key="target").items()),
         ("recap_cases", recaps.reclassify, decisions_for("recap_cases", key=0).items()),
     ]
     passes.extend((m.__name__.rsplit(".", 1)[-1], m.repair, m.decisions().items()) for m in modules)

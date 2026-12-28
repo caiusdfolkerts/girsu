@@ -76,3 +76,75 @@ class RecapTests(TestCase):
         before["entries"][0]["kind"] = "subtotal"
         recaps.reclassify(self.record, plan, self.text)
         self.assertEqual(self.record, before)
+
+
+class AssessedPanels(TestCase):
+    def setUp(self):
+        self.text = b"&P999998 = Example\n1. 2(disz) udu\n2. 4(disz) udu\n3. szunigin 5(disz) udu\n"
+        source = dict(bytes=len(self.text), sha256=digest(self.text))
+        doc = dict(source_id="P999998", source_version=source, evidence=[])
+        self.record = dict(document=doc, entries=[], qualifications=[], reasoning=[])
+        for i, count in enumerate([2, 4, 5], 1):
+            anchor = f"a{i}"
+            first = int(i == 3)
+            doc["evidence"].append(dict(id=anchor, spans=[
+                dict(line=i + 1, token_start=first, token_end=first + 1)]))
+            value = dict(dimension="count", components=dict(count=str(count)))
+            term = dict(number=str(count), evidence=[anchor])
+            measure = dict(id=f"m{i}", adopted=value, function="amount", evidence=[anchor],
+                           expression=dict(terms=[term]))
+            self.record["entries"].append(dict(id=f"e{i}", kind="total" if i == 3 else "detail",
+                                               part_id="tablet", measurements=[measure]))
+        self.step = dict(target="m3", members=["m1", "m2"], refs=[], premises=[],
+                         text="The sole sheep recap follows the two detail entries.")
+
+    def apply(self):
+        return recaps.bind_members(self.record, [self.step], self.text)
+
+    def test_record_a_scope_without_forcing_closure(self):
+        before = deepcopy(self.record["entries"])
+        edit, = self.apply()
+        host = self.record["entries"][-1]
+        self.assertEqual(host["membership"]["member_measurement_ids"], ["m1", "m2"])
+        self.assertEqual(host["membership"]["id"], edit["membership"])
+        q, = self.record["qualifications"]
+        self.assertIn("permitted_use", q["impact"])
+        self.assertEqual({t["field"] for t in q["targets"]}, {"/state", "/member_measurement_ids"})
+        with self.assertRaisesRegex(ValueError, "assigned"):
+            self.apply()
+        del host["membership"]
+        self.assertEqual(self.record["entries"], before)
+
+    def test_exclude_rates_different_axes_and_reordered_members(self):
+        m = self.record["entries"][0]["measurements"][0]
+        m["function"] = "rate"
+        with self.assertRaisesRegex(ValueError, "axes"):
+            self.apply()
+        m["function"] = "amount"
+        m["adopted"]["standard_ref"] = "other"
+        with self.assertRaisesRegex(ValueError, "axes"):
+            self.apply()
+        del m["adopted"]["standard_ref"]
+        self.step["members"].reverse()
+        with self.assertRaisesRegex(ValueError, "order"):
+            self.apply()
+
+    def test_nested_or_cross_part_duplicate(self):
+        for members in (["m1", "m1"], ["m1", "m3"]):
+            self.step["members"] = members
+            with self.assertRaisesRegex(ValueError, "members"):
+                self.apply()
+        self.step["members"] = ["m1", "m2"]
+        self.record["entries"][0]["part_id"] = "envelope"
+        with self.assertRaisesRegex(ValueError, "cross-part"):
+            self.apply()
+
+    def test_partial_amount_cannot_use_rate_as_known_operand(self):
+        members = ["m1", "m2"]
+        self.record["entries"][-1]["membership"] = dict(id="panel", target_measurement_ref="m3",
+                                                        state="partial", member_measurement_ids=members)
+        self.assertFalse(list(recaps.errors(self.record, self.text)))
+        self.record["entries"][0]["measurements"][0]["function"] = "rate"
+        self.assertIn("rate m1", next(recaps.errors(self.record, self.text)))
+        members.remove("m1")
+        self.assertFalse(list(recaps.errors(self.record, self.text)))

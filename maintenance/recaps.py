@@ -3,15 +3,33 @@
 from functools import cache
 from pathlib import Path
 
+from .accounts import _axis
+from .author import RecordBuilder
 from .storage import digest, require
-from .validator import _witness, line_tokens, source_lines
+from .validator import _witness, line_tokens, local_index, source_lines
 
 
 _MARKERS = {"szunigin", "szunigin2", "szu-nigin", "szu-nigin2"}
 
 
+def _partial_operands(entries):
+    """A known part of an amount cannot be a rate without its multiplier."""
+    measures = None
+    for entry in entries:
+        group = entry.get("membership")
+        if not group or group["state"] != "partial":
+            continue
+        if measures is None:
+            measures = {m["id"]: m for e in entries for m in e.get("measurements") or []}
+        if measures[group["target_measurement_ref"]]["function"] == "amount":
+            for key in group["member_measurement_ids"]:
+                if measures[key]["function"] == "rate":
+                    yield f"{group['id']}: rate {key} cannot be a partial amount operand"
+
+
 def errors(record, original):
-    """A leading intact summary marker governs the immediately following figure."""
+    """Check selected operands and distinguish written summaries from details."""
+    yield from _partial_operands(record["entries"])
     if b"nigin" not in original:
         return
     lines = source_lines(original)
@@ -88,4 +106,40 @@ def reclassify(record, plan, original):
         entry["kind"] = kind
         edits.append(dict(id=key, line=line, marker=marker, measurement=mid,
                           prior="detail", result=kind, reason=reason))
+    return edits
+
+
+def bind_members(record, plan, original):
+    """Attach the assessed additive panel, independently of numerical agreement."""
+    editor = RecordBuilder._for_edit(record, original)
+    index = local_index(record)
+    owners = {m["id"]: e for e in record["entries"] for m in e.get("measurements") or []}
+    claimed = {e["membership"]["target_measurement_ref"] for e in record["entries"] if e.get("membership")}
+    edits = []
+    for step in plan:
+        key, members = step["target"], step["members"]
+        host = owners[key]
+        require(key not in claimed and host["kind"] in {"total", "subtotal"} and "membership" not in host,
+                f"{key}: changed or already assigned summary")
+        require(len(set(members)) == len(members) >= 2 and key not in members
+                and all(owners[m]["part_id"] == host["part_id"]
+                        and owners[m]["kind"] in {"detail", "subtotal"} for m in members),
+                f"{key}: invalid or cross-part members")
+        measures = [index[m] for m in [*members, key]]
+        require(all(m.get("expression") and m["adopted"] and m["function"] == "amount" for m in measures)
+                and len({_axis(m["adopted"]) for m in measures}) == 1,
+                f"{key}: missing value or incompatible accounting axes")
+        starts = [index[m["expression"]["terms"][0]["evidence"][0]]["spans"][0] for m in measures]
+        order = [(s["line"], s["token_start"], s.get("character_start", 0)) for s in starts]
+        require(order == sorted(order) and order[-2] < order[-1], f"{key}: wrong panel order")
+        membership = editor.new_id("membership")
+        host["membership"] = dict(id=membership, target_measurement_ref=key,
+                                  state="complete", member_measurement_ids=members)
+        claimed.add(key)
+        targets = [dict(record_id=membership, field=path) for path in ("/state", "/member_measurement_ids")]
+        refs = [ref for m in measures for ref in m["evidence"]]
+        refs.extend(step["refs"])
+        claim = editor.qualify(targets, "well_supported", ["evidence_dependence", "permitted_use"],
+                               step["text"], list(dict.fromkeys(refs)), step["premises"])
+        edits.append(dict(id=host["id"], target=key, membership=membership, assessment=claim))
     return edits

@@ -105,3 +105,44 @@ class CaseEndingTests(unittest.TestCase):
         for version, plan in plans.values():
             self.assertRegex(version, r"^[0-9a-f]{64}$")
             self.assertEqual(len(plan), len({item[0] for item in plan}))
+
+
+class DirectionalPlaces(unittest.TestCase):
+    def setUp(self):
+        self.text = b"&P999998 = Example\n1. a-sza3 sa6-ta gen-na\n"
+        self.place = dict(id="m", literal="a-sza3 sa6-ta", kind="place", evidence=["e"],
+                          search_form="a-sza3 sa6-ta")
+        self.link = dict(id="l", role="origin", evidence=["e"], ref="m")
+        anchor = dict(id="e", spans=[dict(line=2, token_start=0, token_end=2)])
+        source = dict(sha256=digest(self.text), bytes=len(self.text))
+        doc = dict(source_id="P999998", source_version=source, evidence=[anchor])
+        self.record = dict(document=doc, mentions=[self.place], entries=[dict(places=[self.link])],
+                           qualifications=[], reasoning=[])
+        self.plan = [["m", "a-sza3 sa6-ta", "a-sza3 sa6", ["e"], "l"]]
+
+    def apply(self):
+        return case_endings.place_keys(self.record, self.plan, self.text)
+
+    def test_outer_suffix_without_change_to_evidence_or_links(self):
+        prior = deepcopy(self.record)
+        edit, = self.apply()
+        self.assertEqual(edit["new"], "a-sza3 sa6")
+        self.assertEqual(self.place["search_form"], "a-sza3 sa6")
+        self.assertEqual(self.place["literal"], prior["mentions"][0]["literal"])
+        self.assertEqual(self.record["entries"], prior["entries"])
+        self.assertEqual(self.apply(), [])
+
+    def test_conflicting_direction_or_existing_qualification(self):
+        self.record["entries"].append(dict(places=[dict(self.link, id="l2", role="destination")]))
+        with self.assertRaisesRegex(ValueError, "direction"):
+            self.apply()
+        self.record["entries"].pop()
+        self.record["qualifications"] = [dict(support="well_supported",
+                                               targets=[dict(record_id="m", field="/search_form")])]
+        with self.assertRaisesRegex(ValueError, "qualified place"):
+            self.apply()
+
+    def test_wrong_boundary_is_rejected(self):
+        self.plan[0][2] = "sa6"
+        with self.assertRaisesRegex(ValueError, "unsupported place"):
+            self.apply()

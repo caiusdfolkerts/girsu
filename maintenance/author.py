@@ -60,6 +60,15 @@ class RecordBuilder:
         self._reserved_ids = set()
         self._witnesses = {}
 
+    @classmethod
+    def _for_edit(cls, record, original):
+        """Add local anchors and qualifications to a bound revision in place."""
+        doc = record["document"]
+        validator._witness(doc, original)
+        editor = cls(doc["source_id"], original)
+        editor.record = record
+        return editor
+
     def original_view(self, query=None):
         return original_view(self.record["document"]["source_id"], self.original, query)
 

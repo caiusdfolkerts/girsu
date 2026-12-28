@@ -1,4 +1,4 @@
-"""Replay inspected personal name boundaries on one exact reconciled version.
+"""Replay assessed name boundaries on one exact reconciled version.
 
 Each evidence row is [source ID, prior digest, selections]. A selection gives
 the mention ID, prior key, lexical key, evidence IDs and the construction that
@@ -66,7 +66,30 @@ def _reason(item, index, evidence, lines, links, blocked):
     return f"{text} Only the final -{suffix} falls outside the lexical key {new}."
 
 
-def repair(record, plan, original):
+def _place(item, index, evidence, places, blocked, qualified):
+    key, old, new, refs, representative = item
+    obj = index[key]
+    anchor, = obj["evidence"]
+    span, = index[anchor]["spans"]
+    links = [p for p in places if p["ref"] == key]
+    require(obj["kind"] == "place" and key not in blocked | qualified
+            and evidence[anchor] == obj["literal"] == conservative_search_form(old) == old
+            and "character_start" not in span and refs[0] == anchor,
+            f"{key}: changed or qualified place")
+    role = {"ta": "origin", "sze3": "destination"}.get(old.rsplit("-", 1)[-1])
+    require(role and links and representative == links[0]["id"]
+            and all(p["role"] == role and p["id"] not in blocked for p in links)
+            and all(any(old in evidence[x] for x in p["evidence"]) for p in links)
+            and set(refs) == {anchor, *(x for x in links[0]["evidence"] if old in evidence[x])},
+            f"{key}: changed direction or scope")
+    stem, _, suffix = old.rpartition("-")
+    require(new and new == stem and not new.endswith(("-ka", "-ma", "-ta", "-sze3")),
+            f"{key}: unsupported place boundary")
+    return (f"L{span['line']} {old} marks the {role} on {representative}. "
+            f"The outer -{suffix} marks direction. The place key retains {new}.")
+
+
+def repair(record, plan, original, *, places=False):
     """Retain literals, links and prior assessments. Add a narrow, positive boundary claim."""
     index = local_index(record)
     evidence, lines = _witness(record["document"], original)
@@ -74,6 +97,10 @@ def repair(record, plan, original):
     blocked = {t["record_id"] for q in record["qualifications"]
                if q["support"] != "well_supported" or "alternatives" in q
                for t in q["targets"]}
+    if places:
+        locations = [p for e in record["entries"] for p in e.get("places") or []]
+        qualified = {t["record_id"] for q in record["qualifications"]
+                     for t in q["targets"] if t["field"] == "/search_form"}
     pending = []
     for item in plan:
         key, old, new, refs, _ = item
@@ -83,7 +110,10 @@ def repair(record, plan, original):
             continue
         require(mention["search_form"] == old and claim not in index and reason not in index,
                 f"{key}: changed key or conflicting assessment ID")
-        text = _reason(item, index, evidence, lines, links, blocked)
+        if places:
+            text = _place(item, index, evidence, locations, blocked, qualified)
+        else:
+            text = _reason(item, index, evidence, lines, links, blocked)
         pending.append((key, old, new, refs, claim, reason, text))
 
     changes = []
@@ -96,3 +126,7 @@ def repair(record, plan, original):
         record["reasoning"].append(dict(id=reason, evidence_refs=refs, premise_refs=[], text=text))
         changes.append(dict(id=key, prior=old, new=new, assessment=claim))
     return changes
+
+
+def place_keys(record, plan, original):
+    return repair(record, plan, original, places=True)

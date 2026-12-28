@@ -213,3 +213,23 @@ class ClassificationTests(unittest.TestCase):
         self.changes = [["wording", "note", "Mixed cattle", "Ox", "q1", "Unrelated rewrite."]]
         with self.assertRaisesRegex(ValueError, "accompanying"):
             self.apply()
+
+    def test_provision_is_not_an_assertion_of_receipt(self):
+        self.role["evidence"] = ["e2"]
+        self.entry.update(evidence=["e2", "e3"], measurements=[dict(id="amount", evidence=["e3"])])
+        self.record["reasoning"] = []
+        change = ["role", "p", "associated_person", "beneficiary", "provision",
+                  "The named bearer closes this provision."]
+        old = deepcopy(self.action)
+        edit, = classifications.provisions(self.record, [change], self.text)
+        self.assertEqual(self.action, old)
+        self.assertEqual(self.role["role"], "beneficiary")
+        q = self.record["qualifications"][-1]
+        self.assertEqual(q["id"], edit["assessment"])
+        self.assertEqual(q["targets"], [dict(record_id="p", field="/role")])
+        self.assertEqual(self.record["reasoning"][0]["evidence_refs"], ["e2", "e3"])
+
+    def test_missing_quantified_provision(self):
+        change = ["role", "p", "associated_person", "beneficiary", "provision", "Assessed."]
+        with self.assertRaisesRegex(ValueError, "quantified"):
+            classifications.provisions(self.record, [change], self.text)

@@ -142,6 +142,27 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.bind()
 
+    def test_external_gap_finding_targets_only_gaps(self):
+        gaps = [dict(id="gap1", reason="not_modeled", evidence=["ev1"]),
+                dict(id="gap2", reason="unprocessed", evidence=["ev2"])]
+        self.record["document"].update(
+            coverage=dict(status="partial", gaps=gaps),
+            evidence=[dict(id=f"ev{i}", spans=[dict(line=i + 1, token_start=0, token_end=1)])
+                      for i in (1, 2)])
+        self.raw = review.encode(self.record)
+        paths = "/document/coverage/gaps/0, /document/coverage/gaps/1"
+        finding = dict(family="external_gap_only", path=paths, span="L2-L3",
+                       issue="Two passages are unavailable", impact="Incomplete comparison",
+                       repair="Keep both gaps pending further evidence.")
+        self.decision.update(verdict="blocked", version_hash=review.digest(self.raw),
+                             findings=[finding])
+        self.assertTrue(review.assessed(self.bind()))
+        for extra in ("/entries/0", "/document/coverage/gaps/0/reason"):
+            with self.subTest(extra=extra):
+                finding["path"] = paths + ", " + extra
+                with self.assertRaisesRegex(ValueError, "non-gap target"):
+                    self.bind()
+
     def test_statuses_are_not_interchangeable(self):
         ledger = dict(current_decision={"version_hash": "v", "reviewer": "x", "id": "d"},
                       current_delivery={"state": "revoked", "version_hash": "v"},

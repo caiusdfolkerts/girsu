@@ -394,14 +394,16 @@ def fresh(reviewer, decision, raw_record_bytes, original_bytes):
             require(verdict == "blocked" and set(checks) == allowed and
                     doc["coverage"]["status"] == "partial", f"{sid} bad external gap review")
             anchors = {ev["id"]: {s["line"] for s in ev["spans"]} for ev in doc["evidence"]}
-            matched = False
+            matched = set()
             for i, gap in enumerate(doc["coverage"]["gaps"]):
-                if f"/document/coverage/gaps/{i}" in paths:
+                path = f"/document/coverage/gaps/{i}"
+                if path in paths:
                     require(gap["evidence"] and all(lines & anchors.get(ref, set())
                             for ref in gap["evidence"]), f"{sid} gap span mismatch")
                     held.add(i)
-                    matched = True
+                    matched.add(path)
             require(matched, f"{sid} missing explicit gap pointer")
+            require(matched == paths, f"{sid} external gap finding includes a non-gap target")
     if held:
         require(len(held) == len(record["document"]["coverage"]["gaps"]) and
                 all(x["family"] == "external_gap_only" for x in findings),

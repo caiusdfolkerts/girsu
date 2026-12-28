@@ -188,7 +188,7 @@ def _blocked(record, measurements, dependencies):
     return blocked
 
 
-def _native_bindings(record, measurements, evidence, errors):
+def _native_bindings(record, measurements, evidence, errors, conditional=None):
     """A native component must have an exact source-local unit witness."""
     known = set(UNITS)
     for measurement in measurements.values():
@@ -208,6 +208,8 @@ def _native_bindings(record, measurements, evidence, errors):
             if (unit not in obj.get("components", {})
                     or evidence is not None and unit != native_term_id(anchors, evidence)):
                 errors.append(f"native_unit_evidence {path}: {unit}")
+            elif conditional is not None and "alternatives" in path:
+                conditional.add(unit)
             else:
                 known.add(unit)
     return known
@@ -244,8 +246,9 @@ def _check_vector(obj, path, known, errors, *, denominator=False, oil_alternativ
         errors.append(f"vocabulary {path}: unknown standard {standard}")
 
 
-def _check_quantities(record, known, evidence, errors):
-    # Include candidate values without treating any alternative as selected.
+def _check_quantities(record, known, evidence, errors, conditional):
+    # Each candidate is checked again with only its own projected bindings.
+    possible = known | conditional
     for path, obj in walk(record):
         if "number" in obj and obj["number"] is not None:
             try:
@@ -260,7 +263,8 @@ def _check_quantities(record, known, evidence, errors):
                 errors.append(f"standard_conflict {path}")
         if "components" not in obj:
             continue
-        _check_vector(obj, path, known, errors, denominator=path[-1:] == ("denominator",))
+        units = possible if "alternatives" in path else known
+        _check_vector(obj, path, units, errors, denominator=path[-1:] == ("denominator",))
 
 
 def _check_term(term, rule, known, literal, targets, errors):
@@ -603,8 +607,9 @@ def validate_accounting(record, evidence_text):
     qualified = {key for key, field in targets}
     dependencies = {}
     try:
-        known = _native_bindings(record, measurements, evidence_text, errors)
-        _check_quantities(record, known, evidence_text, errors)
+        conditional = set()
+        known = _native_bindings(record, measurements, evidence_text, errors, conditional)
+        _check_quantities(record, known, evidence_text, errors, conditional)
         for key, m in measurements.items():
             recipe = m.get("derivation")
             if recipe:

@@ -2,13 +2,15 @@
 
 from . import endpoints, item_words, native, search, temporal
 from .. import (absence, account_repeats, cattle, citations, determinatives, documentary,
-                fragments, operator_context, operator_links, physical, populations, recaps, relationships, subtractions)
+                fragments, operator_context, operator_links, option_accounts, physical,
+                populations, recaps, relationships, subtractions)
 from ..attachments import redundant_items, redundant_mentions, redundant_purposes, redundant_relations
 
 
 def errors(record, original):
     yield from absence.errors(record)
     yield from account_repeats.errors(record)
+    yield from option_accounts.errors(record)
     yield from physical.errors(record, original)
     yield from citations.errors(record)
     yield from redundant_mentions(record)

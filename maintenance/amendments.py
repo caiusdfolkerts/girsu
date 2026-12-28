@@ -17,9 +17,9 @@ from . import (
     lexical, listed_totals, local_designations, local_durations, marker_scope, mass_captions,
     mixed_day_roles, month_boundaries, named_objects, native_terms, nominal_links, oaths,
     office_affiliations, office_codes, office_holders, oil, oil_choices, oil_denominations, oil_portions,
-    opening_grain, operator_context, operator_links, option_rules, ordinals, paired_weights, panel_parties,
-    panel_roles, parallel_offices, parents, party_keys, period_guards, period_introductions, periods,
-    personal_keys, phase_items, physical, place_phrases, portions, posting_dates, predicates,
+    opening_grain, operator_context, operator_links, option_accounts, option_rules, ordinals, paired_weights,
+    panel_parties, panel_roles, parallel_offices, parents, party_keys, period_guards, period_introductions,
+    periods, personal_keys, phase_items, physical, place_phrases, portions, posting_dates, predicates,
     profile_parties, purpose_links, purpose_scope, rate_material, recap_classes, recap_types, recaps,
     receipt_scopes, reference_years, register_heads, repayment_clauses, repeat_use, restatements,
     reused_occurrences, reverse_fragment, reviewed_premises, role_nulls, role_scope, roleanchors,
@@ -118,6 +118,7 @@ def plans():
         paired_weights, register_heads, place_phrases, scope_companions, period_introductions,
         parallel_offices, body_markers, amount_restrictions, contextual_units, feeding_exposures,
         unit_readings, personal_keys,
+        option_accounts,
     )
     passes = [
         ("panel_extensions", recaps.bind_members, decisions_for("panel_extensions", key="target").items()),

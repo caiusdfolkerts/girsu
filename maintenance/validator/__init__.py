@@ -117,11 +117,16 @@ def _qualifications(record, index, evidence, lines):
     errors = []
     targets = defaultdict(list)
     important = []
+    conditional = {obj["id"] for q in record["qualifications"] if "alternatives" in q
+                   for _, obj in walk(q["alternatives"]) if "id" in obj}
     for q in record["qualifications"]:
         if q["support"] in {"ambiguous", "unresolved"} and q["impact"]:
             important.append(q["id"])
         for target in q["targets"]:
             key, pointer = target["record_id"], target["field"]
+            if key in conditional:
+                errors.append(f"candidate-only target {q['id']}: {key}{pointer}")
+                continue
             try:
                 resolve_target(index, target)
             except (KeyError, ValueError) as exc:

@@ -109,7 +109,35 @@ def reclassify(record, plan, original):
     return edits
 
 
-def bind_members(record, plan, original):
+def _survey(lines, order, measures, step):
+    """Match the assessed field heading through the last parcel and grain caption."""
+    start = step["line"]
+    members = [point[0] for point in order[:-1]]
+    last = members[-1]
+    require(start == order[-1][0] and start < members[0]
+            and all(m["adopted"]["dimension"] == "area" for m in measures)
+            and step["kind"] in {"total", "subtotal"}, "expected an area heading")
+    def rows():
+        for i in range(start, len(lines) + 1):
+            line = lines[i - 1]
+            if not line.startswith(("@column ", "@reverse", "@obverse")):
+                yield i, line_tokens(line)
+    physical = rows()
+    _, heading = next(physical)
+    require(heading and heading[0] in {"a-sza3", "a#-sza3"}, "missing field heading")
+    for line in members:
+        i, tokens = next(physical, (None, []))
+        require(i == line and tokens and (tokens[-1] in {"su3", "su3#"}) == (i == last),
+                "missing or extra parcel in survey")
+    _, grain = next(physical, (None, []))
+    require(grain and grain[0] in {"sze-bi", "sze#-bi#", "sze#-bi"}, "missing grain caption")
+
+
+def surveys(record, plan, original):
+    return bind_members(record, plan, original, survey=True)
+
+
+def bind_members(record, plan, original, *, survey=False):
     """Attach the assessed additive panel, independently of numerical agreement."""
     editor = RecordBuilder._for_edit(record, original)
     index = local_index(record)
@@ -119,7 +147,8 @@ def bind_members(record, plan, original):
     for step in plan:
         key, members = step["target"], step["members"]
         host = owners[key]
-        require(key not in claimed and host["kind"] in {"total", "subtotal"} and "membership" not in host,
+        kinds = {"detail"} if survey else {"total", "subtotal"}
+        require(key not in claimed and host["kind"] in kinds and "membership" not in host,
                 f"{key}: changed or already assigned summary")
         require(len(set(members)) == len(members) >= 2 and key not in members
                 and all(owners[m]["part_id"] == host["part_id"]
@@ -131,15 +160,26 @@ def bind_members(record, plan, original):
                 f"{key}: missing value or incompatible accounting axes")
         starts = [index[m["expression"]["terms"][0]["evidence"][0]]["spans"][0] for m in measures]
         order = [(s["line"], s["token_start"], s.get("character_start", 0)) for s in starts]
-        require(order == sorted(order) and order[-2] < order[-1], f"{key}: wrong panel order")
+        if survey:
+            _survey(editor.lines, order, measures, step)
+            require(all(owners[m]["kind"] == "detail" for m in members),
+                    f"{key}: expected individual parcels")
+            host["kind"] = step["kind"]
+        else:
+            require(order == sorted(order) and order[-2] < order[-1], f"{key}: wrong panel order")
         membership = editor.new_id("membership")
         host["membership"] = dict(id=membership, target_measurement_ref=key,
                                   state="complete", member_measurement_ids=members)
         claimed.add(key)
         targets = [dict(record_id=membership, field=path) for path in ("/state", "/member_measurement_ids")]
+        if survey:
+            targets.append(dict(record_id=host["id"], field="/kind"))
         refs = [ref for m in measures for ref in m["evidence"]]
         refs.extend(step["refs"])
         claim = editor.qualify(targets, "well_supported", ["evidence_dependence", "permitted_use"],
                                step["text"], list(dict.fromkeys(refs)), step["premises"])
-        edits.append(dict(id=host["id"], target=key, membership=membership, assessment=claim))
+        edit = dict(id=host["id"], target=key, membership=membership, assessment=claim)
+        if survey:
+            edit.update(prior="detail", result=host["kind"])
+        edits.append(edit)
     return edits

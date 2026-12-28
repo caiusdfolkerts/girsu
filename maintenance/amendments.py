@@ -90,6 +90,9 @@ def plans():
         ("beneficiaries", classifications.provisions, decisions_for("beneficiaries", key=1).items()),
         ("place_keys", case_endings.place_keys, decisions_for("place_keys", key=0).items()),
         ("terminatives", case_endings.repair, decisions_for("terminatives", key=0).items()),
+        ("institutions", case_endings.institutions, decisions_for("institutions", key=0).items()),
+        ("stock", classifications.stock, decisions_for("stock", key=1).items()),
+        ("surveys", recaps.surveys, decisions_for("surveys", key="target").items()),
         ("panels", recaps.bind_members, decisions_for("panels", key="target").items()),
         ("recap_cases", recaps.reclassify, decisions_for("recap_cases", key=0).items()),
     ]

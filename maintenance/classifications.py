@@ -188,3 +188,46 @@ def provisions(record, changes, original):
         for edit in group:
             edit["assessment"] = claim
     return edits
+
+
+def stock(record, plan, original):
+    """Preserve native intake and issue predicates, narrowing only their stage."""
+    editor = RecordBuilder._for_edit(record, original)
+    evidence, _ = _witness(record["document"], original)
+    hosts = {e["action"]["id"]: e for e in record["entries"] if e.get("action")}
+    assessed = {(t["record_id"], t["field"].split("/")[1])
+                for q in record["qualifications"] for t in q["targets"]}
+    groups = {}
+    for kind, key, prior, result, context, reason in plan:
+        host = hosts[key]
+        action = host["action"]
+        label = "mu-kux(DU)" if context in {"incoming_stock", "incoming_context"} else "zi-ga"
+        require(kind == "state" and prior == action["state"] == "source_asserts_completed"
+                and result == "stated" and reason.strip()
+                and action["type"] == ("receipt" if label == "mu-kux(DU)" else "issue")
+                and context in {"incoming_stock", "incoming_context", "shared_stock", "stock_classes"}
+                and not any(i == key or (i, attr) == (host["id"], "action") for i, attr in assessed)
+                and all(p["role"] in {"associated_person", "document_party", "supervisor"}
+                        for p in host.get("participants") or ()), f"{key}: changed or qualified stock stage")
+        phrases = [evidence[ref] for ref in action["evidence"]]
+        require(not {"i3-dab5", "szu ba-ti", "kiszib3"}.intersection(phrases),
+                f"{key}: independent act in stock classification")
+        if context == "stock_classes":
+            require(host["kind"] in {"subtotal", "total"} and len(phrases) == 1
+                    and phrases[0].startswith("szunigin ") and phrases[0].endswith(" zi-ga"),
+                    f"{key}: expected a stock recap")
+        else:
+            require(phrases.count(label) == 1 and (context != "incoming_stock" or phrases == [label])
+                    and host["kind"] in {"group", "detail"}, f"{key}: missing stock caption")
+        groups.setdefault(reason, []).append((key, action, host, context))
+    changes = []
+    for text, rows in groups.items():
+        targets = [dict(record_id=k, field="/state") for k, *_ in rows]
+        refs = [ref for _, a, e, _ in rows for ref in a["evidence"] + e["evidence"]]
+        claim = editor.qualify(targets, "well_supported", ["meaning", "permitted_use"],
+                               text, list(dict.fromkeys(refs)))
+        for key, action, host, context in rows:
+            action["state"] = "stated"
+            changes.append(dict(id=key, field="state", prior="source_asserts_completed",
+                                result="stated", assessment=claim, context=context))
+    return changes

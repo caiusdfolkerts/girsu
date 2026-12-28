@@ -233,3 +233,27 @@ class ClassificationTests(unittest.TestCase):
         change = ["role", "p", "associated_person", "beneficiary", "provision", "Assessed."]
         with self.assertRaisesRegex(ValueError, "quantified"):
             classifications.provisions(self.record, [change], self.text)
+
+    def test_stock_caption_changes_stage_only(self):
+        self.entry.update(kind="detail", evidence=["e3"])
+        self.record["reasoning"] = []
+        change = [*self.changes[0][:4], "shared_stock", "The outlay caption classifies this posting."]
+        prior = deepcopy(self.action)
+        self.role["role"] = "recipient"
+        with self.assertRaisesRegex(ValueError, "stock stage"):
+            classifications.stock(self.record, [change], self.text)
+        self.role["role"] = "associated_person"
+        self.q["targets"].append(dict(record_id="a", field="/state"))
+        with self.assertRaisesRegex(ValueError, "stock stage"):
+            classifications.stock(self.record, [change], self.text)
+        self.q["targets"].pop()
+        self.action["evidence"] = ["e2"]
+        with self.assertRaisesRegex(ValueError, "stock caption"):
+            classifications.stock(self.record, [change], self.text)
+        self.action["evidence"] = prior["evidence"]
+        edit, = classifications.stock(self.record, [change], self.text)
+        self.assertEqual(self.action, dict(prior, state="stated"))
+        claim = self.record["qualifications"][-1]
+        self.assertEqual(edit["assessment"], claim["id"])
+        self.assertEqual(claim["targets"], [dict(record_id="a", field="/state")])
+        self.assertIn("permitted_use", claim["impact"])

@@ -148,3 +148,39 @@ class AssessedPanels(TestCase):
         self.assertIn("rate m1", next(recaps.errors(self.record, self.text)))
         members.remove("m1")
         self.assertFalse(list(recaps.errors(self.record, self.text)))
+
+    def survey(self, end=b"su3", caption=b"sze-bi"):
+        text = (b"&P999998 = Example\n1. a-sza3 2(disz) iku\n2. 4(disz) iku\n@column 2\n"
+                b"1. 5(disz) iku " + end + b"\n2. " + caption + b" 1(asz) gur\n")
+        doc = self.record["document"]
+        doc["source_version"] = dict(bytes=len(text), sha256=digest(text))
+        for i, line in enumerate((2, 3, 5)):
+            first = int(i == 0)
+            doc["evidence"][i]["spans"] = [dict(line=line, token_start=first, token_end=first + 1)]
+            entry = self.record["entries"][i]
+            entry["kind"] = "detail"
+            amount, = entry["measurements"]
+            amount["adopted"] = dict(dimension="area", components=dict(iku=amount["expression"]["terms"][0]["number"]))
+        self.step.update(line=2, target="m1", members=["m2", "m3"], kind="subtotal",
+                         text="The two parcels follow the field heading across the column break.")
+        return text
+
+    def test_survey_boundaries_preserve_a_nonclosing_heading(self):
+        raw = self.survey()
+        before = deepcopy(self.record["entries"])
+        edit, = recaps.surveys(self.record, [self.step], raw)
+        head, *details = self.record["entries"]
+        self.assertEqual(edit["prior"], "detail")
+        self.assertEqual(head["kind"], "subtotal")
+        self.assertEqual(head["membership"]["member_measurement_ids"], ["m2", "m3"])
+        self.assertEqual(head["measurements"], before[0]["measurements"])
+        self.assertEqual(details, before[1:])
+
+    def test_survey_needs_contiguous_parcels_end_and_grain(self):
+        for end, grain, error in [(b"", b"sze-bi", "parcel"), (b"su3", b"udu", "grain")]:
+            with self.assertRaisesRegex(ValueError, error):
+                recaps.surveys(self.record, [self.step], self.survey(end, grain))
+        raw = self.survey()
+        self.step["members"].reverse()
+        with self.assertRaisesRegex(ValueError, "parcel"):
+            recaps.surveys(self.record, [self.step], raw)

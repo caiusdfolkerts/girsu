@@ -146,3 +146,23 @@ class DirectionalPlaces(unittest.TestCase):
         self.plan[0][2] = "sa6"
         with self.assertRaisesRegex(ValueError, "unsupported place"):
             self.apply()
+
+    def test_institution_key_requires_a_supported_source(self):
+        self.text = self.text.replace(b"a-sza3 sa6", b"i3-dub sa6")
+        self.record["document"]["source_version"] = dict(sha256=digest(self.text), bytes=len(self.text))
+        self.place.update(kind="institution", literal="i3-dub sa6-ta", search_form="i3-dub sa6-ta")
+        self.plan[0][1:3] = ["i3-dub sa6-ta", "i3-dub sa6"]
+        self.record["entries"] = [dict(participants=[self.link])]
+        apply = case_endings.institutions
+        with self.assertRaisesRegex(ValueError, "direction"):
+            apply(self.record, self.plan, self.text)
+        self.link["role"] = "source"
+        self.record["qualifications"] = [dict(support="ambiguous",
+                                                targets=[dict(record_id="l", field="/role")])]
+        with self.assertRaisesRegex(ValueError, "direction"):
+            apply(self.record, self.plan, self.text)
+        self.record["qualifications"].clear()
+        edit, = apply(self.record, self.plan, self.text)
+        self.assertEqual(edit["new"], "i3-dub sa6")
+        self.assertEqual(self.place["literal"], "i3-dub sa6-ta")
+        self.assertFalse(apply(self.record, self.plan, self.text))

@@ -66,30 +66,32 @@ def _reason(item, index, evidence, lines, links, blocked):
     return f"{text} Only the final -{suffix} falls outside the lexical key {new}."
 
 
-def _place(item, index, evidence, places, blocked, qualified):
+def _direction(item, index, evidence, endpoints, blocked, qualified, kind):
     key, old, new, refs, representative = item
     obj = index[key]
     anchor, = obj["evidence"]
     span, = index[anchor]["spans"]
-    links = [p for p in places if p["ref"] == key]
-    require(obj["kind"] == "place" and key not in blocked | qualified
+    links = [p for p in endpoints if p["ref"] == key]
+    require(obj["kind"] == kind and key not in blocked | qualified
             and evidence[anchor] == obj["literal"] == conservative_search_form(old) == old
             and "character_start" not in span and refs[0] == anchor,
-            f"{key}: changed or qualified place")
-    role = {"ta": "origin", "sze3": "destination"}.get(old.rsplit("-", 1)[-1])
+            f"{key}: changed or qualified {kind}")
+    roles = {"ta": "source"} if kind == "institution" else {"ta": "origin", "sze3": "destination"}
+    role = roles.get(old.rsplit("-", 1)[-1])
     require(role and links and representative == links[0]["id"]
             and all(p["role"] == role and p["id"] not in blocked for p in links)
             and all(any(old in evidence[x] for x in p["evidence"]) for p in links)
             and set(refs) == {anchor, *(x for x in links[0]["evidence"] if old in evidence[x])},
             f"{key}: changed direction or scope")
     stem, _, suffix = old.rpartition("-")
-    require(new and new == stem and not new.endswith(("-ka", "-ma", "-ta", "-sze3")),
-            f"{key}: unsupported place boundary")
+    excluded = ("-ta", "-sze3") if kind == "institution" else ("-ka", "-ma", "-ta", "-sze3")
+    require(new and new == stem and not new.endswith(excluded),
+            f"{key}: unsupported {kind} boundary")
     return (f"L{span['line']} {old} marks the {role} on {representative}. "
-            f"The outer -{suffix} marks direction. The place key retains {new}.")
+            f"The outer -{suffix} marks direction. The {kind} key retains {new}.")
 
 
-def repair(record, plan, original, *, places=False):
+def repair(record, plan, original, *, endpoint=None):
     """Retain literals, links and prior assessments. Add a narrow, positive boundary claim."""
     index = local_index(record)
     evidence, lines = _witness(record["document"], original)
@@ -97,8 +99,9 @@ def repair(record, plan, original, *, places=False):
     blocked = {t["record_id"] for q in record["qualifications"]
                if q["support"] != "well_supported" or "alternatives" in q
                for t in q["targets"]}
-    if places:
-        locations = [p for e in record["entries"] for p in e.get("places") or []]
+    if endpoint:
+        field = "participants" if endpoint == "institution" else "places"
+        endpoints = [p for e in record["entries"] for p in e.get(field) or []]
         qualified = {t["record_id"] for q in record["qualifications"]
                      for t in q["targets"] if t["field"] == "/search_form"}
     pending = []
@@ -110,8 +113,8 @@ def repair(record, plan, original, *, places=False):
             continue
         require(mention["search_form"] == old and claim not in index and reason not in index,
                 f"{key}: changed key or conflicting assessment ID")
-        if places:
-            text = _place(item, index, evidence, locations, blocked, qualified)
+        if endpoint:
+            text = _direction(item, index, evidence, endpoints, blocked, qualified, endpoint)
         else:
             text = _reason(item, index, evidence, lines, links, blocked)
         pending.append((key, old, new, refs, claim, reason, text))
@@ -129,4 +132,8 @@ def repair(record, plan, original, *, places=False):
 
 
 def place_keys(record, plan, original):
-    return repair(record, plan, original, places=True)
+    return repair(record, plan, original, endpoint="place")
+
+
+def institutions(record, plan, original):
+    return repair(record, plan, original, endpoint="institution")

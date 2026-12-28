@@ -1,4 +1,4 @@
-"""Expose explicitly assessed tablet/envelope correspondence at measurement level.
+"""Expose assessed documentary correspondence at measurement level.
 
 The caller verifies the exact post-selection version before applying a plan.
 These decisions add no inferred correspondence, conversions or merged items.
@@ -30,7 +30,8 @@ def _compatible(left, right, items):
     """Use the accounting validator's supported-reading signatures."""
     if (left["function"] not in {"amount", "rate"}
             or left["function"] != right["function"]
-            or not left["adopted"] or not right["adopted"]):
+            or not left["adopted"] or not right["adopted"]
+            or left["subject_ref"] not in items or right["subject_ref"] not in items):
         return False
     first, second = items[left["subject_ref"]], items[right["subject_ref"]]
     return (first["type_id"] is not None
@@ -66,6 +67,24 @@ def _named_pair(authority, first, second, reason, index, held):
     return left["evidence"] + right["evidence"]
 
 
+def _check_operands(a, b, first, second, items, held, authority, label):
+    require(_compatible(a, b, items)
+            and sum(_compatible(a, m, items) for m in second["measurements"]) == 1
+            and sum(_compatible(m, b, items) for m in first["measurements"]) == 1,
+            f"{label}: incompatible or non-unique correspondence")
+    inputs = {x["id"] for m in (a, b) for _, x in walk(m) if "id" in x}
+    inputs.update(m["subject_ref"] for m in (a, b))
+    inputs.update(m["adopted"].get("population_ref") for m in (a, b))
+    inputs.update(m["adopted"].get("time_basis_ref") for m in (a, b))
+    require(not any(k in inputs and not field.startswith("/attributes/")
+                    for k, field in held)
+            and not any(k in {first["id"], second["id"]}
+                        and field in {"/part_id", "/measurements", "/items"}
+                        for k, field in held)
+            and (authority, "/members") not in held,
+            f"{label}: unresolved correspondence dependency")
+
+
 def repair(record, plan, original=None):
     """Add the pinned measurement pairs and extend their existing assessments.
 
@@ -95,20 +114,7 @@ def repair(record, plan, original=None):
         require((pa["kind"], pb["kind"]) == ("tablet", "envelope")
                 and _local_witness(a, pa, index) and _local_witness(b, pb, index),
                 f"{label}: expected two local witnesses")
-        require(_compatible(a, b, items)
-                and sum(_compatible(a, m, items) for m in second["measurements"]) == 1
-                and sum(_compatible(m, b, items) for m in first["measurements"]) == 1,
-                f"{label}: incompatible or non-unique correspondence")
-        inputs = {x["id"] for m in (a, b) for _, x in walk(m) if "id" in x}
-        inputs.update(m["subject_ref"] for m in (a, b))
-        inputs.update(m["adopted"].get("population_ref") for m in (a, b))
-        require(not any(k in inputs and not field.startswith("/attributes/")
-                        for k, field in held)
-                and not any(k in {first["id"], second["id"]}
-                            and field in {"/part_id", "/measurements", "/items"}
-                            for k, field in held)
-                and (authority, "/members") not in held,
-                f"{label}: unresolved correspondence dependency")
+        _check_operands(a, b, first, second, items, held, authority, label)
         q = index[qid]
         require(q in record["qualifications"] and q["support"] == "well_supported"
                 and "permitted_use" in q["impact"], f"{label}: missing support")

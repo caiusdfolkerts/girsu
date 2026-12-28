@@ -77,8 +77,11 @@ def source_lines(data):
     return lines
 
 
+NUMBERED = re.compile(r"^[ \t]*[0-9]+[A-Za-z'′?]*\.[ \t]*")
+
+
 def line_tokens(line):
-    content = re.sub(r"^[ \t]*[0-9]+[A-Za-z'′?]*\.[ \t]*", "", line)
+    content = NUMBERED.sub("", line)
     return re.findall(r"[^ \t]+", content)
 
 

@@ -178,6 +178,11 @@ class TinyRelease(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Manifest mismatch'):
             self.graph.record(SOURCE)
 
+    def test_checkout_rules_are_in_the_manifest(self):
+        self.write('.gitattributes', b'* -text\n')
+        with self.assertRaisesRegex(ValueError, 'inventory'):
+            self.graph.verify()
+
     def test_inventory_and_manifest_change(self):
         self.graph.verify()
         self.write('docs/new.md', b'not indexed')
@@ -196,8 +201,9 @@ class TinyRelease(unittest.TestCase):
         manifest = json.loads((self.root / 'MANIFEST.json').read_text(encoding='utf-8'))
         files = manifest['files']
         for name in ('../outside', '/absolute', 'data//file', './README.md', 'data/../README.md',
-                     'MANIFEST.json', 'data\\file', files[0]['path']):
-            self.publish(files=files + [dict(files[0], path=name)])
+                     'MANIFEST.json', 'data\\file', 'D:other', 'data/C:file', files[0]['path']):
+            # Keep the size summary valid so it cannot hide a missed path check.
+            self.publish(files=files + [dict(files[0], path=name, bytes=0)])
             with self.subTest(path=name), self.assertRaises(ValueError):
                 self.graph.record(SOURCE)
         self.publish(default_policy_fingerprint='wrong')

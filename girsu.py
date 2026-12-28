@@ -42,7 +42,8 @@ def manifest_paths(root: Path) -> list[str]:
             raise ValueError(f'Unsupported release entry: {path}')
 
     for path in root.iterdir():
-        if (path.name in ('data', 'docs', 'prompts', 'tests', 'maintenance', '.gitignore', 'requirements.txt')
+        if (path.name in ('data', 'docs', 'prompts', 'tests', 'maintenance', '.gitattributes',
+                          '.gitignore', 'requirements.txt')
                 or path.suffix in ('.py', '.md')):
             collect(path)
     return sorted(paths)
@@ -116,7 +117,8 @@ class Graph:
         return self._release
 
     def _path(self, relative):
-        if (not isinstance(relative, str) or not relative or '\\' in relative or '\0' in relative
+        if (not isinstance(relative, str) or not relative or ':' in relative
+                or '\\' in relative or '\0' in relative
                 or any(piece in ('', '.', '..') for piece in relative.split('/'))):
             raise ValueError(f'Invalid release path: {relative!r}')
         path = self.root

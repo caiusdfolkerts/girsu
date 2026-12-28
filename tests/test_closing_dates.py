@@ -67,3 +67,70 @@ class ClosingDateTests(unittest.TestCase):
         closing_dates.measurements(self.record, plan, None)
         self.assertEqual(self.entry["dates"][0]["role"], "document_date")
         self.assertEqual(self.entry["measurements"], [dict(id="measure")])
+
+
+class StatementTests(unittest.TestCase):
+    def setUp(self):
+        self.text = b"1. lot\n2. zi-ga u4 1(disz)-kam\n3. iti month\n$ blank\n"
+        self.plan = [["issue", "d", [2], [2, 3], "The issue closes this dated lot."]]
+        self.issue = dict(id="issue", kind="group", part_id="p", evidence=["issue_line"],
+                          action=dict(id="a", state="source_asserts_completed", type="issue"))
+        self.lot = dict(id="lot", kind="detail", part_id="p", measurements=[dict(id="m")],
+                        dates=[dict(ref="d", role="document_date")])
+        date = dict(id="d", kind="calendar", evidence=["day", "month"])
+        part = dict(id="p", kind="tablet", line_ranges=[dict(start=1, end=5)])
+        evidence = [dict(id=name, spans=[dict(line=line)]) for name, line in
+                    (("issue_line", 2), ("day", 2), ("month", 3))]
+        self.record = dict(document=dict(parts=[part], dates=[date], evidence=evidence),
+                           entries=[self.issue, self.lot], qualifications=[])
+
+    def apply(self):
+        return closing_dates.statements(self.record, self.plan, self.text)
+
+    def test_action_and_closing_day_share_a_line(self):
+        self.apply()
+        self.assertEqual(self.issue["dates"], [dict(id="closing_issue", ref="d",
+                         role="document_date", evidence=["day", "month"])])
+        self.assertEqual(self.issue["action"]["state"], "source_asserts_completed")
+        with self.assertRaises(ValueError):
+            self.apply()
+
+    def test_a_place_statement_does_not_need_an_invented_action(self):
+        del self.issue["action"]
+        self.issue["places"] = [dict(id="origin", role="origin")]
+        self.apply()
+        self.assertNotIn("action", self.issue)
+
+    def test_reject_competing_documentary_scope_or_part(self):
+        self.lot["dates"].append(dict(role="document_date", ref="prior"))
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.lot["part_id"] = "other"
+        with self.assertRaises(ValueError):
+            self.apply()
+
+    def test_reject_undated_posting_and_non_documentary_link(self):
+        self.lot["dates"][0]["role"] = "reference_date"
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.lot.pop("dates")
+        with self.assertRaises(ValueError):
+            self.apply()
+
+    def test_reject_changed_lines_and_later_posting(self):
+        self.text = self.text.replace(b"$ blank", b"4. new clause")
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.plan[0][2] = [1]
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            self.apply()
+
+    def test_disputed_or_empty_statement_is_unchanged(self):
+        self.record["qualifications"] = [dict(support="ambiguous", targets=[dict(record_id="a")])]
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.record["qualifications"] = []
+        del self.issue["action"]
+        with self.assertRaises(ValueError):
+            self.apply()
+        self.assertNotIn("dates", self.issue)

@@ -5,9 +5,9 @@ from pathlib import Path
 
 from . import (
     absence, annotations, attachments, attribution, calendar_deletions, calendar_keys, captions, case_endings, classifications,
-    closing_dates, correspondence, designations, durations, held_spellings, identity_options,
+    closing_dates, correspondence, designations, durations, held_spellings, identity_options, intermediaries,
     item_context, item_holds, jurisdictions, legend_parents, local_designations, native_terms, office_codes, oil,
-    oil_denominations, oil_portions, option_rules, ordinals, periods, rate_material, receipt_scopes, recaps, sealing,
+    oil_denominations, oil_portions, option_rules, ordinals, period_guards, periods, rate_material, receipt_scopes, recaps, sealing,
     subtractions, supplied,
 )
 from .storage import canonical, decisions_for, digest, encode, require
@@ -75,8 +75,8 @@ def plans():
     modules = (
         correspondence, oil, oil_denominations, oil_portions, option_rules,
         durations, case_endings, classifications, attribution, sealing, local_designations, ordinals, calendar_keys,
-        receipt_scopes, held_spellings, item_holds, identity_options, closing_dates, annotations, rate_material,
-        native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods,
+        receipt_scopes, held_spellings, item_holds, identity_options, intermediaries, closing_dates, annotations, rate_material,
+        native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods, period_guards,
         jurisdictions, legend_parents, subtractions, supplied,
     )
     passes = [
@@ -97,6 +97,8 @@ def plans():
         ("custody", captions.custody, decisions_for("custody", key="entry").items()),
         ("time_roles", periods.attachments, decisions_for("time_roles", key=1).items()),
         ("dated_postings", closing_dates.measurements, decisions_for("dated_postings", key=0).items()),
+        ("queried_operands", supplied.queries, decisions_for("queried_operands", key="term").items()),
+        ("context_dates", closing_dates.statements, decisions_for("context_dates", key=0).items()),
         ("closing_links", closing_dates.repair, decisions_for("closing_links", key=0).items()),
         ("balances", classifications.repair, decisions_for("balances", key=1).items()),
         ("marked_offices", office_codes.marked, decisions_for("marked_offices", key=0).items()),

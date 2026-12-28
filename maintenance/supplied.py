@@ -72,3 +72,42 @@ def repair(record, plan, original):
             assessed[target["record_id"], target["field"]].append(dict(id=claim, support="well_supported"))
         edits.append(dict(id=claim, targets=targets, marks=marks))
     return edits
+
+
+def queries(record, plan, original):
+    """Mark queried signs independently of a separate gap in the expression."""
+    index = local_index(record)
+    editor = RecordBuilder._for_edit(record, original)
+    edits = []
+    for step in plan:
+        key = step["term"]
+        term = index[key]
+        m = index[step["measurement"]]
+        hold = dict(record_id=m["id"], field="/adopted")
+        require(m["adopted"] is None and term in m["expression"]["terms"]
+                and any(q["support"] in {"ambiguous", "unresolved"} and hold in q["targets"]
+                        for q in record["qualifications"]),
+                f"{key}: expected an independently held measurement")
+        require(term["number"] is not None and not term.get("deleted")
+                and term["evidence"] == step["refs"] and term["unit"] == step["unit"],
+                f"{key}: changed numeral or unit")
+        targets = []
+        for ref, field, value in step["targets"]:
+            target = dict(record_id=ref, field=field)
+            require(ref == key and field in {"/number", "/unit"} and value is not None
+                    and term[field[1:]] == value and target not in targets
+                    and not any(target in q["targets"] for q in record["qualifications"]),
+                    f"{key}: changed or previously assessed operand")
+            targets.append(target)
+        require(targets and targets[0]["field"] == "/number" and step["text"].strip(),
+                f"{key}: missing assessment")
+        line, first, stop, _, mark = step["mark"]
+        require(mark == "queried" and stop == first + 1 and any(
+            s["line"] == line and s["token_start"] <= first < s["token_end"] and "character_start" not in s
+            for ev in term["evidence"] for s in index[ev]["spans"]), f"{key}: query outside term")
+        marks = _marks(editor, [step["mark"]])
+        refs = list(dict.fromkeys([*term["evidence"], marks[0]["evidence_ref"]]))
+        claim = editor.qualify(targets, "ambiguous", ["meaning", "evidence_dependence", "permitted_use"],
+                               step["text"], refs, reading_marks=marks)
+        edits.append(dict(id=claim, targets=targets, marks=marks))
+    return edits

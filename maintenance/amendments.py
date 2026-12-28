@@ -4,16 +4,17 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    absence, action_nulls, annotations, attachments, attribution, bearers, branch_nulls,
-    calendar_deletions, calendar_keys, caption_assessments, captions, case_endings, citations,
-    classifications, clauses, closing_dates, correspondence, day_roles, designations, documentary,
-    durations, farmer_sources, grain_panels, held_spellings, identity_options, intermediaries,
-    item_codes, item_context, item_holds, item_support, jurisdictions, legend_parents,
-    local_designations, marker_scope, native_terms, oaths, office_codes, office_holders, oil,
-    oil_choices, oil_denominations, oil_portions, option_rules, ordinals, parents, period_guards,
-    periods, portions, rate_material, recaps, receipt_scopes, reverse_fragment, reviewed_premises,
-    role_nulls, sealing, shared_choices, standard_claims, subtractions, supplied, takings,
-    worker_scopes,
+    absence, account_repeats, action_nulls, annotations, attachments, attribution, bearers,
+    boat_replay, branch_nulls, calendar_adoptions, calendar_deletions, calendar_keys,
+    caption_assessments, captions, case_endings, citations, classifications, clauses,
+    closing_dates, correspondence, day_roles, designations, documentary, durations, farmer_sources,
+    grain_panels, held_spellings, identity_options, intermediaries, item_codes, item_context,
+    item_holds, item_support, jurisdictions, legend_parents, lexical, local_designations,
+    marker_scope, native_terms, oaths, office_codes, office_holders, oil, oil_choices,
+    oil_denominations, oil_portions, option_rules, ordinals, parents, period_guards, periods,
+    physical, portions, rate_material, recap_classes, recaps, receipt_scopes, reference_years, reverse_fragment,
+    reviewed_premises, role_nulls, sealing, shared_choices, standard_claims, stock_panels,
+    subtractions, supplied, takings, worker_scopes,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -86,9 +87,14 @@ def plans():
         branch_nulls, role_nulls, action_nulls, shared_choices, oaths, citations, item_codes, bearers,
         farmer_sources, office_holders, oil_choices, standard_claims,
         parents, portions, reviewed_premises, reverse_fragment, worker_scopes,
-        caption_assessments, item_support,
+        caption_assessments, item_support, account_repeats, boat_replay, calendar_adoptions,
+        lexical, physical, reference_years, stock_panels,
     )
     passes = [
+        ("recap_classes", recap_classes.repair, recap_classes.decisions().items()),
+        ("context_notes", citations.context, decisions_for("context_notes", key=0).items()),
+        ("reviewed_keys", case_endings.reviewed_keys, decisions_for("reviewed_keys", key=0).items()),
+        ("stock_more", classifications.stock, decisions_for("stock_more", key=1).items()),
         ("closing_evidence", citations.context, decisions_for("closing_evidence", key=0).items()),
         ("item_unknown", item_holds.repair, decisions_for("item_unknown", key="claim").items()),
         ("lost", absence.losses, decisions_for("lost", key=0).items()),

@@ -94,6 +94,28 @@ def redundant_items(record):
                     break
 
 
+def redundant_relations(record):
+    """Match only identical native assertions with no independent use of the copy."""
+    captions = [r for r in record["relations"] if r["type"] == "unclassified"]
+    if len(captions) < 2 or not (groups := _copies(captions)):
+        return
+    uses = Counter(_strings(record))
+    for keys in groups:
+        # Distinct qualifications can express different readings of one phrase.
+        # Preserve every used ID, including references in inactive branches.
+        keep = next((k for k in keys if uses[k] > 1), keys[0])
+        for key in keys:
+            if key != keep and uses[key] == 1:
+                yield [key, keep]
+
+
+def remove_redundant_relations(record, plan, original):
+    require(plan and plan == list(redundant_relations(record)), "changed or independently used relation")
+    retired = {k for k, _ in plan}
+    record["relations"] = [r for r in record["relations"] if r["id"] not in retired]
+    return [dict(id=k, retained=keep) for k, keep in plan]
+
+
 def share(record):
     """Reuse exact copies whose only references are separate, like-role entry links."""
     document = record["document"]

@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from maintenance import operator_links
 from maintenance.author import RecordBuilder
-from maintenance.validator import local_index
+from maintenance.validator import local_index, publication
 
 
 class OperatorLinksTests(TestCase):
@@ -22,6 +22,14 @@ class OperatorLinksTests(TestCase):
                  terms=[b.term([first], "count"), b.term([second], "count", "subtract")])])
         b.coverage("complete")
         return b
+
+    def test_publication_requires_the_sign_on_the_operand(self):
+        b = self.fixture()
+        step, = operator_links.candidates(b.record, b.original)
+        issue = step["term"] + ": retain the written la2 in the subtrahend evidence"
+        self.assertIn(issue, list(publication.errors(b.record, b.original)))
+        operator_links.repair(b.record, [step], b.original)
+        self.assertNotIn(issue, list(publication.errors(b.record, b.original)))
 
     def test_exact_operator_and_measurement(self):
         for full in (True, False):

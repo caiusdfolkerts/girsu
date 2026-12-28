@@ -308,3 +308,39 @@ class MarkedEndingTests(unittest.TestCase):
         self.record["qualifications"].append(dict(id="hold", targets=[dict(record_id="m", field="/search_form")]))
         with self.assertRaisesRegex(ValueError, "assessed"):
             case_endings.exact(self.record, self.plan, self.raw)
+
+
+class RestoredFieldTests(unittest.TestCase):
+    def setUp(self):
+        self.raw = b"&P000001 = Test\n1. a-sza3 du6\n2. a-sza3 du6\n3. a-[sza3 du6]\n"
+        anchors = [dict(id=key, spans=[dict(line=line, token_start=start, token_end=2)])
+                   for key, line, start in (("l1", 2, 0), ("n1", 2, 1),
+                                            ("l2", 3, 0), ("n2", 3, 1), ("l3", 4, 0))]
+        doc = dict(source_id="P000001", source_version=dict(bytes=len(self.raw), sha256=digest(self.raw)),
+                   evidence=anchors)
+        places = [dict(id=key, kind="place", search_form="du6", literal="du6", evidence=[ref])
+                  for key, ref in [("m1", "n1"), ("m2", "n2")]]
+        places.append(dict(id="m3", kind="place", search_form="a-sza3 du6",
+                           literal="a-[sza3 du6]", evidence=["l3"]))
+        q = dict(id="q", support="well_supported", reasoning_ref="note",
+                 targets=[dict(record_id="m3", field="/search_form")],
+                 reading_marks=[dict(condition="restored", evidence_ref="l3")])
+        note = dict(id="note", evidence_refs=["l1", "l2", "l3"], text="Parallel field phrase.")
+        self.record = dict(document=doc, mentions=places, qualifications=[q], reasoning=[note])
+        self.plan = [["m3", "q", [["m1", "l1"], ["m2", "l2"]], "Same field boundary."]]
+
+    def test_existing_restoration_keeps_evidence_and_literal(self):
+        old = deepcopy(self.record)
+        case_endings.field_name(self.record, self.plan, self.raw)
+        old["mentions"][2]["search_form"] = "du6"
+        old["reasoning"][0]["text"] += " Same field boundary."
+        self.assertEqual(self.record, old)
+
+    def test_held_or_different_word(self):
+        for obj, change in [(self.record["qualifications"][0], dict(support="ambiguous")),
+                            (self.record["mentions"][1], dict(search_form="a-sza3 du6"))]:
+            old = obj.copy()
+            obj.update(change)
+            with self.assertRaises(ValueError):
+                case_endings.field_name(self.record, self.plan, self.raw)
+            obj.update(old)

@@ -1,13 +1,14 @@
 """Additional checks for new submissions and selected versions."""
 
 from . import endpoints, item_words, native, search, temporal
-from .. import (absence, cattle, determinatives, documentary, fragments, populations,
+from .. import (absence, cattle, citations, determinatives, documentary, fragments, populations,
                 recaps, relationships, subtractions)
 from ..attachments import redundant_items, redundant_mentions, redundant_purposes
 
 
 def errors(record, original):
     yield from absence.errors(record)
+    yield from citations.errors(record)
     yield from redundant_mentions(record)
     yield from redundant_items(record)
     yield from redundant_purposes(record)

@@ -67,6 +67,7 @@ The [publication checks](../maintenance/validator/publication.py) add requiremen
 | Diagnostic or check | What to inspect |
 | --- | --- |
 | `null_reason without a null target` | A reason for absence must apply to a withheld value. The [absence check](../maintenance/absence.py) looks for nulls in the targeted fields, including nested values. An entirely positive target can still have an assessment of uncertainty. |
+| `empty reasoning` | An inherited heading alone supplies no explanation. Inspect the specific claim and cite its actual evidence. |
 | `duplicate mention occurrence`, `duplicate purpose links` | Compare physical anchors and attachment scope. Equal spellings on different lines remain distinct occurrences. |
 | `incompatible ... endpoints` | Check the entity kinds on both ends of a typed relation, including options that change a kind, relation type or endpoint. A withheld kind remains open. |
 | `no readable lexical component`, `attested determinative omitted` | Compare the search key with the selected literal. A loss-only string supplies no name. Preserve the supported determinative in a complete key. |

@@ -300,6 +300,39 @@ def _publish(record, index, pending):
     return changes
 
 
+def field_name(record, plan, original):
+    """Match the extent of a restored field key to its intact local parallels."""
+    index = local_index(record)
+    evidence, _ = _witness(record["document"], original)
+    (key, claim, parallels, text), = plan
+    mention, q = index[key], index[claim]
+    reason = index[q["reasoning_ref"]]
+    old = mention["search_form"]
+    prefix, _, new = old.partition(" ")
+    anchor, = mention["evidence"]
+    require(prefix == "a-sza3" and new and mention["kind"] == "place"
+            and mention["literal"] == evidence[anchor] and conservative_search_form(evidence[anchor]) == old
+            and q["support"] == "well_supported" and "alternatives" not in q
+            and q["targets"] == [dict(record_id=key, field="/search_form")]
+            and any(m["condition"] == "restored" and m["evidence_ref"] == anchor
+                    for m in q["reading_marks"])
+            and reason["evidence_refs"] == [ref for _, ref in parallels] + [anchor] and text.strip(),
+            f"{key}: changed field evidence")
+    lines = set()
+    for other, ref in parallels:
+        exemplar = index[other]
+        span, = index[ref]["spans"]
+        part, = index[exemplar["evidence"][0]]["spans"]
+        require(exemplar["kind"] == "place" and exemplar["search_form"] == exemplar["literal"] == new
+                and evidence[ref] == old and part == dict(span, token_start=span["token_start"] + 1),
+                f"{key}: changed intact field parallel")
+        lines.add(span["line"])
+    require(len(lines) >= 2, f"{key}: missing independent parallels")
+    mention["search_form"] = new
+    reason["text"] += " " + text
+    return [dict(id=key, prior=old, new=new, assessment=claim, basis=text)]
+
+
 def place_keys(record, plan, original):
     return repair(record, plan, original, endpoint="place")
 

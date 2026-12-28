@@ -5,10 +5,10 @@ from pathlib import Path
 
 from . import (
     absence, action_nulls, annotations, attachments, attribution, branch_nulls, calendar_deletions,
-    calendar_keys, captions, case_endings, classifications,
+    calendar_keys, captions, case_endings, citations, classifications,
     clauses, closing_dates, correspondence, day_roles, designations, documentary, durations, grain_panels, held_spellings,
     identity_options, intermediaries,
-    item_context, item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms, office_codes, oil,
+    item_context, item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms, oaths, office_codes, oil,
     oil_denominations, oil_portions, option_rules, ordinals, period_guards, periods, rate_material, receipt_scopes, recaps, sealing,
     role_nulls, shared_choices, subtractions, supplied, takings,
 )
@@ -80,7 +80,7 @@ def plans():
         receipt_scopes, held_spellings, item_holds, identity_options, intermediaries, closing_dates, annotations, rate_material,
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods, period_guards,
         jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied, takings,
-        branch_nulls, role_nulls, action_nulls, shared_choices,
+        branch_nulls, role_nulls, action_nulls, shared_choices, oaths, citations,
     )
     passes = [
         ("lost", absence.losses, decisions_for("lost", key=0).items()),
@@ -95,6 +95,7 @@ def plans():
         ("speakers", clauses.speakers, decisions_for("speakers", key="entry").items()),
         ("beneficiaries", classifications.provisions, decisions_for("beneficiaries", key=1).items()),
         ("place_keys", case_endings.place_keys, decisions_for("place_keys", key=0).items()),
+        ("field_name", case_endings.field_name, decisions_for("field_name", key=0).items()),
         ("exact_endings", case_endings.exact, decisions_for("exact_endings", key=0).items()),
         ("terminatives", case_endings.repair, decisions_for("terminatives", key=0).items()),
         ("institutions", case_endings.institutions, decisions_for("institutions", key=0).items()),

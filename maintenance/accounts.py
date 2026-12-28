@@ -118,7 +118,10 @@ def evaluate_recipe(recipe, measurements, memberships):
         raise ValueError("unimplemented conversion")
     if operation == "sum_members" and memberships[recipe["membership_id"]]["state"] != "complete":
         return None
-    inputs = [measurements[key] for key in recipe_inputs(recipe, memberships)]
+    operands = recipe_inputs(recipe, memberships)
+    if operation in {"add", "sum_members"} and len(operands) != len(set(operands)):
+        raise ValueError("duplicate additive operand")
+    inputs = [measurements[key] for key in operands]
     values = [m["adopted"] for m in inputs]
     if not values or any(value is None for value in values):
         return None
@@ -193,7 +196,7 @@ def _native_bindings(record, measurements, evidence, errors):
         bindings = [(term["unit"], term["unit_evidence"])
                     for term in expression.get("terms", []) if "unit_evidence" in term]
         for unit, anchors in bindings:
-            if unit is None or unit != native_term_id(anchors, evidence):
+            if unit is None or evidence is not None and unit != native_term_id(anchors, evidence):
                 errors.append(f"native_unit_evidence {measurement['id']}: {unit}")
             else:
                 known.add(unit)
@@ -202,7 +205,8 @@ def _native_bindings(record, measurements, evidence, errors):
         if not isinstance(bindings, dict):
             continue
         for unit, anchors in bindings.items():
-            if unit not in obj.get("components", {}) or unit != native_term_id(anchors, evidence):
+            if (unit not in obj.get("components", {})
+                    or evidence is not None and unit != native_term_id(anchors, evidence)):
                 errors.append(f"native_unit_evidence {path}: {unit}")
             else:
                 known.add(unit)
@@ -222,6 +226,24 @@ def _check_dimension(quantity, path, errors, *, oil_alternatives=False):
         errors.append(f"ratio_dimension {path}")
 
 
+def _check_vector(obj, path, known, errors, *, denominator=False, oil_alternatives=False):
+    for unit, number in obj["components"].items():
+        try:
+            if not exact_rational(number):
+                if len(obj["components"]) > 1:
+                    errors.append(f"zero_component {path}: {unit}")
+                elif denominator:
+                    errors.append(f"rate_zero_denominator {path}")
+        except ValueError as exc:
+            errors.append(f"rational {path}: {exc}")
+        if unit not in known:
+            errors.append(f"vocabulary {path}: unbound {unit}")
+    _check_dimension(obj, path, errors, oil_alternatives=oil_alternatives)
+    standard = obj["standard_ref"]
+    if standard is not None and standard not in STANDARDS:
+        errors.append(f"vocabulary {path}: unknown standard {standard}")
+
+
 def _check_quantities(record, known, evidence, errors):
     # Include candidate values without treating any alternative as selected.
     for path, obj in walk(record):
@@ -238,18 +260,7 @@ def _check_quantities(record, known, evidence, errors):
                 errors.append(f"standard_conflict {path}")
         if "components" not in obj:
             continue
-        for unit, number in obj["components"].items():
-            try:
-                if not exact_rational(number) and len(obj["components"]) > 1:
-                    errors.append(f"zero_component {path}: {unit}")
-            except ValueError as exc:
-                errors.append(f"rational {path}: {exc}")
-            if unit not in known:
-                errors.append(f"vocabulary {path}: unbound {unit}")
-        _check_dimension(obj, path, errors)
-        standard = obj["standard_ref"]
-        if standard is not None and standard not in STANDARDS:
-            errors.append(f"vocabulary {path}: unknown standard {standard}")
+        _check_vector(obj, path, known, errors, denominator=path[-1:] == ("denominator",))
 
 
 def _check_term(term, rule, known, literal, targets, errors):
@@ -376,8 +387,6 @@ def _check_measurement(measurement, items, measurements, memberships, known,
         denominator = adopted["denominator"]
         _check_standard(measurement, denominator, evidence, spans, errors)
         _check_ratio(measurement, denominator, targets, evidence, errors)
-        if not any(exact_rational(value) for value in denominator["components"].values()):
-            errors.append(f"rate_zero_denominator {key}")
     if recipe:
         actual = (*_axis(quantity), quantity["components"])
     else:

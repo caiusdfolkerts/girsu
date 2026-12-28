@@ -48,6 +48,27 @@ class Alternatives(unittest.TestCase):
         problems = validate_alternatives(record)
         self.assertTrue(any(problem["reason"] == "candidate_type" for problem in problems))
 
+    def test_candidate_rate_denominator(self):
+        record = self.record("P133012")
+        index = local_index(record)
+        option = index["opt4"]
+        rate = option["assignments"][2]["value"]
+        rate["denominator"]["components"]["count"] = "0"
+        self.assertTrue(any("rate_zero_denominator" in d["detail"]
+                            for d in validate_alternatives(record)))
+        rate["denominator"]["components"]["count"] = "1"
+        index["measure2"].update(function="rate", adopted=rate)
+        index["q12"]["alternatives"].update(options=[option], exhaustive=False)
+        for field, value, message in (("components", {"count": "0"}, "rate_zero_denominator"),
+                                      ("components", {"bushel": "1"}, "unbound bushel"),
+                                      ("components", {"atf:phantom": "1"}, "unbound atf:phantom"),
+                                      ("components", {"gur": "0", "ban2": "1"}, "zero_component"),
+                                      ("standard_ref", "invented", "unknown standard")):
+            target = dict(record_id="measure2", field="/adopted/denominator/" + field)
+            index["q12"]["targets"] = [target]
+            option["assignments"] = [dict(target=target, value=value)]
+            self.assertTrue(any(message in d["detail"] for d in validate_alternatives(record)))
+
     def test_assignment_target_and_nonmutation(self):
         record = self.record("P135669")
         option = local_index(record)["option1"]

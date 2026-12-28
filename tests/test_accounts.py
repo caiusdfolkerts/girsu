@@ -124,6 +124,14 @@ class AccountingTests(unittest.TestCase):
         values["b"]["adopted"] = None
         self.assertIsNone(evaluate_recipe(recipe, values, memberships))
 
+    def test_one_input_cannot_be_added_to_itself(self):
+        values = {"n": amount(native("count", {"count": "5"}), "flock")}
+        recipe = {"operation": "add", "input_measurement_ids": ["n", "n"]}
+        with self.assertRaisesRegex(ValueError, "duplicate additive operand"):
+            evaluate_recipe(recipe, values, {})
+        recipe["operation"] = "subtract"
+        self.assertEqual(evaluate_recipe(recipe, values, {})[-1], {"count": "0"})
+
     def test_rate_and_ratio(self):
         values = {
             "n": amount(native("count", {"count": "5"}), "flock"),

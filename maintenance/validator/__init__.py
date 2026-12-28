@@ -171,6 +171,11 @@ def _null_errors(record, targets):
             relative = path[len(parent):] + (field,)
             pointer = "/" + "/".join(map(str, relative))
             claims = targets.get((owner, pointer))
+            # A geometric rate may have no applicable population. Preserve
+            # qualification requirements for any explicitly disputed endpoint.
+            if (field == "population_ref" and not claims
+                    and obj["denominator"]["dimension"] in {"length", "area", "volume"}):
+                continue
             if not claims and len(relative) > 1:
                 claims = targets.get((owner, "/" + relative[0]))
             # Historical V1 allows a withheld measurement to qualify a missing

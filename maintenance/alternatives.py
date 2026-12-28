@@ -69,11 +69,12 @@ def _project(record, qualification, option):
 def _candidate_errors(clone, targets, evidence, qualification):
     """Check population endpoints and expression caches of affected measurements."""
     from .accounts import (
-        _check_dimension, _check_ratio, _check_standard, _check_terms, _qualifications,
-        expression_components,
+        UNITS, _check_ratio, _check_standard, _check_terms, _check_vector,
+        _native_bindings, _qualifications, expression_components,
     )
 
     index = local_index(clone)
+    known = UNITS
     assessments = _qualifications(clone)
     spans = {a["id"]: a["spans"] for a in clone["document"]["evidence"]}
     subjects = {entry["id"] for entry in clone["entries"] if entry["kind"] == "group"}
@@ -94,7 +95,7 @@ def _candidate_errors(clone, targets, evidence, qualification):
             yield from errors
             if not value:
                 continue
-            if (key, "/adopted") in targets or (key, "/adopted/population_ref") in targets:
+            if replaced or (key, "/adopted") in targets or (key, "/adopted/population_ref") in targets:
                 population = value.get("population_ref")
                 if population is not None and population not in subjects:
                     yield f"{key}/adopted/population_ref: expected item or group, got {population!r}"
@@ -102,8 +103,8 @@ def _candidate_errors(clone, targets, evidence, qualification):
             errors = []
             # The option can complete one scalar slot in an otherwise existing
             # vector. Check the resulting dimension and standard as a whole.
-            affected = any(owner == key and path.startswith("/adopted")
-                           for owner, path in targets)
+            affected = replaced or any(owner == key and path.startswith("/adopted")
+                                       for owner, path in targets)
             dimensions = {a["value"] for opt in qualification["alternatives"]["options"]
                           for a in opt["assignments"]
                           if a["target"] == {"record_id": key, "field": "/adopted/dimension"}}
@@ -112,9 +113,12 @@ def _candidate_errors(clone, targets, evidence, qualification):
                                 and quantity["components"].keys() == {"gin2"})
             for part in (quantity, value.get("denominator")):
                 if part:
-                    for number in part["components"].values():
-                        exact_rational(number)
-                    _check_dimension(part, key, errors, oil_alternatives=oil_alternatives and part is quantity)
+                    if known is UNITS and not part["components"].keys() <= known.keys():
+                        measures = {m["id"]: m for e in clone["entries"]
+                                    for m in e.get("measurements") or []}
+                        known = _native_bindings(clone, measures, evidence, errors)
+                    _check_vector(part, key, known, errors, denominator=part is not quantity,
+                                  oil_alternatives=oil_alternatives and part is quantity)
                     if affected:
                         _check_standard(measure, part, evidence, spans, errors)
                         _check_ratio(measure, part, assessments, evidence, errors)

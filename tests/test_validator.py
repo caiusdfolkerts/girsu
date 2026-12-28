@@ -97,6 +97,15 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(validate(self.record, ORIGINAL, **kwargs), [])
         self.assertEqual(before, self.record)
 
+    def test_inapplicable_geometric_population(self):
+        measure = self.entry["measurements"][0]
+        denominator = dict(dimension="area", components={"sar": "1"}, standard_ref=None)
+        measure.update(function="rate", adopted=dict(numerator=measure["adopted"],
+                                                     denominator=denominator, population_ref=None))
+        self.passes()
+        denominator.update(dimension="count", components={"count": "1"})
+        self.fails("missing null qualification m/adopted/population_ref")
+
     def test_exact_source(self):
         self.passes()
         self.fails("SHA-256", ORIGINAL.replace(b"udu", b"udu#"))

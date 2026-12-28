@@ -64,3 +64,25 @@ def repair(record, raw, original):
                             result=kind, reason=reason))
     require(len(changes) == len(plan[1]), f"{sid}: missing summary entry")
     return changes
+
+
+def reclassify(record, plan, original):
+    """Use a reviewed spelling and location, including worker-day recaps."""
+    _, lines = _witness(record["document"], original)
+    entries = {entry["id"]: entry for entry in record["entries"]}
+    spans = {ev["id"]: ev["spans"] for ev in record["document"]["evidence"]}
+    edits = []
+    for key, line, marker, mid, kind, reason in plan:
+        entry = entries[key]
+        require(entry["kind"] == "detail" and kind in {"subtotal", "total"} and reason.strip()
+                and marker in {"szunigin", "szu-nigin2", "szunigin2", "[szunigin]", "szunigin#"}
+                and 1 <= line <= len(lines) and line_tokens(lines[line - 1])[:1] == [marker],
+                f"{key}: changed recap reading")
+        measure = next((m for m in entry.get("measurements") or () if m["id"] == mid), None)
+        require(measure and measure["adopted"] and measure["function"] in {"amount", "relative_work"}
+                and any(s["line"] == line for ref in measure["evidence"] for s in spans[ref]),
+                f"{key}: expected a quantified summary")
+        entry["kind"] = kind
+        edits.append(dict(id=key, line=line, marker=marker, measurement=mid,
+                          prior="detail", result=kind, reason=reason))
+    return edits

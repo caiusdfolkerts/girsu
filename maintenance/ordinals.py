@@ -9,8 +9,9 @@ from functools import cache
 from pathlib import Path
 import re
 
-from .storage import canonical, encode, require
+from .storage import canonical, decisions_for, encode, require
 from .validator import _witness, extract_evidence, local_index
+from .validator.common import line_tokens
 
 
 @cache
@@ -29,14 +30,25 @@ def decisions():
     return pins
 
 
+def year_decisions():
+    """Keep distinct predecessor pins for earlier and later readings of one source."""
+    pins = decisions_for("year_occurrences", key="target")
+    for sid, (_, readings) in pins.items():
+        require(all("formula" in d for d in readings)
+                and len({(d["line"], d["start"]) for d in readings}) == len(readings),
+                f"{sid}: conflicting calendar ordinal decision")
+    return pins
+
+
 def _check_literal(d, lines):
     literal, value = d["literal"], d["value"]
     span = dict(line=d["line"], token_start=d["start"],
                 token_end=d["start"] + len(literal.split()))
     require(extract_evidence(dict(spans=[span]), lines) == literal,
             f"{d['target']}: ordinal evidence changed")
-    if "basis" in d:
+    if "basis" in d or "review" in d:
         require("formula" in d and value == "9"
+                and not ("basis" in d and "review" in d)
                 and re.fullmatch(r"a-ra2 1\(u\) la2 1\(disz(?:@t)?\)-kam(?:-asz)?", literal),
                 "expected the assessed ten-less-one calendar expression")
     else:
@@ -56,7 +68,29 @@ def _supported(q):
     return q["support"] == "well_supported" and "alternatives" not in q and "null_reason" not in q
 
 
-def _calendar(record, date, d, bound, index, literals):
+def _reviewed_subtraction(record, d, bound, literals, lines):
+    """A fresh assessment requires a complete, unmarked, independently anchored formula."""
+    key, formula = d["target"], d["formula"]
+    require(len(bound) == 1, f"{key}: expected one ordinal anchor")
+    text = " ".join(line_tokens(lines[d["line"] - 1]))
+    require(literals[bound[0]] in (formula, "mu " + formula)
+            and text in (formula, "mu " + formula)
+            and re.fullmatch(r"mu (?:us2-sa )?si-mu-\S+ (?:lu-lu-\S+ )?"
+                             r"a-ra2 1\(u\) la2 1\(disz(?:@t)?\)-kam(?:-asz)? ba-(?:a-)?hul", text)
+            and not re.search(r"[\[\]#?*!<>]", text)
+            and text.count("a-ra2") == 1
+            and sum(bool(date.get("year_formula")) for date in record["document"]["dates"]) == 1,
+            f"{key}: expected one intact year formula")
+    require(isinstance(d["review"], str) and "ninth" in d["review"]
+            and d["literal"] in d["review"]
+            and not any(a["target"]["record_id"] == key
+                        for q in record["qualifications"]
+                        for option in q.get("alternatives", {}).get("options", ())
+                        for a in option["assignments"]),
+            f"{key}: missing review or competing calendar interpretation")
+
+
+def _calendar(record, date, d, bound, index, literals, lines):
     key, formula = d["target"], d["formula"]
     require(date["kind"] == "calendar" and date.get("year_formula") == formula
             and d["literal"] in formula and any(formula in literals[k] for k in bound),
@@ -69,6 +103,8 @@ def _calendar(record, date, d, bound, index, literals):
         require(any(q["reasoning_ref"] == prior for q in linked)
                 and any(d["literal"] in literals.get(k, "") for k in index[prior]["evidence_refs"]),
                 f"{key}: no prior supported subtraction reading")
+    elif "review" in d:
+        _reviewed_subtraction(record, d, bound, literals, lines)
 
 
 def _posting(record, entry, rel, d, bound, literals):
@@ -128,7 +164,7 @@ def repair(record, plan, original):
         require(owner, f"{key}: missing ordinal relation")
         bound = _bound(index, owner, span)
         if calendar:
-            _calendar(record, host, d, bound, index, literals)
+            _calendar(record, host, d, bound, index, literals, lines)
             moves = []
         else:
             moves = _posting(record, host, owner, d, bound, literals)
@@ -146,12 +182,14 @@ def repair(record, plan, original):
                 target.update(record_id=key, field="/occurrence/value")
             record["relations"].remove(owner)
             change["prior_relation"] = owner
-        if "basis" in d:
+        if "basis" in d or "review" in d:
             reason, claim = "ordinal_reason_" + key, "ordinal_claim_" + key
             require(reason not in index and claim not in index, f"{key}: ordinal assessment collision")
             note = (f"The year formula {d['formula']} marks the occasion with {d['literal']}. "
                     "The written la2 subtracts one from ten, giving the ninth occurrence "
                     "inside the formula. This supplies no regnal year or transaction count.")
+            if "review" in d:
+                note = d["review"]
             record["reasoning"].append(dict(id=reason, evidence_refs=[anchor, *bound],
                                             premise_refs=[], text=note))
             record["qualifications"].append(dict(

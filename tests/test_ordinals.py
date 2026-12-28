@@ -97,3 +97,37 @@ class OrdinalTests(TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             ordinals.repair(self.record, [self.direct], self.text + b"\n")
         self.assertEqual(raw, encode(self.record))
+
+    def test_new_review_binds_the_written_occasion_to_the_formula(self):
+        self.record["document"]["dates"].pop(0)
+        self.record["qualifications"].pop()
+        self.record["reasoning"].pop()
+        step = self.ninth.copy()
+        step.pop("basis")
+        step["review"] = f"The written {step['literal']} gives the ninth occasion."
+        original = deepcopy(self.record)
+        for invalid in [dict(step, review=""), dict(step, value="10"),
+                        dict(step, review="A ninth occurrence."), dict(step, basis="basis")]:
+            with self.assertRaises(ValueError):
+                ordinals.repair(self.record, [invalid], self.text)
+        self.assertEqual(self.record, original)
+        ordinals.repair(self.record, [step], self.text)
+        date, = self.record["document"]["dates"]
+        self.assertEqual(date["year_formula"], step["formula"])
+        self.assertEqual(date["occurrence"], dict(value="9", evidence=["ordinal_d2"]))
+        self.assertEqual(self.record["reasoning"][-1]["text"], step["review"])
+        self.assertEqual(self.record["reasoning"][-1]["evidence_refs"], ["ordinal_d2", "c"])
+        self.assertEqual(self.record["entries"], original["entries"])
+        self.assertEqual(self.record["relations"], original["relations"])
+
+    def test_fresh_review_rejects_multiple_and_marked_formulas(self):
+        step = self.ninth.copy()
+        step.pop("basis")
+        step["review"] = f"The written {step['literal']} gives the ninth occasion."
+        with self.assertRaisesRegex(ValueError, "one intact"):
+            ordinals.repair(self.record, [step], self.text)
+        self.record["document"]["dates"].pop(0)
+        marked = self.text.rstrip() + b"#\n"
+        self.record["document"]["source_version"] = dict(bytes=len(marked), sha256=digest(marked))
+        with self.assertRaisesRegex(ValueError, "one intact"):
+            ordinals.repair(self.record, [step], marked)

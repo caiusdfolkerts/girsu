@@ -51,3 +51,18 @@ class RecapTests(TestCase):
             self.entry["id"] = "other"
             with self.assertRaisesRegex(ValueError, "missing summary"):
                 recaps.repair(self.record, self.raw, self.text)
+
+    def test_scoped_recap_requires_its_own_amount_and_exact_marker(self):
+        plan = [["e", 2, "szunigin", "a", "subtotal", "This class precedes the final total."]]
+        for field, value in (("adopted", None), ("function", "rate"), ("id", "other")):
+            self.amount.update(adopted={"components": {"count": "4"}}, function="amount", id="a")
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "quantified summary"):
+                self.amount[field] = value
+                recaps.reclassify(self.record, plan, self.text)
+        self.amount["id"] = "a"
+        with self.assertRaisesRegex(ValueError, "recap reading"):
+            recaps.reclassify(self.record, [["e", 2, "szunigin2", *plan[0][3:]]], self.text)
+        before = deepcopy(self.record)
+        before["entries"][0]["kind"] = "subtotal"
+        recaps.reclassify(self.record, plan, self.text)
+        self.assertEqual(self.record, before)

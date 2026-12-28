@@ -34,6 +34,38 @@ class CaseEndingTests(unittest.TestCase):
         }
         self.plan = [["m1", "tul2-ta-ta", "tul2-ta", ["name", "source"], "source:link"]]
 
+    def test_explicit_decision_preserves_a_reading_hold(self):
+        target = dict(record_id="m1", field="/search_form")
+        q = dict(id="q1", support="ambiguous", targets=[target], reasoning_ref="why")
+        reason = dict(id="why", text="The spelling is uncertain.", evidence_refs=["name"])
+        self.record["qualifications"].append(q)
+        self.record["reasoning"].append(reason)
+        step = ["m1", "tul2-ta-ta", "tul2-ta", "tul2-ta-ta", ["name", "source"],
+                ["link"], "q1", "Only the outer ta marks the source."]
+        original = deepcopy(q)
+        case_endings.reviewed_keys(self.record, [step], self.raw)
+        self.assertEqual(self.record["qualifications"], [original])
+        self.assertEqual(reason["evidence_refs"], ["name", "source"])
+        self.assertEqual(reason["text"], "The spelling is uncertain. Only the outer ta marks the source.")
+        self.assertEqual(self.record["mentions"][0]["literal"], "tul2-ta-ta")
+        self.assertEqual(self.record["mentions"][0]["search_form"], "tul2-ta")
+
+    def test_reviewed_key_requires_exact_source_and_outer_suffix(self):
+        step = ["m1", "tul2-ta-ta", "tul2-ta", "tul2-ta-ta", ["name", "source"],
+                ["link"], None, "Only the last ta is the case ending."]
+        for field, altered in [(2, "tul2"), (3, "tul2-ta"), (4, ["source"]),
+                               (5, []), (6, "q1")]:
+            with self.subTest(field=field):
+                other = step.copy()
+                other[field] = altered
+                with self.assertRaises(ValueError):
+                    case_endings.reviewed_keys(self.record, [other], self.raw)
+        self.assertFalse(self.record["qualifications"])
+        case_endings.reviewed_keys(self.record, [step], self.raw)
+        q, = self.record["qualifications"]
+        self.assertEqual(q["targets"], [dict(record_id="m1", field="/search_form")])
+        self.assertEqual(q["support"], "well_supported")
+
     def test_exact_key_only_and_idempotence(self):
         old = deepcopy(self.record)
         changes = case_endings.repair(self.record, self.plan, self.raw)

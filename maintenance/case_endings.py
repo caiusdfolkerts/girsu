@@ -339,3 +339,41 @@ def place_keys(record, plan, original):
 
 def institutions(record, plan, original):
     return repair(record, plan, original, endpoint="institution")
+
+
+def reviewed_keys(record, plan, original):
+    """Apply assessed outer boundaries without weakening an earlier reading condition."""
+    index = local_index(record)
+    evidence, _ = _witness(record["document"], original)
+    links = {p["id"]: p for e in record["entries"] for p in e.get("participants") or ()}
+    require(plan and len({step[0] for step in plan}) == len(plan),
+            "missing or repeated search key")
+    pending, existing = [], []
+    for key, old, new, literal, refs, roles, prior, text in plan:
+        m = index[key]
+        target = dict(record_id=key, field="/search_form")
+        claims = [q for q in record["qualifications"] if target in q["targets"]]
+        stem, _, ending = old.rpartition("-")
+        require(stem == new and new and old != "tul2-ta" and ending in {"ta", "sze3", "ke4"}
+                and m["search_form"] == conservative_search_form(literal) == old
+                and m["literal"] == literal and m in record["mentions"]
+                and set(m["evidence"]) <= set(refs) <= evidence.keys() and text.strip()
+                and roles == [p for p, link in links.items() if link["ref"] == key]
+                and all(links[p]["role"] == "source" for p in roles)
+                and [q["id"] for q in claims] == ([prior] if prior else [])
+                and not any(q.get("alternatives") for q in claims),
+                f"{key}: changed name, source role or assessment")
+        if prior:
+            existing.append((key, old, new, refs, prior, text))
+        else:
+            claim, reason = "q_case_" + key, "reason_case_" + key
+            require(claim not in index and reason not in index, f"{key}: existing decision")
+            pending.append((key, old, new, refs, claim, reason, text))
+    edits = _publish(record, index, pending)
+    for key, old, new, refs, prior, text in existing:
+        index[key]["search_form"] = new
+        reason = index[index[prior]["reasoning_ref"]]
+        reason["evidence_refs"] = list(dict.fromkeys(reason["evidence_refs"] + refs))
+        reason["text"] += " " + text
+        edits.append(dict(id=key, prior=old, new=new, assessment=prior, basis=text))
+    return edits

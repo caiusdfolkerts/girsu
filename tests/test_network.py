@@ -138,6 +138,22 @@ class NetworkTests(unittest.TestCase):
         self.assertEqual(result["derivations"][0]["computed"], rate["numerator"])
         self.assertEqual(graph.values["c"], rate)
 
+    def test_native_standard_on_conditional_remainder(self):
+        for label in (None, "atf:lugal"):
+            def capacity(amount):
+                value = dict(dimension="capacity", components={"gur": str(amount)}, standard_ref=None)
+                if label:
+                    value["native_standard"] = {"native_term_id": label}
+                return value
+
+            graph = network(measurement("a", None), measurement("b", capacity(7)),
+                            measurement("c", capacity(12)))
+            inference, = graph.build()["inferences"]
+            self.assertEqual(inference["value"], capacity(5))
+            self.assertEqual(inference["assertion_layer"], "derived_conditional")
+            absent = any(c.startswith("Standard unspecified") for c in inference["conditions"])
+            self.assertEqual(absent, label is None)
+
     def test_valid_complete_memberships(self):
         for function, dimension, unit in (("amount", "count", "count"), ("duration", "time", "u4"),
                                           ("relative_work", "relative_work", "ratio")):

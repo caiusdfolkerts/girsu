@@ -225,7 +225,7 @@ class Network:
                                    "reason": "signed_native_vector_cannot_be_adopted_as_physical_amount_without_conversion",
                                    **context})
             return
-        if value["dimension"] != "count" and value["standard_ref"] is None:
+        if standard_unspecified(value):
             context["conditions"].append("Standard unspecified: formal denomination arithmetic only, not established physical-standard equivalence.")
         result = {"id": "derived:" + output, "output": self.refs[output], "value": value,
                   "type": "complete_membership_unique_unknown" if rule == "M1" else "explicit_recipe_closure",

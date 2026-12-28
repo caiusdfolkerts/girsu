@@ -12,7 +12,7 @@ class AmendmentTests(unittest.TestCase):
         self.text = b"&P000001 = Test\n1. dumu [...]\n"
         self.key = dict(record_id="m", field="/search_form")
         self.other = dict(record_id="link", field="/role")
-        self.doc = dict(source_id="P000001", revision=2, evidence=[
+        self.doc = dict(source_id="P000001", revision=1, supersedes=None, evidence=[
             dict(id="e", spans=[dict(line=2, token_start=1, token_end=2)])],
             source_version=dict(sha256=digest(self.text), bytes=len(self.text)))
         self.record = dict(

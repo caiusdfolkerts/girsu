@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from . import amendments, coverage, encoding, provenance, registry, review
+from . import amendments, coverage, encoding, occurrence_ids, provenance, registry, review
 from .storage import canonical, digest, encode, require, rows
 from .validator import publication
 
@@ -93,6 +93,8 @@ def check_steps(source, steps, versions, original, decisions, recovery):
             require(edit and edit[0].decode() == row["record_json"]
                     and encode(edit[1]) == encode(step["edits"]),
                     f"{sid}: encoding transformation does not reproduce")
+            if "occurrence_ids" in step["edits"]:
+                occurrence_ids.check_history(previous, versions, step["edits"]["occurrence_ids"])
         elif kind == "recovery":
             chain = recovery[sid]
             require(chain[0] == v and chain[-1] == previous and prior == chain[1]
@@ -217,6 +219,8 @@ class Inventory:
         if old:
             require(kind == "recovery" or step["predecessor"] == old["version_hash"],
                     f"{sid}: correction not based on selected version")
+            if kind != "recovery":
+                occurrence_ids.check_additions(old, row, self.archive)
             self.archive[old["version_hash"]] = dict(old, current=False)
             number = old["record_no"]
         else:

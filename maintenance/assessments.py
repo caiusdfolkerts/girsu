@@ -59,13 +59,11 @@ def disposition(source, findings, archived, coverage, *, gap_lines=None):
     steps = source["ledger"].get("maintenance", {}).get("steps", [])
     reviewed = selected
     for step in reversed(steps):
-        if step["kind"] != "encoding":
+        # A newer review on any encoding successor supersedes the earlier assessment.
+        if findings.get(reviewed) or step["kind"] != "encoding":
             break
         reviewed = step["predecessor"]
     votes = findings.get(reviewed, ())
-    if selected != reviewed and findings.get(selected):
-        reviewed = selected
-        votes = findings[reviewed]
     saved = archived.get(reviewed)
     if votes:
         required = (gap_lines or {}).get(reviewed)
@@ -128,7 +126,8 @@ def cases(root):
         concerns = [flag for flag in QUEUES + OTHER if flag in labels]
         steps = source["ledger"].get("maintenance", {}).get("steps", [])
         if (concerns or not base or base in decisions or state == "partial" or
-                row["version_hash"] in decisions or any(step["kind"] != "encoding" for step in steps)):
+                any(step["kind"] != "encoding" or step["version_hash"] in decisions
+                    for step in steps)):
             yield dict(disposition(source, decisions, archived, state, gap_lines=gap_lines),
                        concerns=concerns)
 

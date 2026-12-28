@@ -61,6 +61,32 @@ class CoverageAssessmentTests(unittest.TestCase):
         self.doc["coverage"]["gaps"] = []
         self.assertEqual(self.status(block(finding())), "unresolved_findings")
 
+    def test_intermediate_correction_survives_another_encoding(self):
+        steps = [dict(kind="encoding", predecessor=a, version_hash=b)
+                 for a, b in (("a", "b"), ("b", "c"))]
+        prior = dict(canonical=dict(current_hash="a", state="accepted"), coverage_status="complete")
+        self.source.update(current_version_hash="c", ledger=dict(
+            maintenance=dict(steps=steps, prior_fields=prior)))
+        correction = dict(version_hash="b", reviewer="reader", verdict="correction")
+        sound = dict(version_hash="a", reviewer="first", verdict="sound")
+        votes = {"a": [sound], "b": [correction]}
+        case = assessments.disposition(self.source, votes, {}, "complete")
+        self.assertEqual((case["status"], case["assessed_version"]), ("unresolved_findings", "b"))
+
+        # Even with no prior decision or queue flag, the intermediate review counts.
+        raw = json.dumps(dict(document=dict(coverage=dict(status="complete"))))
+        current = dict(version_hash="c", source_id="P123456", current=True, record_json=raw)
+        dataset = dict(sources=[self.source], records=[current], reviews=[correction],
+                       admission=[], history=[])
+        with patch.object(assessments, "rows", side_effect=lambda root, name: dataset[name]), \
+                patch.object(assessments.review, "_recovery", return_value=([], {})), \
+                patch.object(assessments.review, "baseline_flags", return_value=[]):
+            case, = assessments.cases(None)
+            self.assertEqual(case["status"], "unresolved_findings")
+            dataset["reviews"].append(dict(sound, version_hash="c"))
+            case, = assessments.cases(None)
+            self.assertEqual((case["status"], case["assessed_version"]), ("reviewed", "c"))
+
     def test_encoding_inherits_only_corroborated_gap_scope(self):
         step = dict(kind="encoding", predecessor="a", version_hash="b")
         prior = dict(canonical=dict(current_hash="a", state="accepted"), coverage_status="partial")

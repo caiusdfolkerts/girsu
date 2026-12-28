@@ -32,17 +32,17 @@ from . import (
     period_introductions, periods, personal_keys, phase_items, physical, place_channels, place_phrases,
     portions, posting_attributions, posting_dates, posting_references, predicates, product_equivalents,
     profile_parties, proposed_keys, proposed_readings, provision_routes, provision_spellings,
-    purpose_functions, purpose_links, purpose_scope, rate_denominators, rate_material, ration_actions,
-    recap_classes, recap_types, recaps, receipt_layers, receipt_scopes, reciprocal_roles, reference_years,
-    register_heads, registered_balances, repayment_clauses, repeat_use, restatements, return_days,
-    reused_occurrences, reverse_fragment, reviewed_premises, role_nulls, role_scope, roleanchors,
-    roster_classes, roster_predicates, roster_spellings, route_occurrences, royal_contexts, schedules,
-    scope_companions, seal_correspondence, seal_pairs, sealing, sex_attributes, shared_choices, shared_food,
-    shared_heading, silver_rates, silver_words, standard_claims, stated_conditions, stock_panels,
-    subtractions, supplied, support_paths, takings, temporal_options, territories, textile_grades,
-    travel_contexts, unit_readings, unnamed_bearers, witness_absence, witness_use, work_amounts,
-    work_equivalents, work_grades, worker_days, worker_facets, worker_scopes, year_extensions,
-    year_introductions,
+    purpose_functions, purpose_links, purpose_scope, rate_denominators, rate_material, rate_periods,
+    ration_actions, recap_classes, recap_types, recaps, receipt_layers, receipt_scopes, reciprocal_roles,
+    reference_years, register_heads, registered_balances, repayment_clauses, repeat_use, restatements,
+    return_days, reused_occurrences, reverse_fragment, reviewed_premises, role_nulls, role_scope,
+    roleanchors, roster_classes, roster_predicates, roster_spellings, route_occurrences, royal_contexts,
+    schedules, scope_companions, seal_correspondence, seal_pairs, sealing, sex_attributes, shared_choices,
+    shared_food, shared_heading, silver_rates, silver_words, standard_claims, stated_conditions,
+    stock_panels, subtractions, supplied, support_paths, takings, temporal_options, territories,
+    textile_grades, travel_contexts, unit_readings, unnamed_bearers, vessel_counts, witness_absence,
+    witness_use, work_amounts, work_equivalents, work_grades, worker_days, worker_facets, worker_scopes,
+    year_extensions, year_introductions,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -149,6 +149,7 @@ def plans():
         posting_references, paired_applications, allowance_receipts, account_receipt, assessed_counterparts,
         coefficient_words, editorial_words, document_genres, day_extents, conditional_dates,
         companion_repeats, caption_mentions, purpose_functions, proposed_readings,
+        rate_periods, vessel_counts,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

@@ -59,15 +59,18 @@ class RecordBuilder:
         }
         self.lines = validator.source_lines(original)
         self._reserved_ids = set()
+        self._id_suffix = ""
         self._witnesses = {}
 
     @classmethod
-    def _for_edit(cls, record, original):
+    def _for_edit(cls, record, original, *, namespace=None):
         """Add local anchors and qualifications to a bound revision in place."""
         doc = record["document"]
         validator._witness(doc, original)
         editor = cls(doc["source_id"], original)
         editor.record = record
+        if namespace:
+            editor._id_suffix = f"_{namespace}"
         # A hole in the current numbering may be occupied in an older version.
         prior = (doc.get("supersedes") or {}).get("sha256")
         binding, retired = decisions_for("retired_ids").get(doc["source_id"], (None, ()))
@@ -79,6 +82,7 @@ class RecordBuilder:
         return original_view(self.record["document"]["source_id"], self.original, query)
 
     def new_id(self, prefix):
+        prefix += self._id_suffix
         if not re.fullmatch("[a-z][a-z0-9_]*", prefix):
             raise ValueError("Invalid ID prefix")
         existing = validator.local_index(self.record)

@@ -55,6 +55,15 @@ class AuthorTests(unittest.TestCase):
             other = RecordBuilder._for_edit(record, SOURCE)
             self.assertEqual(other.new_id("q"), "q1")
 
+    def test_new_pass_allocates_separate_keys_and_reuses_evidence(self):
+        record = example().build()
+        b = RecordBuilder._for_edit(record, SOURCE, namespace="portion")
+        self.assertEqual(b.new_id("q"), "q_portion1")
+        self.assertEqual(b.new_id("q"), "q_portion2")
+        self.assertEqual(b.anchor(6, 0, 2), b.anchors(b.original_view("ki lu2-iri-mu-ta")["matches"]))
+        with self.assertRaises(ValueError):
+            RecordBuilder._for_edit(record, SOURCE, namespace="/").new_id("q")
+
     def test_exact_view_and_anchor_interning(self):
         b = example()
         view = b.original_view("ki lu2-iri-mu-ta")

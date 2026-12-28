@@ -4,13 +4,14 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    absence, action_nulls, annotations, attachments, attribution, bearers, branch_nulls, calendar_deletions,
-    calendar_keys, captions, case_endings, citations, classifications,
-    clauses, closing_dates, correspondence, day_roles, designations, documentary, durations, grain_panels, held_spellings,
-    identity_options, intermediaries,
-    item_codes, item_context, item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms, oaths, office_codes, oil,
-    oil_denominations, oil_portions, option_rules, ordinals, period_guards, periods, rate_material, receipt_scopes, recaps, sealing,
-    role_nulls, shared_choices, subtractions, supplied, takings,
+    absence, action_nulls, annotations, attachments, attribution, bearers, branch_nulls,
+    calendar_deletions, calendar_keys, captions, case_endings, citations, classifications, clauses,
+    closing_dates, correspondence, day_roles, designations, documentary, durations, farmer_sources,
+    grain_panels, held_spellings, identity_options, intermediaries, item_codes, item_context,
+    item_holds, jurisdictions, legend_parents, local_designations, marker_scope, native_terms,
+    oaths, office_codes, office_holders, oil, oil_choices, oil_denominations, oil_portions,
+    option_rules, ordinals, period_guards, periods, rate_material, recaps, receipt_scopes,
+    role_nulls, sealing, shared_choices, standard_claims, subtractions, supplied, takings,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -81,6 +82,7 @@ def plans():
         native_terms, calendar_deletions, attachments, item_context, office_codes, absence, periods, period_guards,
         jurisdictions, legend_parents, subtractions, day_roles, grain_panels, supplied, takings,
         branch_nulls, role_nulls, action_nulls, shared_choices, oaths, citations, item_codes, bearers,
+        farmer_sources, office_holders, oil_choices, standard_claims,
     )
     passes = [
         ("lost", absence.losses, decisions_for("lost", key=0).items()),

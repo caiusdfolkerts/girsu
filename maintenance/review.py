@@ -22,7 +22,7 @@ OUT = ROOT / "maintenance/evidence/reviews"
 BASE = "f22104f3deb148b2a05964afe0cff5b50e683e0d"
 # Logical digests independent of the regenerated file manifest.
 PARTITION = "276ec49c7fb0fb82b5ac3699d1d0b80ae8da888773ce1aa53ea5d02344d64734"
-INTAKE = "1fa3ea37722cc8385872901c61ea4a81a4fb4c493508b13ebc1fab0d687057b2"
+INTAKE = "424a0e0f09ac51dfb2d03d0f5c6e5a13df6e74f3bdb4f60b6bd0f3fc21b5a7df"
 RECOVERY = {
     "cf_partition_review_evidence.jsonl.gz":
         "f348c6594e5dac4c10b95db6c413188cb77ba3744f73f7604601b7c019b8948d",

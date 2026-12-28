@@ -4,17 +4,17 @@ from functools import cache
 from pathlib import Path
 
 from . import (
-    absence, account_repeats, action_nulls, annotations, attachments, attribution, bearers,
-    boat_replay, branch_nulls, calendar_adoptions, calendar_deletions, calendar_keys,
-    caption_assessments, captions, case_endings, citations, classifications, clauses,
-    closing_dates, correspondence, day_roles, designations, documentary, durations, farmer_sources,
-    grain_panels, held_spellings, identity_options, intermediaries, item_codes, item_context,
-    item_holds, item_support, jurisdictions, legend_parents, lexical, local_designations,
-    marker_scope, native_terms, oaths, office_codes, office_holders, oil, oil_choices,
-    oil_denominations, oil_portions, option_rules, ordinals, parents, period_guards, periods,
-    physical, portions, rate_material, recap_classes, recaps, receipt_scopes, reference_years, reverse_fragment,
-    reviewed_premises, role_nulls, sealing, shared_choices, standard_claims, stock_panels,
-    subtractions, supplied, takings, worker_scopes,
+    absence, account_repeats, action_nulls, annotations, attachments, attribution, balance_links, bearers,
+    boat_replay, branch_nulls, calendar_adoptions, calendar_deletions, calendar_keys, caption_assessments,
+    captions, case_endings, citations, classifications, clauses, closing_dates, correspondence, day_roles,
+    designations, document_contexts, documentary, durations, farmer_sources, field_counterparts,
+    grain_panels, held_recaps, held_spellings, identity_options, intermediaries, item_codes, item_context,
+    item_holds, item_support, jurisdictions, legend_parents, lexical, local_designations, marker_scope,
+    native_terms, oaths, office_codes, office_holders, oil, oil_choices, oil_denominations, oil_portions,
+    option_rules, ordinals, parents, period_guards, periods, phase_items, physical, portions, predicates,
+    purpose_links, rate_material, recap_classes, recap_types, recaps, receipt_scopes, reference_years,
+    repeat_use, reverse_fragment, reviewed_premises, role_nulls, schedules, seal_pairs, sealing,
+    shared_choices, standard_claims, stock_panels, subtractions, supplied, takings, worker_scopes,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -89,8 +89,16 @@ def plans():
         parents, portions, reviewed_premises, reverse_fragment, worker_scopes,
         caption_assessments, item_support, account_repeats, boat_replay, calendar_adoptions,
         lexical, physical, reference_years, stock_panels,
+        held_recaps, balance_links, document_contexts, field_counterparts, phase_items, predicates,
+        purpose_links, recap_types, repeat_use, schedules, seal_pairs,
     )
     passes = [
+        ("counted_stock", classifications.counted_stock, decisions_for("counted_stock", key=1).items()),
+        ("compared_offices", office_codes.compared, decisions_for("compared_offices", key=0, group=0).items()),
+        ("status_people", classifications.status, decisions_for("status_people", key=0, group=0).items()),
+        ("status_context", citations.context, decisions_for("status_context", key=0).items()),
+        ("coordinated_keys", case_endings.reviewed_keys, decisions_for("coordinated_keys", key=0).items()),
+        ("personal_provisions", classifications.personal_provisions, decisions_for("personal_provisions", key=1).items()),
         ("recap_classes", recap_classes.repair, recap_classes.decisions().items()),
         ("context_notes", citations.context, decisions_for("context_notes", key=0).items()),
         ("reviewed_keys", case_endings.reviewed_keys, decisions_for("reviewed_keys", key=0).items()),

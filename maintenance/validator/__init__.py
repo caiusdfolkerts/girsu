@@ -13,7 +13,7 @@ from ..storage import check_header
 from .common import (
     conservative_search_form, exact_rational, extract_evidence, line_tokens, local_index,
     native_term_id, reference_errors, resolve_target, schema, source_lines, walk,
-    written_coefficient,
+    written_coefficient as written_coefficient,
 )
 
 

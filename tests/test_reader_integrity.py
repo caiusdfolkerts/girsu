@@ -1,5 +1,4 @@
 """Integrity regressions on small, disposable releases and the shipped inventory."""
-import copy
 import gzip
 import hashlib
 import importlib.util

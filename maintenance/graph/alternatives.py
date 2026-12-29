@@ -1,7 +1,6 @@
 """Preserve joint options and exact-target compatibility in the evidence graph."""
 from itertools import combinations, product
 from math import prod
-import json
 
 from .connected import binding, target_pointer, walk
 

@@ -101,7 +101,8 @@ class Reader(unittest.TestCase):
  def test_stream_output_is_detached(self):
   row=next(self.g.iter_records());sid=row['source_id'];row['record']['document']['source_id']='MUTATED'
   self.assertEqual(next(self.g.iter_records())['record']['document']['source_id'],sid)
-  match=next(self.g.search_all('',limit=1));match['value']='MUTATED'
+  result = next(self.g.search_all('', limit=1))
+  result['value'] = 'MUTATED'
   self.assertNotEqual(next(self.g.search_all('',limit=1))['value'],'MUTATED')
  def test_inspect_default_child_without_evidence_child(self):
   p='/entries/44/measurements/0/adopted/components/count';r=self.g.inspect('P102673',p)

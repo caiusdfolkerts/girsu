@@ -4,7 +4,6 @@ The historical materializer is unavailable. See docs/DEFAULTS.md for the
 observed grammar, compatibility bindings and limits of this reconstruction.
 """
 import argparse
-from copy import deepcopy
 from fractions import Fraction
 from graphlib import TopologicalSorter
 from hashlib import sha256

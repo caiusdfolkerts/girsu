@@ -1,0 +1,99 @@
+[
+  {
+    "source": "relations_dossiers",
+    "source_id": "P105407",
+    "status": "candidate",
+    "scope": "outside_corpus",
+    "basis": "Notizia lists MVN 5, 145 among the Girsu messenger texts. Sommerfeld’s BDTNS edition explicitly links that number to BCT 2, 166 and P105407 and gives Ĝirsu. The historical CDLI edition agrees on BCT 2, 166, P105407 and the year but leaves the provenance unclear.",
+    "url": "https://www.academia.edu/432544/I_testi_dei_messaggeri_da_%C4%9Cirsu_Laga%C5%A1_della_Terza_Dinastia_di_Ur",
+    "identifiers": [
+      {"scheme": "cdli", "value": "P105407"},
+      {"scheme": "bdtns", "value": "020932"}
+    ],
+    "publications": [
+      {
+        "key": "bdtns:B005859",
+        "authors": "Palmiro Notizia",
+        "title": "I testi dei messaggeri da Ĝirsu-Lagaš della Terza Dinastia di Ur",
+        "year": "2009",
+        "designation": "Nisaba 22",
+        "reference": "p. 68, Table F, MVN 5, 145",
+        "type": "discussion",
+        "date_as_printed": "Š 44/-/-",
+        "status": "asserted"
+      },
+      {
+        "key": "ast:bdtns:2015",
+        "authors": "Walter Sommerfeld",
+        "year": "2015",
+        "designation": "AST Ur III (BDTNS)",
+        "reference": "p. 10006 (PDF p. 10007), 020932",
+        "url": "https://mcdci.pages.uni-marburg.de/dnms-data/ast/transliterationen-2.pdf#page=10007",
+        "labels": ["MVN 05 145", "BCT 2 166", "CDLI P105407"],
+        "provenience": "Ĝirsu",
+        "date_as_printed": "SH44 - 00 - 00",
+        "status": "asserted"
+      },
+      {
+        "key": "ast:cdli:2014",
+        "authors": "Walter Sommerfeld",
+        "year": "2014",
+        "designation": "AST Ur III (CDLI)",
+        "reference": "p. 2642 (PDF p. 2643), P105407",
+        "url": "https://mcdci.pages.uni-marburg.de/dnms-data/ast/transliterationen.pdf#page=2643",
+        "labels": ["BCT 2, 166 = P105407"],
+        "provenience": "unclear",
+        "date_as_printed": "SH.44.00.00",
+        "status": "asserted"
+      }
+    ]
+  },
+  {
+    "source": "relations_groups",
+    "source_id": "P110209",
+    "status": "candidate",
+    "scope": "outside_corpus",
+    "basis": "Notizia lists HLC 338 among the messenger texts of Ĝirsu. Both historical AST editions give Girsu and identify HLC 338, plate 132, as P110209. The BDTNS edition also gives 001207. P110209 is absent from the fixed corpus.",
+    "url": "https://www.academia.edu/432544/I_testi_dei_messaggeri_da_%C4%9Cirsu_Laga%C5%A1_della_Terza_Dinastia_di_Ur",
+    "identifiers": [
+      {"scheme": "cdli", "value": "P110209"},
+      {"scheme": "bdtns", "value": "001207"}
+    ],
+    "publications": [
+      {
+        "key": "bdtns:B005859",
+        "authors": "Palmiro Notizia",
+        "title": "I testi dei messaggeri da Ĝirsu-Lagaš della Terza Dinastia di Ur",
+        "year": "2009",
+        "designation": "Nisaba 22",
+        "reference": "p. 297, Table L, HLC 338",
+        "type": "discussion",
+        "status": "asserted"
+      },
+      {
+        "key": "ast:bdtns:2015",
+        "authors": "Walter Sommerfeld",
+        "year": "2015",
+        "designation": "AST Ur III (BDTNS)",
+        "reference": "p. 8098 (PDF p. 8099), 001207",
+        "url": "https://mcdci.pages.uni-marburg.de/dnms-data/ast/transliterationen-2.pdf#page=8099",
+        "labels": ["HLC 3 338 (pl. 132)", "CDLI P110209"],
+        "provenience": "Ĝirsu",
+        "date_as_printed": "XXXX - 07 - 00",
+        "status": "asserted"
+      },
+      {
+        "key": "ast:cdli:2014",
+        "authors": "Walter Sommerfeld",
+        "year": "2014",
+        "designation": "AST Ur III (CDLI)",
+        "reference": "p. 7860 (PDF p. 7861), P110209",
+        "url": "https://mcdci.pages.uni-marburg.de/dnms-data/ast/transliterationen.pdf#page=7861",
+        "labels": ["HLC 338 (pl. 132) = P110209"],
+        "provenience": "Girsu",
+        "date_as_printed": "–.–.07.00",
+        "status": "asserted"
+      }
+    ]
+  }
+]

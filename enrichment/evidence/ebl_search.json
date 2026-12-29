@@ -1,0 +1,5722 @@
+[
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5a11be03f1f4a9c9cbe54ad1842bf7b3aff6ab2da84b1596834e1b3351c812b4",
+    "length": 200,
+    "matched": 92,
+    "offset": 0,
+    "page": "ur3/0",
+    "sha256": "1eb7da330ed8a4550d3fdf5c7f70beb2b385cc8bc6f42f4562b0f79e7c253e07",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=0",
+    "utc": "Sat, 26 Dec 2026 19:59:40 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "625d2db494cad758258a770c8803ca7d30ca9622948faa0d79c6ad5690701656",
+    "length": 200,
+    "matched": 136,
+    "offset": 200,
+    "page": "ur3/200",
+    "sha256": "dda693d4b98b2fa165b7d6011e462674a464460356d6f9d4adda13e14876fd8d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=200",
+    "utc": "Sat, 26 Dec 2026 19:59:54 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "0fa31a3011e2beb60a12cfdd6d4c98528b79723c6c8ad26c724aabee45ee8160",
+    "length": 200,
+    "matched": 154,
+    "offset": 400,
+    "page": "ur3/400",
+    "sha256": "3c7189438c412786ccfabce18e345006b0148bb29a626150c93e3dca35112dd2",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=400",
+    "utc": "Sat, 26 Dec 2026 20:00:07 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e0b3d7d4734a90e0f56d960235a5b8ec64bf2db5c465a7d972b948c2aa5a1768",
+    "length": 200,
+    "matched": 169,
+    "offset": 600,
+    "page": "ur3/600",
+    "sha256": "5cce94a762d7757cc699bcfd414da06188f3ac8ec40080cf213b62b1f6cabd94",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=600",
+    "utc": "Sat, 26 Dec 2026 20:00:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "de5cc30c5e5002ff80be5486f25b66b7badf13669511f5fefa2df423d092fe19",
+    "length": 200,
+    "matched": 164,
+    "offset": 800,
+    "page": "ur3/800",
+    "sha256": "a10eeca7419b2693ec41d02c0096da44876f1f5dc1bdcdf21a7fa5a89ceee2ac",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=800",
+    "utc": "Sat, 26 Dec 2026 20:00:31 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "33b0cee0831949740c2e8e7ed91e39bcb31090a046853385956786829d790277",
+    "length": 200,
+    "matched": 167,
+    "offset": 1000,
+    "page": "ur3/1000",
+    "sha256": "2946f19f730977706fc17672b0213dc5a5ae0d63db67081ad2ee21a9595a77c6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=1000",
+    "utc": "Sat, 26 Dec 2026 20:00:46 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a17ce35a7c87bb0b5e20aef6db43b01cce8c4659b20624d5c9e08589728e117b",
+    "length": 200,
+    "matched": 175,
+    "offset": 1200,
+    "page": "ur3/1200",
+    "sha256": "facd5f87400a61f37b8db55c2490a81c99a5050a38af6a881c13a2bcf274d510",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=1200",
+    "utc": "Sat, 26 Dec 2026 20:01:01 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a2a609e86b4ae1e75bde2bc72241f95e100767c4f70c7a01c54b93d264d3cd90",
+    "length": 200,
+    "matched": 187,
+    "offset": 1400,
+    "page": "ur3/1400",
+    "sha256": "1945b331eb3450601726d7c13c7a2327865c48ec0ff5b6483aa4acfa241397c1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=1400",
+    "utc": "Sat, 26 Dec 2026 20:01:15 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "db5c796180bda9be95ab7ec6e62631bbb46d1ac2442e6e2a1e63c1f9b6813c12",
+    "length": 200,
+    "matched": 168,
+    "offset": 1600,
+    "page": "ur3/1600",
+    "sha256": "d938f1287f3c93d1c62b92c3916fa22b6b8893fc32564b5abb7933993c2a4c61",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=1600",
+    "utc": "Sat, 26 Dec 2026 20:01:30 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ee6dc86bb751de660ee451f6e9920355887df56f71a22259657c1770332146a4",
+    "length": 200,
+    "matched": 174,
+    "offset": 1800,
+    "page": "ur3/1800",
+    "sha256": "6b078cd1471a22a2bcff418aec33f4f1a6776ea5d5ffedf73aa20f4f80b2f5ef",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=1800",
+    "utc": "Sat, 26 Dec 2026 20:01:42 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e699b10ef626b34a6fbb3f7ab392088b1c00af08b26dae70ebca4a3977019fef",
+    "length": 200,
+    "matched": 160,
+    "offset": 2000,
+    "page": "ur3/2000",
+    "sha256": "1727378c49958fc4b57705ce18274773a114b62660090be97408ea19960807fe",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=2000",
+    "utc": "Sat, 26 Dec 2026 20:01:58 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "88089078399dafa144f8663c4c76ddbbc87b16feba02db4e9e09c4a40816dc8e",
+    "length": 200,
+    "matched": 147,
+    "offset": 2200,
+    "page": "ur3/2200",
+    "sha256": "07742c5c20079ebfc130602468c29edc9d49d708d574a1c2de5dd63062117e7d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=2200",
+    "utc": "Sat, 26 Dec 2026 20:02:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "92bc290eea06bc2d9233b05491db6162a232e08beeee0b0107c03d5dd86df681",
+    "length": 200,
+    "matched": 160,
+    "offset": 2400,
+    "page": "ur3/2400",
+    "sha256": "a1d42754cb87a6f2ead8ee4bd7a8c8ef3bfcfbd1a65443c39a10abdd84ba8cb7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=2400",
+    "utc": "Sat, 26 Dec 2026 20:02:24 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "65164bb0b74e7e6fc7951ad11e6d7b52a5546a528268aac8bcc46234e6e97f46",
+    "length": 200,
+    "matched": 171,
+    "offset": 2600,
+    "page": "ur3/2600",
+    "sha256": "2eed15e33151121fc26fd3d567faf4f899743011a90aae59587ebef0ce3a49c9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=2600",
+    "utc": "Sat, 26 Dec 2026 20:02:41 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3cad2a79b888387c4c642b177632e441527591d240ae226ecb43dbaa99649c80",
+    "length": 200,
+    "matched": 194,
+    "offset": 2800,
+    "page": "ur3/2800",
+    "sha256": "0588beb4b9ffb7b1986a9a33bb4479edbc8a56d8c95d1e106e69fd9330d2fd3e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=2800",
+    "utc": "Sat, 26 Dec 2026 20:02:55 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6ae4b1628ff67e4d6bfee86b2115261bc77c71bdad87f3c11e365509b43f63c6",
+    "length": 200,
+    "matched": 191,
+    "offset": 3000,
+    "page": "ur3/3000",
+    "sha256": "47bcea4bd54278babc3a0e46b976ef012b2c599fb21b5c7aa931af0c74f0d2a9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=3000",
+    "utc": "Sat, 26 Dec 2026 20:03:08 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "770b1d15d223e1c0c6c33098c809fef2d164bcd74621d530f40d41aa89f2d73c",
+    "length": 200,
+    "matched": 177,
+    "offset": 3200,
+    "page": "ur3/3200",
+    "sha256": "f5a3323558c3eb8640cbd1dec235e1a4130c21ba8ebf8de3b10ee9593cd9f317",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=3200",
+    "utc": "Sat, 26 Dec 2026 20:03:21 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9f34761fa0463b9694c203c907ad86b5a48c60c9d3b07fbd5fe1af1e56e2b151",
+    "length": 200,
+    "matched": 185,
+    "offset": 3400,
+    "page": "ur3/3400",
+    "sha256": "8a5e3c01e1bef89fc308494653302e5284f7c11762fa8b032941d333c8735ab1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=3400",
+    "utc": "Sat, 26 Dec 2026 20:03:33 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "fe060af8864f3c5e9f9a2f6d588495b229c68e7eb423b325c16ab1bd09f1b174",
+    "length": 200,
+    "matched": 187,
+    "offset": 3600,
+    "page": "ur3/3600",
+    "sha256": "a00db14965147a8e8b4a316a5b55d50767dea4204cc454a829e976498741e6bf",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=3600",
+    "utc": "Sat, 26 Dec 2026 20:03:45 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9e11c28d42052e3b3bbe09f067f7806d4810ac76edad88e64fccaaafb5beee9d",
+    "length": 200,
+    "matched": 176,
+    "offset": 3800,
+    "page": "ur3/3800",
+    "sha256": "3ee02cb70b9978a8d0b1e1455e5fabf62d145e1579a483922cea3910478adba6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=3800",
+    "utc": "Sat, 26 Dec 2026 20:03:57 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "03b05b4981565589ead83813d44b87b07148475c9723f5bd0ea0b211a59e885d",
+    "length": 200,
+    "matched": 195,
+    "offset": 4000,
+    "page": "ur3/4000",
+    "sha256": "cd448c421de425bfe804671cb75d76c8f35643e748ab26ed04142d71f10b0fe3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=4000",
+    "utc": "Sat, 26 Dec 2026 20:04:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "35d09346392ba64ab42f86528340e30e091d1bdafb7fdcc9ba22b1f6c05064a6",
+    "length": 200,
+    "matched": 191,
+    "offset": 4200,
+    "page": "ur3/4200",
+    "sha256": "c7c0de28b9db45847b723755f1e0b25ce2c41092de9121849807a780ff524f95",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=4200",
+    "utc": "Sat, 26 Dec 2026 20:04:24 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "be753b759b81828cf82496568f38f72c54d6e39e91c89f3ccfd7cbb768dbad8e",
+    "length": 200,
+    "matched": 200,
+    "offset": 4400,
+    "page": "ur3/4400",
+    "sha256": "f27d1c1329d54808cba53f67607b6e682f3580b60d11d12f28ade1856775f102",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=4400",
+    "utc": "Sat, 26 Dec 2026 20:04:36 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c623d43609321e89e054679f7b019b642b6cd84b4559d471d849fc033a1c4518",
+    "length": 200,
+    "matched": 198,
+    "offset": 4600,
+    "page": "ur3/4600",
+    "sha256": "af29c59ab0624e10a98f4eecba8350bd781f6725725bf29c2dd2854b4f19bdcd",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=4600",
+    "utc": "Sat, 26 Dec 2026 20:04:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "80bac32a15d23a5e5765b667e685d74106eb32660e64a0478fd9e50b31adbb54",
+    "length": 200,
+    "matched": 169,
+    "offset": 4800,
+    "page": "ur3/4800",
+    "sha256": "684b5304d359836351f1f821fc7fdf3fc5c033f477bd48f9ab6b12114bf7a355",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=4800",
+    "utc": "Sat, 26 Dec 2026 20:05:03 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c72f8d9824195929cc56b7e5bf55d92cfea000cf87ef41ec763cde0274d08a09",
+    "length": 200,
+    "matched": 193,
+    "offset": 5000,
+    "page": "ur3/5000",
+    "sha256": "5c77b67025843bf1ffc3794e7a245d45e5cafd83cb513c8eb181d2f35cce5ddc",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=5000",
+    "utc": "Sat, 26 Dec 2026 20:05:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6657d5c5489d3cd4fd04964a8b8b9d1eb2352bd5c2a2919953cb3dd8f92b4561",
+    "length": 200,
+    "matched": 196,
+    "offset": 5200,
+    "page": "ur3/5200",
+    "sha256": "0b23dc17198a0ea20e3ef56f95417ae26ba47389848fe9762ce1ffea1e333bf9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=5200",
+    "utc": "Sat, 26 Dec 2026 20:05:34 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4cef6035844a07ebe5f20917e87b2e8fa79d49e1c9f5befed1a60f81bee8210e",
+    "length": 200,
+    "matched": 192,
+    "offset": 5400,
+    "page": "ur3/5400",
+    "sha256": "4166d52786e84724b05bb65f25e35db185d2e01dbb3a903c99b3372ca57733cd",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=5400",
+    "utc": "Sat, 26 Dec 2026 20:05:46 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ab07f0504c046e5d26a2a2321cd7cec006b4a010de5710c7d7f130101e8a29bb",
+    "length": 200,
+    "matched": 196,
+    "offset": 5600,
+    "page": "ur3/5600",
+    "sha256": "1f324eaade002fef2d7a04d6da2973f1320481d38041c96c9b54203459402b21",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=5600",
+    "utc": "Sat, 26 Dec 2026 20:06:00 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "32430d48b81c17bf7dab86d948259f1925b72aa084db6f31127251276d811e30",
+    "length": 200,
+    "matched": 200,
+    "offset": 5800,
+    "page": "ur3/5800",
+    "sha256": "18d664478e29aa7c2e376ba280b66bbca11c3a45df0217c488c35730c585d4bb",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=5800",
+    "utc": "Sat, 26 Dec 2026 20:06:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ddee696829249bce4a9c27066862aeb4e14b62de851ed1112734139e8b97c6bb",
+    "length": 200,
+    "matched": 192,
+    "offset": 6000,
+    "page": "ur3/6000",
+    "sha256": "9ca6a390816a69ab05ca80334b44f6115964dcd6d6591dfcc0f43d1ac32a9ad8",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=6000",
+    "utc": "Sat, 26 Dec 2026 20:06:25 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e61a8ae47ca255ace68d7bdbd6b9ca7b251ce165593f75e8e33066255a050604",
+    "length": 200,
+    "matched": 200,
+    "offset": 6200,
+    "page": "ur3/6200",
+    "sha256": "9307957747290be970b5dcbfaf292d2843335673b70bdd4a64ed8144196f7c43",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=6200",
+    "utc": "Sat, 26 Dec 2026 20:06:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2f196460290895a2bb3865c9e31280197cde726472d02bdaf0e0d02b7b4393bd",
+    "length": 200,
+    "matched": 197,
+    "offset": 6400,
+    "page": "ur3/6400",
+    "sha256": "ec60f5bf109557ef2e4bc9f4158ec1cbdbb66778e404d988f007ee4550aba610",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=6400",
+    "utc": "Sat, 26 Dec 2026 20:06:51 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "24149ab2dbea00f8cd17141e79f46d8ad98ae65a44d8a4b95e24575e546492d3",
+    "length": 200,
+    "matched": 198,
+    "offset": 6600,
+    "page": "ur3/6600",
+    "sha256": "856bb80fe04505f71cdb1391f78e211e626a39dfec525bdbccfc63d432526a56",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=6600",
+    "utc": "Sat, 26 Dec 2026 20:07:03 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6a9a059538fb6ebc9d92f90e5ac7b582de3c9140238e5382ab22228e7f205836",
+    "length": 200,
+    "matched": 153,
+    "offset": 6800,
+    "page": "ur3/6800",
+    "sha256": "c6060d9125fc8f1e0a24cfa3c76d85c8bbea31d5733bea1ddd6ee6052d4cde7b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=6800",
+    "utc": "Sat, 26 Dec 2026 20:07:15 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b731bd06c8235a38299d00168f1238bfebb431a429a4b0793476151efad9c845",
+    "length": 200,
+    "matched": 143,
+    "offset": 7000,
+    "page": "ur3/7000",
+    "sha256": "0b7354cc7063792d3c910423023e164675d03600547a7463b0227528fd06e416",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=7000",
+    "utc": "Sat, 26 Dec 2026 20:07:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "42fc8dddf2f038fa8d59aba35797f866d4e6ef2fa0289f1cfcad73e6b6e526af",
+    "length": 200,
+    "matched": 182,
+    "offset": 7200,
+    "page": "ur3/7200",
+    "sha256": "437ee2080618d8ca83a11ba18bf54f5ec2ae7a91333afdafa88c923fc1a36e5e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=7200",
+    "utc": "Sat, 26 Dec 2026 20:07:42 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a26377681d7fa4bae46871b651209cc32a1ddb22efa581fbf96f906a87dad1dc",
+    "length": 200,
+    "matched": 198,
+    "offset": 7400,
+    "page": "ur3/7400",
+    "sha256": "22a462521219096691ca4bc7409ddacf329561221c0e4814289a5363e9a8af52",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=7400",
+    "utc": "Sat, 26 Dec 2026 20:08:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9fb7b3c49435230a878908f35cdf200c7e5f8e838658a00d415f7cbd95bd1227",
+    "length": 200,
+    "matched": 200,
+    "offset": 7600,
+    "page": "ur3/7600",
+    "sha256": "4a2fb0cdc87336f2ffb2d4046777dd1b9baf57b4b33ca8350484b8506d536d6c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=7600",
+    "utc": "Sat, 26 Dec 2026 20:08:59 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ea033a85a2c4e514c5dc51d25bca9b7c30d8c840528290f55be2350894c57c95",
+    "length": 200,
+    "matched": 187,
+    "offset": 7800,
+    "page": "ur3/7800",
+    "sha256": "de42045f1daac3297bf1f487e076bfd827683bc8bdc84f5e08b7480fdf63aeff",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=7800",
+    "utc": "Sat, 26 Dec 2026 20:09:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8bf5f7124150ea5b7fa36b059fe9ed3c75b6e4773ecd752ae1c043efbcb76c4b",
+    "length": 200,
+    "matched": 198,
+    "offset": 8000,
+    "page": "ur3/8000",
+    "sha256": "37baae7b2fe158f7c1112ebf0bcb0fddc9e041e44804facff60038167438c870",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=8000",
+    "utc": "Sat, 26 Dec 2026 20:09:46 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2764f00a442c49b7a5385a700fa490446485232cd88dbfe8ccb6e9626ac92717",
+    "length": 200,
+    "matched": 200,
+    "offset": 8200,
+    "page": "ur3/8200",
+    "sha256": "a717a45e08c7d159df90b4ce6363e206743d233e6f57ef43034705e1310d9c28",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=8200",
+    "utc": "Sat, 26 Dec 2026 20:09:59 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "74a7ac8e0902ccd769c937fc2879f822330713dd242d22518f9052e942759e0d",
+    "length": 200,
+    "matched": 194,
+    "offset": 8400,
+    "page": "ur3/8400",
+    "sha256": "0110ddad836004236c1af6e943b4e5cd4f6ebcbfe422090ccf7b9e47cb308ca5",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=8400",
+    "utc": "Sat, 26 Dec 2026 20:10:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "898bcf09e84db021d96fd3f6f8bfbdf0799f49f113ee4084a717bd0307b146c8",
+    "length": 200,
+    "matched": 191,
+    "offset": 8600,
+    "page": "ur3/8600",
+    "sha256": "474cddb0d619855e4984982755a50624373e571e29bab6b446b2bb7f2d64e344",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=8600",
+    "utc": "Sat, 26 Dec 2026 20:10:23 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "bf965939373d9fea558555fbea05713493b8dad97b3fad63f18e708480c32914",
+    "length": 200,
+    "matched": 190,
+    "offset": 8800,
+    "page": "ur3/8800",
+    "sha256": "c0ee5fbf3af22ed35355e55eada8adead58a379e63cad8d9805ab5a5127bbc63",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=8800",
+    "utc": "Sat, 26 Dec 2026 20:10:37 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "08831babc082b54667c723a7f6f2db2c93e0b9729d046b131da5310f19481ebe",
+    "length": 200,
+    "matched": 198,
+    "offset": 9000,
+    "page": "ur3/9000",
+    "sha256": "9014d5d708282bfac21f3f4ff0f6df6812cbc6ba9899c05b4dc9ba667a7f654d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=9000",
+    "utc": "Sat, 26 Dec 2026 20:10:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a285ba5b764aabdee2aac132057d0c5f08907b3164930a566c04f03148d55209",
+    "length": 200,
+    "matched": 191,
+    "offset": 9200,
+    "page": "ur3/9200",
+    "sha256": "1e097a789bcf6bfe95a871ed25eb7ff76a9cfc8ee9df1848c3b75fd3fcbe1d0f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=9200",
+    "utc": "Sat, 26 Dec 2026 20:11:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "460eb6c71277bde1b72c15374b779e69bf9b024b678c4a9fd31d58f93c97b1ff",
+    "length": 200,
+    "matched": 190,
+    "offset": 9400,
+    "page": "ur3/9400",
+    "sha256": "99bb3dcada3af0ee2e44d9583e4432e4b441f5d27819874969865b20264abbac",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=9400",
+    "utc": "Sat, 26 Dec 2026 20:11:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5c2da315934281e87d6588ce2491d6b71c7b65ff41cbc3359b8a24288131e0ca",
+    "length": 200,
+    "matched": 199,
+    "offset": 9600,
+    "page": "ur3/9600",
+    "sha256": "8a6005513ba48f1bf0de8726cc9c03da62b6a1876619ab9559dc042c6346bf29",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=9600",
+    "utc": "Sat, 26 Dec 2026 20:11:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8bd32cad45934d47b915fc78c39aee0e0ed05c9d24b680344b493c2bd66ade20",
+    "length": 200,
+    "matched": 178,
+    "offset": 9800,
+    "page": "ur3/9800",
+    "sha256": "72e9912f7282eeb96f3abe6f6fa2b661519ec7123069e44c711a72ccfd0ae5a4",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=9800",
+    "utc": "Sat, 26 Dec 2026 20:11:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7f5fd7a651f5afa6fa387969d53c3b87fda11ae45465b86c439a3c75b8b8c1c9",
+    "length": 200,
+    "matched": 180,
+    "offset": 10000,
+    "page": "ur3/10000",
+    "sha256": "aef6d8c038ac6547b037a80658313efa40190a1e3030cc548bf4f28979afa344",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=10000",
+    "utc": "Sat, 26 Dec 2026 20:11:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9d0f1de6958535c280dd35466ecc39eb7398b035226e73a4c1273d07c1a28548",
+    "length": 200,
+    "matched": 189,
+    "offset": 10200,
+    "page": "ur3/10200",
+    "sha256": "f1242df626ff0818afcfbe81c70693634efdf71c297b247008dd8f914e45a0b3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=10200",
+    "utc": "Sat, 26 Dec 2026 20:12:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ed16e7096d1f15e93917084dc6720a84333a4863f1ef4055d7f3698373616ca8",
+    "length": 200,
+    "matched": 186,
+    "offset": 10400,
+    "page": "ur3/10400",
+    "sha256": "8ec51cccd7adff20a5318ed3fed9d288391d68372d67a6cf5c0b24dfbbc82b1d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=10400",
+    "utc": "Sat, 26 Dec 2026 20:12:15 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b81e02a1dc31f40a67f4da73506bff876b443e0da866ae507aae428ddf27013a",
+    "length": 200,
+    "matched": 197,
+    "offset": 10600,
+    "page": "ur3/10600",
+    "sha256": "c1a92bfc5be5ec1e0a7274a89870303294942ec68a5d8635a9b8da5eeaf53ee0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=10600",
+    "utc": "Sat, 26 Dec 2026 20:12:27 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d183de7f4b3f0e905ac43d587ecfa69b831493819deaba16df0638619ad059c1",
+    "length": 200,
+    "matched": 199,
+    "offset": 10800,
+    "page": "ur3/10800",
+    "sha256": "b4731324f88963d8f1d4887adf464df70bf111bffe0188ac02d3d0348680efc9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=10800",
+    "utc": "Sat, 26 Dec 2026 20:12:39 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "55817735b2065ceb127d87ab96ecda24048a06c24a0f4a716eeaf00b198cb937",
+    "length": 200,
+    "matched": 182,
+    "offset": 11000,
+    "page": "ur3/11000",
+    "sha256": "c22743a9948cdcb4c7078e5654b1348f22a4a3020086ffe46a404d7a43e8b818",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=11000",
+    "utc": "Sat, 26 Dec 2026 20:12:51 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "66a48723910956b5715ae441310623906ca3f6c7b52db9e11a5e7e5f83b3a078",
+    "length": 200,
+    "matched": 182,
+    "offset": 11200,
+    "page": "ur3/11200",
+    "sha256": "298beb477bd02b7bd63b45db64505cd1191a452df841f08c526ef9ffe4cd253b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=11200",
+    "utc": "Sat, 26 Dec 2026 20:13:04 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b86fb5d00b43fd0328dba20f1d60c22e4dc75fff482e6bc33295c10481abfe5d",
+    "length": 200,
+    "matched": 193,
+    "offset": 11400,
+    "page": "ur3/11400",
+    "sha256": "94df16198d118c7a9edc0b41ccf59719ff29cfe3245362eeaff6b5d81f58dff1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=11400",
+    "utc": "Sat, 26 Dec 2026 20:13:16 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a7badfabe068e8cd540d52e486aa4de48886f84f690c51996aa32d14e9adfe27",
+    "length": 200,
+    "matched": 199,
+    "offset": 11600,
+    "page": "ur3/11600",
+    "sha256": "beac4ae4cdb33deab0109cadefcbb00ab36728217697368b391c4de53b4a9e9c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=11600",
+    "utc": "Sat, 26 Dec 2026 20:13:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7d8576ecc599c8af03d4e7400dfa1fe4188b47559a4f4b7b0f96bb3585dd0475",
+    "length": 200,
+    "matched": 190,
+    "offset": 11800,
+    "page": "ur3/11800",
+    "sha256": "77d748697dd08f32301ea3a57eaabcef32171ebde67ebceff2a9444eab87cee0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=11800",
+    "utc": "Sat, 26 Dec 2026 20:13:40 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7637994a4a072381a0ef9fe7268ba0d747b874d711134e5918324b9b3c35b8de",
+    "length": 200,
+    "matched": 199,
+    "offset": 12000,
+    "page": "ur3/12000",
+    "sha256": "dfae1188eafe42263bf73779c74089a6bc4f38f112e8ef61345e388b4d0546f5",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=12000",
+    "utc": "Sat, 26 Dec 2026 20:13:52 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5e867a8c5cb0ba829149cc66c817d537c0a876f7e7f5054928f15e03be428eb1",
+    "length": 200,
+    "matched": 187,
+    "offset": 12200,
+    "page": "ur3/12200",
+    "sha256": "584ac914fbccf9648a162f34b2967954931ceea54a6b351d233b2885496ef3a3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=12200",
+    "utc": "Sat, 26 Dec 2026 20:14:04 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9128238f73f520514867484ea12a78ae34348b2ce554cf88abe653012fce2ab6",
+    "length": 200,
+    "matched": 190,
+    "offset": 12400,
+    "page": "ur3/12400",
+    "sha256": "7c2d89b89cada96f593e45b1b96a80ede86c059d78b60080c992ab4f175c0128",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=12400",
+    "utc": "Sat, 26 Dec 2026 20:14:16 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "0d18a05ad40b327babedd854d3c6d29b61e438f00ea0ac32b08a32647415f79e",
+    "length": 200,
+    "matched": 196,
+    "offset": 12600,
+    "page": "ur3/12600",
+    "sha256": "a3ac77a2b1998f2acf83477e31bf198a9fe6ca45a516991ba87dfd1077c9019b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=12600",
+    "utc": "Sat, 26 Dec 2026 20:14:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9a7034b3b1a2d4e53535fb543a7e4fb9521ad7a17f8154b896dc9f7ffbeee7a7",
+    "length": 200,
+    "matched": 174,
+    "offset": 12800,
+    "page": "ur3/12800",
+    "sha256": "d46a070e18bb79c6736279dce22f2651df2b0d72a421b23a2b46db1b00fd95a3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=12800",
+    "utc": "Sat, 26 Dec 2026 20:14:41 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "268eb39f81052a3627c125575bded2ed0b7c30a5988475b9a85220b712f5215c",
+    "length": 200,
+    "matched": 187,
+    "offset": 13000,
+    "page": "ur3/13000",
+    "sha256": "467bfe91c8825fe04fbe817512a3e273f8612ada2e698cdc44a40347240b79da",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=13000",
+    "utc": "Sat, 26 Dec 2026 20:14:53 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5c1a7a9ad83460a5b30b162f6f82d2fe8ceb3df6bb9e68b9659e6984c357ed1d",
+    "length": 200,
+    "matched": 188,
+    "offset": 13200,
+    "page": "ur3/13200",
+    "sha256": "5cd40c2c408c83aef3891d9a64aaefae7eae1d1bb780514e441b6b77a16ea824",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=13200",
+    "utc": "Sat, 26 Dec 2026 20:15:05 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4b1d8c9a2c3587dd68e07f7ed8049367165442472fb5ac623df88194b386e2eb",
+    "length": 200,
+    "matched": 191,
+    "offset": 13400,
+    "page": "ur3/13400",
+    "sha256": "42f1d02c6e1a7cc41437a931b70231f06d886b726bff010b2d23af063b6ad6e1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=13400",
+    "utc": "Sat, 26 Dec 2026 20:15:17 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "591cbddae268f799a6779220fdf13a2ad328b654b2bca5fd082ae79009a78bc4",
+    "length": 200,
+    "matched": 175,
+    "offset": 13600,
+    "page": "ur3/13600",
+    "sha256": "ad2b36ca31589fa7e1183801aab62ccae9b65e5fcb637c06524333d68cbefa82",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=13600",
+    "utc": "Sat, 26 Dec 2026 20:15:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5a35a027c5f57039191eb590456418aecc2a1fc3ec564a81ae564191b3b09704",
+    "length": 200,
+    "matched": 191,
+    "offset": 13800,
+    "page": "ur3/13800",
+    "sha256": "293aababcf2001d4485bffa23d7df9bcd21f40b703f1774912f0772bbeb3ea58",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=13800",
+    "utc": "Sat, 26 Dec 2026 20:15:42 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e01168d04741ecbf7bf683131b8aecf9183a4582306f74d358eb2e9845acbc88",
+    "length": 200,
+    "matched": 189,
+    "offset": 14000,
+    "page": "ur3/14000",
+    "sha256": "1b9491ab6e95a2976e3a8e913e3900457c5cb84f573ce3d49861a8a6d4cfd5eb",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=14000",
+    "utc": "Sat, 26 Dec 2026 20:15:54 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7ecf07f8d61ee22fc0b5d34ff1dd1ff710b0848e131ad4c10cfbd5cab40d3cc6",
+    "length": 200,
+    "matched": 64,
+    "offset": 14200,
+    "page": "ur3/14200",
+    "sha256": "bb7efd29ba8e38f991d9e6252685eddd6dc08c9844a2ed7a3f1249e277d8a431",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=14200",
+    "utc": "Sat, 26 Dec 2026 20:16:06 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "808fc0ced842dbdf4acd7023d53f622e4f1af012696781ebe4c3d246ce53c36e",
+    "length": 200,
+    "matched": 105,
+    "offset": 14400,
+    "page": "ur3/14400",
+    "sha256": "06befda6628ba5bfb1bdec9bf1ee56ae7a6efc91be3e1c55a4d2b17cb0ade3f9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=14400",
+    "utc": "Sat, 26 Dec 2026 20:16:18 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2ae0c5b54436137df48be439f80e0b08a1b16b088698806373fa1af95b9a96a3",
+    "length": 200,
+    "matched": 39,
+    "offset": 14600,
+    "page": "ur3/14600",
+    "sha256": "e6dcde8a2e06f3be455b30cba5411ef18eb4b8773895df2879888ca281a0f43b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=14600",
+    "utc": "Sat, 26 Dec 2026 20:16:30 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c6e9a94aed5dfde73414ec664d57e45c77575d8750b1c0c16cf804c4a4c41fc1",
+    "length": 200,
+    "matched": 59,
+    "offset": 14800,
+    "page": "ur3/14800",
+    "sha256": "8cc5a509d057386337a2f26d5dfe0c477708c17b9450c249e01eee7c8d4be014",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=14800",
+    "utc": "Sat, 26 Dec 2026 20:16:43 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "38e816c5f802be73ea7b1525f0f8c0e43d7229ec229b18ced59c4c6edb087500",
+    "length": 200,
+    "matched": 76,
+    "offset": 15000,
+    "page": "ur3/15000",
+    "sha256": "919c72f12f1e486ed7c5db18cf3db0243e6b8f93271d38023328df1b699f671e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=15000",
+    "utc": "Sat, 26 Dec 2026 20:16:55 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "75be60bd02e974c537e8d57c61c934ec9266d19b39ac3a9db8d9e794742ead58",
+    "length": 200,
+    "matched": 82,
+    "offset": 15200,
+    "page": "ur3/15200",
+    "sha256": "c494f960752c54eff84f67332bbf523d434d58f44e4a075554840225c19837ef",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=15200",
+    "utc": "Sat, 26 Dec 2026 20:17:07 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4b9963d2a7c7b3ad14ff7acf772b2d418c817783fbc87d8a41b186e76389cef6",
+    "length": 200,
+    "matched": 54,
+    "offset": 15400,
+    "page": "ur3/15400",
+    "sha256": "b1b7160efcaf6aed908f0c5d82fee4725ba74a447117f8a41474f1fb678c63ab",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=15400",
+    "utc": "Sat, 26 Dec 2026 20:17:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "222ff531237c234c12ddce41634890d8828b16a41b9d054205ad9a22c2226f64",
+    "length": 200,
+    "matched": 43,
+    "offset": 15600,
+    "page": "ur3/15600",
+    "sha256": "245e8da046f7a30ad4866d6e8ceb9b3ef16f6a048f5733eb18aa4ce4fc6d45c0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=15600",
+    "utc": "Sat, 26 Dec 2026 20:17:31 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "bb5e5c809d31f8a68bc148869f2471197bddd7c257639ff76475ba1a9bbb37ee",
+    "length": 200,
+    "matched": 43,
+    "offset": 15800,
+    "page": "ur3/15800",
+    "sha256": "60c2e8c03f92eb0311d6f31cc972ebdac567b7b725977f884db9f42735c767f1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=15800",
+    "utc": "Sat, 26 Dec 2026 20:17:44 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "defa8260e797864dd41e98991cae3b72c5c7a688c628805170a64dda1ba6fc92",
+    "length": 200,
+    "matched": 73,
+    "offset": 16000,
+    "page": "ur3/16000",
+    "sha256": "60c0c5e17ed620110d314bc95a6c38cb86633446d1954f6ee58dbac8070565ab",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=16000",
+    "utc": "Sat, 26 Dec 2026 20:17:56 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3ad0cd0fdf7626cef7b0ea709eef17f0cd8ddfdde8a41a0249f858d047624120",
+    "length": 200,
+    "matched": 106,
+    "offset": 16200,
+    "page": "ur3/16200",
+    "sha256": "0ac1623a88b4b54f7c66c122f9d150de8eb1ec8ae3b420d133dc201c30bf1fd0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=16200",
+    "utc": "Sat, 26 Dec 2026 20:18:08 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d4f74d1afa4b60864eae3589cd12f58898b5588b648b2d40d9cebd7c0fe5f1a4",
+    "length": 200,
+    "matched": 200,
+    "offset": 16400,
+    "page": "ur3/16400",
+    "sha256": "0872a08a9448722aeda9c1080b1496b3b86dd6d111934fbf26aa6787824eec26",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=16400",
+    "utc": "Sat, 26 Dec 2026 20:18:20 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "be07f79f3faa0c9cdbd457c5862ce0d023d8ae8336e4b25c8a36e5604bf81a07",
+    "length": 200,
+    "matched": 196,
+    "offset": 16600,
+    "page": "ur3/16600",
+    "sha256": "2463527eeba778a6c994388d2da8adbda2278b06b84cd9ef10cfc035c65d7289",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=16600",
+    "utc": "Sat, 26 Dec 2026 20:18:32 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e0de3c379878da42bfbdb3a3743e9dcd52f1cd7820c5e282c5f6114303464408",
+    "length": 200,
+    "matched": 198,
+    "offset": 16800,
+    "page": "ur3/16800",
+    "sha256": "1a28a008fb2d092d44a91a0c245ff87c3ad30eb774b185c6f3da7b1af2345253",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=16800",
+    "utc": "Sat, 26 Dec 2026 20:18:44 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5c4c993dc567804f45cef44296ae96540d9a95ee16a5e4505c5c3fc98a5662f0",
+    "length": 200,
+    "matched": 199,
+    "offset": 17000,
+    "page": "ur3/17000",
+    "sha256": "87a09b459a97d62cd86a5e374715fe6f4eead962790c35330be300f98e3ea246",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=17000",
+    "utc": "Sat, 26 Dec 2026 20:18:55 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "57e9184a0967c10ef7665e4977d5730e03ea1776899dada7e1dd5dfa2f35f9bf",
+    "length": 200,
+    "matched": 198,
+    "offset": 17200,
+    "page": "ur3/17200",
+    "sha256": "c65b16d781c21987ee0e756e652b6b14e356ab98cc54b7032026771bd63b332a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=17200",
+    "utc": "Sat, 26 Dec 2026 20:19:07 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c0f6dacf603492931b48fb790aeabf84c67ef8c5e3cfc642e4339ca3e682d34b",
+    "length": 200,
+    "matched": 181,
+    "offset": 17400,
+    "page": "ur3/17400",
+    "sha256": "f8f5b4134674d2e869440def62d01007e0476876a873bb5eb1fdbece615e993c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=17400",
+    "utc": "Sat, 26 Dec 2026 20:19:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "fd929137ca23a80ffc5b85766411f214e012fbff93ce12d66f9e293608c0cb06",
+    "length": 200,
+    "matched": 100,
+    "offset": 17600,
+    "page": "ur3/17600",
+    "sha256": "727a131a09a162d006a848f09ff012f25724f3461233650209aa1c1e36db5c90",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=17600",
+    "utc": "Sat, 26 Dec 2026 20:19:31 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "fa914f2d80784bed8efede4c2e4cd3d21538d39b3fad2e4dee8378a1fd86f004",
+    "length": 200,
+    "matched": 86,
+    "offset": 17800,
+    "page": "ur3/17800",
+    "sha256": "310d650b8e289ff9fe6fa39af60decd8e13458a06995bbaf5b9d5437738080eb",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=17800",
+    "utc": "Sat, 26 Dec 2026 20:19:43 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9b9f3ac3d415f1b482909b42e0b8a21dd256efdcfb2b93aa20cba159bb0c017d",
+    "length": 200,
+    "matched": 46,
+    "offset": 18000,
+    "page": "ur3/18000",
+    "sha256": "5bc9e17f0d5af452682baa5133f4872711deff9b64904128b7a559907af8e582",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=18000",
+    "utc": "Sat, 26 Dec 2026 20:19:56 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "1a0785fddb29ee4166ab7fbfbf47f1299ad8d7fd4cf595441b46c43ddc98b7f5",
+    "length": 200,
+    "matched": 149,
+    "offset": 18200,
+    "page": "ur3/18200",
+    "sha256": "611145c5b7e43650773d913981e548fb160d90c81398e89fc1559b448abb9f02",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=18200",
+    "utc": "Sat, 26 Dec 2026 20:20:08 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3037bfc93bc42056cf7b6c4e3700efc03f360fe37398e5a680a4a54425d43e2f",
+    "length": 200,
+    "matched": 155,
+    "offset": 18400,
+    "page": "ur3/18400",
+    "sha256": "b0fe94194dc555492a128b78a0b42f1d30f45eae1b532615791eb6c4109dbed9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=18400",
+    "utc": "Sat, 26 Dec 2026 20:20:20 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f32086081ea98f0b9ff1205fbde612e13ed713b3e847864828ceaa17dc46bd44",
+    "length": 200,
+    "matched": 1,
+    "offset": 18600,
+    "page": "ur3/18600",
+    "sha256": "e23afb8a306d44b457caec3a421060c6a96c0db81c98a31b8d8614ebb6962e97",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=18600",
+    "utc": "Sat, 26 Dec 2026 20:21:11 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f4b99a8fc6ef01d2805d0519188196eb8fd6455dc4b2b461635f7a1ae51aecc9",
+    "length": 200,
+    "matched": 108,
+    "offset": 18800,
+    "page": "ur3/18800",
+    "sha256": "89a92fd017f8c2ac793415a73e80053f9058f78349793ede29b7c1436ae6fd80",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=18800",
+    "utc": "Sat, 26 Dec 2026 20:21:24 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d04ece754840edc1e720bbaf640db15fbf2614f86b1be6332546bfd24145b1c1",
+    "length": 200,
+    "matched": 116,
+    "offset": 19000,
+    "page": "ur3/19000",
+    "sha256": "0a4a825b6b6ab84bb64b6fe49996448d7b8aca585046fe8dc828ba208a877227",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=19000",
+    "utc": "Sat, 26 Dec 2026 20:21:37 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "dce9c01be7f7455364a5c0bcc812311655c1ac0e831047004798ce96a262863d",
+    "length": 200,
+    "matched": 72,
+    "offset": 19200,
+    "page": "ur3/19200",
+    "sha256": "e5deef75a5e9b85dde9c2d4e399770455380870ca6bd1737d6dd2ec26aec6e1b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=19200",
+    "utc": "Sat, 26 Dec 2026 20:21:49 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3d391b285e3e77fa31520dd8d8eb1555f7a143098897a4292387fe7466a34397",
+    "length": 200,
+    "matched": 1,
+    "offset": 19400,
+    "page": "ur3/19400",
+    "sha256": "8999ab0eed956fa7c85f2e4bc63f61d9c8d7af0214a9aaa92a17c399fc537da0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=19400",
+    "utc": "Sat, 26 Dec 2026 20:22:01 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4b7c94da422ef8ebc5a48d59509e145fd6610d70fa0716758a95f30babe42ab7",
+    "length": 200,
+    "matched": 0,
+    "offset": 19600,
+    "page": "ur3/19600",
+    "sha256": "fa226597da9e5594f948f1f7e9d9fd6b9abece775d36af1867f9332e74c85c56",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=19600",
+    "utc": "Sat, 26 Dec 2026 20:22:13 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "14bbc054244d3a721ada172244febb46c7de680361404fc6a7b13f3d40fb7f10",
+    "length": 200,
+    "matched": 1,
+    "offset": 19800,
+    "page": "ur3/19800",
+    "sha256": "532739386cd2a21bd2becd3f55f4651474a3c90ae4bc44ade2d599a49bbc7403",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=19800",
+    "utc": "Sat, 26 Dec 2026 20:22:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9f929f0af27881422e415bbf7d1a12b36f8c0ecaa202594a0264076c99afc8cd",
+    "length": 200,
+    "matched": 0,
+    "offset": 20000,
+    "page": "ur3/20000",
+    "sha256": "3a67c2a96e24e68b477f0349b9468f9f248efc07a97022fa68b991df57131621",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=20000",
+    "utc": "Sat, 26 Dec 2026 20:22:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8016a6c1ac7406a8b0725280a819ffe615fe5b7646358d9b5a6235ccae75f953",
+    "length": 200,
+    "matched": 1,
+    "offset": 20200,
+    "page": "ur3/20200",
+    "sha256": "2c554b50b304fc1fe492a8931162a8930c08a9bd4590d64aa223dac06d47867c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=20200",
+    "utc": "Sat, 26 Dec 2026 20:22:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4a3089232c15fd19b8175667241290db8de2ddbc58967e9a546d7b4de38dc696",
+    "length": 200,
+    "matched": 1,
+    "offset": 20400,
+    "page": "ur3/20400",
+    "sha256": "8243e948fc569978d566bb387dc2d66958fd8abe7262572277b58db1ac0ba7ce",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=20400",
+    "utc": "Sat, 26 Dec 2026 20:23:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7851c12e32c5f569e458d7f93b78a0f26d9557b523084e1d95774fbab303a7e0",
+    "length": 200,
+    "matched": 0,
+    "offset": 20600,
+    "page": "ur3/20600",
+    "sha256": "9198d87c63c209b5929f2527a79ab59b15a48603e18775107a3a098e4411046a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=20600",
+    "utc": "Sat, 26 Dec 2026 20:23:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d073a45331508bf3fdef6cb5a6edc23d00017b3cf96cf840ac693ba6ab1dff68",
+    "length": 200,
+    "matched": 2,
+    "offset": 20800,
+    "page": "ur3/20800",
+    "sha256": "646adca33448ac4ea9dec5057e0e4496f377db30c96b679437bc62644ca4db85",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=20800",
+    "utc": "Sat, 26 Dec 2026 20:23:25 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a9e6253a37b26c2c17f6224d50d2afdd8f8ee3272065ed9a330b0479a487f2f9",
+    "length": 200,
+    "matched": 0,
+    "offset": 21000,
+    "page": "ur3/21000",
+    "sha256": "07d520028521fad04d491c91dfa9ff94369324cc89d6ff911dd08c9ad39f34e0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=21000",
+    "utc": "Sat, 26 Dec 2026 20:23:37 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d3dd326009f6af7b72c91c514a93c91d7aa489729d57b38d6d828216336abdbc",
+    "length": 200,
+    "matched": 0,
+    "offset": 21200,
+    "page": "ur3/21200",
+    "sha256": "28a3c4a48d71835a92936a43d31a9836e55066f070da27b8e4e63f7cdad54a4f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=21200",
+    "utc": "Sat, 26 Dec 2026 20:23:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ff1286c45545cc0fcf4545e6fd3a445b24dbf54fd7b80e1c6f7f737baf0e4d63",
+    "length": 200,
+    "matched": 1,
+    "offset": 21400,
+    "page": "ur3/21400",
+    "sha256": "166198a33ae536baa89f0fc85eafe16e13a7cfb37b82865869f20e1342f0c2b2",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=21400",
+    "utc": "Sat, 26 Dec 2026 20:24:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e5adff25c64bd32138a54be4f911b7e85c52281908ff6e24e23dd21fa0a1decd",
+    "length": 200,
+    "matched": 0,
+    "offset": 21600,
+    "page": "ur3/21600",
+    "sha256": "1465449f9ccf54f53c26518221e8481ec004cb5116c3889ab7944429f6dfbfb8",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=21600",
+    "utc": "Sat, 26 Dec 2026 20:24:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ed017acc0635152d59cf6b37c1f0ec7cb98cc040788451205512d5fc2e1ffe09",
+    "length": 200,
+    "matched": 2,
+    "offset": 21800,
+    "page": "ur3/21800",
+    "sha256": "ac1a7c4e43a74fec700c5bc22167a1d0bd7c565f9b447a7c07ea9f4cad8bfcf9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=21800",
+    "utc": "Sat, 26 Dec 2026 20:24:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3dc9a41c71b887b13be640916c19cd82c634a157e8351aa5ec73d4d04207ccac",
+    "length": 200,
+    "matched": 1,
+    "offset": 22000,
+    "page": "ur3/22000",
+    "sha256": "a03fbab08781d83d7705833c7e5ca25b16ee86a3ee42fdc7e8313df532ebfcb6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=22000",
+    "utc": "Sat, 26 Dec 2026 20:24:37 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "0d14951275735c0e81682fa0a9a519a742616431d5d52dbc9c1c50fa664bce70",
+    "length": 200,
+    "matched": 0,
+    "offset": 22200,
+    "page": "ur3/22200",
+    "sha256": "1f8407413e6a18b27ddf0d99e2abac4042fec1656738edf9c4a63412f4a1c5fb",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=22200",
+    "utc": "Sat, 26 Dec 2026 20:24:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5f57be77b57e1ac3c5b013ad0e20787193171029dcd4097e13287dd91deef74c",
+    "length": 200,
+    "matched": 1,
+    "offset": 22400,
+    "page": "ur3/22400",
+    "sha256": "a91d9d0ec0f085694b3bd73c9d943c8478d4bbd319e9c392286dec4658186e2f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=22400",
+    "utc": "Sat, 26 Dec 2026 20:25:01 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8abc89b573d96995bfca9dc70f7736fd0badfb2479624e564c7f3064b68bf0b1",
+    "length": 200,
+    "matched": 0,
+    "offset": 22600,
+    "page": "ur3/22600",
+    "sha256": "ca3c2f8acf6f26b75d0dad6c4b1b5c4a9a0dbeb9270b387734daa53930687c57",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=22600",
+    "utc": "Sat, 26 Dec 2026 20:25:13 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "51d21f632ad23c9f753f76ee0ca231770fc44269c357f49271557ff5a8d5a457",
+    "length": 200,
+    "matched": 0,
+    "offset": 22800,
+    "page": "ur3/22800",
+    "sha256": "aaecf0f525c365801024d7b9ac96a5c60f0f41e7b43bd0f0f2877b1e0adc818d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=22800",
+    "utc": "Sat, 26 Dec 2026 20:25:25 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "05abf4d543fc2ba3303d27ed639e9a1d985ebf6621ebb5f4d469f0ee85359671",
+    "length": 200,
+    "matched": 0,
+    "offset": 23000,
+    "page": "ur3/23000",
+    "sha256": "53065d3d3de97d9fa83cc794b6f376c83d9b7f80c51f6faf341055f8f53aecae",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=23000",
+    "utc": "Sat, 26 Dec 2026 20:25:36 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "24130b4511a59f647e611781cdc42da81bb2d5b5c0a7f8221ac0158681cf9bd6",
+    "length": 200,
+    "matched": 39,
+    "offset": 23200,
+    "page": "ur3/23200",
+    "sha256": "65d49b1b36a250fd490ee6163765de31cbe3d1d5627b61e667e9c381bbef7494",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=23200",
+    "utc": "Sat, 26 Dec 2026 20:25:48 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "97942dce666d16efe3b21b2382be37899b4897fac25c2e6c37876df0da3d59dd",
+    "length": 200,
+    "matched": 143,
+    "offset": 23400,
+    "page": "ur3/23400",
+    "sha256": "d0c4bf8098d828ce1b20f7d3b9421a385f7bc5618fca5db6143d57af1320c8f3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=23400",
+    "utc": "Sat, 26 Dec 2026 20:26:00 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "cb1ea3313cdbc44709af326af6e7102611cc328558ffe2484e16b46ea58431d2",
+    "length": 200,
+    "matched": 171,
+    "offset": 23600,
+    "page": "ur3/23600",
+    "sha256": "75e0d6dabad8fc1390f39c2481d2abafaca8fcd43d4c4cee10fcc4215a6fe6f2",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=23600",
+    "utc": "Sat, 26 Dec 2026 20:26:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6062152221392aae25b4edbfb116e846d11a52772925098e09c35273c210e129",
+    "length": 200,
+    "matched": 5,
+    "offset": 23800,
+    "page": "ur3/23800",
+    "sha256": "9338ce88fa3a3c66e9e091a2592591bf260551f062128c7673ced8cc495b6f87",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=23800",
+    "utc": "Sat, 26 Dec 2026 20:26:24 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "af0a78b5ce2af6fc25652f2d3706ff69c51841e3e2b7dcb0534e2f7a4b7d4146",
+    "length": 200,
+    "matched": 0,
+    "offset": 24000,
+    "page": "ur3/24000",
+    "sha256": "e4d8b3d803b207914bd91efb64ebc01928e1f7a1fd9d881df750b360b7877057",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=24000",
+    "utc": "Sat, 26 Dec 2026 20:26:35 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b5e29b33771fbfb8d26da19c564e86dcfa0b36518622e97f94877b6ec1e4f75e",
+    "length": 200,
+    "matched": 0,
+    "offset": 24200,
+    "page": "ur3/24200",
+    "sha256": "22fe98c3cce164399f0b0370865a5f933782df7faa1ee0aed327ff20b6c422b2",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=24200",
+    "utc": "Sat, 26 Dec 2026 20:26:47 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c135b2c0dfe827522e1a6b237f89954ce074959d7b63ea63d06cbb931b295116",
+    "length": 200,
+    "matched": 0,
+    "offset": 24400,
+    "page": "ur3/24400",
+    "sha256": "197fd0c0a024df52524fc682a005c51e2420ce5a7373d7c26c9d6cdaa570b9f7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=24400",
+    "utc": "Sat, 26 Dec 2026 20:26:59 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f14620f917bc482d8762eca6f2df6d564632dd7c9359a1789977178c3c6280b0",
+    "length": 200,
+    "matched": 0,
+    "offset": 24600,
+    "page": "ur3/24600",
+    "sha256": "9451fa2c24b9dcd749d25129498cd0ae0bcf1bd25b731c4460044bc7279001e0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=24600",
+    "utc": "Sat, 26 Dec 2026 20:27:11 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8a7e687dd6552e0b051f843e529625e89a0f492fb17e78b91bd79b29af6b4600",
+    "length": 200,
+    "matched": 1,
+    "offset": 24800,
+    "page": "ur3/24800",
+    "sha256": "9ed40534fde37afd9df8f5b11e6d59144bea08636ec7b51e73e382960074a410",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=24800",
+    "utc": "Sat, 26 Dec 2026 20:27:23 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7c84d81448d4144517bb5a442b134170452cce67a246cc8d7e71ece36aa43920",
+    "length": 200,
+    "matched": 0,
+    "offset": 25000,
+    "page": "ur3/25000",
+    "sha256": "2bd238954ad74c72fb386d96c3f8f1cea1b71a7f6a5c23245f34e8f065f6ae98",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=25000",
+    "utc": "Sat, 26 Dec 2026 20:27:35 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d4c3f8ca9711d469048d9cba45033f7c2aeeeded8af44bcad2e40dd3887c24df",
+    "length": 200,
+    "matched": 1,
+    "offset": 25200,
+    "page": "ur3/25200",
+    "sha256": "ef8ffd75d1e70b484648bbb654705c81fd15d21978f8ec66d178dc9a706a284f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=25200",
+    "utc": "Sat, 26 Dec 2026 20:27:47 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9f2bb13375d844d66a1cb2e4bf07ff967fdfc48d234fef47d662d7da3ce4f423",
+    "length": 200,
+    "matched": 0,
+    "offset": 25400,
+    "page": "ur3/25400",
+    "sha256": "48932773c04636c576a4160a420012b4f9329564f6dae95fcb57debe9de4897a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=25400",
+    "utc": "Sat, 26 Dec 2026 20:27:59 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "85a7564c5594dacf0c0514e3022504b8c92021f5f9c3c397ac5d632273dfb12b",
+    "length": 200,
+    "matched": 1,
+    "offset": 25600,
+    "page": "ur3/25600",
+    "sha256": "b4e9648f7deb6d9d43daa5c5a2e077a2e9e1da71e46dae22c7922b07b76e1347",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=25600",
+    "utc": "Sat, 26 Dec 2026 20:28:10 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "494654e5df5cbb690e79a181b24da863a18e89da5559f06778188d0ad5b09907",
+    "length": 200,
+    "matched": 1,
+    "offset": 25800,
+    "page": "ur3/25800",
+    "sha256": "f2050f0083d82006e9cb715a7186f3b5d196cdd8da3ad9ddb110d64e4aa9b40b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=25800",
+    "utc": "Sat, 26 Dec 2026 20:28:22 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6830508a6e9f743c0b06ae84b120ae07cd0934b53805f9473c6fd3d10474a40f",
+    "length": 200,
+    "matched": 0,
+    "offset": 26000,
+    "page": "ur3/26000",
+    "sha256": "bdb89a4315888b8ccf72b6e8283283a07b56bd7e6b4dca7866f90e584bc6971f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=26000",
+    "utc": "Sat, 26 Dec 2026 20:28:34 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "194b1368298c66748ce2cd98016d16a4367a5dc88efc542c97a117ec5e4bb08f",
+    "length": 200,
+    "matched": 0,
+    "offset": 26200,
+    "page": "ur3/26200",
+    "sha256": "ca4b747ad66eec88338c2b1595d1e145d44e9d313520c4d72faef46432b2b797",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=26200",
+    "utc": "Sat, 26 Dec 2026 20:28:46 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "69f82ab24ee1ae4582c793e008421893485053b010e7aaca39edc7fcd22d7520",
+    "length": 200,
+    "matched": 0,
+    "offset": 26400,
+    "page": "ur3/26400",
+    "sha256": "e6ba3e18f264db716642098592dbb8ca021f3d01f4d4ef0b0136d365c9f7c69c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=26400",
+    "utc": "Sat, 26 Dec 2026 20:28:58 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "38bb291d9110668bfdcc18351e81a6093c705553fe2d6358930dd2ca306bd27c",
+    "length": 200,
+    "matched": 0,
+    "offset": 26600,
+    "page": "ur3/26600",
+    "sha256": "c4ac752d1d91d05889474f86907e8fbb8aa0b18a55efcfb09f3dd1ce21cc13d5",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=26600",
+    "utc": "Sat, 26 Dec 2026 20:29:09 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "73bd94daf64c206e0b092a5137b7c906933c2413eba31579bfb0f31f07ba54e3",
+    "length": 200,
+    "matched": 0,
+    "offset": 26800,
+    "page": "ur3/26800",
+    "sha256": "3c5814aa2c588f116cf68c7cb2af4777a415ac465a01d54bcfe60736ed5acf4b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=26800",
+    "utc": "Sat, 26 Dec 2026 20:29:22 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f976b010a67691700d45d8e6ddc8a76ec2330abc6f233b827ccb530f1ad87245",
+    "length": 200,
+    "matched": 2,
+    "offset": 27000,
+    "page": "ur3/27000",
+    "sha256": "d720830f9d31c6be4dff7a34fc16775f2f21687c75b67af232c78b52feca0395",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=27000",
+    "utc": "Sat, 26 Dec 2026 20:29:34 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "0ff8640084e1a44be8ddb9c9433da97aa4d7dabcad104f29ea1d017f9498d09b",
+    "length": 200,
+    "matched": 1,
+    "offset": 27200,
+    "page": "ur3/27200",
+    "sha256": "01c284d37d06e3582a484fbe0d784de392df896abe07a380fb1fff8502b4bb1a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=27200",
+    "utc": "Sat, 26 Dec 2026 20:29:47 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "912e2f2a36d8f82db117c59424a1b1c65fb34980bc3b6c12ec7b8f9406dc9382",
+    "length": 200,
+    "matched": 1,
+    "offset": 27400,
+    "page": "ur3/27400",
+    "sha256": "ac0a95a0dd8851221f1e0c8b9aebe3e8e2b08ac70adf37235fb429f99f02756f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=27400",
+    "utc": "Sat, 26 Dec 2026 20:29:59 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "92e526505487446cd23d7a34a1cb87e93262f8a3e688d216a6c00207e933d411",
+    "length": 200,
+    "matched": 0,
+    "offset": 27600,
+    "page": "ur3/27600",
+    "sha256": "9c4d8042a462da2e8951dcb40b77a12136506873203ac61ea72937387523f735",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=27600",
+    "utc": "Sat, 26 Dec 2026 20:30:11 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ddb2195a8ddc3fb140f35e8823e0f0586a5eea1f5561440bf83eef7a01c64b56",
+    "length": 200,
+    "matched": 3,
+    "offset": 27800,
+    "page": "ur3/27800",
+    "sha256": "a721528166ba83fe6d85789a1c16f5567eb134042ba1719c9567bd89e440159a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=27800",
+    "utc": "Sat, 26 Dec 2026 20:30:23 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4d841bd9b2cc94d85cf0fea8d92b3c6b75489ebeca4f2827337ee5983eaf7865",
+    "length": 200,
+    "matched": 4,
+    "offset": 28000,
+    "page": "ur3/28000",
+    "sha256": "0ee8111a652f300fba0cdc1f368e228d7444701418ce18dc1af11fdcdb04e440",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=28000",
+    "utc": "Sat, 26 Dec 2026 20:30:35 GMT"
+  },
+  {
+    "failed_limits": [
+      200
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "112b935ca3c4a77ebb6668e79cfd8b025184b43d321929d662c1214e13a517e7",
+    "length": 100,
+    "matched": 0,
+    "offset": 28200,
+    "page": "ur3/28200",
+    "sha256": "f79fb9f32d29cbe483694db4277cf4dc957b2f2149dd3265322eddc75d8a91b4",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=28200",
+    "utc": "Sat, 26 Dec 2026 20:51:17 GMT"
+  },
+  {
+    "failed_limits": [
+      100,
+      50
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "88dd59f042315d93d71651fbf8233313f00a91ffcdcdf86df95d76bb0ec5c556",
+    "length": 25,
+    "matched": 0,
+    "offset": 28300,
+    "page": "ur3/28300",
+    "sha256": "d0936962b6c77caa9f1e71c5dbf304174c90388a6ad5ad093b98dacf713bc891",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=28300",
+    "utc": "Sat, 26 Dec 2026 20:52:37 GMT"
+  },
+  {
+    "failed_limits": [
+      75,
+      37,
+      18
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2a5d153eceaab39364cf2049128464c21f5c9368d2682253d023c9e7d82aabdc",
+    "length": 9,
+    "matched": 0,
+    "offset": 28325,
+    "page": "ur3/28325",
+    "sha256": "8eb29bc48ee643030f8301842987485353f69cd91cd75a59f8357bb50b4547dd",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=9&offset=28325",
+    "utc": "Sat, 26 Dec 2026 20:54:29 GMT"
+  },
+  {
+    "failed_limits": [
+      66,
+      33,
+      16,
+      8,
+      4
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "bac83638a95ebea4e59be5f6439741d04956fec28b291434b090536ca31dd201",
+    "length": 2,
+    "matched": 0,
+    "offset": 28334,
+    "page": "ur3/28334",
+    "sha256": "db6c192541621bee010523e5a0f7c1dbe7e39b95c8075a1c5dc9ab40ca6bf45f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=2&offset=28334",
+    "utc": "Sat, 26 Dec 2026 20:57:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "adacc75ccd33aa1e2e1e81bc791be416e7af82b9c43858930c1dc5078789c67f",
+    "length": 1,
+    "matched": 0,
+    "offset": 28337,
+    "page": "ur3/28337",
+    "sha256": "f2958b2d2160e5399f4276d25dd7afdaf00faf4f85fbb94459d567b0e5d815c8",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=28337",
+    "utc": "Sat, 26 Dec 2026 20:58:55 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "1e5cddc9a73503cae0cd364be9bf7c9189bf32124462234f384d414517c1d9bf",
+    "length": 4,
+    "matched": 0,
+    "offset": 28338,
+    "page": "ur3/28338",
+    "sha256": "c3026ce3c7a144e30bc0cc34aee697d8d3c3f5e703079f78a1be869edae0a57a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=4&offset=28338",
+    "utc": "Sat, 26 Dec 2026 20:59:07 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8a61681d5bef583c707229bd329fcf44c11db51114aa612eb253519f7e0b9d2a",
+    "length": 1,
+    "matched": 0,
+    "offset": 28342,
+    "page": "ur3/28342",
+    "sha256": "4ff99c407e20846e74676ff52888f9fab187a30b67a9700268c9be5a8436e32e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=28342",
+    "utc": "Sat, 26 Dec 2026 20:59:20 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "84c2649de33db0d586366bd471df93f83d6fa802cbdb1d5df58d432752130a30",
+    "length": 7,
+    "matched": 0,
+    "offset": 28343,
+    "page": "ur3/28343",
+    "sha256": "ccebc70fe6add89f272ba445d23b8e43a6296b832c2f546ca23909cca3ec2da1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=7&offset=28343",
+    "utc": "Sat, 26 Dec 2026 20:59:32 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2c47caf52a053ec195ac6ae0e0b945f5f1d15d020138f5c022bf3a2279591c2c",
+    "length": 12,
+    "matched": 0,
+    "offset": 28350,
+    "page": "ur3/28350",
+    "sha256": "e2d6fa32efa1db23dd88012a4e13f2bf1f570e76b72f9eff03827e39479e9992",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=12&offset=28350",
+    "utc": "Sat, 26 Dec 2026 20:59:44 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6825ee5a3a81dfcbde2da12f5a4040bac4161edc8dc6ca5b99c7c1ca2554dd9c",
+    "length": 5,
+    "matched": 0,
+    "offset": 28362,
+    "page": "ur3/28362",
+    "sha256": "de92d0d453f8c32594ced611201580b0ac04e42fd20e0f718cdf0b3f87ab2498",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=5&offset=28362",
+    "utc": "Sat, 26 Dec 2026 20:59:56 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a54811677cc1daae915385c01ffcfa9eacebdbae410ea540c11dddf989d34d17",
+    "length": 33,
+    "matched": 0,
+    "offset": 28367,
+    "page": "ur3/28367",
+    "sha256": "c075352910f9ef3c63f0d9fd08c7c4e0c4ab374cda947844b31d9e974f316154",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=33&offset=28367",
+    "utc": "Sat, 26 Dec 2026 21:00:07 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5a8b64fc1f8589045ae50dd620387194f863ff16dbe57e2f931d827016c4a6c5",
+    "length": 200,
+    "matched": 0,
+    "offset": 28400,
+    "page": "ur3/28400",
+    "sha256": "e8595a0370b39cf98abe29c7155b7598840df2695157d88a7a03f266f38ce4d1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=28400",
+    "utc": "Sat, 26 Dec 2026 21:00:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "cf2d2ead1aef2b6082895893519c1e872f27336dd0ffab3492f66182f2564ffa",
+    "length": 200,
+    "matched": 0,
+    "offset": 28600,
+    "page": "ur3/28600",
+    "sha256": "51bb37b29a74ddf4785273e8d19246c2eb3bf9e7e6c43bcadadfd36ccb78eb3a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=28600",
+    "utc": "Sat, 26 Dec 2026 21:00:32 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "fd4000d68ec3eade783fb3141a137773b5a597b5b2176c8f1033145ba15f2029",
+    "length": 200,
+    "matched": 0,
+    "offset": 28800,
+    "page": "ur3/28800",
+    "sha256": "809e7bcb7093230f2c3526f93657555ae210532f3c0e5222261f3ee6903935bc",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=28800",
+    "utc": "Sat, 26 Dec 2026 21:00:44 GMT"
+  },
+  {
+    "failed_limits": [
+      200
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "15c8b230dcac733c3c6b22807de6ba8a619d42525dc650061a27a725bd05fe2d",
+    "length": 100,
+    "matched": 0,
+    "offset": 29000,
+    "page": "ur3/29000",
+    "sha256": "9a90b49ab62ea9360e9925e1e0d633c920f8d80c9d2d0a1764a05d5eab19956b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=29000",
+    "utc": "Sat, 26 Dec 2026 21:01:08 GMT"
+  },
+  {
+    "failed_limits": [
+      100,
+      50
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5eaf03540706182228eb5f62e92dc7d5aee27db900e52a86c53bbc325b0747e1",
+    "length": 25,
+    "matched": 0,
+    "offset": 29100,
+    "page": "ur3/29100",
+    "sha256": "a6e7f69b86421478c779d1c4885ebffadd20bb355854b8a477156a7b81f61d4c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=29100",
+    "utc": "Sat, 26 Dec 2026 21:01:43 GMT"
+  },
+  {
+    "failed_limits": [
+      25
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "27bd8ef9d763b6664a92b12edabd0afe05eef340bbcb53afca6e606b12b0158a",
+    "length": 12,
+    "matched": 0,
+    "offset": 29125,
+    "page": "ur3/29125",
+    "sha256": "f5f77f9e0a9a465ae2c61a4b9a614984fdeca2244ff91689ea32961246e3a1a8",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=12&offset=29125",
+    "utc": "Sat, 26 Dec 2026 21:02:09 GMT"
+  },
+  {
+    "failed_limits": [
+      13,
+      6
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "1ed89652e72edcb82341c24b5b7f477fc0b0ba2c16e6cdccaf8300df6781be20",
+    "length": 3,
+    "matched": 0,
+    "offset": 29137,
+    "page": "ur3/29137",
+    "sha256": "bbdba987265b91a2adac4be6bbfa9cc77b809e886bbe31dc2fe422a9ca808caf",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=29137",
+    "utc": "Sat, 26 Dec 2026 21:02:43 GMT"
+  },
+  {
+    "failed_limits": [
+      3
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d30e5fd3803148d8727e754e1f6e8281d90ea77075ab853d4022475a579d138a",
+    "length": 1,
+    "matched": 0,
+    "offset": 29140,
+    "page": "ur3/29140",
+    "sha256": "9298f086700e746a4fc87fe78bb7107d673f4ea8094a5d6bbe5cc7073245c729",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=29140",
+    "utc": "Sat, 26 Dec 2026 21:03:07 GMT"
+  },
+  {
+    "failed_limits": [
+      2
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "942eb00b8e1d385c4b61528a93db6cd5fa001dd52f1fd7bd93d8f9e54258dce7",
+    "length": 1,
+    "matched": 0,
+    "offset": 29141,
+    "page": "ur3/29141",
+    "sha256": "63c6b4903e7e1f2809ae4bbd2610323a7738c93d48dc1a6337e29955ad68ac5c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=29141",
+    "utc": "Sat, 26 Dec 2026 21:03:30 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "711ce2604124f82100dd6ccf1c8191d9bb7c41157fb40a585ad134a9528ca085",
+    "length": 7,
+    "matched": 0,
+    "offset": 29143,
+    "page": "ur3/29143",
+    "sha256": "8bb9d55e35d5f2a99cd2b38bc22775bc22da962bbfe8ad33373512922b97a8b4",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=7&offset=29143",
+    "utc": "Sat, 26 Dec 2026 21:04:16 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9864d92d84a782d83d3a1d2eb99de2fd4a9c47d3990610d9b6a79b64a012661c",
+    "length": 50,
+    "matched": 0,
+    "offset": 29150,
+    "page": "ur3/29150",
+    "sha256": "49a3d2f587bedcf8ab1a83f02c086995d0c7e39fdeb813a7c937a3186a9ea166",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=29150",
+    "utc": "Sat, 26 Dec 2026 21:04:29 GMT"
+  },
+  {
+    "failed_limits": [
+      200,
+      100,
+      50,
+      25
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f6d4e09321aef6acc84ec9f2ff9b326881bc87619bbf7d3b4d947d303a7ef26b",
+    "length": 12,
+    "matched": 0,
+    "offset": 29200,
+    "page": "ur3/29200",
+    "sha256": "182c13c5d0227fecd8dd8a030108486608deb0d9776e6a87965d7485a8908d1b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=12&offset=29200",
+    "utc": "Sat, 26 Dec 2026 21:05:30 GMT"
+  },
+  {
+    "failed_limits": [
+      13
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c85d0f69f3075d7f247d6e79a3f788f90e888daab0da79855382efd6cc551606",
+    "length": 6,
+    "matched": 0,
+    "offset": 29212,
+    "page": "ur3/29212",
+    "sha256": "c49dc020a1bb30eab12ccb94a2b3cf8d9a76250b5bea092fd873f017d28a2613",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=6&offset=29212",
+    "utc": "Sun, 27 Dec 2026 14:35:35 GMT"
+  },
+  {
+    "failed_limits": [
+      7
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "50b8eed1a6dd7adbe26e46eebf5a9955ef96e621a5c4ea41f600e921356e2cab",
+    "length": 3,
+    "matched": 0,
+    "offset": 29218,
+    "page": "ur3/29218",
+    "sha256": "a73fdb3f27576a184bcc61b246fd5ace586ff918f89fef8d73e39dd78581be67",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=29218",
+    "utc": "Sun, 27 Dec 2026 14:35:59 GMT"
+  },
+  {
+    "failed_limits": [
+      4,
+      2
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "dafa99cfc12afeb2729e0a2f2cb2c12e8d2ed1b34e7d10f4f087411c3acfc353",
+    "length": 1,
+    "matched": 0,
+    "offset": 29221,
+    "page": "ur3/29221",
+    "sha256": "3b6bd64cec770eb515badc6c99706d96735c83876ffa4f6155747fc5150bd6d8",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=29221",
+    "utc": "Sun, 27 Dec 2026 14:36:35 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "390063c007d33e6c7987cac814464678be014a93326b5daab1741245fcf404d7",
+    "length": 2,
+    "matched": 0,
+    "offset": 29223,
+    "page": "ur3/29223",
+    "sha256": "927f853cc6e7fa10d6fc7e115dda127700f8af145317db737e423a12879d577a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=2&offset=29223",
+    "utc": "Sun, 27 Dec 2026 14:37:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e911e26aa67ce206cda9be88863ef3e56e0646b64174591d79dab0d6cda364ad",
+    "length": 25,
+    "matched": 0,
+    "offset": 29225,
+    "page": "ur3/29225",
+    "sha256": "b99a1ac2d9f2ac066aed9081fb93a4365ad1a811067d8125e0717f4bca656caf",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=29225",
+    "utc": "Sun, 27 Dec 2026 14:37:31 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c8b3aaafd8b8fbcd994d4dfccbe78d0c507f6ef2e74c3bc9ff88788e1b614326",
+    "length": 50,
+    "matched": 1,
+    "offset": 29250,
+    "page": "ur3/29250",
+    "sha256": "ae9bcd42d61ca19ea3ec5375d96358156976628f585650efd949965fd3b53daf",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=29250",
+    "utc": "Sun, 27 Dec 2026 14:37:43 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e0bc8dd08b0199ab8cfc62cc6d7a44121e1a5641d6358b572426d1667d6642f3",
+    "length": 100,
+    "matched": 2,
+    "offset": 29300,
+    "page": "ur3/29300",
+    "sha256": "1a8c5d833b4e1bf7f34a3440d0fd3d8d38dfe2b9c33e02fb5a1a5a149be1711a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=29300",
+    "utc": "Sun, 27 Dec 2026 14:37:55 GMT"
+  },
+  {
+    "failed_limits": [
+      200,
+      100
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5c3ac718c3df20cf6d4ef281a4d7b600d0b999399a03701f386972d8b3080a46",
+    "length": 50,
+    "matched": 1,
+    "offset": 29400,
+    "page": "ur3/29400",
+    "sha256": "024a8cd65d0b262a4aee159874c5e09ee7cb14372fd0efbe39d9a3869155d427",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=29400",
+    "utc": "Sun, 27 Dec 2026 14:38:29 GMT"
+  },
+  {
+    "failed_limits": [
+      50
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "47c5376d407c44d870313bae2a8c0bb7eea8421957eba34c6b55f723ac3c89ad",
+    "length": 25,
+    "matched": 1,
+    "offset": 29450,
+    "page": "ur3/29450",
+    "sha256": "8b07255425ca2d9a2af857b3b6f6f8dfe468781f86ce0094826f5a09b2370093",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=29450",
+    "utc": "Sun, 27 Dec 2026 14:38:53 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f3b81c9478307f4dfb667034328dbaddc262414301188b62b3f1ae9770ac68f3",
+    "length": 2,
+    "matched": 0,
+    "offset": 29476,
+    "page": "ur3/29476",
+    "sha256": "a9c3cb8c5323aab6b2fa3f057a5cacf3b043a5e5f8c0797cf746f3e5c7d3e117",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=2&offset=29476",
+    "utc": "Sun, 27 Dec 2026 14:40:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "49b5de84dc49917a7c81cff1edfb7c2df7053d7b320428fca5a9bbf2c7c7b974",
+    "length": 3,
+    "matched": 0,
+    "offset": 29478,
+    "page": "ur3/29478",
+    "sha256": "28742276ffeefadce910a0093ae2ac014d67bf25b23c65223957ddfc9030f0c7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=29478",
+    "utc": "Sun, 27 Dec 2026 14:40:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f55e09617785c6c78e70331509af5a45af2e0534545cc293f2839509e216ea6f",
+    "length": 6,
+    "matched": 0,
+    "offset": 29481,
+    "page": "ur3/29481",
+    "sha256": "1a2f17b14041c09be9b7e0afe7c7cf512d86971b3c33f298b337261cfd3acdf5",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=6&offset=29481",
+    "utc": "Sun, 27 Dec 2026 14:40:49 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "58d58f00901f767789cd590f7a266f6943991524fdcb552051059dea2cbc3bf1",
+    "length": 13,
+    "matched": 0,
+    "offset": 29487,
+    "page": "ur3/29487",
+    "sha256": "44ed7c98dc5453f40433a6d5573b8ae1b4c3dd0e43d3a8b81652f3aaec255b25",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=13&offset=29487",
+    "utc": "Sun, 27 Dec 2026 14:41:01 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "328b83b231b6cf6931012d7fad9ff9609461bbe50455531e97aa6a509f8d7154",
+    "length": 100,
+    "matched": 2,
+    "offset": 29500,
+    "page": "ur3/29500",
+    "sha256": "906aa928674dca6d6057f8b22732da24b5006ed52cee9d11c70d34512d71ac5d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=29500",
+    "utc": "Sun, 27 Dec 2026 14:41:13 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "323331003609d1dda127ac0e47b4e493b2177a1e391ef84d1252113f1622bb8c",
+    "length": 200,
+    "matched": 3,
+    "offset": 29600,
+    "page": "ur3/29600",
+    "sha256": "89cb01d7960d123953cff7d653f9bee65cb0ea00bc7dd9a8fce4cdd707c986fb",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=29600",
+    "utc": "Sun, 27 Dec 2026 14:41:24 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5cdc259499fa0734e934968fbcd08fc5f9a7126fff5ebf51da08f0d2cba2474f",
+    "length": 200,
+    "matched": 0,
+    "offset": 29800,
+    "page": "ur3/29800",
+    "sha256": "cd9125010e07c589c03117767c31c0167c3f8741542ff2f1ed6198cffdb71a76",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=29800",
+    "utc": "Sun, 27 Dec 2026 14:41:36 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6822d10261c4c42c291c575adb767bb3fbdcb4ad1d112d8e74087ebe20b4e1fa",
+    "length": 200,
+    "matched": 2,
+    "offset": 30000,
+    "page": "ur3/30000",
+    "sha256": "11d938bffe36483f7db64f531f56ea8e227abaab75f790e7324df437568cebd3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=30000",
+    "utc": "Sun, 27 Dec 2026 14:41:48 GMT"
+  },
+  {
+    "failed_limits": [
+      200,
+      100,
+      50,
+      25,
+      12,
+      6,
+      3
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "0682b68b47b376361e6cc521b1afcb9dbb6d08f777d97e73eb9a91333831eeae",
+    "length": 1,
+    "matched": 0,
+    "offset": 30200,
+    "page": "ur3/30200",
+    "sha256": "b52075b7690ac02d380d810fb3a7ca4b8f2a7f617bb033b552648867cf23e50a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30200",
+    "utc": "Sun, 27 Dec 2026 14:43:23 GMT"
+  },
+  {
+    "failed_limits": [
+      2
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "dd1212227ed23bc779ffb5a1b46b4e6f1f47c440b00319daf441a562639210d0",
+    "length": 1,
+    "matched": 0,
+    "offset": 30201,
+    "page": "ur3/30201",
+    "sha256": "3a4c79efdddeee8b759456e6fc9261738364dbe4f506da85832b7bb9e41d6ba6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30201",
+    "utc": "Sun, 27 Dec 2026 14:43:47 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "46a3fe1f53ef0342ac160c18703fda70aee380a9743d31f2672ae7df9841fc56",
+    "length": 3,
+    "matched": 0,
+    "offset": 30203,
+    "page": "ur3/30203",
+    "sha256": "1fa98a2b8d0dfbaffd4270d28d775a12c58965a87c374c1655fd27d36b2453f1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=30203",
+    "utc": "Sun, 27 Dec 2026 14:44:32 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8a2ab9c4fe9e6610d0657a8da99ed9776cea3cfb46a06782a9684c6a419ee28d",
+    "length": 6,
+    "matched": 0,
+    "offset": 30206,
+    "page": "ur3/30206",
+    "sha256": "c2ea3b973902d293ec23e911d082098218c8c25dc027802208f9e74c94b8ba40",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=6&offset=30206",
+    "utc": "Sun, 27 Dec 2026 14:44:44 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6c6e5b3ab98d273ea4e8237ced5517bb51c9ba455ce5f6ee8a0c6fd917abebdf",
+    "length": 13,
+    "matched": 0,
+    "offset": 30212,
+    "page": "ur3/30212",
+    "sha256": "f1632698b6f2858e10b9c85928647ba84bad440d41d5a6926bd1e8ae6ab82208",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=13&offset=30212",
+    "utc": "Sun, 27 Dec 2026 14:44:56 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "132f0d97791ade1a5f32da354af03c5b855598eaa4e7a24d75bdff0cf53ccf96",
+    "length": 25,
+    "matched": 0,
+    "offset": 30225,
+    "page": "ur3/30225",
+    "sha256": "c5d4fcfe9e2d04d6ec7c19b538d3d5f870db92096d210c034eabc98b43531274",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=30225",
+    "utc": "Sun, 27 Dec 2026 14:45:07 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "89dbfafc936a91bc38b9936902fddf3c7e080363089a98625736e228bca9fa94",
+    "length": 50,
+    "matched": 0,
+    "offset": 30250,
+    "page": "ur3/30250",
+    "sha256": "21a27d667209da52aeb90e217e6356b5fdf487a118348bf88a88e1a124f745f1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=30250",
+    "utc": "Sun, 27 Dec 2026 14:45:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "886bc4ff0561bd9566eb6622210cfce15927dc56b81f3dd42053915b0a0f5813",
+    "length": 100,
+    "matched": 1,
+    "offset": 30300,
+    "page": "ur3/30300",
+    "sha256": "30c95f3d09241becc455e969ad687e12b537212b43adaed644884d3f13cbe14f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=30300",
+    "utc": "Sun, 27 Dec 2026 14:45:31 GMT"
+  },
+  {
+    "failed_limits": [
+      200,
+      100,
+      50
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2114f0239092a083144394ca526a112b566c4e0842bdcd48adc74c2ca11bad83",
+    "length": 25,
+    "matched": 0,
+    "offset": 30400,
+    "page": "ur3/30400",
+    "sha256": "d740f0c99c39d10710fe6b17a2e1fd17814b3f7d52323065162da73b95366197",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=30400",
+    "utc": "Sun, 27 Dec 2026 14:46:18 GMT"
+  },
+  {
+    "failed_limits": [
+      25
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "24789de3fe152f927296cc72e1f559150b15a61621065a01a4fdeb1fdd237579",
+    "length": 12,
+    "matched": 0,
+    "offset": 30425,
+    "page": "ur3/30425",
+    "sha256": "5e76aa9ade06dcdeecabc9376465321fb432e86ca7b860cbd0e2eea77012928f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=12&offset=30425",
+    "utc": "Sun, 27 Dec 2026 14:46:43 GMT"
+  },
+  {
+    "failed_limits": [
+      13,
+      6,
+      3
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e5a279b6348186d00ea1653274aab87f078330f7a20de5ff1649f4ad6a0f3a0a",
+    "length": 1,
+    "matched": 0,
+    "offset": 30437,
+    "page": "ur3/30437",
+    "sha256": "94cfa792e24d747f804a6cbc400be724983b653152ff2225a7b7e18548937165",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30437",
+    "utc": "Sun, 27 Dec 2026 14:47:32 GMT"
+  },
+  {
+    "failed_limits": [
+      2
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "82fc6bd530d2bf1a9338d394773318f8484b8f2dff114efb356bacf5f25f3981",
+    "length": 1,
+    "matched": 0,
+    "offset": 30438,
+    "page": "ur3/30438",
+    "sha256": "5f27a6a448316429c9c39d8c3079a0f48d41d93601d4c9a54dff9024c8329b07",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30438",
+    "utc": "Sun, 27 Dec 2026 14:47:56 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2ebfae0130c09232fba0334fc30eaf8995e67c16e459d1e4d1f048bc6fbbe410",
+    "length": 3,
+    "matched": 0,
+    "offset": 30440,
+    "page": "ur3/30440",
+    "sha256": "e7a07b31e2ff13d4918abed782972831bb242b553a4243f51af4333d5e82adf9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=30440",
+    "utc": "Sun, 27 Dec 2026 14:48:42 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9d9e2a499b5f293740d74b0647f400d908d1f706dda3a8db34ec6234eaeb39b8",
+    "length": 7,
+    "matched": 0,
+    "offset": 30443,
+    "page": "ur3/30443",
+    "sha256": "84455fdc96bf6f0e5063361c01587e1a3141e116512dbbeeb95d8c0b74d18be7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=7&offset=30443",
+    "utc": "Sun, 27 Dec 2026 14:48:54 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a0adc39d62936c52328ec963f84717099c2a022757b19bc946ceb3f5e4add84b",
+    "length": 50,
+    "matched": 1,
+    "offset": 30450,
+    "page": "ur3/30450",
+    "sha256": "b0ebfbd80ccff53e455e1cbd4103ea75ed4c4e45f721204ec667f5b221d8f8df",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=30450",
+    "utc": "Sun, 27 Dec 2026 14:49:06 GMT"
+  },
+  {
+    "failed_limits": [
+      100
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b49f5b456090c85ceda344d1c844827822b92be61ce921f76ee021f9a29cd315",
+    "length": 50,
+    "matched": 1,
+    "offset": 30500,
+    "page": "ur3/30500",
+    "sha256": "a6985170cbd198b5d39c1baa96d4bb3c92a34b18af2e17c6035423678cb21d3a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=30500",
+    "utc": "Sun, 27 Dec 2026 14:49:30 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "45dd8082d444e27993348f340d418c15d920fa60b4bf67c31dd1fdbb54599009",
+    "length": 2,
+    "matched": 0,
+    "offset": 30551,
+    "page": "ur3/30551",
+    "sha256": "f9225188a3d4f5b3baef5929c3766477984963c3c0f7fa99c0bcb30064af43aa",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=2&offset=30551",
+    "utc": "Sun, 27 Dec 2026 14:51:13 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e6ac6d79deaa127ace7824d3460faa1f73e9162483ff171f892f48206a81b54f",
+    "length": 3,
+    "matched": 0,
+    "offset": 30553,
+    "page": "ur3/30553",
+    "sha256": "be4360ced4d8f31c96ef31b7f8c7938ac364f1730170f606576aae59b6b7b2e5",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=30553",
+    "utc": "Sun, 27 Dec 2026 14:51:25 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f29d6c8c680904de4e0407d85ca81529c3233ecb1889c8567db181da0bb1ed09",
+    "length": 6,
+    "matched": 0,
+    "offset": 30556,
+    "page": "ur3/30556",
+    "sha256": "bb268b6e15bd1f881a13b9e6f1f976973b736ac02e7560b9f1b89f1aa2077219",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=6&offset=30556",
+    "utc": "Sun, 27 Dec 2026 14:51:36 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ecfbfa07b6caf95826ccdee58e55a20539106f251a4a8b81b69f92b8a3de9dbd",
+    "length": 13,
+    "matched": 0,
+    "offset": 30562,
+    "page": "ur3/30562",
+    "sha256": "fa87baabf0ef0f8457d5ada00020e1babc73b2df4064b2cbb48456b7d3efee2f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=13&offset=30562",
+    "utc": "Sun, 27 Dec 2026 14:51:48 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b3b17ebc501c88556f2cdf0b166b477768afc99d228b8b9798a44cd08400777f",
+    "length": 25,
+    "matched": 1,
+    "offset": 30575,
+    "page": "ur3/30575",
+    "sha256": "35ea3087337e1e7258c9f840f49972b135839b5eced72be40ed23da1c25bca57",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=30575",
+    "utc": "Sun, 27 Dec 2026 14:51:59 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "715dccb1a7063dd2c6fafda989114f90b2d45da3951b1fc986f01c96c5716c1c",
+    "length": 200,
+    "matched": 5,
+    "offset": 30600,
+    "page": "ur3/30600",
+    "sha256": "555d70bb232ed949e32f4deb7cf1a8461a0c7bf443782b8fd675cecdf6b79450",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=30600",
+    "utc": "Sun, 27 Dec 2026 14:52:11 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c23d1a5ccb823ba139306a03dd16a5b7daaa902446a967b817ce7680b7c2895a",
+    "length": 1,
+    "matched": 0,
+    "offset": 30802,
+    "page": "ur3/30802",
+    "sha256": "1cf9116aff96e8dc0fcd8b6906533d55fd2306bb811b6f974711830f2898e2ef",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30802",
+    "utc": "Sun, 27 Dec 2026 14:55:05 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "0fec059fbd802445c572353cb00ad4ca90216babed4f9fb8f22bd7d65e970e68",
+    "length": 3,
+    "matched": 0,
+    "offset": 30803,
+    "page": "ur3/30803",
+    "sha256": "c20ccf6263b9c87e35e08f8b0c7ad62769b870cabac3d67245a46216adf10b88",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=30803",
+    "utc": "Sun, 27 Dec 2026 14:55:16 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "98853b65f04a9387459ce5b716a08efafa2b93e20d3d76bd96a658b24aa99a86",
+    "length": 6,
+    "matched": 0,
+    "offset": 30806,
+    "page": "ur3/30806",
+    "sha256": "f6c138477cb48be396641b2fe627a5bf5a995e49e0a26d3b5f0a70998100bc25",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=6&offset=30806",
+    "utc": "Sun, 27 Dec 2026 14:55:28 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4f9ac1f6c9a13dcd06e1647c1ce9f094ee3646f0c544633d51da40509ba77fc7",
+    "length": 13,
+    "matched": 0,
+    "offset": 30812,
+    "page": "ur3/30812",
+    "sha256": "9a1f2c0faabea5c0d022acbc7629060b0d721eb6f6031c0652fa224441b8424e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=13&offset=30812",
+    "utc": "Sun, 27 Dec 2026 14:55:39 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "eba516be40faa445b8650dff0a05f259af54dfc5ccdbe04f6e9035e01295b0bd",
+    "length": 25,
+    "matched": 0,
+    "offset": 30825,
+    "page": "ur3/30825",
+    "sha256": "aab262480dbf5ccbf06f7ea3fe7271253199f6a1af25d2e0d3d0e7eb80cc9c19",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=30825",
+    "utc": "Sun, 27 Dec 2026 14:55:51 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "82637d50dc0457693321ee90bd633f508a8fbbbe21d92b76472681ab5a1a6593",
+    "length": 50,
+    "matched": 0,
+    "offset": 30850,
+    "page": "ur3/30850",
+    "sha256": "44248edd726917cb63f0a38a0af4b6d57abdd1cf80c4d16690010353bd7602af",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=30850",
+    "utc": "Sun, 27 Dec 2026 14:56:03 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "154ec53d3b3b92d64468dc5ba4987e35e0dd1c26cbe69af79b31d356fedb3645",
+    "length": 100,
+    "matched": 0,
+    "offset": 30900,
+    "page": "ur3/30900",
+    "sha256": "0f43f4eb37d19feb687e53b7ba0f0eee145792f7f903224b1ba25a307b78a76c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=30900",
+    "utc": "Sun, 27 Dec 2026 14:56:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e8aa5e0d80ffe0613a9f233902917b9fce9b909e03465cba54aac87b38f24e89",
+    "length": 200,
+    "matched": 60,
+    "offset": 31000,
+    "page": "ur3/31000",
+    "sha256": "1b11669b990362c31a35189d59de55168caf7c6b4a280334943cdad9ce12a4d3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=31000",
+    "utc": "Sun, 27 Dec 2026 14:56:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "198262afbc89c69e60cc8e59d87264782407da791bbf7ba0ae476c7ee81c1644",
+    "length": 200,
+    "matched": 185,
+    "offset": 31200,
+    "page": "ur3/31200",
+    "sha256": "b53c9234e023eb3c309e5760f2c594c07ae832ab7d2717b99d381be8d6911b19",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=31200",
+    "utc": "Sun, 27 Dec 2026 14:56:38 GMT"
+  },
+  {
+    "failed_limits": [
+      200
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "0ff6e167093e3953e9364e741bed724c5289fee1981514cce0673ffa5d0feb72",
+    "length": 100,
+    "matched": 99,
+    "offset": 31400,
+    "page": "ur3/31400",
+    "sha256": "6386d68cc5d527dfef35849c34b79ff11d126e122c1090e8a0f65e5afb8c31a7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=31400",
+    "utc": "Sun, 27 Dec 2026 14:57:02 GMT"
+  },
+  {
+    "failed_limits": [
+      100
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8e85774748f305b7d48fc1971ccf4e0c278849eecaf2636796f8248b46799a7f",
+    "length": 50,
+    "matched": 24,
+    "offset": 31500,
+    "page": "ur3/31500",
+    "sha256": "d3ba8841cb9f01e8696eab2865778833e4c246c6572706d12e7dddadab219d07",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=31500",
+    "utc": "Sun, 27 Dec 2026 14:57:26 GMT"
+  },
+  {
+    "failed_limits": [
+      50
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "38b0e42f4dc3b566437352ec4c23391b5aab46f421912d400a3e77d720a1216a",
+    "length": 25,
+    "matched": 0,
+    "offset": 31550,
+    "page": "ur3/31550",
+    "sha256": "ff4582b0d018e65bfbc01b610bee18d83e302c98964ee57dc5ab85bb37fa5d06",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=31550",
+    "utc": "Sun, 27 Dec 2026 14:57:49 GMT"
+  },
+  {
+    "failed_limits": [
+      25,
+      12
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f2d41b0267fb357dba207a925b77e326f93d57362113626407933c7a8c274e65",
+    "length": 6,
+    "matched": 0,
+    "offset": 31575,
+    "page": "ur3/31575",
+    "sha256": "8cded1909edcfd75378384a5988c0ce270d1149b35419d7c96def51fc9ad19f6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=6&offset=31575",
+    "utc": "Sun, 27 Dec 2026 14:58:24 GMT"
+  },
+  {
+    "failed_limits": [
+      6,
+      3
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "35ef4a01a89e248cecc7578c1f10ccefc547377df9d107fd75b7b01e991dcdb7",
+    "length": 1,
+    "matched": 0,
+    "offset": 31581,
+    "page": "ur3/31581",
+    "sha256": "5707c62afae3a5999307085911a54bc5a256e732a7f0a49e7b5493a38a9eea1a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=31581",
+    "utc": "Sun, 27 Dec 2026 14:58:59 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "215764aefc87ee40156fdc9e390023bb4daf9f8d4214946b855a1ccf9a285f44",
+    "length": 1,
+    "matched": 0,
+    "offset": 31583,
+    "page": "ur3/31583",
+    "sha256": "dd1c9162c12a4512d59409107efa331e85015e03bbc541a0dc28038008f72331",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=31583",
+    "utc": "Sun, 27 Dec 2026 14:59:56 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d49f2b37bc19ebe70fa2c0604eaabdc3ee55d36f216fd2542c98a901f04abfa6",
+    "length": 3,
+    "matched": 0,
+    "offset": 31584,
+    "page": "ur3/31584",
+    "sha256": "6ca011d9470dde9f1ebfe65d51eb258d5039c3e685a717f01bc09fb5a12ff705",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=31584",
+    "utc": "Sun, 27 Dec 2026 15:00:07 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "877687dc8bfea7d2ec2e3a4cc92d91d15a10b1c9b5fc9460d4a8e7de86df1ff1",
+    "length": 2,
+    "matched": 0,
+    "offset": 31588,
+    "page": "ur3/31588",
+    "sha256": "ef3a338b9b25f08130cd6c2bd76f7f8ef310de2e36b2cd06f62ad4c8a8cade7c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=2&offset=31588",
+    "utc": "Sun, 27 Dec 2026 15:01:27 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "58130a27241141813fdeee7c8fb9606555c3f1336e6d925290dba1b97dfb4422",
+    "length": 3,
+    "matched": 0,
+    "offset": 31590,
+    "page": "ur3/31590",
+    "sha256": "9c8f6159f90ffbb35caacb957fc0b2479f8a4bbb45f54fa310d620b87bdc616d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=31590",
+    "utc": "Sun, 27 Dec 2026 15:01:40 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c5c94c29c5096859a672022fc34219536c425842e1ee4037d1881e61d51b85de",
+    "length": 7,
+    "matched": 0,
+    "offset": 31593,
+    "page": "ur3/31593",
+    "sha256": "a4ddcaee579b9e92838ce9130f34faab99f032a490b074acff5bb82a43ac5eae",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=7&offset=31593",
+    "utc": "Sun, 27 Dec 2026 15:01:52 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "56be0b389272b1496be783fe2633fbb233abc6127e69b207771f5cd74cf05a1b",
+    "length": 200,
+    "matched": 4,
+    "offset": 31600,
+    "page": "ur3/31600",
+    "sha256": "46e9e49cfda362484e152d0f8ffdfdd99386a06a738f35dd926008a26a8048cd",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=31600",
+    "utc": "Sun, 27 Dec 2026 15:02:03 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5420d24fa49e9319eaae878c462fab5036055fae856b73364d033524dc36df9b",
+    "length": 200,
+    "matched": 9,
+    "offset": 31800,
+    "page": "ur3/31800",
+    "sha256": "9ee7284b41393ad913de6f2768c30be792731af5a7fd339896275582c96d0295",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=31800",
+    "utc": "Sun, 27 Dec 2026 15:02:17 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "450525421a92ccb1246afba93b3060608068f79992fe2e547f6b1d1cbcffea0d",
+    "length": 200,
+    "matched": 2,
+    "offset": 32000,
+    "page": "ur3/32000",
+    "sha256": "6b553c8fbfb84ea887696c4e94f3901cc3e43d255436ee1447c1a854bb2431aa",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=32000",
+    "utc": "Sun, 27 Dec 2026 15:02:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "69fd157292d91ea8ab81095766bf6b4fbace4663b70c45be0bcb2c16176a78af",
+    "length": 200,
+    "matched": 0,
+    "offset": 32200,
+    "page": "ur3/32200",
+    "sha256": "322fa08e26a3176cf37072afffbe24949ecbc40c3a1fad8dbbd462d4435970e4",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=32200",
+    "utc": "Sun, 27 Dec 2026 15:02:41 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9ce58dbb7559bf9701898511a76b128913022c3c5deaef03a2d5e203122cf7ac",
+    "length": 200,
+    "matched": 0,
+    "offset": 32400,
+    "page": "ur3/32400",
+    "sha256": "3fa4d35bfb69629e62bacaeceee5388376f9ea4126dc44a70f36bbfd13f8b7b2",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=32400",
+    "utc": "Sun, 27 Dec 2026 15:02:53 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "793d708d15e5b764f7edf8f0c88e18240c1be268e02270bca296c252c8afce90",
+    "length": 200,
+    "matched": 1,
+    "offset": 32600,
+    "page": "ur3/32600",
+    "sha256": "d4360ed33fe64f36b7c6b077f92c5e21ac575a2976b3c8f265fca765a218d32d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=32600",
+    "utc": "Sun, 27 Dec 2026 15:03:05 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "cabbe1749a0aba99bd91cc88cc870a2f842c83b008e23443b35387024babfeaf",
+    "length": 200,
+    "matched": 7,
+    "offset": 32800,
+    "page": "ur3/32800",
+    "sha256": "d1c88e3d292d69c242747b0ed5b43dbebfb1ec78ae4f63ca3ee0727d056f0e20",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=32800",
+    "utc": "Sun, 27 Dec 2026 15:03:17 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e1445c4555fafa5c9ebdc45925bcdd8eb5610381d6bbd935c5c17623f76f002e",
+    "length": 200,
+    "matched": 0,
+    "offset": 33000,
+    "page": "ur3/33000",
+    "sha256": "43f980e670d8ec4979eb31851bab3a74c4a89bc38dabd2a326d1826fb64bcab0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=33000",
+    "utc": "Sun, 27 Dec 2026 15:03:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d2bffd7bd5a4d47da5155cfe74316b18566b5bf3c0f1c44f9cc2c273b84d8162",
+    "length": 200,
+    "matched": 0,
+    "offset": 33200,
+    "page": "ur3/33200",
+    "sha256": "eb22b52ee4d84dbccccc7e1bd84d53fc8413d077f3470e0817cd9812dc768f84",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=33200",
+    "utc": "Sun, 27 Dec 2026 15:03:41 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "33382be52a6224207429d9e38a819e3b1fd4539948556b6fa884379ddeceb594",
+    "length": 200,
+    "matched": 3,
+    "offset": 33400,
+    "page": "ur3/33400",
+    "sha256": "8a0aa28cca51bbc585f3821047924c424f11a20cb1264951bfc4fa20e8098707",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=33400",
+    "utc": "Sun, 27 Dec 2026 15:03:52 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "34b32fef1c711fe018464c91d9c108506b4b37522f701bbee7444ff693f3b0a3",
+    "length": 200,
+    "matched": 0,
+    "offset": 33600,
+    "page": "ur3/33600",
+    "sha256": "52b969f5e0a1934cef03ab347484b6afd0fb38c6b43a9e6a864ded2adbbb688c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=33600",
+    "utc": "Sun, 27 Dec 2026 15:04:04 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "aa6703fafca2063a73142872b0a7c2e620b9005307827c7b587646d9a9335c9d",
+    "length": 200,
+    "matched": 0,
+    "offset": 33800,
+    "page": "ur3/33800",
+    "sha256": "16ec7a4f6c987a1d65eb326d036b19ee1c6c8d13b42668ab235ad8985ad002d0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=33800",
+    "utc": "Sun, 27 Dec 2026 15:04:16 GMT"
+  },
+  {
+    "failed_limits": [
+      200,
+      100
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e5dcda2251d519fae0bb88741c786c299e44283561c2bfe8b0721d011b0f5120",
+    "length": 50,
+    "matched": 0,
+    "offset": 34000,
+    "page": "ur3/34000",
+    "sha256": "ce68fb8214a99a5f91252500e069a1328b220360a26d7bd32a1269f30d9d6099",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=34000",
+    "utc": "Sun, 27 Dec 2026 15:04:52 GMT"
+  },
+  {
+    "failed_limits": [
+      50,
+      25
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "cca6f947ba0c38db5abb4aec964b65b4e501fbbc1345326e50c89445fbbc665f",
+    "length": 12,
+    "matched": 0,
+    "offset": 34050,
+    "page": "ur3/34050",
+    "sha256": "567553651fedaf35285ec8587de34e87c49a758dc578368451b4b6b509881594",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=12&offset=34050",
+    "utc": "Sun, 27 Dec 2026 15:05:28 GMT"
+  },
+  {
+    "failed_limits": [
+      13
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "bc72a4e8586f2e2480d66f75be57d1f3983127969fa17eb265338ec0ccc3cfef",
+    "length": 6,
+    "matched": 0,
+    "offset": 34062,
+    "page": "ur3/34062",
+    "sha256": "5b58a8d27c6e41d652cccdbc89d4b146b7d8e4a624dca87921478328b3c7b6c6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=6&offset=34062",
+    "utc": "Sun, 27 Dec 2026 15:05:52 GMT"
+  },
+  {
+    "failed_limits": [
+      7,
+      3
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "1f9b66e406441c85380b12d9f530d162e2fceef7fd8c711d10a541701ce1b571",
+    "length": 1,
+    "matched": 0,
+    "offset": 34068,
+    "page": "ur3/34068",
+    "sha256": "51fa147c1f496d9f25187cfe31ed479b75ca75443933b1f271c036aea8e75167",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=34068",
+    "utc": "Sun, 27 Dec 2026 15:06:27 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "287b9ed5e6ca68f55e39ae412c4f92357cc0950a1f54fa78599d46d006fbafe0",
+    "length": 1,
+    "matched": 0,
+    "offset": 34070,
+    "page": "ur3/34070",
+    "sha256": "5789f0fbcb1e0e73c8ced1538869c2f590fca9e9882759cf40f79234dd835edb",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=34070",
+    "utc": "Sun, 27 Dec 2026 15:07:23 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "89d3427a07ca684a0c021ff8e751a8263045b2e10316654254be1749bf9856dc",
+    "length": 4,
+    "matched": 0,
+    "offset": 34071,
+    "page": "ur3/34071",
+    "sha256": "0653e88a9908f86ef6433025e7f7c9156fe318777680b32b1017b43b950735b6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=4&offset=34071",
+    "utc": "Sun, 27 Dec 2026 15:07:35 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a4bdedf999b12ff262aa0322df9f65c00fda02167efa749fadba62bd1739d9b1",
+    "length": 25,
+    "matched": 0,
+    "offset": 34075,
+    "page": "ur3/34075",
+    "sha256": "ae1a46118a29d0529e96f231950f146503bf7ac5c1b33c519351eae24e7d45a4",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=34075",
+    "utc": "Sun, 27 Dec 2026 15:07:47 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "12154735a5c8b19e6affefc64b1f2ffadfda5ed5e88ee2c0dd63c5530679a457",
+    "length": 100,
+    "matched": 1,
+    "offset": 34100,
+    "page": "ur3/34100",
+    "sha256": "a68148eee84e83c7bb2ab92fc4ecae70daada70ed852ffc6b57b4f795ea80eb0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=34100",
+    "utc": "Sun, 27 Dec 2026 15:07:58 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e491427e624602a9af5e0f0faacbef961ac6b286260ef1caf0f0de71bf207ced",
+    "length": 200,
+    "matched": 0,
+    "offset": 34200,
+    "page": "ur3/34200",
+    "sha256": "e4453c9e0796357f07e700534d4d2b95a1d3fa27d1527d0a175391f8b15e1e75",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=34200",
+    "utc": "Sun, 27 Dec 2026 15:08:10 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "49fc23c1163a4cd6fd5e91efe67cf0caee5693aad2ac5993b70f6966a1907c4f",
+    "length": 200,
+    "matched": 85,
+    "offset": 34400,
+    "page": "ur3/34400",
+    "sha256": "abc96e7c9abfbc316270884255af0df7fee496a0d3a316bf567e85daa8470204",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=34400",
+    "utc": "Sun, 27 Dec 2026 15:08:21 GMT"
+  },
+  {
+    "failed_limits": [
+      200,
+      100
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a3118f751b535671c67e58803b69a90f62015c7b8d244bf0970bb03053269570",
+    "length": 50,
+    "matched": 0,
+    "offset": 34600,
+    "page": "ur3/34600",
+    "sha256": "c8ba7540b0bf026520429dacb79dc7b13caac3e147401f9af6567e189dd4ab2f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=34600",
+    "utc": "Sun, 27 Dec 2026 15:08:57 GMT"
+  },
+  {
+    "failed_limits": [
+      50
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "fa6c1e76d9dfdbdf5611073ec556606bb291722d0310d3b5cfacd9b9cda97eed",
+    "length": 25,
+    "matched": 0,
+    "offset": 34650,
+    "page": "ur3/34650",
+    "sha256": "7348cb7ce3f42edc8de44131fc6eaed06c79927ee8cc3ddcab360516b64d20b3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=34650",
+    "utc": "Sun, 27 Dec 2026 15:09:20 GMT"
+  },
+  {
+    "failed_limits": [
+      25,
+      12,
+      6,
+      3
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2bb3fdf49b817f7195445d2c800de3e9716187cb53a83aaff133ea19233e5802",
+    "length": 1,
+    "matched": 0,
+    "offset": 34675,
+    "page": "ur3/34675",
+    "sha256": "4fd23aa77d740545d3e0e1fd50c1f765e03d480d8d3fd8ac43dd5bc0499709e0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=34675",
+    "utc": "Sun, 27 Dec 2026 15:10:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "978a0aac180d0b69d945be1bb75ebae15c30dd51192ff8b343e1af6733112a90",
+    "length": 1,
+    "matched": 0,
+    "offset": 34677,
+    "page": "ur3/34677",
+    "sha256": "dedb1276cf11c2221efdbacdd8f5843e51cd824e0663018bbc446d5928e4a292",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=34677",
+    "utc": "Sun, 27 Dec 2026 15:11:17 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3c2dbff43f7782a81b1501e295e89612eb429bad8d0c187218d8ecc76c6f9a79",
+    "length": 3,
+    "matched": 0,
+    "offset": 34678,
+    "page": "ur3/34678",
+    "sha256": "ef07de09c219d6e138269965b61426c2235ead1f6899b62619c83c536adaebc7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=34678",
+    "utc": "Sun, 27 Dec 2026 15:11:28 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "af1a66d9abf3a78a68506eb58ee870b51bdc96fda79dff074ce233b94f1804a0",
+    "length": 6,
+    "matched": 0,
+    "offset": 34681,
+    "page": "ur3/34681",
+    "sha256": "d98b4e0b1827bb56788c63053204077a1600e8609c3799cac0d3bf6b3bd4809f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=6&offset=34681",
+    "utc": "Sun, 27 Dec 2026 15:11:40 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3f8d885c0b7be2252001bf118ff7de6bb0f1c4d356a8df030deec506e4fc641a",
+    "length": 13,
+    "matched": 1,
+    "offset": 34687,
+    "page": "ur3/34687",
+    "sha256": "4daf7404f08ad222a1b07add7da08eaa3b60a67f86454514c23616413dcdffb7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=13&offset=34687",
+    "utc": "Sun, 27 Dec 2026 15:11:52 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "66f2fefddab42c827d3f994c5bf3800a1a6472e336bf0101446b4ab573a20223",
+    "length": 100,
+    "matched": 3,
+    "offset": 34700,
+    "page": "ur3/34700",
+    "sha256": "a17363461e6e0e679361dc1996210a5266fbdaa2b4379b68c5a8b7b3e180e924",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=34700",
+    "utc": "Sun, 27 Dec 2026 15:12:04 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f616b5526d94cb4399e28b3867a6d53b5ec1bbc273761a0516d1ab8b0204e3f5",
+    "length": 200,
+    "matched": 2,
+    "offset": 34800,
+    "page": "ur3/34800",
+    "sha256": "9ab5926a970969c321ee6115b7f7977fe6f126c44984b1dc1c090eb2022dd5da",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=34800",
+    "utc": "Sun, 27 Dec 2026 15:12:16 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a35a6a2a1f3a7f9afca6d53d25d7291f594032457d93af204ef3836d6e106ce8",
+    "length": 200,
+    "matched": 0,
+    "offset": 35000,
+    "page": "ur3/35000",
+    "sha256": "6eff7ebe0e93de53566a7452c6ea6cc6b220c4eff83eafbe927ea18566c811fe",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=35000",
+    "utc": "Sun, 27 Dec 2026 15:12:28 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c2481950a80c3d4748b0f8ab9f031f38f6b228909e3facc1acae3e963ac07082",
+    "length": 200,
+    "matched": 0,
+    "offset": 35200,
+    "page": "ur3/35200",
+    "sha256": "b5acf24741f747885ff1563c7c1e03d409bd67e4a79f7a81bb7b6c312b982918",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=35200",
+    "utc": "Sun, 27 Dec 2026 15:12:40 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5d32a2c4f0d76b994e4fd557145476b9b556556b7786d5274170d6832e3e1d15",
+    "length": 200,
+    "matched": 3,
+    "offset": 35400,
+    "page": "ur3/35400",
+    "sha256": "19b8394c5a34b8d53d300b585fc3b7154c297a1559c4966296fa814446fb0911",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=35400",
+    "utc": "Sun, 27 Dec 2026 15:12:52 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4192a8a00bdbfb9fae2bfd86b36ef7f7edd9e723ab244f48c5ed007bf9773595",
+    "length": 200,
+    "matched": 1,
+    "offset": 35600,
+    "page": "ur3/35600",
+    "sha256": "2e43efa514cf2062ee5f24432fd99cffa44e0efb1f50b5cafb83b599a71a1cd4",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=35600",
+    "utc": "Sun, 27 Dec 2026 15:13:04 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "303b925d2566ee17823c3e304c534846445114269d4e7651f1e143e7532cc39a",
+    "length": 200,
+    "matched": 1,
+    "offset": 35800,
+    "page": "ur3/35800",
+    "sha256": "8b88545c4f0423d3fa9fe1771a2cf86ad7cb1f929ad740afd46097d82239d11d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=35800",
+    "utc": "Sun, 27 Dec 2026 15:13:16 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c11deb629f6e05a06ea3473a168f1ec64abcbcfde86208d9a7ed7726d62d3151",
+    "length": 200,
+    "matched": 0,
+    "offset": 36000,
+    "page": "ur3/36000",
+    "sha256": "ad3a0e1945257240c5f86ef870c06db6939fb387ba0ab25dfa2f16ecc6344b97",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=36000",
+    "utc": "Sun, 27 Dec 2026 15:13:28 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c051f0740443d87c444e728092841a498b45e593605e7a6ebb23d24266093515",
+    "length": 200,
+    "matched": 0,
+    "offset": 36200,
+    "page": "ur3/36200",
+    "sha256": "e426f5c4410ab302f4bcc98abdc29afda6607987c2540bcb192a6120e4887cd9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=36200",
+    "utc": "Sun, 27 Dec 2026 15:13:40 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "01ce0d462eb1a18cb45c481eca51f0f42dc130b2112110680a02d9c31a5ff541",
+    "length": 200,
+    "matched": 0,
+    "offset": 36400,
+    "page": "ur3/36400",
+    "sha256": "fd171d49d131557c83c89d72b74bab3481a37ef001d0f91e67bc200fc6f261f9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=36400",
+    "utc": "Sun, 27 Dec 2026 15:13:52 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ad2a28e2a036caf0fd82e922c0e18c3b3bc4b86b386f7937c7e576f2cb627209",
+    "length": 200,
+    "matched": 0,
+    "offset": 36600,
+    "page": "ur3/36600",
+    "sha256": "c8d43a51dc9d68d25795e777281ee68d507386cea8ee84fe1b9563fc2e0c7576",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=36600",
+    "utc": "Sun, 27 Dec 2026 15:14:06 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4fda403a4575b8b0c32b3476edff6bd0eabfc59207366c64b12d2548c69b607b",
+    "length": 200,
+    "matched": 0,
+    "offset": 36800,
+    "page": "ur3/36800",
+    "sha256": "195c2a19b7361cb5dfa50ccb5926cec49c19eb428f5c3c94d4bb50c9d1d4e745",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=36800",
+    "utc": "Sun, 27 Dec 2026 15:14:18 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "965ffe989a92e7bb3e1c4729cd9b839af71ec8170f6e49633be5c4f7c05f5e0f",
+    "length": 200,
+    "matched": 0,
+    "offset": 37000,
+    "page": "ur3/37000",
+    "sha256": "5da28563cfc164b9d529f129cad979b6920c28ea9c423dbbff980c2acfdf435e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=37000",
+    "utc": "Sun, 27 Dec 2026 15:14:30 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6b055cdf6b4f150767b5edacac4a36f9b2179d0c960cbb87a680a9ac1abbb9cc",
+    "length": 200,
+    "matched": 0,
+    "offset": 37200,
+    "page": "ur3/37200",
+    "sha256": "8fe6ff07d83a3c1766b8a90cec663969b781389ff0b72b9e9bd5d80ca8c42f83",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=37200",
+    "utc": "Sun, 27 Dec 2026 15:14:42 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c730318da5df0b87e7a45839654a7eba5c627969cbb7853a62621b3f205e501c",
+    "length": 200,
+    "matched": 0,
+    "offset": 37400,
+    "page": "ur3/37400",
+    "sha256": "2143ef9aa63185aab9c595d5f5646a3bbfbac6ad533923eb49a93c67f8aacc31",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=37400",
+    "utc": "Sun, 27 Dec 2026 15:14:54 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "61d25e2437299b2876995e414aae73e3f59575175fbd324fcc102c4bacd8344c",
+    "length": 200,
+    "matched": 0,
+    "offset": 37600,
+    "page": "ur3/37600",
+    "sha256": "f55169cd6cb5404381f45917352171d6db91e2c3f08e7ae34c566276126294b4",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=37600",
+    "utc": "Sun, 27 Dec 2026 15:15:05 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d7149d14d92393eff8d5b1cabb30d87d71659180133776bff1cd2f77f8b235bc",
+    "length": 200,
+    "matched": 0,
+    "offset": 37800,
+    "page": "ur3/37800",
+    "sha256": "709229f04a54e439af16528dbe4bfb5285073d10664bb4c99d9005ebe97ea9fc",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=37800",
+    "utc": "Sun, 27 Dec 2026 15:15:17 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "059438a98c1a4621bd576903b563783eb15d2b2d750b8cda8dc0b39ba1402e47",
+    "length": 200,
+    "matched": 1,
+    "offset": 38000,
+    "page": "ur3/38000",
+    "sha256": "bf2bd93a76772c7355ee53c66218143b0c5a8e6bdf64d22c404ae33cf36f99ac",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=38000",
+    "utc": "Sun, 27 Dec 2026 15:15:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3a80e5e357bff3728c618ad7612efa09a6407318f1f7d1f9012d8fd26701a65e",
+    "length": 200,
+    "matched": 4,
+    "offset": 38200,
+    "page": "ur3/38200",
+    "sha256": "f1112bf9bb27444c64d25db6fb952304d1e8e345b03c50a6562ffce1ee87de6d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=38200",
+    "utc": "Sun, 27 Dec 2026 15:15:41 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "38e98006c85ea16e633045b3559768225b282121acb896eb27bc3419088f64a6",
+    "length": 200,
+    "matched": 4,
+    "offset": 38400,
+    "page": "ur3/38400",
+    "sha256": "459c52938805ae08d716877cf52129c140051482d8850a11d7637bf28b7d30e6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=38400",
+    "utc": "Sun, 27 Dec 2026 15:15:53 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d92758dd115ffc79a13f75651b29eeb61c05dcd331f90daa469392e746c354ad",
+    "length": 200,
+    "matched": 3,
+    "offset": 38600,
+    "page": "ur3/38600",
+    "sha256": "a0e78f7d1c3fb9f42428410c3a89fb184a34864327a42e429d6cc4da6f6d23d0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=38600",
+    "utc": "Sun, 27 Dec 2026 15:16:06 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "276791949136501f153e931f7774de6609adef75400798fc848922774a7cbe96",
+    "length": 200,
+    "matched": 12,
+    "offset": 38800,
+    "page": "ur3/38800",
+    "sha256": "8bc67584db6b22ab11c589216243a242f803ec06b2b930b3bdea6273be82ef93",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=38800",
+    "utc": "Sun, 27 Dec 2026 15:16:19 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b15cf41eb1bc6e7cf3dc0668c6699008067a7bb6580a2f12ae13d3a1e4db7418",
+    "length": 200,
+    "matched": 0,
+    "offset": 39000,
+    "page": "ur3/39000",
+    "sha256": "7158655d896ddbf781a68c4f2dca2e8311456daafcc1da6565dff741b59a91e3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=39000",
+    "utc": "Sun, 27 Dec 2026 15:16:31 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9b18e57588bd59941bc9bd09ca3e5819c78591e134b3316d53704f43fc49c7e2",
+    "length": 200,
+    "matched": 6,
+    "offset": 39200,
+    "page": "ur3/39200",
+    "sha256": "7671efb7a2a6a344fc712b8e95dea6ba8fa0e74d8599a58cc2ea894ef74c534e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=39200",
+    "utc": "Sun, 27 Dec 2026 15:16:43 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "272dc304c1f4f02799bd111f454251d1c3c11081be91ec1e2b2d2e67a31d5301",
+    "length": 200,
+    "matched": 10,
+    "offset": 39400,
+    "page": "ur3/39400",
+    "sha256": "53ec86e5acfe5973f4dc403142af8a946ea46bb48aff83f95ec54281edf3447a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=39400",
+    "utc": "Sun, 27 Dec 2026 15:16:54 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5e287cf73f3bf64502cf8f8c831eee9f86d4036c2d6558825a4cc3f960b350e9",
+    "length": 200,
+    "matched": 1,
+    "offset": 39600,
+    "page": "ur3/39600",
+    "sha256": "920dbb704c847e40f2d51fc87f0ead3329eaf64e8d8a76c38638b05f8e476795",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=39600",
+    "utc": "Sun, 27 Dec 2026 15:17:08 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b97068c12557931e2e7af565abd5ecbc912f4db6b6bbca6575325419738650a5",
+    "length": 200,
+    "matched": 1,
+    "offset": 39800,
+    "page": "ur3/39800",
+    "sha256": "c3c3e42ecfb3172e0622086acf5108c4229610a3d4d42d279ad4463db00c789a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=39800",
+    "utc": "Sun, 27 Dec 2026 15:17:20 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "da24c44ca41214baa2e8d9091f34844eb1a225018ec5a48eb2f36367ddb14148",
+    "length": 200,
+    "matched": 0,
+    "offset": 40000,
+    "page": "ur3/40000",
+    "sha256": "c7f83d9f903f9a8ecb6e4258050c366b10e86974a1015cf5fe2764826a042bba",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=40000",
+    "utc": "Sun, 27 Dec 2026 15:17:32 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6eaec4592d95e032c1276d0b507b86bd5d9079be91a4378b585c8f7dc6fb3023",
+    "length": 200,
+    "matched": 0,
+    "offset": 40200,
+    "page": "ur3/40200",
+    "sha256": "1e9f139452c917d1671b46d8d6e5a55df7a4f2d04af9e3e93d4437e852cc07ca",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=40200",
+    "utc": "Sun, 27 Dec 2026 15:17:46 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a121fb0298b30957b52549626b7086bc606a8c39eb9864959f9381a511346d6f",
+    "length": 200,
+    "matched": 1,
+    "offset": 40400,
+    "page": "ur3/40400",
+    "sha256": "1436d573ef4f0aa1e5f25df3beea2c9a0733bea73b9a3ce6262615f7041d74c6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=40400",
+    "utc": "Sun, 27 Dec 2026 15:18:01 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e6120498992b37758b43645c6ab2f92c9526d1314b8a73ba854dd12f65332e6d",
+    "length": 200,
+    "matched": 3,
+    "offset": 40600,
+    "page": "ur3/40600",
+    "sha256": "b07c91835ff599384b4c7ab24308d72d36665e21c8bdc867cbb073bd2fc00481",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=40600",
+    "utc": "Sun, 27 Dec 2026 15:18:13 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4f0686dc6f72916b0efd341f4b77bedb51a53c40f20d203f496c5fa8a00a326c",
+    "length": 200,
+    "matched": 0,
+    "offset": 40800,
+    "page": "ur3/40800",
+    "sha256": "c6ae251abf1577881a609c20fba4ea7a2fc18ec24bb4b8bf90aa57e31cab75ad",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=40800",
+    "utc": "Sun, 27 Dec 2026 15:18:25 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a856c8251097102376ba6a30641310bfe92bc063b48b941409c3880a5e2ebd35",
+    "length": 200,
+    "matched": 0,
+    "offset": 41000,
+    "page": "ur3/41000",
+    "sha256": "05fe5fce07c6b722e4f6711e75dc9ed69e864551bff7a47fb0b5424417525fc9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=41000",
+    "utc": "Sun, 27 Dec 2026 15:18:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d78718a5652ebda43d95138f1294c1aba304e6552f7832f38cf823fd43516e1d",
+    "length": 200,
+    "matched": 1,
+    "offset": 41200,
+    "page": "ur3/41200",
+    "sha256": "b422e501e16cb7fea9e7f64b0e15d24c8a4f5e1ab94a6f5211d6302b7ee23eed",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=41200",
+    "utc": "Sun, 27 Dec 2026 15:18:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9c30816d0c17b3b964589173a5a3d5fedb5cf68ee4b5df12e5d5496a0eb03c6f",
+    "length": 200,
+    "matched": 0,
+    "offset": 41400,
+    "page": "ur3/41400",
+    "sha256": "991742f0113667aeb386707cb99ac65c6c3ff59b763521f7546aa3fc71b86025",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=41400",
+    "utc": "Sun, 27 Dec 2026 15:19:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5a94602e4e010527c433dc1d7ccee9a35a4387a8dd5474bd1e192ee7b0d4e1fc",
+    "length": 200,
+    "matched": 1,
+    "offset": 41600,
+    "page": "ur3/41600",
+    "sha256": "9ac90010659c2d91dd0d1ca6f5ecea2027c61a8bd17deaabd9e936624b067aff",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=41600",
+    "utc": "Sun, 27 Dec 2026 15:19:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c4ec1cd5c4c2000a833a3075549b564563c6bc1f3a4cc4e1f7d1b0e3fc7b3cbd",
+    "length": 200,
+    "matched": 5,
+    "offset": 41800,
+    "page": "ur3/41800",
+    "sha256": "ae0d4de5c6ee473cdeda41265c418ea37cfdf5295798f8036621dc0588c302a3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=41800",
+    "utc": "Sun, 27 Dec 2026 15:19:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "fda902f05e379c34e89d50025999f778b5a3e83fb815871d3699e782af8c55b9",
+    "length": 200,
+    "matched": 3,
+    "offset": 42000,
+    "page": "ur3/42000",
+    "sha256": "435d4a14b99be753bfb412f497d7036d314213fa08bdd19e78c54fe514e5face",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=42000",
+    "utc": "Sun, 27 Dec 2026 15:19:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "0fdb7c36b7b320909a00c59cbe925836782656af381043476896e992f7194f95",
+    "length": 200,
+    "matched": 1,
+    "offset": 42200,
+    "page": "ur3/42200",
+    "sha256": "3f5568daa4043d856baf9cfa1cbfcb65de986aeff2d39e18d1ab0a48ed2f88c2",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=42200",
+    "utc": "Sun, 27 Dec 2026 15:19:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a5aeaed539fe5016927fac34504454a820b3f4d042766ce0216196cac3e8e596",
+    "length": 200,
+    "matched": 0,
+    "offset": 42400,
+    "page": "ur3/42400",
+    "sha256": "f6b1f8a571737b1d57c29c44992de5ad578b2cacd211bc582c7e075d2cfae78b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=42400",
+    "utc": "Sun, 27 Dec 2026 15:20:01 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "78f3b762fe40e9d3cdefe025f95b3d481c1abb0a0533a2a1cde1b47da6baf1ee",
+    "length": 200,
+    "matched": 0,
+    "offset": 42600,
+    "page": "ur3/42600",
+    "sha256": "fcf1bd8730b7674a011575b24818e89be0864a2c331e44301b86cce10611892b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=42600",
+    "utc": "Sun, 27 Dec 2026 15:20:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "13e05501180b43481a553d5325af86200a3a796c04701a5d4de3ee8967fc9783",
+    "length": 200,
+    "matched": 0,
+    "offset": 42800,
+    "page": "ur3/42800",
+    "sha256": "e251342b2c9e65b2746beccbfbc01021cc7029d0b12e2a4c14dc271fb63bd17b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=42800",
+    "utc": "Sun, 27 Dec 2026 15:20:27 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2ada23825084b6b0a7d800bff66a9e8953436c7996e77cb1eabdc72eb96d9e1a",
+    "length": 200,
+    "matched": 4,
+    "offset": 43000,
+    "page": "ur3/43000",
+    "sha256": "dccfe944eacc9b4947a400e53a7b53a90b012f58806ab2bb7b13dc8905ac9983",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=43000",
+    "utc": "Sun, 27 Dec 2026 15:20:39 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "64676790e97594abb54cac7c67224b3224a7c50e9a0f03784d00894350bbf931",
+    "length": 200,
+    "matched": 0,
+    "offset": 43200,
+    "page": "ur3/43200",
+    "sha256": "38f6a4039a6e9a9df4ad559ddb32f5d84b854a4ca7e26ddb4f26373df91ede6c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=43200",
+    "utc": "Sun, 27 Dec 2026 15:20:51 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c4114c05773a5694c51c41020db07abd251928f80cf511cf5143ef53d9a00bb5",
+    "length": 200,
+    "matched": 0,
+    "offset": 43400,
+    "page": "ur3/43400",
+    "sha256": "41bee1adf9fe8fb8ed90b276d0689eec31c0a5df6d1a86655edc2a9735bc38e3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=43400",
+    "utc": "Sun, 27 Dec 2026 15:21:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d7dce76a58fa119538c81af2bfda3ea88b99abc7e5a109012eda7636e31b9ba7",
+    "length": 200,
+    "matched": 3,
+    "offset": 43600,
+    "page": "ur3/43600",
+    "sha256": "980b434a79e947344c4169153d0d15eaeb9edb9277a8e10cb4705547b2da5a04",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=43600",
+    "utc": "Sun, 27 Dec 2026 15:21:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "80bb1f41334642152f78929b3a7851e81f2bbe88a05d3a2c1534ba48d46726b5",
+    "length": 200,
+    "matched": 0,
+    "offset": 43800,
+    "page": "ur3/43800",
+    "sha256": "e2643735790e3f1cfcd5f74463c8d3e3c192e67a59f92f5d677ba1e8d744ae87",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=43800",
+    "utc": "Sun, 27 Dec 2026 15:21:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8d87a351be869e36d4a0f3e5ec0ce20210b32af2ce67038ef90a5e52371e2181",
+    "length": 200,
+    "matched": 0,
+    "offset": 44000,
+    "page": "ur3/44000",
+    "sha256": "912790e9bfdb0afb593756443bcc5bf2c19a5553920b75942a61a50af16aa23d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=44000",
+    "utc": "Sun, 27 Dec 2026 15:21:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "569b08354e1295783976f069cd61d92820ed8c9fa5556712ad8ce7bdb0edff4d",
+    "length": 200,
+    "matched": 0,
+    "offset": 44200,
+    "page": "ur3/44200",
+    "sha256": "b234f27dbfd2d5aee49bb0fa78fcda190072795210c0c43962c6bfe109be5fc8",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=44200",
+    "utc": "Sun, 27 Dec 2026 15:21:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f43c8ba4926b9b56a7cdbb844d114b526cce37d464777bc08a9c8aaf20bcad15",
+    "length": 200,
+    "matched": 0,
+    "offset": 44400,
+    "page": "ur3/44400",
+    "sha256": "d96b39f596924373cc0d0a804d05743fa0866aa74fdd14f699397a60ac35e6fc",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=44400",
+    "utc": "Sun, 27 Dec 2026 15:22:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a18e94e52fff1562996ccf11eaeee4f1ea2ba437ba964c2985e393555da6c259",
+    "length": 200,
+    "matched": 0,
+    "offset": 44600,
+    "page": "ur3/44600",
+    "sha256": "8d90073858eacf0ed38b298e850c56654519289f020b273a4de0b0378b7052ed",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=44600",
+    "utc": "Sun, 27 Dec 2026 15:22:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "fb4d153fa5dcccea8181201263e8ffc0023e4fdf555d0e793245dc017f7267bb",
+    "length": 200,
+    "matched": 1,
+    "offset": 44800,
+    "page": "ur3/44800",
+    "sha256": "24cf9c2cf93ca86c1c0592cbe422acc5b9838d1db4af9975fdd084bacaac76b7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=44800",
+    "utc": "Sun, 27 Dec 2026 15:22:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "34ca17166ff46ef0ab3528d9c4e42ae86f4e2346860983940187ba61299abea4",
+    "length": 200,
+    "matched": 2,
+    "offset": 45000,
+    "page": "ur3/45000",
+    "sha256": "08530a7ff530a830465405f676c3ce9b7bb31f0829d39619b862b8edd04c7bda",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=45000",
+    "utc": "Sun, 27 Dec 2026 15:22:37 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "852eb820074f8b544f2c7eb0b5eee9cfd03699f34f3b5d4a247b597c32490173",
+    "length": 200,
+    "matched": 2,
+    "offset": 45200,
+    "page": "ur3/45200",
+    "sha256": "889c9b6b204678d7782fe264e5d4f9ec8978dfc7b14f7c0fb1dc85e68acb39a1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=45200",
+    "utc": "Sun, 27 Dec 2026 15:22:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "48b41ccc9cffd002a60b3d664ea897fde4f8c2b0458589abe8a89cbea0aca284",
+    "length": 200,
+    "matched": 1,
+    "offset": 45400,
+    "page": "ur3/45400",
+    "sha256": "2606b3bb99c87385309670c57e076a77403b80b050b91dbc4153ba8a326958ba",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=45400",
+    "utc": "Sun, 27 Dec 2026 15:23:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "56df4d997a93e58be9cf6d02bb5b626d0aa0842e1befc85f66c6279a302c69cf",
+    "length": 200,
+    "matched": 0,
+    "offset": 45600,
+    "page": "ur3/45600",
+    "sha256": "a784110b9575f807816a26690ed33b6ffbecaa752db9c733155d14ad1b3eec1c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=45600",
+    "utc": "Sun, 27 Dec 2026 15:23:13 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "90e3875413fcacd4204874ad302e7918d335e1275966a304661a3bf5eeec2666",
+    "length": 200,
+    "matched": 2,
+    "offset": 45800,
+    "page": "ur3/45800",
+    "sha256": "e6fe481354708432aa1c638bf859cb1daa2d0058b6097b1d5f002779094cca7e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=45800",
+    "utc": "Sun, 27 Dec 2026 15:23:25 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a0153167466c8e0fe7964061b62277bc1fd51603d2aebb989e5b8096b02c30d4",
+    "length": 200,
+    "matched": 1,
+    "offset": 46000,
+    "page": "ur3/46000",
+    "sha256": "6b4a8d891f7bb0348ae6f82052951a77b3569cb8eecc984e0f98515c5f9fa51a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=46000",
+    "utc": "Sun, 27 Dec 2026 15:23:38 GMT"
+  },
+  {
+    "failed_limits": [
+      200
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d9e4762f9ad48ba9e8fd6f32a30b9e0a364e9d02bd721d4ede85c933d89ed149",
+    "length": 100,
+    "matched": 0,
+    "offset": 46200,
+    "page": "ur3/46200",
+    "sha256": "e3fd8564e98aace0a49de21d31b7bd66e5fd8060751fd0e65b77515da33d9c75",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=100&offset=46200",
+    "utc": "Sun, 27 Dec 2026 15:24:02 GMT"
+  },
+  {
+    "failed_limits": [
+      100,
+      50,
+      25,
+      12,
+      6
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "923d1b95c4e6f6d83390f99ff6d028abf187e20ee2865d5dd0051f52db17321d",
+    "length": 3,
+    "matched": 0,
+    "offset": 46300,
+    "page": "ur3/46300",
+    "sha256": "640ef47b8b70b1477b5e7af6cf762cc97364110d14e9542599106dd0c4d49d04",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=46300",
+    "utc": "Sun, 27 Dec 2026 15:25:13 GMT"
+  },
+  {
+    "failed_limits": [
+      3
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "b4b0651190a92ac88a9ced66d666f5ec13460e0d7d5fe6ce86e8226bc2bb22ed",
+    "length": 1,
+    "matched": 0,
+    "offset": 46303,
+    "page": "ur3/46303",
+    "sha256": "dff2c2f3bde20de47c781d0973343c6565ad6d7ab8643428783ea08488d94c27",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=46303",
+    "utc": "Sun, 27 Dec 2026 15:25:36 GMT"
+  },
+  {
+    "failed_limits": [
+      2
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3daf4e8e3167730dea93703c81d2b0346d7b7923bfb1499c31f3b83f739211ff",
+    "length": 1,
+    "matched": 0,
+    "offset": 46304,
+    "page": "ur3/46304",
+    "sha256": "d043cee6bed9822555abcd2f90818b9a3484f4e9b61b7f0c2b2afbd79018c6e3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=46304",
+    "utc": "Sun, 27 Dec 2026 15:26:00 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4228690d22daba24ee631e2144da2286b80b058cb33195a45473e2dae79ce95e",
+    "length": 2,
+    "matched": 0,
+    "offset": 46307,
+    "page": "ur3/46307",
+    "sha256": "3e5ae58e9d2891745217d27775128daf256dbeb65dcbd2a65aec2aff78bfb55b",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=2&offset=46307",
+    "utc": "Sun, 27 Dec 2026 15:27:48 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3b4e5cc4d53b63a34e448f76259aeaa1ce3d889c117d8f70ef7ca60a7e6d2d2b",
+    "length": 3,
+    "matched": 0,
+    "offset": 46309,
+    "page": "ur3/46309",
+    "sha256": "ac38bc21cf7a7456ae25850f8e9ec44b2195a4b2f78bf3a45aafeac45d5029a2",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=3&offset=46309",
+    "utc": "Sun, 27 Dec 2026 15:28:01 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7242c38f928f77f508014ab50e01f29b73b7fce68ae52c0bb2a1213406dbda18",
+    "length": 13,
+    "matched": 0,
+    "offset": 46312,
+    "page": "ur3/46312",
+    "sha256": "b8843211a441948811a5f5007cfb805312400fefaa02b692abf7db30a90d085c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=13&offset=46312",
+    "utc": "Sun, 27 Dec 2026 15:28:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "72379f84c20a061c9f9a1915803ad4908511463f605af80d12b6fbe54cc3dc34",
+    "length": 25,
+    "matched": 0,
+    "offset": 46325,
+    "page": "ur3/46325",
+    "sha256": "10e7f9c6e0d8319a399e3671d9c512be2d9482726f25e5b1ac30f43a023100cd",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=25&offset=46325",
+    "utc": "Sun, 27 Dec 2026 15:28:24 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e0217db329710193e30ad70c42134738b138772a8ec91a218d920b11e2fa5bad",
+    "length": 50,
+    "matched": 2,
+    "offset": 46350,
+    "page": "ur3/46350",
+    "sha256": "cc7357dc36e95d346e3ab38b9751899f3c39538a66d17710b153f123333cd283",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=50&offset=46350",
+    "utc": "Sun, 27 Dec 2026 15:28:37 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "66837d6634a4f09d43abef72e67460bb5727f577ef6e5eda547e92a768de0553",
+    "length": 200,
+    "matched": 5,
+    "offset": 46400,
+    "page": "ur3/46400",
+    "sha256": "d4ef0df89612f278a952f5fc5965e133725d853cec78e58684934893ccf46b94",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=46400",
+    "utc": "Sun, 27 Dec 2026 15:28:49 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d155dd183cc75d9d790a937d609587098ad89d6c789981747fc16603f90b388c",
+    "length": 200,
+    "matched": 6,
+    "offset": 46600,
+    "page": "ur3/46600",
+    "sha256": "6f31f1de1a18a1ab964ccfc0e3bbba426cb242c58ee9927ace58eb3cb73b8cf7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=46600",
+    "utc": "Sun, 27 Dec 2026 15:29:01 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "3616c2dd7e65694853f8260f68fd67bdf75a04faf3bc77c370b597939db97ac2",
+    "length": 200,
+    "matched": 6,
+    "offset": 46800,
+    "page": "ur3/46800",
+    "sha256": "c5992b7ee2246953bbabb6ad39d76c29af2ebd5a048107b2ff76cd8082b6b602",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=46800",
+    "utc": "Sun, 27 Dec 2026 15:29:13 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a4638be2a340eff53628747d6e87775a2f7bb32be51a4bd8acc6b7ed76aa6ba7",
+    "length": 200,
+    "matched": 0,
+    "offset": 47000,
+    "page": "ur3/47000",
+    "sha256": "b492d36f69993d78956cc48e2694f25946a8a9d7af6fc4a1670276cf977a9b8d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=47000",
+    "utc": "Sun, 27 Dec 2026 15:29:25 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "bead03b51f78bf2617ec068c6dca15ed4f19a3f7e5c68f93b4774d8d366cb7e3",
+    "length": 200,
+    "matched": 0,
+    "offset": 47200,
+    "page": "ur3/47200",
+    "sha256": "a60399c5fc0ce92f6f156040b58df3afda9b8a623be77131d0536abc36920623",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=47200",
+    "utc": "Sun, 27 Dec 2026 15:29:36 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e2d3d06db777022b609a99dde3cc25974c5b62ce8c14ece00c7d0ee2b040b074",
+    "length": 200,
+    "matched": 0,
+    "offset": 47400,
+    "page": "ur3/47400",
+    "sha256": "0f354896418430446e32e17b842430b0f28958e9904af35d922c187e7036b385",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=47400",
+    "utc": "Sun, 27 Dec 2026 15:29:48 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5fa6a5dc8593bd4502f4676203dce280fa331d542202751a6f9c71cfb42e71e2",
+    "length": 200,
+    "matched": 135,
+    "offset": 47600,
+    "page": "ur3/47600",
+    "sha256": "01cc7d4737b2d9e7f897301d8b62cb5f877ec755c4d5f75a999d5ab288a2b12f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=47600",
+    "utc": "Sun, 27 Dec 2026 15:30:00 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "78dc813d5370a8c60b693e73539454e6bd292986c58607f8e3b61ecdcabf7a23",
+    "length": 200,
+    "matched": 64,
+    "offset": 47800,
+    "page": "ur3/47800",
+    "sha256": "59876bc4588a900bc3aab7f3a32cdeb9150fc25681281887fd7676c6ac182b33",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=47800",
+    "utc": "Sun, 27 Dec 2026 15:30:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "1455edeaa77dfe8495f2333e1ed6989eea105813d2a4c5fd70590167642ded99",
+    "length": 200,
+    "matched": 39,
+    "offset": 48000,
+    "page": "ur3/48000",
+    "sha256": "530c2810d1c63b7bb484df062995bd64548ad47ce6b07146472b1395965e6c96",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=48000",
+    "utc": "Sun, 27 Dec 2026 15:30:24 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9aea0a884c6caa65ec30270ff487132c6f3ec9d73a5c718f3e962efd341a2543",
+    "length": 200,
+    "matched": 70,
+    "offset": 48200,
+    "page": "ur3/48200",
+    "sha256": "deda6f54104096eb7a6b7c1b0ce433e9ab23ad02400c57cd80b35242c5f61c37",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=48200",
+    "utc": "Sun, 27 Dec 2026 15:30:36 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a59bcd551896d61b2e72c83c895c907ae794ce39899983e89e1f2031fd7de0db",
+    "length": 200,
+    "matched": 74,
+    "offset": 48400,
+    "page": "ur3/48400",
+    "sha256": "d042cfe7d5ce7b9b48d2125410dd7a911db82501b204444a33e25cccc7ea8a6c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=48400",
+    "utc": "Sun, 27 Dec 2026 15:30:48 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ce0cad2a497be96cf017314f24e1d7dd39a278182f1b4fff657e2c7d39e97c42",
+    "length": 200,
+    "matched": 60,
+    "offset": 48600,
+    "page": "ur3/48600",
+    "sha256": "883cb43771a5e30f2672270d71f9f2aa32f6143e0fa3f09cebcef8d2bdff0380",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=48600",
+    "utc": "Sun, 27 Dec 2026 15:31:00 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "cc85f4b5c57e843109e1d3ee7751e033caab5b5d91cc2ae8827060a4a6dd324b",
+    "length": 200,
+    "matched": 12,
+    "offset": 48800,
+    "page": "ur3/48800",
+    "sha256": "9e613f087c9607f43975f0f20889eb929a0c6df524d327f8eaed4b4f1efd39d1",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=48800",
+    "utc": "Sun, 27 Dec 2026 15:31:12 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "223e4c3da00741df75064654a1a65fd4f1b7e4b92e54ad8c1ea538ea6a91ff66",
+    "length": 200,
+    "matched": 49,
+    "offset": 49000,
+    "page": "ur3/49000",
+    "sha256": "69e81ad9006c18f47d3d23cac40bf9bf8fe1faf538de0b6c3a3dcaef3d2ecd20",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=49000",
+    "utc": "Sun, 27 Dec 2026 15:31:24 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2cd8308d8cec8d343f59c934f14c4e30e1514297c28e3502c726e224fc4ac45b",
+    "length": 200,
+    "matched": 7,
+    "offset": 49200,
+    "page": "ur3/49200",
+    "sha256": "fcab5e7307b1a74a57e19be964cc3ae03886cf74fdcdbfdead5a8ab607936de8",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=49200",
+    "utc": "Sun, 27 Dec 2026 15:31:36 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f733fc70df131a11339bff2171f736f18db5b3337d6dc569cf574cfe4fbef5b1",
+    "length": 200,
+    "matched": 3,
+    "offset": 49400,
+    "page": "ur3/49400",
+    "sha256": "bf69e99bbb3c45f06b39b3e96000903278c73b85eb1c21f67142585a95a1e69c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=49400",
+    "utc": "Sun, 27 Dec 2026 15:31:49 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "fefb8f22906d7c0c02068578ef5716217f8ebac0f3a90f192c8764078b4fe677",
+    "length": 200,
+    "matched": 80,
+    "offset": 49600,
+    "page": "ur3/49600",
+    "sha256": "c200456892f475c42492df09d3115db3decb32cc670c2b68bd4708cb71f2f987",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=49600",
+    "utc": "Sun, 27 Dec 2026 15:32:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a07f8434919d07b56d37314e09da52d5ae32f9fa1a4e0ff3cc6358f0da4f64fc",
+    "length": 200,
+    "matched": 28,
+    "offset": 49800,
+    "page": "ur3/49800",
+    "sha256": "41268500efca1f17f1957172a5e3f513cb28d3d37be61b0b6636217a76adda4e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=49800",
+    "utc": "Sun, 27 Dec 2026 15:32:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f7e793b081f51347dcdcb62dd34f0eb5553097cce33e2294cd7c2ac7d12dd98a",
+    "length": 200,
+    "matched": 2,
+    "offset": 50000,
+    "page": "ur3/50000",
+    "sha256": "f71bc19eee99507cd20203fb6fef3faace485bc402cb1d00fe3204c0be7ea25a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=50000",
+    "utc": "Sun, 27 Dec 2026 15:32:25 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "efab41abb20f16608cdbcadf24592bfb11bfaba05e23669c358f3bf0910bf0f5",
+    "length": 200,
+    "matched": 2,
+    "offset": 50200,
+    "page": "ur3/50200",
+    "sha256": "3903ea5f1e25f5da6aac53ec5e180946fdbcc91ee284ea9feb5e8f867fe940dd",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=50200",
+    "utc": "Sun, 27 Dec 2026 15:32:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "6f6dd7ea32925f89b90662b6c16d3dc5c17124d3f46d66aa76741ef39816220e",
+    "length": 200,
+    "matched": 6,
+    "offset": 50400,
+    "page": "ur3/50400",
+    "sha256": "68c49ed7a54efdcb2090f5a36a4ef3c28c10cc25269ae928cb0b430defe10b49",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=50400",
+    "utc": "Sun, 27 Dec 2026 15:32:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "bfb9129530fbff43e089fa0c017e3a62a18ad90f5423405f29ce52fd6ba07d22",
+    "length": 200,
+    "matched": 7,
+    "offset": 50600,
+    "page": "ur3/50600",
+    "sha256": "be12298dbb002147db7d6ed230f4f76d8e4751bec22446432104161ad49fc468",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=50600",
+    "utc": "Sun, 27 Dec 2026 15:33:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ae169abc791f1f7343303e8c5a9d40602a3d4eac6db18bee5ec8a058a2b53cf6",
+    "length": 200,
+    "matched": 8,
+    "offset": 50800,
+    "page": "ur3/50800",
+    "sha256": "f3a1358ee79917abc03f382b86479e83e760bdbe10063f2100a934ff160a5eb0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=50800",
+    "utc": "Sun, 27 Dec 2026 15:33:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4c8592661466157aa22d94ccfa7d1ec2d971f12b4ab71edb77fe87cf25eb8977",
+    "length": 200,
+    "matched": 0,
+    "offset": 51000,
+    "page": "ur3/51000",
+    "sha256": "eb752159ce70de8b718d91ca42b010b1d00b82723da4b75475c5d53a8898c183",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=51000",
+    "utc": "Sun, 27 Dec 2026 15:33:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e650bdded622e1455fb09668009812d73c8fd0252ae830e8fa8829c2f11742d6",
+    "length": 200,
+    "matched": 4,
+    "offset": 51200,
+    "page": "ur3/51200",
+    "sha256": "1ca32c48aa15fe1b8a5d1d0ae2f289e5c79f8e9688fbf61557c69257f8073cc7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=51200",
+    "utc": "Sun, 27 Dec 2026 15:33:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "571c62c291a866d960e63b32330b539180bf72af4ec488bc3d667d5c742addaa",
+    "length": 200,
+    "matched": 2,
+    "offset": 51400,
+    "page": "ur3/51400",
+    "sha256": "9f4d7572376af011f7316ae738bf704a48b38bfe440906aa9d4f24a84fec82e7",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=51400",
+    "utc": "Sun, 27 Dec 2026 15:33:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7cd14e89d50396597725cbaef715073b975f8f85114eb921819848836886388d",
+    "length": 200,
+    "matched": 2,
+    "offset": 51600,
+    "page": "ur3/51600",
+    "sha256": "cc2422641d058c452f4f3d5b9d56c3db3a09bf8b8a39ffc5f860f049c47477a0",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=51600",
+    "utc": "Sun, 27 Dec 2026 15:34:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "86c72a436dc1e1648d3732befe081a6b76745175bd3242d63ef080e9997629b2",
+    "length": 200,
+    "matched": 1,
+    "offset": 51800,
+    "page": "ur3/51800",
+    "sha256": "64153f59de33c06526624351cdb1adfc08d21fdc2b7cfa91dc2e18790056a5df",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=51800",
+    "utc": "Sun, 27 Dec 2026 15:34:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4572998654d9c7fa959ecba1763c1cf77804e0096eca9f95638200bf8853493a",
+    "length": 200,
+    "matched": 12,
+    "offset": 52000,
+    "page": "ur3/52000",
+    "sha256": "2b50b7ac0eaa455bba0756432c398079c4c4098090032dd7a83be43bbca1d745",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=52000",
+    "utc": "Sun, 27 Dec 2026 15:34:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "71541374b94977974a17cecec07fb936c76e8c625eb5d3fd0cc2ce7379419998",
+    "length": 200,
+    "matched": 0,
+    "offset": 52200,
+    "page": "ur3/52200",
+    "sha256": "838bd4290f2e25229dc253c9098acb907d60e1594f1f0d38a185fef1a58eb05a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=52200",
+    "utc": "Sun, 27 Dec 2026 15:34:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "dc768561b16ec3894153c8c3eb8628a5ca86cc0815a11ad568b1919fc52c6da4",
+    "length": 200,
+    "matched": 4,
+    "offset": 52400,
+    "page": "ur3/52400",
+    "sha256": "461fcf1bee57e7c02ab1342c2a4ac6597d584402f04b3f21650c05ba6b8b0f69",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=52400",
+    "utc": "Sun, 27 Dec 2026 15:34:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e8726198874497ae63d789431e57ed24caef183fc80eaa219819ab1174e87046",
+    "length": 200,
+    "matched": 0,
+    "offset": 52600,
+    "page": "ur3/52600",
+    "sha256": "e03a7ab15bbe469696d82070dd14e0aefb61d26078da99d07c56a42d06f8cb01",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=52600",
+    "utc": "Sun, 27 Dec 2026 15:35:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "bac8f9691997783fccb65be298ecc1aa04534dc60115a17c03c95207230b47bf",
+    "length": 200,
+    "matched": 5,
+    "offset": 52800,
+    "page": "ur3/52800",
+    "sha256": "6461f64dc5d0c1ce271070b09fc30dc6b27cadfe0f950749034ca923d21bf7ea",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=52800",
+    "utc": "Sun, 27 Dec 2026 15:35:14 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a641bd84e23e26e6affbf59fc16888b155c2d4d7f3dcf2af86d306537dcbe518",
+    "length": 200,
+    "matched": 0,
+    "offset": 53000,
+    "page": "ur3/53000",
+    "sha256": "3befd9b69210054a1727b9b491169f00e1aad11a627dd8f0e5c6ca5460d5febe",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=53000",
+    "utc": "Sun, 27 Dec 2026 15:35:26 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "74e8e2a7757aca87e2cd729c34dba155b8b7cbb1bdf7d455746eccf748660a51",
+    "length": 200,
+    "matched": 6,
+    "offset": 53200,
+    "page": "ur3/53200",
+    "sha256": "db27ff10fa46e9a1ee5a181fa716b23940baee209dd49f2299b9d2583a58c6e8",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=53200",
+    "utc": "Sun, 27 Dec 2026 15:35:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8dbd67b4496afc6e70d76315f1638b5b7830ea0489dd09a19486f49af9bb712c",
+    "length": 200,
+    "matched": 0,
+    "offset": 53400,
+    "page": "ur3/53400",
+    "sha256": "5459297e3648c6860ca32010a0a0beb6d6dc6f26f3a66c2c6dcde7f11454e6c3",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=53400",
+    "utc": "Sun, 27 Dec 2026 15:35:50 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "2ac4e88f22d9fb9fee7d6dc1f7b0ddb9a437a33eb13dc1d5517d3eb87e38bc3a",
+    "length": 200,
+    "matched": 4,
+    "offset": 53600,
+    "page": "ur3/53600",
+    "sha256": "1c260958d9047520c501446891bc8832a26e4260728e59d170c48f5e62db74cf",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=53600",
+    "utc": "Sun, 27 Dec 2026 15:36:02 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "c737618e60100c1248f2d79f03296f86a67452b4dd32c51e412ee0e066a79753",
+    "length": 200,
+    "matched": 0,
+    "offset": 53800,
+    "page": "ur3/53800",
+    "sha256": "240e53d7466e79dd41be7ad51a595e11c746536c79b36c0c97edd7b8a15ab39d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=53800",
+    "utc": "Sun, 27 Dec 2026 15:36:15 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "d04974cc5fc98297745c0a296e1622164f6ac7f952dba0396b991f85635592ab",
+    "length": 200,
+    "matched": 0,
+    "offset": 54000,
+    "page": "ur3/54000",
+    "sha256": "5daa90612b1b7e2e94c61273634acddbdc00381e234533cd2bae7b7bf9937a66",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=54000",
+    "utc": "Sun, 27 Dec 2026 15:36:27 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8f460780d940cd968f77417ac184a12cec3bd6e244297a2a88383280f291e886",
+    "length": 200,
+    "matched": 0,
+    "offset": 54200,
+    "page": "ur3/54200",
+    "sha256": "259dddefdf03a9700bb37918acaf1fcebd758a10a86e3854ed5c238239838852",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=54200",
+    "utc": "Sun, 27 Dec 2026 15:36:39 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "8924b895620ddd3d928a3a6d148d807db10779d54f5bb4dedc9a04b39d65e155",
+    "length": 200,
+    "matched": 2,
+    "offset": 54400,
+    "page": "ur3/54400",
+    "sha256": "c27c8ca40b3792d9badbd462c2fe4c1fdb1cbd6551b098418a74652e9bdf7098",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=54400",
+    "utc": "Sun, 27 Dec 2026 15:36:51 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "ee6bab46dc63cdde7ad6a123bdd3c09966e9b72d9564be90206a6c1140adab5f",
+    "length": 200,
+    "matched": 0,
+    "offset": 54600,
+    "page": "ur3/54600",
+    "sha256": "e3aac74caae0a6a6623d8e7dadc5ef05d7a8cbb614f0bc01d1f8f186ae5667bc",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=54600",
+    "utc": "Sun, 27 Dec 2026 15:37:03 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5c5ad7dd089477540c64df5b8460effdf4f97db2d8755174c894e7e6bc4a1fb8",
+    "length": 200,
+    "matched": 0,
+    "offset": 54800,
+    "page": "ur3/54800",
+    "sha256": "e0719d798eb8a051eca8a41613fdd33a9d78a4ce192afadb8b4f7cc23555245d",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=54800",
+    "utc": "Sun, 27 Dec 2026 15:37:15 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e7424fe0ccc8c377e4387ca104441ca388666070b6d711ae5db2adcc11c4e181",
+    "length": 200,
+    "matched": 0,
+    "offset": 55000,
+    "page": "ur3/55000",
+    "sha256": "8c1a41b0b6d616e3f9b25171fd85b1cb9363f56fd752f7f19d3d4cfc840de38e",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=55000",
+    "utc": "Sun, 27 Dec 2026 15:37:27 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a419b284255e74ea89406962138cae70cc413b10831a4631a2799260bc77d937",
+    "length": 200,
+    "matched": 0,
+    "offset": 55200,
+    "page": "ur3/55200",
+    "sha256": "77e17f20b420efb6eebef9975c8458608e7200f24962ae848b983c22fabb8784",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=55200",
+    "utc": "Sun, 27 Dec 2026 15:37:39 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "a0e96cf426e09b9633826eb406ab5e62463a4a103bc4c823d984f746c8d9a7ba",
+    "length": 200,
+    "matched": 0,
+    "offset": 55400,
+    "page": "ur3/55400",
+    "sha256": "228df71c8c58ffda4b91e607884a76c6f8639330ee691ef2b68272175162abfd",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=55400",
+    "utc": "Sun, 27 Dec 2026 15:37:51 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e5f80cea3d78f358168d137152322338f69d64e8aae315faea9584c7623e8321",
+    "length": 200,
+    "matched": 0,
+    "offset": 55600,
+    "page": "ur3/55600",
+    "sha256": "f94da47c0f4c3ef0eec1fd28b615ec1c9497e79122eeb42cd0f33248124bb570",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=55600",
+    "utc": "Sun, 27 Dec 2026 15:38:03 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "f9aa32b9eb13f23224c9a6db9eba06bcb8a0eaaaa98f953878966d9b13f7ea73",
+    "length": 200,
+    "matched": 0,
+    "offset": 55800,
+    "page": "ur3/55800",
+    "sha256": "97f3a13066640a1b619f6873d9c338bc4d9dfe6206a96744f81bf292c87a9d47",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=55800",
+    "utc": "Sun, 27 Dec 2026 15:38:15 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "cdfe49699119e84ad9d03a76069ec53203a4e6565e2d60ff30bcc9c51381692e",
+    "length": 200,
+    "matched": 0,
+    "offset": 56000,
+    "page": "ur3/56000",
+    "sha256": "dc944425ea73df39fda1d05dfedfe1efa890587e1dac912a6237d9ef38cc05a9",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=56000",
+    "utc": "Sun, 27 Dec 2026 15:38:27 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9d36679d407831fb063df1ee71fdfb715119c73ceb50db1faf0f0a611060b580",
+    "length": 200,
+    "matched": 0,
+    "offset": 56200,
+    "page": "ur3/56200",
+    "sha256": "f5031f715ffae942d25ad6c5465a481074314553f1bf00e46672cd97d17ea5ec",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=56200",
+    "utc": "Sun, 27 Dec 2026 15:38:39 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "aefe793636dd3c0ad22083896c2ca95e6b5925d063ede11f4e664360e745edb5",
+    "length": 200,
+    "matched": 0,
+    "offset": 56400,
+    "page": "ur3/56400",
+    "sha256": "8f273273577019f3d8637bd29ee80e16b712469da84af57453e73241a1d6c3e6",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=56400",
+    "utc": "Sun, 27 Dec 2026 15:38:52 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "143903f4ce4734fa6bc0a1dbc218565d2dd6f21c87360ba6ccb56c046e0d0c67",
+    "length": 200,
+    "matched": 0,
+    "offset": 56600,
+    "page": "ur3/56600",
+    "sha256": "93aceb5f05ccd0241770f59a5f68050622d0fc66052efaca60cae7429b8a55bf",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=56600",
+    "utc": "Sun, 27 Dec 2026 15:39:05 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5ff3ae8b7f2c285fb2d6744dc7eee5548e0e99e2363072d51566367d6cee063a",
+    "length": 200,
+    "matched": 0,
+    "offset": 56800,
+    "page": "ur3/56800",
+    "sha256": "06b162159ec2548ab870bcb2c3bc5deb2b4ef4556500f99417290cd69e05d743",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=56800",
+    "utc": "Sun, 27 Dec 2026 15:39:17 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "edc4fd9ce10b4666c8af3fd7d9affdd1cd89d6825a9e76e9b169cefdae9a4992",
+    "length": 200,
+    "matched": 0,
+    "offset": 57000,
+    "page": "ur3/57000",
+    "sha256": "1fff0226d378f2bfafc20526f61575fa3e3d7d33423cf7a7667f49c3e2245f8a",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=57000",
+    "utc": "Sun, 27 Dec 2026 15:39:29 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "e8407d42d305c5566cb996bef228746cda4b0071f7c9bf62da3a7545a85d70f1",
+    "length": 200,
+    "matched": 0,
+    "offset": 57200,
+    "page": "ur3/57200",
+    "sha256": "b3dcdbdb519d291c3d16ea38ed65cb0a0bebffb7c8292ad47b3517c5de25a85f",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=57200",
+    "utc": "Sun, 27 Dec 2026 15:39:41 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "5dec2dabae0f8c229ef4d8c8f010efdf1b2b81779cdd1dcc783662e75bef83df",
+    "length": 200,
+    "matched": 0,
+    "offset": 57400,
+    "page": "ur3/57400",
+    "sha256": "b936744128239740336ff8b47f7fe9a5b7ebbd75a0ac35bc469b6b816a087f83",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=57400",
+    "utc": "Sun, 27 Dec 2026 15:39:53 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4a91f22345e9e9034c7fe6b0a48f3f377503b0703e80b10b5e1910c85c2eacaa",
+    "length": 200,
+    "matched": 0,
+    "offset": 57600,
+    "page": "ur3/57600",
+    "sha256": "466e61de4bf4803ef01f791433c0f3c893e30c9699fdcc5359809a0a124463de",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=57600",
+    "utc": "Sun, 27 Dec 2026 15:40:06 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "db4e1a6aee129f0ab074bca5116ac496d5ddea32c5a6c9537c7640326fe4c1a5",
+    "length": 200,
+    "matched": 34,
+    "offset": 57800,
+    "page": "ur3/57800",
+    "sha256": "bb0cbb06d00006fea27a65fd8814a9f003ebee7fb0fa7cf8637f3b3f4475a261",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=57800",
+    "utc": "Sun, 27 Dec 2026 15:40:22 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "98a7d730e10a7934bbac6bdb68db6a4cf8d8c5f5ba79a94fb1de2f20d2f47393",
+    "length": 200,
+    "matched": 199,
+    "offset": 58000,
+    "page": "ur3/58000",
+    "sha256": "1ef3ffdc9d768a8ddfa721318bd288ded678205cda1a5d7dd96198754d0c1d70",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=58000",
+    "utc": "Sun, 27 Dec 2026 15:40:38 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "7c728f4f58bdc49a8a7fb202eb35e345547832d39f0ded8ad51a0d83f9975a02",
+    "length": 200,
+    "matched": 100,
+    "offset": 58200,
+    "page": "ur3/58200",
+    "sha256": "430dd6123de376d55a5e625ffc2156f280e77372f9aa3e327c20508b01aca90c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=58200",
+    "utc": "Sun, 27 Dec 2026 15:40:55 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "4875c4cf6251f4790b2c4a517dc5bea8eff260af32cda217198237b95e21c7e2",
+    "length": 200,
+    "matched": 3,
+    "offset": 58400,
+    "page": "ur3/58400",
+    "sha256": "0488c0fcc8e9608cf16bb62ac0b03f7bdd634f08fc3d09652affd04cf49b244c",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=58400",
+    "utc": "Sun, 27 Dec 2026 15:41:10 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9fc490f0111cae63f3770391af51b159e208215e66659a806e0315751a588db9",
+    "length": 200,
+    "matched": 0,
+    "offset": 58600,
+    "page": "ur3/58600",
+    "sha256": "8a384c7f3385358c7ae3d2abb36ebbaee309fbd057a8159a9ab592bbd6124c64",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=58600",
+    "utc": "Sun, 27 Dec 2026 15:41:23 GMT"
+  },
+  {
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "identifiers_sha256": "9a39e96d1061b47b9f1725ee3306113addef7a8d1bfbd8d35d1841bf16865f3f",
+    "length": 79,
+    "matched": 3,
+    "offset": 58800,
+    "page": "ur3/58800",
+    "sha256": "fd0aefb3d8c3496a60aed9ce4e4efb69fa504dc2afbea3d45f47a1af3e1d4135",
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=200&offset=58800",
+    "utc": "Sun, 27 Dec 2026 15:41:36 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 28336,
+    "page": "ur3/28336",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=28336",
+    "utc": "Mon, 28 Dec 2026 08:30:32 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 29142,
+    "page": "ur3/29142",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=29142",
+    "utc": "Mon, 28 Dec 2026 08:31:06 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 29222,
+    "page": "ur3/29222",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=29222",
+    "utc": "Mon, 28 Dec 2026 08:31:40 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 29475,
+    "page": "ur3/29475",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=29475",
+    "utc": "Mon, 28 Dec 2026 08:32:13 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 30202,
+    "page": "ur3/30202",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30202",
+    "utc": "Mon, 28 Dec 2026 08:32:47 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 30439,
+    "page": "ur3/30439",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30439",
+    "utc": "Mon, 28 Dec 2026 08:33:21 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 30550,
+    "page": "ur3/30550",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30550",
+    "utc": "Mon, 28 Dec 2026 08:33:55 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 30800,
+    "page": "ur3/30800",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30800",
+    "utc": "Mon, 28 Dec 2026 08:34:29 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 30801,
+    "page": "ur3/30801",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=30801",
+    "utc": "Mon, 28 Dec 2026 08:35:03 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 31582,
+    "page": "ur3/31582",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=31582",
+    "utc": "Mon, 28 Dec 2026 08:26:11 GMT"
+  },
+  {
+    "failed_limits": [
+      13,
+      6,
+      3,
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 31587,
+    "page": "ur3/31587",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=31587",
+    "utc": "Sun, 27 Dec 2026 15:01:16 GMT"
+  },
+  {
+    "failed_limits": [
+      2,
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 34069,
+    "page": "ur3/34069",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=34069",
+    "utc": "Sun, 27 Dec 2026 15:07:12 GMT"
+  },
+  {
+    "failed_limits": [
+      2,
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 34676,
+    "page": "ur3/34676",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=34676",
+    "utc": "Sun, 27 Dec 2026 15:11:05 GMT"
+  },
+  {
+    "failed_limits": [
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 46305,
+    "page": "ur3/46305",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=46305",
+    "utc": "Sun, 27 Dec 2026 15:26:33 GMT"
+  },
+  {
+    "failed_limits": [
+      6,
+      3,
+      1
+    ],
+    "filters": {
+      "scriptPeriod": "Ur III"
+    },
+    "limit": 1,
+    "offset": 46306,
+    "page": "ur3/46306",
+    "status": 500,
+    "total": 58879,
+    "url": "https://www.ebl.lmu.de/api/fragments/query?scriptPeriod=Ur+III&limit=1&offset=46306",
+    "utc": "Sun, 27 Dec 2026 15:27:36 GMT"
+  }
+]

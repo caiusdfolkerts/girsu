@@ -1,0 +1,52 @@
+[
+  {
+    "doi": "10.15496/publikation-13997",
+    "fetched": "2026-12-26",
+    "http_status": 200,
+    "response_code": 1,
+    "sha256": "032dfba4d17c2008c3c669a9fbead1ca17af58f2d7d87e152a286a1a19c6e339",
+    "target": "https://publikationen.uni-tuebingen.de/xmlui/handle/10900/72587",
+    "url": "https://doi.org/api/handles/10.15496/publikation-13997"
+  },
+  {
+    "doi": "10.16758/j.cnki.1004-9371.2024.02.015",
+    "fetched": "2026-12-27",
+    "http_status": 404,
+    "response_code": 100,
+    "sha256": "ff85de019e046dfbf30ae5cf0d2be5cc6c8f9672913e80fa0c3101b7a9210682",
+    "url": "https://doi.org/api/handles/10.16758/j.cnki.1004-9371.2024.02.015"
+  },
+  {
+    "alias_of": "10.1515/9781575066394-003",
+    "doi": "10.5325/j.ctv1bxh2q3.5",
+    "fetched": "2026-12-26",
+    "http_status": 200,
+    "response_code": 1,
+    "sha256": "726a10c1e465eeb32632bb04a949b6a54424347bd642aa9adacc5b562d652063",
+    "url": "https://doi.org/api/handles/10.5325/j.ctv1bxh2q3.5"
+  },
+  {
+    "doi": "10.5771/9783963270116",
+    "fetched": "2026-12-26",
+    "http_status": 404,
+    "response_code": 100,
+    "sha256": "dd12f38ed005ac278a92c518e0cd5aae59a6e705c0d5d9e8d0ab28cd1f1b0251",
+    "url": "https://doi.org/api/handles/10.5771/9783963270116"
+  },
+  {
+    "doi": "10.5771/9783963271137",
+    "fetched": "2026-12-27",
+    "http_status": 404,
+    "response_code": 100,
+    "sha256": "c198a6aa05279f17173e9814279671918d4089a7dec297994818a8f036985025",
+    "url": "https://doi.org/api/handles/10.5771/9783963271137"
+  },
+  {
+    "doi": "10.5771/9783963273056",
+    "fetched": "2026-12-26",
+    "http_status": 404,
+    "response_code": 100,
+    "sha256": "873ebbb221a8689c1a204e9afd0470c4d8d1ddae5a3039f8422e957085d0d32d",
+    "url": "https://doi.org/api/handles/10.5771/9783963273056"
+  }
+]

@@ -1,0 +1,169 @@
+{
+  "base": {
+    "1": {
+      "abbrev": "BDTNS",
+      "base_url": "http://bdtns.cesga.es/",
+      "external_resource": "Database of Neo-Sumerian Texts",
+      "id": 1,
+      "project_url": "http://bdtns.cesga.es/"
+    },
+    "254": {
+      "abbrev": "eBL",
+      "base_url": "https://www.ebl.lmu.de/fragmentarium/",
+      "external_resource": "Electronic Babylonian Library",
+      "id": 254,
+      "project_url": "https://www.ebl.lmu.de/"
+    },
+    "258": {
+      "abbrev": "i3.MesopOil",
+      "base_url": "https://www.i3-mesop-oil.gwi.uni-muenchen.de/?p=",
+      "external_resource": "Vegetable Oils and Animal Fats in Early Urban Societies of Syro-Mesopotamia",
+      "id": 258,
+      "project_url": "https://www.i3-mesop-oil.gwi.uni-muenchen.de/"
+    },
+    "259": {
+      "abbrev": "Louvre",
+      "base_url": "https://collections.louvre.fr/ark:/53355/",
+      "external_resource": "Louvre Collections",
+      "id": 259,
+      "project_url": "https://www.louvre.fr/en"
+    },
+    "267": {
+      "abbrev": "Wikidata",
+      "base_uri": "http://www.wikidata.org/entity/",
+      "base_url": "https://www.wikidata.org/entity/",
+      "external_resource": "Wikidata",
+      "id": 267,
+      "project_url": "https://www.wikidata.org/"
+    },
+    "3": {
+      "abbrev": "OI",
+      "base_url": "http://oi-idb.uchicago.edu/id/",
+      "external_resource": "Oriental Institute Integrated Database",
+      "id": 3,
+      "project_url": "http://oi-idb.uchicago.edu/"
+    },
+    "4": {
+      "abbrev": "YBC",
+      "base_url": "https://collections.peabody.yale.edu/search/Record/YPM-",
+      "external_resource": "Yale Babylonian Collection",
+      "id": 4,
+      "project_url": "https://babylonian-collection.yale.edu/"
+    },
+    "79": {
+      "abbrev": "ARMEP",
+      "base_url": "https://www.armep.gwi.uni-muenchen.de/#documents/",
+      "external_resource": "Ancient Records of Middle Eastern Polities",
+      "id": 79,
+      "project_url": "https://www.armep.gwi.uni-muenchen.de"
+    },
+    "8": {
+      "abbrev": "ETCSRI",
+      "base_url": "http://oracc.org/etcsri/",
+      "external_resource": "Electronic Text Corpus of Sumerian Royal Inscriptions",
+      "id": 8,
+      "project_url": "http://oracc.museum.upenn.edu/etcsri"
+    },
+    "92": {
+      "abbrev": "BM",
+      "base_url": "https://www.britishmuseum.org/collection/object/",
+      "external_resource": "British Museum Collection",
+      "id": 92,
+      "project_url": "https://www.britishmuseum.org/"
+    },
+    "93": {
+      "abbrev": "Penn",
+      "base_url": "https://www.penn.museum/collections/object.php?irn=",
+      "external_resource": "Penn Museum",
+      "id": 93,
+      "project_url": "https://www.penn.museum/"
+    }
+  },
+  "update": {
+    "1": {
+      "abbrev": "BDTNS",
+      "base_url": "http://bdtns.cesga.es/",
+      "external_resource": "Database of Neo-Sumerian Texts",
+      "id": 1,
+      "project_url": "http://bdtns.cesga.es/"
+    },
+    "254": {
+      "abbrev": "eBL",
+      "base_url": "https://www.ebl.lmu.de/fragmentarium/",
+      "external_resource": "Electronic Babylonian Library",
+      "id": 254,
+      "project_url": "https://www.ebl.lmu.de/"
+    },
+    "258": {
+      "abbrev": "i3.MesopOil",
+      "base_url": "https://www.i3-mesop-oil.gwi.uni-muenchen.de/?p=",
+      "external_resource": "Vegetable Oils and Animal Fats in Early Urban Societies of Syro-Mesopotamia",
+      "id": 258,
+      "project_url": "https://www.i3-mesop-oil.gwi.uni-muenchen.de/"
+    },
+    "259": {
+      "abbrev": "Louvre",
+      "base_url": "https://collections.louvre.fr/ark:/53355/",
+      "external_resource": "Louvre Collections",
+      "id": 259,
+      "project_url": "https://www.louvre.fr/en"
+    },
+    "267": {
+      "abbrev": "Wikidata",
+      "base_uri": "http://www.wikidata.org/entity/",
+      "base_url": "https://www.wikidata.org/entity/",
+      "external_resource": "Wikidata",
+      "id": 267,
+      "project_url": "https://www.wikidata.org/"
+    },
+    "3": {
+      "abbrev": "OI",
+      "base_url": "http://oi-idb.uchicago.edu/id/",
+      "external_resource": "Oriental Institute Integrated Database",
+      "id": 3,
+      "project_url": "http://oi-idb.uchicago.edu/"
+    },
+    "308": {
+      "abbrev": "MKGH",
+      "base_url": "https://www.mkg-hamburg.de/object/",
+      "external_resource": "Museum für Kunst und Gewerbe",
+      "id": 308,
+      "project_url": "https://www.mkg-hamburg.de"
+    },
+    "4": {
+      "abbrev": "YBC",
+      "base_url": "https://collections.peabody.yale.edu/search/Record/YPM-",
+      "external_resource": "Yale Babylonian Collection",
+      "id": 4,
+      "project_url": "https://babylonian-collection.yale.edu/"
+    },
+    "79": {
+      "abbrev": "ARMEP",
+      "base_url": "https://www.armep.gwi.uni-muenchen.de/#documents/",
+      "external_resource": "Ancient Records of Middle Eastern Polities",
+      "id": 79,
+      "project_url": "https://www.armep.gwi.uni-muenchen.de"
+    },
+    "8": {
+      "abbrev": "ETCSRI",
+      "base_url": "http://oracc.org/etcsri/",
+      "external_resource": "Electronic Text Corpus of Sumerian Royal Inscriptions",
+      "id": 8,
+      "project_url": "http://oracc.museum.upenn.edu/etcsri"
+    },
+    "92": {
+      "abbrev": "BM",
+      "base_url": "https://www.britishmuseum.org/collection/object/",
+      "external_resource": "British Museum Collection",
+      "id": 92,
+      "project_url": "https://www.britishmuseum.org/"
+    },
+    "93": {
+      "abbrev": "Penn",
+      "base_url": "https://www.penn.museum/collections/object.php?irn=",
+      "external_resource": "Penn Museum",
+      "id": 93,
+      "project_url": "https://www.penn.museum/"
+    }
+  }
+}

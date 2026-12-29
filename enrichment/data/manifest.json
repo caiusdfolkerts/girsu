@@ -1,0 +1,14 @@
+{
+  "catalogue": {
+    "file": "catalogue.jsonl.gz",
+    "records": 30256,
+    "sha256": "89f0a92166a5b10a31be206bfb366ba85f92fc6589ef118f790e6a98c19ace1f"
+  },
+  "format": 1,
+  "inputs_sha256": "48d84085a04e2c667c1747638dc7aaaa95d56eb22a9225f6984065514106b025",
+  "works": {
+    "file": "works.jsonl.gz",
+    "records": 1371,
+    "sha256": "9de8e2ae2c310560b3d925679defb433148966382e97eccddd7db49cabeb124c"
+  }
+}

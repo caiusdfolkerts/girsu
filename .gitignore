@@ -1,2 +1,7 @@
 __pycache__/
 *.py[cod]
+
+# Local catalogue indexes and build directories
+/girsu-enrichment.sqlite3*
+/rebuilt.sqlite3*
+/.girsu-*/

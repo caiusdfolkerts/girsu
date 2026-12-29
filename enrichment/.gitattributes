@@ -1,0 +1,5 @@
+# The verifier hashes the bytes of these inputs, including line endings.
+* text=auto eol=lf
+*.gz binary
+# A tab at the end of a record represents an empty final field.
+*.tsv text eol=lf whitespace=-blank-at-eol

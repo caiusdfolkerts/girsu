@@ -1,0 +1,16 @@
+{
+  "pairs": 293,
+  "relations": {
+    "has_part": 23,
+    "part_of": 13,
+    "possible_match": 18,
+    "same_work": 215,
+    "same_work_authorship_conflict": 1,
+    "same_work_journal_conflict": 1,
+    "same_work_pages_conflict": 13,
+    "same_work_year_conflict": 9
+  },
+  "review": [],
+  "review_sha256": "4682a8d02d80eecd6328f063c4d96df006cddac60907b4bde51257b55a84c930",
+  "supplemental": 253
+}

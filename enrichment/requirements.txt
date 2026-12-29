@@ -1,0 +1,5 @@
+# Optional dependencies for acquisition and the full test suite.
+certifi
+lxml
+orjson
+requests

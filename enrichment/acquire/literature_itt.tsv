@@ -1,0 +1,327 @@
+part	scan_index	section	printed	heading	labels
+II/1	10	preface	1	Avant-propos	626 735 739 894
+II/1	10	preface	1	Avant-propos n. 2	793 731 733 734 748 751 759
+II/1	10	preface	1	Avant-propos n. 3	657 659 662 669 670 671 676 678 681 706 716 780 784 797 818 870 956 965 975 1000 1015 1017 1035
+II/1	10	preface	1	Avant-propos n. 4	814 874 891 900 958 1001 1009 1011 1014 1018 1025 1027 1028 1029 1031 1032 1033 1034
+II/1	11	preface	2	Avant-propos	3447 3448-3477 3922-3994 4268-4340 3478-3481
+II/1	11	preface	2	Avant-propos n. 4	2597 2605 2620 2626 2627 2634 2682 2683 2700 2703 2704 2706 2707 2710 2711 2714 2718 2722 2724 2725 2727 2730 2732-2739 2741-2746 2748 2753 2758 2814
+II/1	11	preface	2	Avant-propos n. 5	3217 3321 3327 3333 3379 3385 3399 3412 3414 3418 3426 3820-3921 4198-4267
+II/1	15	continuation	6		618
+II/1	16	continuation	7		623
+II/1	17	continuation	8		629
+II/1	19	continuation	10		640
+II/1	20	continuation	11		651
+II/1	21	continuation	12		666
+II/1	22	continuation	13		684
+II/1	26	continuation	17		727
+II/1	27	continuation	18		731
+II/1	28	continuation	19		733
+II/1	30	continuation	21		744
+II/1	31	continuation	22		749
+II/1	32	continuation	23		755
+II/1	34	continuation	25		766
+II/1	38	continuation	29		810
+II/1	39	continuation	30		824
+II/1	40	continuation	31		835
+II/1	41	continuation	32		844
+II/1	42	continuation	33		855
+II/1	46	continuation	37		892
+II/1	47	continuation	38		892
+II/1	48	continuation	39		892
+II/1	50	continuation	41		902
+II/1	51	continuation	42		904
+II/1	52	continuation	43		909
+II/1	53	continuation	44		914
+II/1	54	continuation	45		920
+II/1	55	continuation	46		924
+II/1	57	continuation	48		933
+II/1	58	continuation	49		939
+II/1	59	continuation	50		946
+II/1	60	continuation	51		951
+II/1	61	continuation	52		960
+II/1	64	continuation	55		992
+II/1	66	continuation	57		1010
+II/1	68	seal_index	59	Index des légendes de sceaux	755 981 857 994 866 937 951 977 984 947 940 950 800 976 763 864 998 911 943 942 980 838 841 842 843 709 990
+II/1	69	seal_index	60	Index des légendes de sceaux	987 860 710 792 839 840 858 951 1002 765 863 995 997 757 647 999 952 996 978 954 953 991 979 636 781 946 998 766 861 749 701 993 835
+II/1	70	seal_index	61	Index des légendes de sceaux	782 837 617 951 907 945 836 998
+II/1	72	subject_index	63	Adoption et légitimation (?)	936
+II/1	72	subject_index	63	Akiti	737
+II/1	72	subject_index	63	Ancien de la ville	733 963
+II/1	72	subject_index	63	Ânes	877 944 1004 1008 725 871 988
+II/1	72	subject_index	63	Argent	883 627
+II/1	72	subject_index	63	Asphalte, goudron et poix	647 755 795
+II/1	72	subject_index	63	Barques	892 949 950 914 916 922 927 1007 757 902 755
+II/1	72	subject_index	63	Blanchissage des laines au savon	902
+II/1	72	subject_index	63	Bœufs	709 877 831
+II/1	72	subject_index	63	Bûr-Sin	954 881 970
+II/1	72	subject_index	63	Plan cadastral	1038
+II/1	72	subject_index	63	Canaux	760 (851) 935
+II/1	72	subject_index	63	Chars et attelage	869
+II/1	72	subject_index	63	Comptabilité (orge)	629 723 732 737 824 825 895 972 (979) 634 636 658 687 690 776 799 945 946 953 979 980
+II/1	72	subject_index	63	Comptabilité agricole	621 629 633 652 726 890 895 901 906 910 924 926
+II/1	72	subject_index	63	Comptabilité du gros bétail	629 725 740 831 867 871 872 877 938 961 988
+II/1	72	subject_index	63	Comptabilité du petit bétail	620 623 632 672 720 730 741 743 771 802 850 852 872 873 876 884 897 899 903 905 919 (1030)
+II/1	72	subject_index	63	Concubinage légal	931
+II/1	72	subject_index	63	Contrat	688 751 830 923-I 923-V 832 932
+II/1	72	subject_index	63	Cordes	892 962
+II/1	72	subject_index	63	Courriers	837-843 858 863-864 869 875 993 995 1002
+II/1	72	subject_index	63	Culte des rois et des patésis	761 791 793 804 822 875 955 957 959 964 967 973 985 1019 1021
+II/1	73	subject_index	64	Dates	707 961 896 625 631 976 915 (890) (895) (897) (906) 889
+II/1	73	subject_index	64	Dungi	822 875 955 959 973 1020 970 856 947
+II/1	73	subject_index	64	Dun-pa-è	761 791 804 822 875 955 957 959 964 967 973 985 1019
+II/1	73	subject_index	64	Échange	692
+II/1	73	subject_index	64	Élam	[763] 640 667 1030 638 683 873 684 875 809 668 1022 893 718
+II/1	73	subject_index	64	Emprunts et dettes	673 688 693 700 742 764 785 789 911 941
+II/1	73	subject_index	64	Esclaves	928 963 732 933 751 830 925 832 746 748 752 929 744
+II/1	73	subject_index	64	Étiquettes de paniers à tablettes	651 695 704 713 787 860
+II/1	73	subject_index	64	Exercices d’écriture	834 853
+II/1	73	subject_index	64	Faillite	924
+II/1	73	subject_index	64	Favorite (?)	937
+II/1	73	subject_index	64	Femmes	931
+II/1	73	subject_index	64	Fiançailles	960
+II/1	73	subject_index	64	Fonctionnaires	624 655 731 950 763
+II/1	73	subject_index	64	Fondation pieuse	805
+II/1	73	subject_index	64	Forteresses	812
+II/1	73	subject_index	64	Fruits et légumes	663 734 781 829 889 892 929 996 1006
+II/1	73	subject_index	64	Funérailles d’un roi (?)	797
+II/1	73	subject_index	64	Gimil-Sin	811 793 795 902 (777) 909
+II/1	73	subject_index	64	Grains et farines	892
+II/1	73	subject_index	64	Gudéa	761 791 804 822 875 955 957 959 964 967 973 985 1019 1021 911 943
+II/1	73	subject_index	64	Homme d’affaire	832
+II/1	73	subject_index	64	Instruments	646 788 951 982 691 694 734 892
+II/1	73	subject_index	64	Jardins	811 929 685 813
+II/1	73	subject_index	64	Juges	810 1010
+II/1	74	subject_index	65	Laines	628 783 620 698 729 753 798 844 876 879 1005 1012 909
+II/1	74	subject_index	65	Listes	686 712 722 728 908 912 917 918 930 933 950
+II/1	74	subject_index	65	Maison	920 752
+II/1	74	subject_index	65	Mariage	752
+II/1	74	subject_index	65	Mercenaires	722 (857) 728 745 758 981
+II/1	74	subject_index	65	Mois	769 649
+II/1	74	subject_index	65	Moulin	635 654 687 940 947 1016
+II/1	74	subject_index	65	Nourriture et boissons	987 994 996
+II/1	74	subject_index	65	Ordre de paiement	760
+II/1	74	subject_index	65	Oiseaux de basse-cour	737 952 749 835 892 970
+II/1	74	subject_index	65	Ouvriers	949 962 970
+II/1	74	subject_index	65	Palais	648
+II/1	74	subject_index	65	Patési	655 888 762 920 924 1010
+II/1	74	subject_index	65	Patésis	677 640 641 868 875 773 1030
+II/1	74	subject_index	65	Pays et cités	639 950 668 776 648 660 699 896
+II/1	74	subject_index	65	Poids de pierre	909
+II/1	74	subject_index	65	Poils de chèvre	869
+II/1	74	subject_index	65	Poissons	629 736 750 769 785 849 892
+II/1	74	subject_index	65	Preuve en justice	748
+II/1	74	subject_index	65	Prix des esclaves	746 923 751 830 925 936 748
+II/1	74	subject_index	65	Prix d’un plan de 12 palmiers	929
+II/1	74	subject_index	65	Provisions de voyages	(629) (630) 638-641 643-645 650 653 660 665-668 674 675 677 679 680 682-684 697 699 708 714 715 718 719 772 773 778 779 786 803 809 812 815 820 821 826 827 868 875 880 939 966 971 1020 1021 1024 1025
+II/1	74	subject_index	65	Répudiations	759 923 931 948
+II/1	74	subject_index	65	Rois	756 939
+II/1	74	subject_index	65	Roseaux	631 692 768 896
+II/1	75	subject_index	66	Sacrifices et offrandes	672 689 724 808 819 829 833 986 1021 1022 1025
+II/1	75	subject_index	66	Salaires	617 618 625 627 637 649 652 664 712 717 723 727 731 742 757 765 766 774 775 782 790 792 806 811 845 859 861 881 882 886 887 888 896 934 968 981 984
+II/1	75	subject_index	66	Sceaux	763 950 664 755 764 844 857 942 995
+II/1	75	subject_index	66	Scribes	651
+II/1	75	subject_index	66	Serment judiciaire	733 923-IV 929
+II/1	75	subject_index	66	Statues de Gimil-Sin	793 795
+II/1	75	subject_index	66	Témoignage	944 746 929
+II/1	75	subject_index	66	Temples	731 845 865 907 877 895 892
+II/1	75	subject_index	66	Textes juridiques	733 744 746 748 751 752 759 (760) 805 (810) 830 832 920 923 924 925 928 931 932 936 948 960 963 1008 1010
+II/1	75	subject_index	66	Tissage et tissus	902 909 696 703 885 974 817 904 798 (651) (702) (841) (848) 794 619 722 913 702 752 728 698
+II/1	75	subject_index	66	Titre de propriété perdu	1008
+II/1	75	subject_index	66	Travaux	642 685 760 813 851 914 921
+II/1	75	subject_index	66	Tribunal	733 925 960 810
+II/1	75	subject_index	66	Ur-Lama	957 967 985
+II/1	75	subject_index	66	Vases et ustensiles	892
+II/1	75	subject_index	66	Vêtements	620 622 628 696 885 904 917 918 1012 974 909 777 698 902 1013 703
+II/1	75	subject_index	66	Gratifications de laine et de vêtements	619 622 848 855 904 917 918
+II/1	75	subject_index	66	Vigne	892 1006 1036
+II/1	75	subject_index	66	Vœu	805
+II/1	75	subject_index	66	Vol (?)	733 923-II 923-IV 936 963-II 963-III
+II/1	75	subject_index	66	Zéro	629 754
+II/1	78	seal_photo	I		617 2738
+II/1	78	seal_photo	I	Sceau dédié à Bûr-Sin	954
+II/1	78	seal_photo	I	Sceau dédié à Lù-Ka-ni	4312
+II/1	80	seal_photo	II		636 701 943 998 2590 3912 4266 4269 4272 4277 4281 4292 4301
+II/1	80	seal_photo	II	Sceau dédié à Gimil-Sin	866
+II/1	80	seal_photo	II	Sceau dédié à Ibi-Sin	937
+II/1	82	seal_photo	III		3856 3877 3889 3936 4210 4239 4318 4339
+II/1	82	seal_photo	III	Âne et bœuf	3841a 3841b
+II/1	82	seal_photo	III	Génies ailés	3880 4313 3959
+II/1	82	seal_photo	III	Aigle à deux têtes	3911
+II/1	82	seal_photo	III	Aigle léontocéphale	3942
+II/1	82	seal_photo	III	Aigle aux chevrettes	4258
+II/1	84	hand_copy	1		621=fr 642=fr 651=fr 655=fr 663=fr 685=fr
+II/1	86	hand_copy	2		688=fr 691=fr 692=fr 694=fr 695=fr
+II/1	88	hand_copy	3		696=fr 700=fr 702=fr 707
+II/1	90	hand_copy	4		744=fr 745=fr
+II/1	92	hand_copy	5		746=fr 752=fr 755=fr 756=fr
+II/1	94	hand_copy	6		760=fr 761=fr 762=fr 763=fr 764=fr
+II/1	96	hand_copy	7		766=fr 768=fr 769=fr 770=fr 773=fr 776=fr
+II/1	98	hand_copy	8		777=fr 783=fr 793=fr 795=fr 796=fr
+II/1	100	hand_copy	9		800=fr 804=fr 805=fr 810=fr 811=fr 813=fr
+II/1	102	hand_copy	10		819=fr 822=fr 829=fr 830=fr 832=fr
+II/1	104	hand_copy	11		833=fr 848=fr 849=fr 851=fr
+II/1	106	hand_copy	12		865=fr 868=fr 869=fr 881=fr 889=fr
+II/1	108	hand_copy	13		892=f
+II/1	110	hand_copy	14		892=r
+II/1	112	hand_copy	15		902=fr
+II/1	114	hand_copy	16		907=fr 909=fr
+II/1	116	hand_copy	17		915=fr 920=fr
+II/1	118	hand_copy	18		923=fr 924=fr
+II/1	120	hand_copy	19		925=fr 926=fr
+II/1	122	hand_copy	20		928=fr 929=fr
+II/1	124	hand_copy	21		931=fr 932=fr
+II/1	126	hand_copy	22		936=fr 937 943=fr
+II/1	128	hand_copy	23		944a 944b=fr 948=fr 952
+II/1	130	hand_copy	24		955=fr 957=fr 959=fr 960=fr
+II/1	132	hand_copy	25		961=fr 962=fr
+II/1	134	hand_copy	26		963=fr 964=fr 967=fr
+II/1	136	hand_copy	27		970=fr 976 1008=fr
+II/1	138	hand_copy	28		1010=fr 1019=fr 1038=fr
+II/1	140	hand_copy	29		2595=fr 2601=fr 2603=fr 2643=fr 2653=fr 2680=fr
+II/1	142	hand_copy	30		2730=fr 2734=fr 2736=fr 2737=fr
+II/1	144	hand_copy	31		2748=fr 2751=fr 2766=fr
+II/1	146	hand_copy	32		2775=fr 2778=fr
+II/1	148	hand_copy	33		2781=fr 2786
+II/1	150	hand_copy	34		2789=fr 2802=fr
+II/1	160	hand_copy	39		3175=fr 3193=fr 3202=fr 3213=fr 3218=fr 3224=fr 3230=fr
+II/1	162	hand_copy	40		3256=fr 3272=fr 3311=fr 3351=fr 3353=fr 3354=fr
+II/1	164	hand_copy	41		3366=fr 3390=fr 3391=fr 3401=fr
+II/1	166	hand_copy	42		3404=fr 3410=fr 3413=fr 3418=fr
+II/1	168	hand_copy	43		3470=fr 3470a 3483=fr 3488=fr
+II/1	170	hand_copy	44		3503=fr 3512=fr 3514=fr
+II/1	172	hand_copy	45		3516=fr 3519=fr
+II/1	174	hand_copy	46		3523=fr 3529=fr
+II/1	176	hand_copy	47		3532=fr 3536=fr
+II/1	178	hand_copy	48		3538=fr 3541=fr
+II/1	180	hand_copy	49		3542=fr 3569=fr 3613=fr
+II/1	182	hand_copy	50		3547=fr 3645=fr
+II/1	184	hand_copy	51		3646=fr 3649=fr 3662=fr 3672=fr 3677=fr 3683=fr
+II/1	186	hand_copy	52		3699=fr 3704=fr 3756=fr 3757=fr
+II/1	188	hand_copy	53		3772=fr 3782=fr 3802=fr
+II/1	190	hand_copy	54		3810=fr 3830=fr 3851=fr
+II/1	192	hand_copy	55		3959b=fr 3975=fr 3977b=fr 4003=fr 4006=fr 4068=fr
+II/1	194	hand_copy	56		4090=fr 4092=fr 4097=fr 4098=fr 4100=fr 4108=fr
+II/1	196	hand_copy	57		4110=fr 4113=fr 4118=fr 4119=fr 4120=fr 4123=fr
+II/1	198	hand_copy	58		4125=fr 4126=fr 4130=fr 4135=fr
+II/1	200	hand_copy	59		4136=fr 4137=fr 4145=fr 4159=fr
+II/1	202	hand_copy	60		4164=fr 4175=fr 4184=fr
+II/1	204	hand_copy	61		4191=fr 4192=fr
+II/1	206	hand_copy	62		4203=fr 4216=fr 4312=fr 4321=fr 4338=fr
+II/1	238	hand_copy	78		4710=fr
+II/2	27	entry	18		3158 3159 3160
+II/2	28	entry	19		3161 3162
+II/2	64	appendix		Appendice	1001 1003 1004 1023 1024 1026 1027 1028 1034
+II/2	80	appendix_plate	87	Appendice	1001 1004=fr 1034=fr
+III/2	10	hand_copy	1		4811B=fr 4847=fr 4849=fr 4850=fr 4871=fr
+III/2	12	hand_copy	2		4901=fr 4906=fr 4907=fr 4908=fr 4909=fr 4910=fr
+III/2	14	hand_copy	3		4911=fr 4912=fr 4913=fr 4914=fr 4915=fr 4916=fr
+III/2	16	hand_copy	4		4926=fr 4939=fr 4948=fr 4954=fr 4955=fr 4956=fr 4957=fr 4958=fr 4964=fr 4966=fr
+III/2	18	hand_copy	5		4968=fr 4972=fr 4977=fr 4980=fr 4989=fr 4994=fr 4998=fr 5000=fr 5001=fr 5003=fr
+III/2	20	hand_copy	6		5014=fr 5019=fr 5020=fr 5026=fr 5027=fr 5033=fr
+III/2	22	hand_copy	7		5035=fr 5036=fr 5038=fr 5044=fr 5047=fr 5054=fr
+III/2	24	hand_copy	8		5056=fr 5058=fr 5059=fr 5060=fr 5065=fr 5070=fr
+III/2	26	hand_copy	9		5071=fr 5074=fr 5083=fr 5084=fr 5094=fr 5095=fr
+III/2	28	hand_copy	10		5099=fr 5102=fr 5108=fr 5110=fr 5111=fr 5113=fr
+III/2	30	hand_copy	11		5114=fr 5115=fr 5125=fr 5131=fr 5133=fr 5141=fr
+III/2	32	hand_copy	12		5144=fr 5154=fr 5155=fr 5156=fr 5157=fr 5160=fr
+III/2	34	hand_copy	13		5164=fr 5171=fr 5174=fr 5176=fr 5184=fr 5185=fr
+III/2	36	hand_copy	14		5196=fr 5199=fr 5206=fr 5209=fr 5212=fr 5213=fr
+III/2	38	hand_copy	15		5219=fr 5223=fr 5225=fr 5230=fr 5235=fr
+III/2	40	hand_copy	16		5241=fr 5246=fr 5247=fr 5255=fr
+III/2	42	hand_copy	17		5258=fr 5262=fr 5263=fr
+III/2	44	hand_copy	18		5268=fr 5269=fr
+III/2	46	hand_copy	19		5270=fr 5271=fr
+III/2	48	hand_copy	20		5276=fr
+III/2	50	hand_copy	21		5279=fr
+III/2	52	hand_copy	22		5280=fr
+III/2	54	hand_copy	23		5286=fr
+III/2	56	hand_copy	24		5307B=fr 5315=fr 5334=fr 5335=fr 5338=fr 5344=fr
+III/2	58	hand_copy	25		5356=fr 5363=fr 5364=fr 5365=fr 5367=fr 5390=fr
+III/2	60	hand_copy	26		5394=fr 5395=fr 5398=fr 5401=fr 5405=fr 5407=fr
+III/2	62	hand_copy	27		5408=fr 5412=fr 5417=fr 5419=fr
+III/2	64	hand_copy	28		5427=fr 5437=fr 5443=fr 5452=fr 5453=fr 5456=fr
+III/2	66	hand_copy	29		5458=fr 5470=fr 5494=fr 5495=fr 5509=fr 5535=fr 5541=fr
+III/2	68	hand_copy	30		5547=fr 5552=fr 5556 5558=fr 5559=fr 5560=fr
+III/2	70	hand_copy	31		5573=fr 5576=fr 5594=fr 5597=fr 5604=fr 5607=fr
+III/2	72	hand_copy	32		5626=fr 5629=fr 5630=f 5632=fr
+III/2	74	hand_copy	33		5656 5657=fr 5664=fr
+III/2	76	hand_copy	34		5926=fr 5938=fr 5972=fr 6013=fr 6021=fr
+III/2	78	hand_copy	35		6026=fr 6030 6031=fr 6032=fr 6034=fr 6037=fr
+III/2	80	hand_copy	36		6041=fr 6045=fr 6046=fr 6047=fr 6048=fr 6060=fr
+III/2	82	hand_copy	37		6061=fr 6062=fr 6072=fr 6077=fr 6081=fr 6084=fr 6090=fr 6096=fr 6099=fr
+III/2	84	hand_copy	38		6106=fr 6126=fr 6128=fr 6137=fr 6139=fr 6141=fr
+III/2	86	hand_copy	39		6145=fr 6155=fr 6158=fr 6160=fr 6167=fr 6169=fr
+III/2	88	hand_copy	40		6172=fr 6174=fr 6175=fr 6176=fr 6184=fr 6207=fr
+III/2	90	hand_copy	41		6209=fr 6211=fr 6216=fr 6225=fr 6228=fr 6229=fr
+III/2	92	hand_copy	42		6231=fr 6237=fr 6242=fr 6244=fr 6254=fr 6258=fr
+III/2	94	hand_copy	43		6263=fr 6270=fr 6294=fr 6295=fr 6305=fr 6316=fr
+III/2	96	hand_copy	44		6332=fr 6351=fr 6359=fr 6366=fr
+III/2	98	hand_copy	45		6369=fr 6370=fr 6375=fr 6380=fr
+III/2	100	hand_copy	46		6382=fr 6414=fr 6415=fr
+III/2	102	hand_copy	47		6416=fr 6418=fr 6431
+III/2	104	hand_copy	48		6432=fr 6437=fr
+III/2	106	hand_copy	49		6439=fr 6447=fr
+III/2	108	hand_copy	50		6444=fr 6463=fr
+III/2	110	hand_copy	51		6508=fr 6509=fr 6510=fr 6511=fr 6512=fr 6513=fr
+III/2	112	hand_copy	52		6514 6515=fr 6516=fr 6517 6518=fr 6519=fr
+III/2	114	hand_copy	53		6520=fr 6521 6522=fr 6523
+III/2	116	hand_copy	54		6524 6525=fr 6526=fr 6527=fr 6528=fr
+III/2	118	hand_copy	55		6529=fr 6530=fr 6531=fr
+III/2	120	hand_copy	56		6532=fr 6533 6534=fr 6535
+III/2	122	hand_copy	57		6536 6537 6538=fr
+III/2	124	hand_copy	58		6539=fr 6540
+III/2	126	hand_copy	59		6541=fr 6542
+III/2	128	hand_copy	60		6543=fr 6544=fr
+III/2	130	hand_copy	61		6545=fr
+III/2	132	hand_copy	62		6546 6547=fr 6548=fr
+III/2	134	hand_copy	63		6549=fr 6550=fr
+III/2	136	hand_copy	64		6551 6552=fr 6553 6554=fr 6555=fr
+III/2	138	hand_copy	65		6556=fr 6557=fr 6558
+III/2	140	hand_copy	66		6559=fr 6560=fr 6561=fr
+III/2	142	hand_copy	67		6562 6563=fr 6564
+III/2	144	hand_copy	68		6565=fr 6566=fr 6567=fr
+III/2	146	hand_copy	69		6568 6569=fr 6570=fr
+III/2	148	hand_copy	70		6571=fr 6572=fr 6573=fr 6574=fr
+III/2	150	hand_copy	71		6575=fr 6576 6577=fr
+III/2	152	hand_copy	72		6578 6579=fr 6580=fr
+III/2	154	hand_copy	73		6581=fr 6582=fr 6583=fr 6584
+III/2	156	hand_copy	74		6585=fr 6586=fr 6587=fr 6588=fr
+III/2	158	hand_copy	75		6589 6590=fr 6591 6592=fr 6593=fr 6594
+III/2	160	hand_copy	76		6595 6596=fr 6597 6598=fr
+III/2	162	hand_copy	77		6599=fr 6600 6601=fr 6602
+III/2	164	hand_copy	78		6603=fr 6604=fr
+III/2	166	hand_copy	79		6605 6606 6607=fr 6608
+III/2	168	hand_copy	80		6609=fr 6610=fr 6611=fr 6612=fr
+III/2	170	hand_copy	81		6613=fr
+III/2	172	hand_copy	82		6614 6615 6616=fr 6617=fr 6618=fr 6619=fr
+III/2	174	seal_photo	I	Gilgames (présargonique)	4907
+III/2	174	seal_photo	I	Déesse de face	5931
+III/2	174	seal_photo	I	Présentation	6652 6629 5922 6636 5978 5978
+III/2	174	seal_photo	I	Présentation (petite déesse)	6653
+III/2	174	seal_photo	I	Vase aux eaux jaillissantes	5963
+III/2	174	seal_photo	I	Panier	6640
+III/2	174	seal_photo	I	Masse d’armes	6660
+III/2	174	seal_photo	I	Masse d’arme	6470 6654 5994 6657
+III/2	176	seal_photo	II	Déesse dansante	5979
+III/2	176	seal_photo	II	Dieu guerrier	6637 6632
+III/2	176	seal_photo	II	Luttes de Gilgames	6633 6643 6665 6648
+III/2	176	seal_photo	II	Insigne divin	6659
+III/2	176	seal_photo	II	Lutte de Gilgames	6635 6638 6650 6658
+III/2	176	seal_photo	II	Gilgames	6656
+III/2	176	seal_photo	II	Éa-bani (présargonique)	6661
+III/2	178	seal_photo	III	Gilgames	6634 6639 5939 5939
+III/2	178	seal_photo	III	Double Gilgames	6646 6663
+III/2	178	seal_photo	III	Gilgames, aigle aux chevrettes	6664
+III/2	178	seal_photo	III	Gilgames nu	6662
+III/2	178	seal_photo	III	Aigle aux chevrettes	6644
+III/2	178	seal_photo	III	Aigle et double Gilgames	6642
+III/2	178	seal_photo	III	Aigle	6655 6649
+III/2	178	seal_photo	III	Aigle à deux têtes	6631 6651
+III/2	180	seal_photo	IV	Scorpion	4814
+III/2	180	seal_photo	IV	Monstre	5967 5967
+III/2	180	seal_photo	IV	Griffon	6475 4790
+III/2	180	seal_photo	IV	Monstre dressé	6645
+III/2	180	seal_photo	IV	Lion couché	6641
+III/2	180	seal_photo	IV	Oiseau perché	5974
+III/2	180	seal_photo	IV	Lion dressé	6647
+III/2	180	seal_photo	IV	Conifères	6630

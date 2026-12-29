@@ -1,0 +1,5288 @@
+{
+  "checks": {
+    "9244": {
+      "date": "Mon, 28 Dec 2026 13:14:44 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/9244"
+    },
+    "14892": {
+      "date": "Mon, 28 Dec 2026 13:15:46 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/14892"
+    },
+    "34615": {
+      "date": "Mon, 28 Dec 2026 13:16:48 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/34615"
+    },
+    "35046": {
+      "date": "Mon, 28 Dec 2026 13:17:50 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/35046"
+    },
+    "35047": {
+      "date": "Mon, 28 Dec 2026 13:18:52 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/35047"
+    },
+    "49500": {
+      "date": "Mon, 28 Dec 2026 13:19:54 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/49500"
+    },
+    "52935": {
+      "date": "Mon, 28 Dec 2026 13:20:56 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/52935"
+    },
+    "103586": {
+      "date": "Mon, 28 Dec 2026 13:21:58 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/103586"
+    },
+    "142961": {
+      "date": "Mon, 28 Dec 2026 13:23:00 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/142961"
+    },
+    "153323": {
+      "date": "Mon, 28 Dec 2026 13:24:02 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/153323"
+    },
+    "153451": {
+      "date": "Mon, 28 Dec 2026 13:25:04 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/153451"
+    },
+    "153466": {
+      "date": "Mon, 28 Dec 2026 13:26:06 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/153466"
+    },
+    "153472": {
+      "date": "Mon, 28 Dec 2026 13:27:08 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/153472"
+    },
+    "172513": {
+      "date": "Mon, 28 Dec 2026 13:28:10 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/172513"
+    },
+    "221769": {
+      "date": "Mon, 28 Dec 2026 13:29:12 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/221769"
+    },
+    "1648141": {
+      "date": "Mon, 28 Dec 2026 13:30:14 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/1648141"
+    },
+    "1650898": {
+      "date": "Mon, 28 Dec 2026 13:31:16 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/1650898"
+    },
+    "1656174": {
+      "date": "Mon, 28 Dec 2026 13:32:18 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/1656174"
+    },
+    "1659302": {
+      "date": "Mon, 28 Dec 2026 13:33:20 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/1659302"
+    },
+    "1660089": {
+      "date": "Mon, 28 Dec 2026 13:34:22 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/1660089"
+    },
+    "1690855": {
+      "date": "Mon, 28 Dec 2026 13:35:24 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/1690855"
+    },
+    "1718464": {
+      "date": "Mon, 28 Dec 2026 13:36:26 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/1718464"
+    },
+    "1747038": {
+      "date": "Mon, 28 Dec 2026 13:37:28 GMT",
+      "mime": "text/html",
+      "status": 404,
+      "url": "https://cdli.earth/publications/1747038"
+    }
+  },
+  "counts": {
+    "checked_status": {
+      "404": 23
+    },
+    "duplicates": [],
+    "embedded": 758,
+    "missing": [],
+    "publication_api": 777,
+    "rdf": 776,
+    "records": 800,
+    "required": 800
+  },
+  "pages": [
+    {
+      "bytes": 28897,
+      "date": "Sat, 26 Dec 2026 17:05:33 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=1",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=2"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "329d9851c3cd4c517fbdccef901a3e753695deac5e77a182be93459e1a21a430",
+      "url": "https://cdli.earth/publications?limit=10000"
+    },
+    {
+      "bytes": 57650,
+      "date": "Sat, 26 Dec 2026 17:24:13 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=2",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=3",
+        "prev": "https://cdli.earth/publications?limit=100&page=1"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "6575695d885e875007e2f365821d2f9f001f60a3ba90e4213965a559b781b957",
+      "url": "https://cdli.earth/publications?limit=100&page=2"
+    },
+    {
+      "bytes": 66314,
+      "date": "Sat, 26 Dec 2026 17:26:14 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=3",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=4",
+        "prev": "https://cdli.earth/publications?limit=100&page=2"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "7acc356436ef06758ee6e94df0ecbbfcaf26b4d4b4f59803c39c48ffc7bf1c54",
+      "url": "https://cdli.earth/publications?limit=100&page=3"
+    },
+    {
+      "bytes": 67824,
+      "date": "Sat, 26 Dec 2026 17:28:17 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=4",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=5",
+        "prev": "https://cdli.earth/publications?limit=100&page=3"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "507c8140aa710a5a3b3225e0fafdd25fe6a2b48ebc86a80c77bc92635def2c51",
+      "url": "https://cdli.earth/publications?limit=100&page=4"
+    },
+    {
+      "bytes": 60033,
+      "date": "Sat, 26 Dec 2026 17:30:21 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=5",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=6",
+        "prev": "https://cdli.earth/publications?limit=100&page=4"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "5d7a6aa47823a4bc4dfcad04a43ad3d854ff978c35baafa9b7cf69ebc02270fb",
+      "url": "https://cdli.earth/publications?limit=100&page=5"
+    },
+    {
+      "bytes": 56099,
+      "date": "Sat, 26 Dec 2026 17:33:27 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=6",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=7",
+        "prev": "https://cdli.earth/publications?limit=100&page=5"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2cd3163c2fea94eba2b1b6a6544a3b41be6fd3d1f8c5dfaeace98778dfd3dd5d",
+      "url": "https://cdli.earth/publications?limit=100&page=6"
+    },
+    {
+      "bytes": 56411,
+      "date": "Sat, 26 Dec 2026 17:36:33 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=7",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=8",
+        "prev": "https://cdli.earth/publications?limit=100&page=6"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "35e2ffd89a67e3ea22ad4c4dd3780509ffcfaf42830d002f4b8f76a692f7c7be",
+      "url": "https://cdli.earth/publications?limit=100&page=7"
+    },
+    {
+      "bytes": 57750,
+      "date": "Sat, 26 Dec 2026 17:39:39 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=8",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=9",
+        "prev": "https://cdli.earth/publications?limit=100&page=7"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a7c12436dd54c80a8ac12de17388334beee3fa7617a71e55c5fcdb3a5d1629b7",
+      "url": "https://cdli.earth/publications?limit=100&page=8"
+    },
+    {
+      "bytes": 61053,
+      "date": "Sat, 26 Dec 2026 17:42:46 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=9",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=10",
+        "prev": "https://cdli.earth/publications?limit=100&page=8"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "7fba0b932e5becbdcda45df626c9ef5e0f4d1f1b63450c01dfd95bc5836e46be",
+      "url": "https://cdli.earth/publications?limit=100&page=9"
+    },
+    {
+      "bytes": 55671,
+      "date": "Sat, 26 Dec 2026 17:45:54 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=10",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=11",
+        "prev": "https://cdli.earth/publications?limit=100&page=9"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "0de32ccf4e9590998eba18105e64a915130cb4e98d6bb293bfa18f537ec991cb",
+      "url": "https://cdli.earth/publications?limit=100&page=10"
+    },
+    {
+      "bytes": 58129,
+      "date": "Sat, 26 Dec 2026 17:48:59 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=11",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=12",
+        "prev": "https://cdli.earth/publications?limit=100&page=10"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "1440976ab3b2e280da914fd45548d033d340d9cd89671a62996bd2416e62c57f",
+      "url": "https://cdli.earth/publications?limit=100&page=11"
+    },
+    {
+      "bytes": 59782,
+      "date": "Sat, 26 Dec 2026 17:53:07 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=12",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=13",
+        "prev": "https://cdli.earth/publications?limit=100&page=11"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "ba788185314c6647e0507d225ebe44c57f5d9168fce512dbde16c3a9464f2baa",
+      "url": "https://cdli.earth/publications?limit=100&page=12"
+    },
+    {
+      "bytes": 62866,
+      "date": "Sat, 26 Dec 2026 17:57:15 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=13",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=14",
+        "prev": "https://cdli.earth/publications?limit=100&page=12"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "0863d64974069494e83a6640554de7a4035bd84638bb74a23c705a79c87ac29a",
+      "url": "https://cdli.earth/publications?limit=100&page=13"
+    },
+    {
+      "bytes": 56113,
+      "date": "Sat, 26 Dec 2026 18:01:23 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=14",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=15",
+        "prev": "https://cdli.earth/publications?limit=100&page=13"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "0d56079d06d9ecf5b5b8357056bed4ecd7de621d73861cb520b1ae892ae9cb34",
+      "url": "https://cdli.earth/publications?limit=100&page=14"
+    },
+    {
+      "bytes": 60989,
+      "date": "Sat, 26 Dec 2026 18:05:31 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=15",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=16",
+        "prev": "https://cdli.earth/publications?limit=100&page=14"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "b83a77e8d3c2e7c20af743cbeff8ad9a73e4a96b01597451cdc33d33e39587ee",
+      "url": "https://cdli.earth/publications?limit=100&page=15"
+    },
+    {
+      "bytes": 56791,
+      "date": "Sat, 26 Dec 2026 18:09:39 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=16",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=17",
+        "prev": "https://cdli.earth/publications?limit=100&page=15"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a23fc802cec43c307ddee3dd9879598da5f2038da923808345a64dce9c280446",
+      "url": "https://cdli.earth/publications?limit=100&page=16"
+    },
+    {
+      "bytes": 62934,
+      "date": "Sat, 26 Dec 2026 18:13:47 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=17",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=18",
+        "prev": "https://cdli.earth/publications?limit=100&page=16"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "03ebc11010cb64a8fcda38f7c95b3997ff749fd334e9f0ec94552f6dde5df4ef",
+      "url": "https://cdli.earth/publications?limit=100&page=17"
+    },
+    {
+      "bytes": 61563,
+      "date": "Sat, 26 Dec 2026 18:18:57 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=18",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=19",
+        "prev": "https://cdli.earth/publications?limit=100&page=17"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "cb291eb67d2e47adc6005c83f9b09e55e0ae0b62c74a1ec504d664d211bf57c8",
+      "url": "https://cdli.earth/publications?limit=100&page=18"
+    },
+    {
+      "bytes": 59914,
+      "date": "Sat, 26 Dec 2026 18:25:11 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=19",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=20",
+        "prev": "https://cdli.earth/publications?limit=100&page=18"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "8bdcf24f0389162ab70818f0e054e2430ff83bd9db1db2090f71d9f026ecb34a",
+      "url": "https://cdli.earth/publications?limit=100&page=19"
+    },
+    {
+      "bytes": 47557,
+      "date": "Sat, 26 Dec 2026 19:36:55 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=20",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=21",
+        "prev": "https://cdli.earth/publications?limit=100&page=19"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "731bdc9aade4f3f91820c2cc00759309d9b593f5c81aabdeb8a9a102d988fb4f",
+      "url": "https://cdli.earth/publications?limit=100&page=20"
+    },
+    {
+      "bytes": 38409,
+      "date": "Sat, 26 Dec 2026 19:40:01 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=21",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=22",
+        "prev": "https://cdli.earth/publications?limit=100&page=20"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "864eb0b174d970632e0b741e037b6bbff35075beeb2a142369fb2a8beadc7b14",
+      "url": "https://cdli.earth/publications?limit=100&page=21"
+    },
+    {
+      "bytes": 38456,
+      "date": "Sat, 26 Dec 2026 19:43:07 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=22",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=23",
+        "prev": "https://cdli.earth/publications?limit=100&page=21"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "10ab86a157869bf3b5725ec371b7ff5d545f5b0fb34e6a4990ad13cd4ce62651",
+      "url": "https://cdli.earth/publications?limit=100&page=22"
+    },
+    {
+      "bytes": 38462,
+      "date": "Sat, 26 Dec 2026 19:46:13 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=23",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=24",
+        "prev": "https://cdli.earth/publications?limit=100&page=22"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "5a3cf2abd39c62f925ff9f2bd1896a47aedcf7172fa5da814bd041194bfa922d",
+      "url": "https://cdli.earth/publications?limit=100&page=23"
+    },
+    {
+      "bytes": 38221,
+      "date": "Sat, 26 Dec 2026 19:49:19 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=24",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=25",
+        "prev": "https://cdli.earth/publications?limit=100&page=23"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2e2ba1ec714c750973e929bf7451bf5e42396dc788eb350634c9330143777326",
+      "url": "https://cdli.earth/publications?limit=100&page=24"
+    },
+    {
+      "bytes": 38100,
+      "date": "Sat, 26 Dec 2026 19:52:25 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=25",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=26",
+        "prev": "https://cdli.earth/publications?limit=100&page=24"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "44e2abb32234a578dfe0cf2da62fb9f38d085160c9583fce1ac7c1fe29f961d6",
+      "url": "https://cdli.earth/publications?limit=100&page=25"
+    },
+    {
+      "bytes": 42374,
+      "date": "Sat, 26 Dec 2026 19:55:31 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=26",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=27",
+        "prev": "https://cdli.earth/publications?limit=100&page=25"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "ca33a678dfdd07a5f4dc9286e7a640bd54917e147f68b7d90db056dc3090dc28",
+      "url": "https://cdli.earth/publications?limit=100&page=26"
+    },
+    {
+      "bytes": 66383,
+      "date": "Sat, 26 Dec 2026 19:58:37 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=27",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=28",
+        "prev": "https://cdli.earth/publications?limit=100&page=26"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "861bd11a1755bbd8fc5651f276cf8e449dbcfb4aaa74893f318fcef43212fdf5",
+      "url": "https://cdli.earth/publications?limit=100&page=27"
+    },
+    {
+      "bytes": 68401,
+      "date": "Sat, 26 Dec 2026 20:01:43 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=28",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=29",
+        "prev": "https://cdli.earth/publications?limit=100&page=27"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "266fd92c0a85522929e683c9d99da45e5597c05d30f7478c4bc6321477cce8aa",
+      "url": "https://cdli.earth/publications?limit=100&page=28"
+    },
+    {
+      "bytes": 61708,
+      "date": "Sat, 26 Dec 2026 20:05:51 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=29",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=30",
+        "prev": "https://cdli.earth/publications?limit=100&page=28"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "b8a0efb05984a57c46ab09480750b5ef154e3b8b1dd29494ca580d10f90bf5c8",
+      "url": "https://cdli.earth/publications?limit=100&page=29"
+    },
+    {
+      "bytes": 60652,
+      "date": "Sat, 26 Dec 2026 20:09:59 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=30",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=31",
+        "prev": "https://cdli.earth/publications?limit=100&page=29"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "dbffd0c318fe77d9941e39d1eefeb426069e06b771226f698cdc5229bf801d72",
+      "url": "https://cdli.earth/publications?limit=100&page=30"
+    },
+    {
+      "bytes": 57154,
+      "date": "Sat, 26 Dec 2026 20:14:08 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=31",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=32",
+        "prev": "https://cdli.earth/publications?limit=100&page=30"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "7a8b83f4781b29b9001c7b0b03363b6275180fa40b4fdcea849a1c78bc1290d8",
+      "url": "https://cdli.earth/publications?limit=100&page=31"
+    },
+    {
+      "bytes": 57990,
+      "date": "Sat, 26 Dec 2026 20:18:15 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=32",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=33",
+        "prev": "https://cdli.earth/publications?limit=100&page=31"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "4ba3ac306894b48307ded822d442be24cc7650443ab7f37a4655da6a31a31f5e",
+      "url": "https://cdli.earth/publications?limit=100&page=32"
+    },
+    {
+      "bytes": 61177,
+      "date": "Sat, 26 Dec 2026 20:22:23 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=33",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=34",
+        "prev": "https://cdli.earth/publications?limit=100&page=32"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "4dd10fc08369477296d0d4cdf831be5c3e3ee58f93bf743c605af70bfbcd4c25",
+      "url": "https://cdli.earth/publications?limit=100&page=33"
+    },
+    {
+      "bytes": 56141,
+      "date": "Sat, 26 Dec 2026 20:27:33 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=34",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=35",
+        "prev": "https://cdli.earth/publications?limit=100&page=33"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "9537c11690837a1ad4c3056807197413710e6d81d40bc2a2a1f6be12867f3d19",
+      "url": "https://cdli.earth/publications?limit=100&page=34"
+    },
+    {
+      "bytes": 61380,
+      "date": "Sat, 26 Dec 2026 20:31:41 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=35",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=36",
+        "prev": "https://cdli.earth/publications?limit=100&page=34"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "523a3d5e6c7cb8ed289874ecf547634aebca8f957c2f6c74987979fc5501d6ed",
+      "url": "https://cdli.earth/publications?limit=100&page=35"
+    },
+    {
+      "bytes": 66446,
+      "date": "Sat, 26 Dec 2026 20:35:49 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=36",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=37",
+        "prev": "https://cdli.earth/publications?limit=100&page=35"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "5c283b4c23958df7b760f2a82c401467e84187f36eb19bbbe439fd2c1dbfff6c",
+      "url": "https://cdli.earth/publications?limit=100&page=36"
+    },
+    {
+      "bytes": 58316,
+      "date": "Sat, 26 Dec 2026 20:39:57 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=37",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=38",
+        "prev": "https://cdli.earth/publications?limit=100&page=36"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "e72d1b37003229337d35b7aa66963c941bc69d12140e6a37f9d0c2f87ba178ae",
+      "url": "https://cdli.earth/publications?limit=100&page=37"
+    },
+    {
+      "bytes": 55812,
+      "date": "Sat, 26 Dec 2026 20:44:06 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=38",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=39",
+        "prev": "https://cdli.earth/publications?limit=100&page=37"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "0c80cc8285cdadb36b099640ec6c29f89da41387d1c24515ae622c402bb88b6d",
+      "url": "https://cdli.earth/publications?limit=100&page=38"
+    },
+    {
+      "bytes": 61702,
+      "date": "Sat, 26 Dec 2026 20:48:14 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=39",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=40",
+        "prev": "https://cdli.earth/publications?limit=100&page=38"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "6ebdef49379168485bcf286e3eaf8b5d6676fa070170ca7fbd0dd8c69d37e3f8",
+      "url": "https://cdli.earth/publications?limit=100&page=39"
+    },
+    {
+      "bytes": 58599,
+      "date": "Sat, 26 Dec 2026 20:52:22 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=40",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=41",
+        "prev": "https://cdli.earth/publications?limit=100&page=39"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "f89f3c7053516f3ade4d609a1a18fad3a776bdbc2adf7950c8af3e912c1c81d5",
+      "url": "https://cdli.earth/publications?limit=100&page=40"
+    },
+    {
+      "bytes": 66058,
+      "date": "Sat, 26 Dec 2026 20:56:30 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=41",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=42",
+        "prev": "https://cdli.earth/publications?limit=100&page=40"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2c93b65ae32e4fc4220daeed5556ed4cad50ff544328cfe6ad7dba9e0b61f3be",
+      "url": "https://cdli.earth/publications?limit=100&page=41"
+    },
+    {
+      "bytes": 60669,
+      "date": "Sat, 26 Dec 2026 21:01:40 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=42",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=43",
+        "prev": "https://cdli.earth/publications?limit=100&page=41"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "fd1916255792150b81513ba3be11069667a30c01c7e76e05989a5246ed816fd1",
+      "url": "https://cdli.earth/publications?limit=100&page=42"
+    },
+    {
+      "bytes": 58450,
+      "date": "Sat, 26 Dec 2026 21:06:50 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=43",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=44",
+        "prev": "https://cdli.earth/publications?limit=100&page=42"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "bec17e8cbe6dcc7695704cebcd250051757bac413a3651f2064923b1fab93b57",
+      "url": "https://cdli.earth/publications?limit=100&page=43"
+    },
+    {
+      "bytes": 62258,
+      "date": "Sat, 26 Dec 2026 21:12:00 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=44",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=45",
+        "prev": "https://cdli.earth/publications?limit=100&page=43"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a436d497cfe61e03867f3bf00eae3f55091473608580a3fdc0195cc73b278e96",
+      "url": "https://cdli.earth/publications?limit=100&page=44"
+    },
+    {
+      "bytes": 60270,
+      "date": "Sat, 26 Dec 2026 21:17:10 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=45",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=46",
+        "prev": "https://cdli.earth/publications?limit=100&page=44"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "845f9650706437a71e07a093aceeeeb2d7f5ae28cb2c7eaa28199266785693b7",
+      "url": "https://cdli.earth/publications?limit=100&page=45"
+    },
+    {
+      "bytes": 56697,
+      "date": "Sat, 26 Dec 2026 21:22:20 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=46",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=47",
+        "prev": "https://cdli.earth/publications?limit=100&page=45"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "f63f1bcf9b9961d0916e2ca52fd6c0fa7600e561f8da5d8b884b831ee43dfb9c",
+      "url": "https://cdli.earth/publications?limit=100&page=46"
+    },
+    {
+      "bytes": 54223,
+      "date": "Sat, 26 Dec 2026 21:27:30 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=47",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=48",
+        "prev": "https://cdli.earth/publications?limit=100&page=46"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "98b134a0b0a59c4aaf4ff132e9d1f2cf657425dc8fe8bb585b22c9dc685d530a",
+      "url": "https://cdli.earth/publications?limit=100&page=47"
+    },
+    {
+      "bytes": 60522,
+      "date": "Sat, 26 Dec 2026 21:32:40 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=48",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=49",
+        "prev": "https://cdli.earth/publications?limit=100&page=47"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "d7b735bd823d0d28d54247f229a2bc38f979ad2699034c034560ed2d0c03ff61",
+      "url": "https://cdli.earth/publications?limit=100&page=48"
+    },
+    {
+      "bytes": 55126,
+      "date": "Sat, 26 Dec 2026 21:37:50 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=49",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=50",
+        "prev": "https://cdli.earth/publications?limit=100&page=48"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "d01d1408f8cf7ffc0b8ceac1a7dc3eb25e829760cb455548d39d07eb8bed7744",
+      "url": "https://cdli.earth/publications?limit=100&page=49"
+    },
+    {
+      "bytes": 60596,
+      "date": "Sat, 26 Dec 2026 21:45:04 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=50",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=51",
+        "prev": "https://cdli.earth/publications?limit=100&page=49"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "c67d7da991b8c7be3a7fc378dfbf11cb0ed055088d4d5cbca595c5b8bfb1241b",
+      "url": "https://cdli.earth/publications?limit=100&page=50"
+    },
+    {
+      "bytes": 61251,
+      "date": "Sat, 26 Dec 2026 21:53:20 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=51",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=52",
+        "prev": "https://cdli.earth/publications?limit=100&page=50"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "95bf7d87581975edf8cf513a39a21d7044bc2a746e419c2979b7dd5cb8a1842c",
+      "url": "https://cdli.earth/publications?limit=100&page=51"
+    },
+    {
+      "bytes": 57793,
+      "date": "Sat, 26 Dec 2026 22:02:38 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=52",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=53",
+        "prev": "https://cdli.earth/publications?limit=100&page=51"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "f260d917ded22b243e4ecd0e6c7522a6c0dd5302a6d001e2ed30676f91a5f623",
+      "url": "https://cdli.earth/publications?limit=100&page=52"
+    },
+    {
+      "bytes": 60976,
+      "date": "Sat, 26 Dec 2026 22:08:50 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=53",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=54",
+        "prev": "https://cdli.earth/publications?limit=100&page=52"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "db5a7c60bed9dc14477a7c78face2a1cdbebf8ad012241192f1fe1632d0f94ea",
+      "url": "https://cdli.earth/publications?limit=100&page=53"
+    },
+    {
+      "bytes": 79386,
+      "date": "Sat, 26 Dec 2026 22:14:00 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=54",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=55",
+        "prev": "https://cdli.earth/publications?limit=100&page=53"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "9334cf19de44849a17faf39bb0695dec0f74b0ac27b6e6830c794063014c2bb8",
+      "url": "https://cdli.earth/publications?limit=100&page=54"
+    },
+    {
+      "bytes": 58218,
+      "date": "Sat, 26 Dec 2026 22:20:12 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=55",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=56",
+        "prev": "https://cdli.earth/publications?limit=100&page=54"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "86963fad579e32a22d752d79ad2dd068e4315a4f2d095f407c53e272f48c6843",
+      "url": "https://cdli.earth/publications?limit=100&page=55"
+    },
+    {
+      "bytes": 60032,
+      "date": "Sat, 26 Dec 2026 22:26:25 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=56",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=57",
+        "prev": "https://cdli.earth/publications?limit=100&page=55"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "d863134cd872d6d39e83309052240e9f8cd00be2ebf39ceda4755b1736faa3c2",
+      "url": "https://cdli.earth/publications?limit=100&page=56"
+    },
+    {
+      "bytes": 66028,
+      "date": "Sat, 26 Dec 2026 22:32:36 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=57",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=58",
+        "prev": "https://cdli.earth/publications?limit=100&page=56"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "eb07445e9a82d2d7c57577a7ae1c313e19d02410fabb78bacfc822b54fd23cba",
+      "url": "https://cdli.earth/publications?limit=100&page=57"
+    },
+    {
+      "bytes": 66184,
+      "date": "Sat, 26 Dec 2026 22:37:46 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=58",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=59",
+        "prev": "https://cdli.earth/publications?limit=100&page=57"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "7a1b0ba12e567c83d1195d89466b758ae2dd365d1bc77a87330ba06820e3bfff",
+      "url": "https://cdli.earth/publications?limit=100&page=58"
+    },
+    {
+      "bytes": 60267,
+      "date": "Sat, 26 Dec 2026 22:42:56 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=59",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=60",
+        "prev": "https://cdli.earth/publications?limit=100&page=58"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a915119a7e0e5865319564f22c4ce7075f6cd69402855a69c499182803b378ad",
+      "url": "https://cdli.earth/publications?limit=100&page=59"
+    },
+    {
+      "bytes": 63003,
+      "date": "Sat, 26 Dec 2026 22:48:06 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=60",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=61",
+        "prev": "https://cdli.earth/publications?limit=100&page=59"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "35a9275cc8d22a6c8f598baebea5abc4684aebb7811f1f8fe9fc9e4498f6c28e",
+      "url": "https://cdli.earth/publications?limit=100&page=60"
+    },
+    {
+      "bytes": 56795,
+      "date": "Sat, 26 Dec 2026 22:53:16 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=61",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=62",
+        "prev": "https://cdli.earth/publications?limit=100&page=60"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "4d62ed2ea3b9a340b9629365a2eb4f3c9901605b1fafc8d5c6e4c702374ddf8c",
+      "url": "https://cdli.earth/publications?limit=100&page=61"
+    },
+    {
+      "bytes": 63094,
+      "date": "Sat, 26 Dec 2026 22:58:26 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=62",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=63",
+        "prev": "https://cdli.earth/publications?limit=100&page=61"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "d33c3f82a90adf6e59368b731e7699e733bca6fdf703b0a8aa749af4b87d8bcd",
+      "url": "https://cdli.earth/publications?limit=100&page=62"
+    },
+    {
+      "bytes": 62667,
+      "date": "Sat, 26 Dec 2026 23:03:41 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=63",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=64",
+        "prev": "https://cdli.earth/publications?limit=100&page=62"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a764e399ce26f3c5f13f0d73604b55ce05b04bb053aa13f6de885818142774e1",
+      "url": "https://cdli.earth/publications?limit=100&page=63"
+    },
+    {
+      "bytes": 59670,
+      "date": "Sat, 26 Dec 2026 23:23:04 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=64",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=65",
+        "prev": "https://cdli.earth/publications?limit=100&page=63"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "761cbefddcfeefb37264c6d87c93fa22b26acdf75027a43e99009b63e12e0e21",
+      "url": "https://cdli.earth/publications?limit=100&page=64"
+    },
+    {
+      "bytes": 55372,
+      "date": "Sat, 26 Dec 2026 23:28:14 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=65",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=66",
+        "prev": "https://cdli.earth/publications?limit=100&page=64"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "490d247e8766e9424994ee62d4c0d154aed89a3c7f3168558e1c3d6c0247def2",
+      "url": "https://cdli.earth/publications?limit=100&page=65"
+    },
+    {
+      "bytes": 55075,
+      "date": "Sat, 26 Dec 2026 23:33:24 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=66",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=67",
+        "prev": "https://cdli.earth/publications?limit=100&page=65"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "bed64f15b2c1c235e66199037e0aafb65c616f6e0a3035b5ed5870a5f974e657",
+      "url": "https://cdli.earth/publications?limit=100&page=66"
+    },
+    {
+      "bytes": 59163,
+      "date": "Sat, 26 Dec 2026 23:38:34 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=67",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=68",
+        "prev": "https://cdli.earth/publications?limit=100&page=66"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "43e3e7f3a587269ffa22579bff4975ebb791b2add24b53c2cf22729fc572dc03",
+      "url": "https://cdli.earth/publications?limit=100&page=67"
+    },
+    {
+      "bytes": 58822,
+      "date": "Sat, 26 Dec 2026 23:43:44 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=68",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=69",
+        "prev": "https://cdli.earth/publications?limit=100&page=67"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "917ee8027b92d396b2996c76f1c8ba8c46d9fbdecae991e965be0a4a5fe3217f",
+      "url": "https://cdli.earth/publications?limit=100&page=68"
+    },
+    {
+      "bytes": 57979,
+      "date": "Sat, 26 Dec 2026 23:48:54 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=69",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=70",
+        "prev": "https://cdli.earth/publications?limit=100&page=68"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "0734509b57603420f7b4b603a8e9f255cae66b85c38378c242bd0ac6affc51a9",
+      "url": "https://cdli.earth/publications?limit=100&page=69"
+    },
+    {
+      "bytes": 60388,
+      "date": "Sat, 26 Dec 2026 23:54:04 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=70",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=71",
+        "prev": "https://cdli.earth/publications?limit=100&page=69"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "dad5d8a9944c101a3a88589cfbca6c2a483b910351846ecad4929d85422016c2",
+      "url": "https://cdli.earth/publications?limit=100&page=70"
+    },
+    {
+      "bytes": 55983,
+      "date": "Sat, 26 Dec 2026 23:59:14 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=71",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=72",
+        "prev": "https://cdli.earth/publications?limit=100&page=70"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "4bd388f76b0371a841d4106dee1675205df45f59d7e105aa11fef7daab5c58a3",
+      "url": "https://cdli.earth/publications?limit=100&page=71"
+    },
+    {
+      "bytes": 62154,
+      "date": "Sun, 27 Dec 2026 00:04:24 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=72",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=73",
+        "prev": "https://cdli.earth/publications?limit=100&page=71"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "fd56be565b16a9b050a7873fc56e9647d9e89fb64f58fc765cbaab39b3e7529b",
+      "url": "https://cdli.earth/publications?limit=100&page=72"
+    },
+    {
+      "bytes": 59770,
+      "date": "Sun, 27 Dec 2026 00:09:34 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=73",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=74",
+        "prev": "https://cdli.earth/publications?limit=100&page=72"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "201b35d14de92093deafe2c5dc6e15702dcf5d28902f5a74d3b2a9691a19008e",
+      "url": "https://cdli.earth/publications?limit=100&page=73"
+    },
+    {
+      "bytes": 72298,
+      "date": "Sun, 27 Dec 2026 00:14:45 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=74",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=75",
+        "prev": "https://cdli.earth/publications?limit=100&page=73"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "5eaff7112adda8fdae60a242b12e89f022fde78365526c0af8ca100c1da12181",
+      "url": "https://cdli.earth/publications?limit=100&page=74"
+    },
+    {
+      "bytes": 60712,
+      "date": "Sun, 27 Dec 2026 00:19:54 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=75",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=76",
+        "prev": "https://cdli.earth/publications?limit=100&page=74"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "034ae93686a9ffd134ae911d834e530df5061a1502934be0ebb39ef65cf4717f",
+      "url": "https://cdli.earth/publications?limit=100&page=75"
+    },
+    {
+      "bytes": 57788,
+      "date": "Sun, 27 Dec 2026 00:25:05 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=76",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=77",
+        "prev": "https://cdli.earth/publications?limit=100&page=75"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "39ada5eaffb21b80752ab42207236a97a0e34081b2f0a1abe3788caedc75a0df",
+      "url": "https://cdli.earth/publications?limit=100&page=76"
+    },
+    {
+      "bytes": 64108,
+      "date": "Sun, 27 Dec 2026 00:30:15 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=77",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=78",
+        "prev": "https://cdli.earth/publications?limit=100&page=76"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "1d11518b3ac750bb044e54c821d665d5cf04ede76856513cb3556d3f0d15e476",
+      "url": "https://cdli.earth/publications?limit=100&page=77"
+    },
+    {
+      "bytes": 60460,
+      "date": "Sun, 27 Dec 2026 00:35:25 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=78",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=79",
+        "prev": "https://cdli.earth/publications?limit=100&page=77"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "f818aa50d2a2d0bd3e0360e8b198bdef2e5842a83074bec0a4a8cd252d5d483e",
+      "url": "https://cdli.earth/publications?limit=100&page=78"
+    },
+    {
+      "bytes": 63997,
+      "date": "Sun, 27 Dec 2026 00:40:35 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=79",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=80",
+        "prev": "https://cdli.earth/publications?limit=100&page=78"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "b3f631f7e767c3d21ddb6c3ee3a79d55c52ca998df4d186a7fe26c55d4c56045",
+      "url": "https://cdli.earth/publications?limit=100&page=79"
+    },
+    {
+      "bytes": 58990,
+      "date": "Sun, 27 Dec 2026 00:45:45 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=80",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=81",
+        "prev": "https://cdli.earth/publications?limit=100&page=79"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "29f96a7c98aea9688d3f9cb02b31461d50cf67b20435b309b61c13fe9342ed9a",
+      "url": "https://cdli.earth/publications?limit=100&page=80"
+    },
+    {
+      "bytes": 52611,
+      "date": "Sun, 27 Dec 2026 00:50:55 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=81",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=82",
+        "prev": "https://cdli.earth/publications?limit=100&page=80"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "92df15af9c651409b581f3995457d512f4c6313f54b0ef31a1404eb4eb9f7ebe",
+      "url": "https://cdli.earth/publications?limit=100&page=81"
+    },
+    {
+      "bytes": 55653,
+      "date": "Sun, 27 Dec 2026 00:56:05 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=82",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=83",
+        "prev": "https://cdli.earth/publications?limit=100&page=81"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "3c56ccc26457bc404304fa46317a9ec909266e0f74d9b284d50fc8762e16597f",
+      "url": "https://cdli.earth/publications?limit=100&page=82"
+    },
+    {
+      "bytes": 60100,
+      "date": "Sun, 27 Dec 2026 01:01:15 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=83",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=84",
+        "prev": "https://cdli.earth/publications?limit=100&page=82"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "fafb0f6f646f20175662fd62ecc9f42ba2200f906e76939d09b681127221bece",
+      "url": "https://cdli.earth/publications?limit=100&page=83"
+    },
+    {
+      "bytes": 57952,
+      "date": "Sun, 27 Dec 2026 01:06:25 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=84",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=85",
+        "prev": "https://cdli.earth/publications?limit=100&page=83"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "8179a2bf023f88119e13e368bda91e02b965652ad3625b89cabb2a320414e4ba",
+      "url": "https://cdli.earth/publications?limit=100&page=84"
+    },
+    {
+      "bytes": 54636,
+      "date": "Sun, 27 Dec 2026 01:11:35 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=85",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=86",
+        "prev": "https://cdli.earth/publications?limit=100&page=84"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "73b1bffa64b19a6049c6faaf72f2bf1f69e23c5cdb3505fa948811d66367774f",
+      "url": "https://cdli.earth/publications?limit=100&page=85"
+    },
+    {
+      "bytes": 62579,
+      "date": "Sun, 27 Dec 2026 01:15:43 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=86",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=87",
+        "prev": "https://cdli.earth/publications?limit=100&page=85"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "e75a341a4a906b440f8f545278a863872497e8bac5c6818bcfe5fbf0d4d72f1c",
+      "url": "https://cdli.earth/publications?limit=100&page=86"
+    },
+    {
+      "bytes": 56619,
+      "date": "Sun, 27 Dec 2026 01:19:51 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=87",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=88",
+        "prev": "https://cdli.earth/publications?limit=100&page=86"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a0ca616302426be18185bea2924a2627c67bedf3e680827a1873098ec5fd3228",
+      "url": "https://cdli.earth/publications?limit=100&page=87"
+    },
+    {
+      "bytes": 70785,
+      "date": "Sun, 27 Dec 2026 01:23:59 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=88",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=89",
+        "prev": "https://cdli.earth/publications?limit=100&page=87"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "97fd73c580d14896e17b4db73214dad832483d750d1400d547634bf0207fdffe",
+      "url": "https://cdli.earth/publications?limit=100&page=88"
+    },
+    {
+      "bytes": 56110,
+      "date": "Sun, 27 Dec 2026 01:28:07 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=89",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=90",
+        "prev": "https://cdli.earth/publications?limit=100&page=88"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "012d0a76973eecde575fbf4b7239e372ac8708c95eda95585c082be5bf29692e",
+      "url": "https://cdli.earth/publications?limit=100&page=89"
+    },
+    {
+      "bytes": 30728,
+      "date": "Sun, 27 Dec 2026 07:37:29 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=90",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=91",
+        "prev": "https://cdli.earth/publications?limit=100&page=89"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "8aec550a18d1a16f8acc768e283f6d261a4ef42ea9fba09e8675d8dca3f40b73",
+      "url": "https://cdli.earth/publications?limit=100&page=90"
+    },
+    {
+      "bytes": 51726,
+      "date": "Sun, 27 Dec 2026 07:41:37 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=91",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=92",
+        "prev": "https://cdli.earth/publications?limit=100&page=90"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "13e0870fa04e869424c8110dcb0f5ff08f91d2fa6ab8d7bff44efa60585e5e28",
+      "url": "https://cdli.earth/publications?limit=100&page=91"
+    },
+    {
+      "bytes": 61217,
+      "date": "Sun, 27 Dec 2026 07:45:45 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=92",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=93",
+        "prev": "https://cdli.earth/publications?limit=100&page=91"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "69231c7ce1c54836ea5d5530bedcd2630a89825c4f84a8805eeaccd8797c2192",
+      "url": "https://cdli.earth/publications?limit=100&page=92"
+    },
+    {
+      "bytes": 64485,
+      "date": "Sun, 27 Dec 2026 07:49:53 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=93",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=94",
+        "prev": "https://cdli.earth/publications?limit=100&page=92"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "32c49cdfea463ea8a79f123187570290829e489e7a3b3178fad7e8a7b1871aff",
+      "url": "https://cdli.earth/publications?limit=100&page=93"
+    },
+    {
+      "bytes": 55938,
+      "date": "Sun, 27 Dec 2026 07:54:01 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=94",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=95",
+        "prev": "https://cdli.earth/publications?limit=100&page=93"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "1fcef4b20c6be49dcde8e1f4e96195fa59758c5833b7b50e239ae7ae74ea248c",
+      "url": "https://cdli.earth/publications?limit=100&page=94"
+    },
+    {
+      "bytes": 63813,
+      "date": "Sun, 27 Dec 2026 07:58:10 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=95",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=96",
+        "prev": "https://cdli.earth/publications?limit=100&page=94"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "b6dfa6e7fe72ed9bf6d2663fca78f5d6d93d034181271d46745a479d382d6d64",
+      "url": "https://cdli.earth/publications?limit=100&page=95"
+    },
+    {
+      "bytes": 62501,
+      "date": "Sun, 27 Dec 2026 08:04:21 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=96",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=97",
+        "prev": "https://cdli.earth/publications?limit=100&page=95"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "be18b7fc37242edd13b7ca5807823dec6e3d2db89beef82c106e06273f2e0cb0",
+      "url": "https://cdli.earth/publications?limit=100&page=96"
+    },
+    {
+      "bytes": 54001,
+      "date": "Sun, 27 Dec 2026 08:09:31 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=97",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=98",
+        "prev": "https://cdli.earth/publications?limit=100&page=96"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "e0ecae8770ccbd6ad86634b8fe65b01c022717e6f65a9928016c0cfdb0cc4491",
+      "url": "https://cdli.earth/publications?limit=100&page=97"
+    },
+    {
+      "bytes": 57536,
+      "date": "Sun, 27 Dec 2026 08:13:39 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=98",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=99",
+        "prev": "https://cdli.earth/publications?limit=100&page=97"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "8b920d540fdfc2b70b2169fd4be93f78965e41144dc13169bf7e4a544b8f5e55",
+      "url": "https://cdli.earth/publications?limit=100&page=98"
+    },
+    {
+      "bytes": 58091,
+      "date": "Sun, 27 Dec 2026 08:16:45 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=99",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=100",
+        "prev": "https://cdli.earth/publications?limit=100&page=98"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "5c53dea285d34bed84923c255dfa59456c49e985461e50ea1ad25fa28e2ceca6",
+      "url": "https://cdli.earth/publications?limit=100&page=99"
+    },
+    {
+      "bytes": 61672,
+      "date": "Sun, 27 Dec 2026 08:21:00 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=100",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=101",
+        "prev": "https://cdli.earth/publications?limit=100&page=99"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "425691ca7d9e68fcecc3ba7c07eefa2fa205e494297822cf0ccb16fb681299b0",
+      "url": "https://cdli.earth/publications?limit=100&page=100"
+    },
+    {
+      "bytes": 58983,
+      "date": "Sun, 27 Dec 2026 08:25:01 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=101",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=102",
+        "prev": "https://cdli.earth/publications?limit=100&page=100"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "b61ab49b5a2cdafc926a4e33cde34435643758dc49221151affbd396393c11a7",
+      "url": "https://cdli.earth/publications?limit=100&page=101"
+    },
+    {
+      "bytes": 57664,
+      "date": "Sun, 27 Dec 2026 08:29:09 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=102",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=103",
+        "prev": "https://cdli.earth/publications?limit=100&page=101"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "031cb5fcc44df3560e36f57a5a6fab1f418c3bab47b75db125f6edc0ec4228d6",
+      "url": "https://cdli.earth/publications?limit=100&page=102"
+    },
+    {
+      "bytes": 66542,
+      "date": "Sun, 27 Dec 2026 08:33:17 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=103",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=104",
+        "prev": "https://cdli.earth/publications?limit=100&page=102"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "8e207af924d3888274d7d2db5359ba60cb4bc73093fd6371e1cd03440e45d5b6",
+      "url": "https://cdli.earth/publications?limit=100&page=103"
+    },
+    {
+      "bytes": 64150,
+      "date": "Sun, 27 Dec 2026 08:42:35 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=104",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=105",
+        "prev": "https://cdli.earth/publications?limit=100&page=103"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "211bc89ba57fb9cd67560f82b2e4505d1a6df19ef2838ea1498dff18993378fb",
+      "url": "https://cdli.earth/publications?limit=100&page=104"
+    },
+    {
+      "bytes": 76258,
+      "date": "Sun, 27 Dec 2026 08:46:43 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=105",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=106",
+        "prev": "https://cdli.earth/publications?limit=100&page=104"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "94f1eceb5d6b48c0bf85e9a28534b035c05da3f4af6bf83faee6a3878c3d0c3d",
+      "url": "https://cdli.earth/publications?limit=100&page=105"
+    },
+    {
+      "bytes": 61717,
+      "date": "Sun, 27 Dec 2026 08:50:51 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=106",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=107",
+        "prev": "https://cdli.earth/publications?limit=100&page=105"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "6e59a772659e343921389a1ec25268bd3df48f50c527dc866bc34c4d6ccfad83",
+      "url": "https://cdli.earth/publications?limit=100&page=106"
+    },
+    {
+      "bytes": 57908,
+      "date": "Sun, 27 Dec 2026 08:54:59 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=107",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=108",
+        "prev": "https://cdli.earth/publications?limit=100&page=106"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2146d1f0453f71363609ed6a83905dd1f74e80e042b1392d1a78b6e3c496de14",
+      "url": "https://cdli.earth/publications?limit=100&page=107"
+    },
+    {
+      "bytes": 60231,
+      "date": "Sun, 27 Dec 2026 08:59:15 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=108",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=109",
+        "prev": "https://cdli.earth/publications?limit=100&page=107"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "87d47708c30e18e31eb1e9d1b313973098f7fbf99313d3182d2e4c53fe3c0817",
+      "url": "https://cdli.earth/publications?limit=100&page=108"
+    },
+    {
+      "bytes": 62319,
+      "date": "Sun, 27 Dec 2026 09:03:15 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=109",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=110",
+        "prev": "https://cdli.earth/publications?limit=100&page=108"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "f15497279d5597b2df659a60b6da7a3c96ab57221b336d6bc1cd987e88434f3e",
+      "url": "https://cdli.earth/publications?limit=100&page=109"
+    },
+    {
+      "bytes": 78573,
+      "date": "Sun, 27 Dec 2026 09:07:23 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=110",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=111",
+        "prev": "https://cdli.earth/publications?limit=100&page=109"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2bd174a8e576866eb5c7a9b52351b21a87313969fa9dfc840481dcd9e652da42",
+      "url": "https://cdli.earth/publications?limit=100&page=110"
+    },
+    {
+      "bytes": 55169,
+      "date": "Sun, 27 Dec 2026 09:11:31 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=111",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=112",
+        "prev": "https://cdli.earth/publications?limit=100&page=110"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "32bcc50e6695098758aa9faf6d95b571d82de0a0e447a0ad960995b04e8795f9",
+      "url": "https://cdli.earth/publications?limit=100&page=111"
+    },
+    {
+      "bytes": 54317,
+      "date": "Sun, 27 Dec 2026 09:15:39 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=112",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=113",
+        "prev": "https://cdli.earth/publications?limit=100&page=111"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "e4e04c53ec5145b6dccfa3562d3d47a3541e2c8a51dd66b1d8fb6dd7acb87112",
+      "url": "https://cdli.earth/publications?limit=100&page=112"
+    },
+    {
+      "bytes": 39157,
+      "date": "Sun, 27 Dec 2026 09:19:47 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=113",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=114",
+        "prev": "https://cdli.earth/publications?limit=100&page=112"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "24235e890e741a298c14b1b80290be356ccb95804262adf41c1c172b68640532",
+      "url": "https://cdli.earth/publications?limit=100&page=113"
+    },
+    {
+      "bytes": 14258,
+      "date": "Sun, 27 Dec 2026 09:23:55 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=114",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=115",
+        "prev": "https://cdli.earth/publications?limit=100&page=113"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "cfaa840cde9b57bd6644e2dc1630672ae3f284203923fc1c91e73655ad58a6d4",
+      "url": "https://cdli.earth/publications?limit=100&page=114"
+    },
+    {
+      "bytes": 14896,
+      "date": "Sun, 27 Dec 2026 09:29:06 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=115",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=116",
+        "prev": "https://cdli.earth/publications?limit=100&page=114"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "849c6d8ebd6a6f365a292a79aefa07eae94fe234d9ed3914983bb027615c4750",
+      "url": "https://cdli.earth/publications?limit=100&page=115"
+    },
+    {
+      "bytes": 15595,
+      "date": "Sun, 27 Dec 2026 09:34:15 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=116",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=117",
+        "prev": "https://cdli.earth/publications?limit=100&page=115"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "cfe4bf73532fc0565f985a134e5330d4c449fcd43e7fbc102effe9ccb4e7e5c2",
+      "url": "https://cdli.earth/publications?limit=100&page=116"
+    },
+    {
+      "bytes": 14530,
+      "date": "Sun, 27 Dec 2026 09:46:03 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=117",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=118",
+        "prev": "https://cdli.earth/publications?limit=100&page=116"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "3711193061c93a99454bdaca01b86971fef471206e9ba39688bbc4378cb1bf3d",
+      "url": "https://cdli.earth/publications?limit=100&page=117"
+    },
+    {
+      "bytes": 16044,
+      "date": "Sun, 27 Dec 2026 09:47:05 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=118",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=119",
+        "prev": "https://cdli.earth/publications?limit=100&page=117"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "3b8f04dc792b63fb13bcf30f7de581148293558dd9eb8685d5f3815dcadb04e6",
+      "url": "https://cdli.earth/publications?limit=100&page=118"
+    },
+    {
+      "bytes": 14811,
+      "date": "Sun, 27 Dec 2026 09:49:34 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=119",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=120",
+        "prev": "https://cdli.earth/publications?limit=100&page=118"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "423cc4bc91c02a0dca5b3d3ace391f40d4f141f1d8366192eebe613a4eb6a131",
+      "url": "https://cdli.earth/publications?limit=100&page=119"
+    },
+    {
+      "bytes": 14734,
+      "date": "Sun, 27 Dec 2026 09:50:36 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=120",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=121",
+        "prev": "https://cdli.earth/publications?limit=100&page=119"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "4a415a741d04cf20cfa2f73e89c784e5a0f29b293c79c61639ab73cf123d9146",
+      "url": "https://cdli.earth/publications?limit=100&page=120"
+    },
+    {
+      "bytes": 14567,
+      "date": "Sun, 27 Dec 2026 09:51:38 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=121",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=122",
+        "prev": "https://cdli.earth/publications?limit=100&page=120"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "f9aab3b5a0aa6a04e925925342ba3ac118cbc9ea72f05e94f86aac2f94fac142",
+      "url": "https://cdli.earth/publications?limit=100&page=121"
+    },
+    {
+      "bytes": 13805,
+      "date": "Sun, 27 Dec 2026 09:53:04 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=122",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=123",
+        "prev": "https://cdli.earth/publications?limit=100&page=121"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "c0ef387b4917a6441f8684bded648c754265e9d2a2fe1f64852371be540ef03f",
+      "url": "https://cdli.earth/publications?limit=100&page=122"
+    },
+    {
+      "bytes": 15225,
+      "date": "Sun, 27 Dec 2026 09:53:42 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=123",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=124",
+        "prev": "https://cdli.earth/publications?limit=100&page=122"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a8cfa5a5a09f8a81189e38a595941604ea9119eb3dbff2110fa5c2256f7bef2b",
+      "url": "https://cdli.earth/publications?limit=100&page=123"
+    },
+    {
+      "bytes": 15945,
+      "date": "Sun, 27 Dec 2026 09:54:44 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=124",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=125",
+        "prev": "https://cdli.earth/publications?limit=100&page=123"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "f11430de99f33d1fc4d75fa6beefbd5393c158ca95856273192f7061ec6a91b8",
+      "url": "https://cdli.earth/publications?limit=100&page=124"
+    },
+    {
+      "bytes": 14848,
+      "date": "Sun, 27 Dec 2026 09:55:46 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=125",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=126",
+        "prev": "https://cdli.earth/publications?limit=100&page=124"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2b83fd1a0a03580ed7461211e788fb26cd555eb6a9226d6c9b39a370a06d41f4",
+      "url": "https://cdli.earth/publications?limit=100&page=125"
+    },
+    {
+      "bytes": 14109,
+      "date": "Sun, 27 Dec 2026 09:56:48 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=126",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=127",
+        "prev": "https://cdli.earth/publications?limit=100&page=125"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "b81009946cb6f4f3fbf6d5512888a478465f2d2e75d74e03210f25883ba209c5",
+      "url": "https://cdli.earth/publications?limit=100&page=126"
+    },
+    {
+      "bytes": 13653,
+      "date": "Sun, 27 Dec 2026 09:57:50 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=127",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=128",
+        "prev": "https://cdli.earth/publications?limit=100&page=126"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "ac525652646708ec8935400abd19d50ba6b68f44cab8b896751a3f3ad85bc9a1",
+      "url": "https://cdli.earth/publications?limit=100&page=127"
+    },
+    {
+      "bytes": 13886,
+      "date": "Sun, 27 Dec 2026 09:58:52 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=128",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=129",
+        "prev": "https://cdli.earth/publications?limit=100&page=127"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "8ad7803d1162901e25ff607a1d458004bf75e749f4e8ae369e4429d9f7c9fa0e",
+      "url": "https://cdli.earth/publications?limit=100&page=128"
+    },
+    {
+      "bytes": 13093,
+      "date": "Sun, 27 Dec 2026 09:59:54 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=129",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=130",
+        "prev": "https://cdli.earth/publications?limit=100&page=128"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "98ef4dcc51cca6a31a9ea39f376226c42ffefdf6d5bf2f6fb69e317c03a8263b",
+      "url": "https://cdli.earth/publications?limit=100&page=129"
+    },
+    {
+      "bytes": 13494,
+      "date": "Sun, 27 Dec 2026 10:00:56 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=130",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=131",
+        "prev": "https://cdli.earth/publications?limit=100&page=129"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "aaec946ac5c61e5e79f9be67730b93a86dbd36098f1574a09663d9806053cb13",
+      "url": "https://cdli.earth/publications?limit=100&page=130"
+    },
+    {
+      "bytes": 14031,
+      "date": "Sun, 27 Dec 2026 10:01:59 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=131",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=132",
+        "prev": "https://cdli.earth/publications?limit=100&page=130"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "1bf38741ed2b7ba9fa718444aec682e53948d29dd36bac88bb5d717baa2e0cdc",
+      "url": "https://cdli.earth/publications?limit=100&page=131"
+    },
+    {
+      "bytes": 14583,
+      "date": "Sun, 27 Dec 2026 10:03:00 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=132",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=133",
+        "prev": "https://cdli.earth/publications?limit=100&page=131"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "6c7f23d47f705f1da972fd7fa0bfadfbb2aeeb20aa56bfcf77b560c63acede65",
+      "url": "https://cdli.earth/publications?limit=100&page=132"
+    },
+    {
+      "bytes": 14344,
+      "date": "Sun, 27 Dec 2026 10:04:02 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=133",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=134",
+        "prev": "https://cdli.earth/publications?limit=100&page=132"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "1208c57422687e2e916739b6baaeac3462eee641c7e71e95f08e10b23827f477",
+      "url": "https://cdli.earth/publications?limit=100&page=133"
+    },
+    {
+      "bytes": 15220,
+      "date": "Sun, 27 Dec 2026 10:05:04 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=134",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=135",
+        "prev": "https://cdli.earth/publications?limit=100&page=133"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "d09c2b78ec800262ca8220f9e175c25d03ad32ea08937e57b11600795be8e389",
+      "url": "https://cdli.earth/publications?limit=100&page=134"
+    },
+    {
+      "bytes": 14652,
+      "date": "Sun, 27 Dec 2026 10:06:06 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=135",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=136",
+        "prev": "https://cdli.earth/publications?limit=100&page=134"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "93ad3ed8a8d8b3f1af7dfe3b31eac61c44592bcb4cad55985134bbe5a8d33420",
+      "url": "https://cdli.earth/publications?limit=100&page=135"
+    },
+    {
+      "bytes": 13747,
+      "date": "Sun, 27 Dec 2026 10:07:08 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=136",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=137",
+        "prev": "https://cdli.earth/publications?limit=100&page=135"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2484257736cbdb00e6fa45386a86af10bdcf0d6267409676ba07daab286e2a0d",
+      "url": "https://cdli.earth/publications?limit=100&page=136"
+    },
+    {
+      "bytes": 13919,
+      "date": "Sun, 27 Dec 2026 10:08:10 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=137",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=138",
+        "prev": "https://cdli.earth/publications?limit=100&page=136"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "8daf62ffd6db445c2bd6f3ce61d517ed9aea0a1f8991e27ebaf05d9339e593dc",
+      "url": "https://cdli.earth/publications?limit=100&page=137"
+    },
+    {
+      "bytes": 13529,
+      "date": "Sun, 27 Dec 2026 10:09:12 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=138",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=139",
+        "prev": "https://cdli.earth/publications?limit=100&page=137"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "9ee566240806c31e21dd7a23a20c2597d3116c0847a67e908aef15c121ff9bc4",
+      "url": "https://cdli.earth/publications?limit=100&page=138"
+    },
+    {
+      "bytes": 16452,
+      "date": "Sun, 27 Dec 2026 10:10:14 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=139",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=140",
+        "prev": "https://cdli.earth/publications?limit=100&page=138"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a7a3561cf46e63ebcec3c73c3181ec54900d6cf644ed05c47c85b18e281f5075",
+      "url": "https://cdli.earth/publications?limit=100&page=139"
+    },
+    {
+      "bytes": 15138,
+      "date": "Sun, 27 Dec 2026 10:11:16 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=140",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=141",
+        "prev": "https://cdli.earth/publications?limit=100&page=139"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a54e97d1261908ccccecc4b838eac20cb9ced83a542bfbd15e47bdf0bc479a48",
+      "url": "https://cdli.earth/publications?limit=100&page=140"
+    },
+    {
+      "bytes": 13765,
+      "date": "Sun, 27 Dec 2026 10:12:18 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=141",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=142",
+        "prev": "https://cdli.earth/publications?limit=100&page=140"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "668b3112d547f3e76c0811474d31d58f0eecddecf1a80e3b7ab3e46516551949",
+      "url": "https://cdli.earth/publications?limit=100&page=141"
+    },
+    {
+      "bytes": 13894,
+      "date": "Sun, 27 Dec 2026 10:13:20 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=142",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=143",
+        "prev": "https://cdli.earth/publications?limit=100&page=141"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "43bddaf68d7677406a2bea0ac38bb535cfea7068b2e65a3046c271c02a9166b6",
+      "url": "https://cdli.earth/publications?limit=100&page=142"
+    },
+    {
+      "bytes": 14183,
+      "date": "Sun, 27 Dec 2026 10:14:22 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=143",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=144",
+        "prev": "https://cdli.earth/publications?limit=100&page=142"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "3262d2c6cfdd4a3db2df8c931194a62d52dc72489b0e0d340ad4dd19656e0494",
+      "url": "https://cdli.earth/publications?limit=100&page=143"
+    },
+    {
+      "bytes": 14271,
+      "date": "Sun, 27 Dec 2026 10:15:24 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=144",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=145",
+        "prev": "https://cdli.earth/publications?limit=100&page=143"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "58cffc90f7a47e6418b2be52e4b7d5eb02402e3eb4ab0d2b3c6c1065e485dfc7",
+      "url": "https://cdli.earth/publications?limit=100&page=144"
+    },
+    {
+      "bytes": 13856,
+      "date": "Sun, 27 Dec 2026 10:16:26 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=145",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=146",
+        "prev": "https://cdli.earth/publications?limit=100&page=144"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "7e8ea03f801610514315aee21a13c5ce564b552ad5ea5cfacc559cc116ad93fb",
+      "url": "https://cdli.earth/publications?limit=100&page=145"
+    },
+    {
+      "bytes": 13342,
+      "date": "Sun, 27 Dec 2026 10:17:28 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=146",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=147",
+        "prev": "https://cdli.earth/publications?limit=100&page=145"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "9136f85b2afdb00130c499844e013b0d1460a59fbaac6c9bd3cc96762f71741a",
+      "url": "https://cdli.earth/publications?limit=100&page=146"
+    },
+    {
+      "bytes": 14544,
+      "date": "Sun, 27 Dec 2026 10:18:30 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=147",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=148",
+        "prev": "https://cdli.earth/publications?limit=100&page=146"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "25f5f0b860c04903a0fc8a43b912a9724acca7c1112d7c775dd8042ca89a58b7",
+      "url": "https://cdli.earth/publications?limit=100&page=147"
+    },
+    {
+      "bytes": 14395,
+      "date": "Sun, 27 Dec 2026 10:19:32 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=148",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=149",
+        "prev": "https://cdli.earth/publications?limit=100&page=147"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "e97996042b83c2ac1baacdb3f1aacd62114b7d7bd0b6c00502d58740bfb8ff46",
+      "url": "https://cdli.earth/publications?limit=100&page=148"
+    },
+    {
+      "bytes": 14434,
+      "date": "Sun, 27 Dec 2026 10:20:34 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=149",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=150",
+        "prev": "https://cdli.earth/publications?limit=100&page=148"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "8bd897c24570346d3d9429916e1d1ff9e57dfcf121ac124c0e0d66b0c60ded5a",
+      "url": "https://cdli.earth/publications?limit=100&page=149"
+    },
+    {
+      "bytes": 24095,
+      "date": "Sun, 27 Dec 2026 10:21:36 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=150",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=151",
+        "prev": "https://cdli.earth/publications?limit=100&page=149"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "48e8884989858319c5d2bbf721342014528b0da909e49f1e59a99665eb85a44c",
+      "url": "https://cdli.earth/publications?limit=100&page=150"
+    },
+    {
+      "bytes": 60164,
+      "date": "Sun, 27 Dec 2026 10:22:38 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=151",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=152",
+        "prev": "https://cdli.earth/publications?limit=100&page=150"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2ee929651515496b99d7c5594cefcc689d8a39d970a93d5a4a79a177d2cc1b25",
+      "url": "https://cdli.earth/publications?limit=100&page=151"
+    },
+    {
+      "bytes": 65142,
+      "date": "Sun, 27 Dec 2026 10:23:40 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=152",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=153",
+        "prev": "https://cdli.earth/publications?limit=100&page=151"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "161d437613f2cd59da5a0cfaf9b01c5b966f00521a0595371c24bc82240763ec",
+      "url": "https://cdli.earth/publications?limit=100&page=152"
+    },
+    {
+      "bytes": 66399,
+      "date": "Sun, 27 Dec 2026 10:24:43 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=153",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=154",
+        "prev": "https://cdli.earth/publications?limit=100&page=152"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2b977e70b07b7dc2c84c7fb87d0384ef73c1fac1cb33bfad4818abf7e25ba54b",
+      "url": "https://cdli.earth/publications?limit=100&page=153"
+    },
+    {
+      "bytes": 57249,
+      "date": "Sun, 27 Dec 2026 10:25:44 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=154",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=155",
+        "prev": "https://cdli.earth/publications?limit=100&page=153"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a647f00a0e89ca05e9428c70826a275941010c84ee344263dffd849775b194de",
+      "url": "https://cdli.earth/publications?limit=100&page=154"
+    },
+    {
+      "bytes": 60533,
+      "date": "Sun, 27 Dec 2026 10:26:46 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=155",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=156",
+        "prev": "https://cdli.earth/publications?limit=100&page=154"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "47e465301c5d51a4216f36d7ca913516e92970d19386dc781f917911eba0a2fe",
+      "url": "https://cdli.earth/publications?limit=100&page=155"
+    },
+    {
+      "bytes": 60418,
+      "date": "Sun, 27 Dec 2026 10:27:48 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=156",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=157",
+        "prev": "https://cdli.earth/publications?limit=100&page=155"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "ea133a29dfba3e244ab9f8064708edc9c2d1a7481bb765fb8cac324924102e60",
+      "url": "https://cdli.earth/publications?limit=100&page=156"
+    },
+    {
+      "bytes": 61514,
+      "date": "Sun, 27 Dec 2026 10:28:50 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=157",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=158",
+        "prev": "https://cdli.earth/publications?limit=100&page=156"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a542f8e6c17d61fb905bb3ffceb42d9d7d4ad86c428498fc9ccebd3719f82631",
+      "url": "https://cdli.earth/publications?limit=100&page=157"
+    },
+    {
+      "bytes": 58528,
+      "date": "Sun, 27 Dec 2026 10:29:58 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=158",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=159",
+        "prev": "https://cdli.earth/publications?limit=100&page=157"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2ec4ebc97faae05789d9c891acde0b8b0381e3eaa7e4de61c454dc092a8e3fdb",
+      "url": "https://cdli.earth/publications?limit=100&page=158"
+    },
+    {
+      "bytes": 61477,
+      "date": "Sun, 27 Dec 2026 10:30:54 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=159",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=160",
+        "prev": "https://cdli.earth/publications?limit=100&page=158"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "90cbdc5001a0e2023c1d59284863b4811efabdad3b333e18059675be3b7ccf42",
+      "url": "https://cdli.earth/publications?limit=100&page=159"
+    },
+    {
+      "bytes": 59851,
+      "date": "Sun, 27 Dec 2026 10:31:56 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=160",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=161",
+        "prev": "https://cdli.earth/publications?limit=100&page=159"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "ae1ed1070659c642a90dc3029f3188429418fd494a80a0b142bb4ddc5627ef3a",
+      "url": "https://cdli.earth/publications?limit=100&page=160"
+    },
+    {
+      "bytes": 58683,
+      "date": "Sun, 27 Dec 2026 10:32:58 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=161",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=162",
+        "prev": "https://cdli.earth/publications?limit=100&page=160"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "825a03a04d436ebcba005954f04936b9937506930ccbb4ea319c2b8a4227621e",
+      "url": "https://cdli.earth/publications?limit=100&page=161"
+    },
+    {
+      "bytes": 53741,
+      "date": "Sun, 27 Dec 2026 10:34:00 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=162",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=163",
+        "prev": "https://cdli.earth/publications?limit=100&page=161"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "bb924fe8c38feee3dec1601adc21a9b3ea2cf2cc4c85b91303586ab78201594d",
+      "url": "https://cdli.earth/publications?limit=100&page=162"
+    },
+    {
+      "bytes": 55333,
+      "date": "Sun, 27 Dec 2026 10:35:02 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=163",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=164",
+        "prev": "https://cdli.earth/publications?limit=100&page=162"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "26163220e979f1ca73d30e0726dd84a0eda5b72e38e1afbc34e050589d383b6d",
+      "url": "https://cdli.earth/publications?limit=100&page=163"
+    },
+    {
+      "bytes": 66349,
+      "date": "Sun, 27 Dec 2026 10:36:04 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=164",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=165",
+        "prev": "https://cdli.earth/publications?limit=100&page=163"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "1ac3a66041b7b7364ea88630f5d1d3610e6b8ca177aad430023f69b863f998c4",
+      "url": "https://cdli.earth/publications?limit=100&page=164"
+    },
+    {
+      "bytes": 65645,
+      "date": "Sun, 27 Dec 2026 10:37:06 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=165",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=166",
+        "prev": "https://cdli.earth/publications?limit=100&page=164"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "23c97eb968ab4f2ed3f011dc41283fbaa2cd0c248f81efd204c8fc95419f7b87",
+      "url": "https://cdli.earth/publications?limit=100&page=165"
+    },
+    {
+      "bytes": 55959,
+      "date": "Sun, 27 Dec 2026 10:38:09 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=166",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=167",
+        "prev": "https://cdli.earth/publications?limit=100&page=165"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "4bb405f8fdefa735c13b2092a16b46a94f98398adde3bd6ada4d69b1a0ab9cf7",
+      "url": "https://cdli.earth/publications?limit=100&page=166"
+    },
+    {
+      "bytes": 57485,
+      "date": "Sun, 27 Dec 2026 10:39:10 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=167",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=168",
+        "prev": "https://cdli.earth/publications?limit=100&page=166"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "abb0489374a6ab692a80e9dc987bd091f7fec66f7ec588f99732de66c0a53b0a",
+      "url": "https://cdli.earth/publications?limit=100&page=167"
+    },
+    {
+      "bytes": 58388,
+      "date": "Sun, 27 Dec 2026 10:40:12 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=168",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=169",
+        "prev": "https://cdli.earth/publications?limit=100&page=167"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "5b15af8299571325e660b8247c64b213cb817c91e32a7dc28a0f0e88e27e1560",
+      "url": "https://cdli.earth/publications?limit=100&page=168"
+    },
+    {
+      "bytes": 60070,
+      "date": "Sun, 27 Dec 2026 10:41:14 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=169",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=170",
+        "prev": "https://cdli.earth/publications?limit=100&page=168"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "2b98c084397a525de7192c2a16338df747a4c1573aad072bd3480d16f0c06268",
+      "url": "https://cdli.earth/publications?limit=100&page=169"
+    },
+    {
+      "bytes": 53344,
+      "date": "Sun, 27 Dec 2026 10:42:16 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=170",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=171",
+        "prev": "https://cdli.earth/publications?limit=100&page=169"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "63a312dc51cbb7cf9dd360d101dadd64ebf2706829057fdd8a5bcc4e33528c94",
+      "url": "https://cdli.earth/publications?limit=100&page=170"
+    },
+    {
+      "bytes": 57452,
+      "date": "Sun, 27 Dec 2026 10:43:18 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=171",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=172",
+        "prev": "https://cdli.earth/publications?limit=100&page=170"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a8bccf1ddbeef770d0ad1076bee60deea00a750b7ea3a2087acfce72ee1c040f",
+      "url": "https://cdli.earth/publications?limit=100&page=171"
+    },
+    {
+      "bytes": 58069,
+      "date": "Sun, 27 Dec 2026 10:44:20 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=172",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=173",
+        "prev": "https://cdli.earth/publications?limit=100&page=171"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "59fecd0f970f3138040476bc7f1c8efe988e76a6b4a294571c4d14ed618153a9",
+      "url": "https://cdli.earth/publications?limit=100&page=172"
+    },
+    {
+      "bytes": 62232,
+      "date": "Sun, 27 Dec 2026 10:45:22 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=173",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=174",
+        "prev": "https://cdli.earth/publications?limit=100&page=172"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "a9c821dd5c6a67bc18bb5b9e32fda8d4bd0f56c007ce508d6c2ad7a214e4c4d7",
+      "url": "https://cdli.earth/publications?limit=100&page=173"
+    },
+    {
+      "bytes": 59077,
+      "date": "Sun, 27 Dec 2026 10:46:24 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=174",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=175",
+        "prev": "https://cdli.earth/publications?limit=100&page=173"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "c8ad06f72e62ea60b1563bdfdec554c7cf62a3b35d7a661f20e39373bdbcfb3d",
+      "url": "https://cdli.earth/publications?limit=100&page=174"
+    },
+    {
+      "bytes": 59315,
+      "date": "Sun, 27 Dec 2026 10:47:26 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=175",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=176",
+        "prev": "https://cdli.earth/publications?limit=100&page=174"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "205c1e7e89451b03cf109cb7b5d92094ae6d5ad4be5fd0c2a20860b7ed091fd8",
+      "url": "https://cdli.earth/publications?limit=100&page=175"
+    },
+    {
+      "bytes": 63514,
+      "date": "Sun, 27 Dec 2026 10:48:28 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=176",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "next": "https://cdli.earth/publications?limit=100&page=177",
+        "prev": "https://cdli.earth/publications?limit=100&page=175"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 100,
+      "sha256": "b0b7920ba59ae73242fd33925ce2236c33dc47bce5cac73003f7f2b5d9a0d1f7",
+      "url": "https://cdli.earth/publications?limit=100&page=176"
+    },
+    {
+      "bytes": 5454,
+      "date": "Sun, 27 Dec 2026 10:53:12 GMT",
+      "links": {
+        "current": "https://cdli.earth/publications?limit=100&page=177",
+        "first": "https://cdli.earth/publications?limit=100&page=1",
+        "last": "https://cdli.earth/publications?limit=100&page=177",
+        "prev": "https://cdli.earth/publications?limit=100&page=176"
+      },
+      "mime": "application/x-ndjson",
+      "rows": 8,
+      "sha256": "7a5541b72591e470b1577e782f68dfedcde3839abcd46189df0657bcf32003a1",
+      "url": "https://cdli.earth/publications?limit=100&page=177"
+    }
+  ],
+  "reverse": [
+    {
+      "count": 420,
+      "key": "cdli:16269",
+      "links": [
+        {
+          "link_id": 275071609,
+          "reference": "1",
+          "source_id": "P108801",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071610,
+          "reference": "2",
+          "source_id": "P108802",
+          "type": "primary"
+        },
+        {
+          "link_id": 276981727,
+          "reference": "4",
+          "source_id": "P108803",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071612,
+          "reference": "5",
+          "source_id": "P108804",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071613,
+          "reference": "6",
+          "source_id": "P108805",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071614,
+          "reference": "7",
+          "source_id": "P108806",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071615,
+          "reference": "9",
+          "source_id": "P108807",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071616,
+          "reference": "10",
+          "source_id": "P108808",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071617,
+          "reference": "12",
+          "source_id": "P108809",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071618,
+          "reference": "13",
+          "source_id": "P108810",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071619,
+          "reference": "16",
+          "source_id": "P108813",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071620,
+          "reference": "17",
+          "source_id": "P108814",
+          "type": "primary"
+        },
+        {
+          "link_id": 276793752,
+          "reference": "18",
+          "source_id": "P108815",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071622,
+          "reference": "19",
+          "source_id": "P108816",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071623,
+          "reference": "20",
+          "source_id": "P108817",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071624,
+          "reference": "22",
+          "source_id": "P108818",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071625,
+          "reference": "23",
+          "source_id": "P108819",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071626,
+          "reference": "24",
+          "source_id": "P108820",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071627,
+          "reference": "26",
+          "source_id": "P108821",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071628,
+          "reference": "29",
+          "source_id": "P108824",
+          "type": "primary"
+        },
+        {
+          "link_id": 276793756,
+          "reference": "30",
+          "source_id": "P108825",
+          "type": "primary"
+        },
+        {
+          "link_id": 276957698,
+          "reference": "33",
+          "source_id": "P108826",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071631,
+          "reference": "34",
+          "source_id": "P108827",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071632,
+          "reference": "36",
+          "source_id": "P108828",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071633,
+          "reference": "37",
+          "source_id": "P108829",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071634,
+          "reference": "38",
+          "source_id": "P108830",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071635,
+          "reference": "39",
+          "source_id": "P108831",
+          "type": "primary"
+        },
+        {
+          "link_id": 276793758,
+          "reference": "40",
+          "source_id": "P108832",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071637,
+          "reference": "41",
+          "source_id": "P108833",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071638,
+          "reference": "44",
+          "source_id": "P108836",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071639,
+          "reference": "45",
+          "source_id": "P108837",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071640,
+          "reference": "46bis",
+          "source_id": "P108838",
+          "type": "primary"
+        },
+        {
+          "link_id": 276960249,
+          "reference": "50",
+          "source_id": "P108839",
+          "type": "primary"
+        },
+        {
+          "link_id": 276662449,
+          "reference": "51",
+          "source_id": "P108840",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071643,
+          "reference": "52",
+          "source_id": "P108841",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071644,
+          "reference": "53",
+          "source_id": "P108842",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071646,
+          "reference": "55",
+          "source_id": "P108844",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071647,
+          "reference": "57",
+          "source_id": "P108845",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071651,
+          "reference": "64",
+          "source_id": "P108849",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071652,
+          "reference": "68",
+          "source_id": "P108850",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071654,
+          "reference": "70",
+          "source_id": "P108852",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071655,
+          "reference": "71",
+          "source_id": "P108853",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071656,
+          "reference": "72",
+          "source_id": "P108854",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071657,
+          "reference": "74",
+          "source_id": "P108855",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071658,
+          "reference": "75",
+          "source_id": "P108856",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071659,
+          "reference": "77",
+          "source_id": "P108857",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071660,
+          "reference": "79",
+          "source_id": "P108858",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071661,
+          "reference": "81",
+          "source_id": "P108859",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071662,
+          "reference": "82",
+          "source_id": "P108860",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071663,
+          "reference": "83",
+          "source_id": "P108861",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071664,
+          "reference": "85",
+          "source_id": "P108862",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071665,
+          "reference": "86",
+          "source_id": "P108863",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071666,
+          "reference": "88",
+          "source_id": "P108864",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071667,
+          "reference": "90",
+          "source_id": "P108865",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071668,
+          "reference": "95",
+          "source_id": "P108866",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071669,
+          "reference": "96",
+          "source_id": "P108867",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071670,
+          "reference": "98",
+          "source_id": "P108868",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071671,
+          "reference": "99",
+          "source_id": "P108869",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071672,
+          "reference": "100",
+          "source_id": "P108870",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071673,
+          "reference": "101",
+          "source_id": "P108871",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071674,
+          "reference": "103",
+          "source_id": "P108872",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071675,
+          "reference": "104",
+          "source_id": "P108873",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071676,
+          "reference": "105",
+          "source_id": "P108874",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071677,
+          "reference": "106",
+          "source_id": "P108875",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071678,
+          "reference": "107",
+          "source_id": "P108876",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071679,
+          "reference": "108",
+          "source_id": "P108877",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071680,
+          "reference": "110",
+          "source_id": "P108878",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071681,
+          "reference": "112",
+          "source_id": "P108879",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071682,
+          "reference": "113",
+          "source_id": "P108880",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071683,
+          "reference": "114",
+          "source_id": "P108881",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071684,
+          "reference": "115",
+          "source_id": "P108882",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071685,
+          "reference": "116",
+          "source_id": "P108883",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071686,
+          "reference": "117",
+          "source_id": "P108884",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071687,
+          "reference": "118",
+          "source_id": "P108885",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071688,
+          "reference": "119",
+          "source_id": "P108886",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071689,
+          "reference": "121",
+          "source_id": "P108887",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071690,
+          "reference": "122",
+          "source_id": "P108888",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071691,
+          "reference": "124",
+          "source_id": "P108889",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071692,
+          "reference": "125",
+          "source_id": "P108890",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071693,
+          "reference": "126",
+          "source_id": "P108891",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071694,
+          "reference": "127",
+          "source_id": "P108892",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071695,
+          "reference": "128",
+          "source_id": "P108893",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071696,
+          "reference": "129",
+          "source_id": "P108894",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071697,
+          "reference": "131",
+          "source_id": "P108895",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071698,
+          "reference": "132",
+          "source_id": "P108896",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071699,
+          "reference": "133",
+          "source_id": "P108897",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071700,
+          "reference": "134",
+          "source_id": "P108898",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071701,
+          "reference": "135",
+          "source_id": "P108899",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071702,
+          "reference": "137",
+          "source_id": "P108900",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071703,
+          "reference": "138",
+          "source_id": "P108901",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071704,
+          "reference": "141",
+          "source_id": "P108902",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071705,
+          "reference": "143",
+          "source_id": "P108903",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071706,
+          "reference": "144",
+          "source_id": "P108904",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071707,
+          "reference": "145",
+          "source_id": "P108905",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071708,
+          "reference": "146",
+          "source_id": "P108906",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071709,
+          "reference": "148",
+          "source_id": "P108907",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071710,
+          "reference": "149",
+          "source_id": "P108908",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071711,
+          "reference": "150",
+          "source_id": "P108909",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071712,
+          "reference": "151",
+          "source_id": "P108910",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071713,
+          "reference": "153",
+          "source_id": "P108911",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071714,
+          "reference": "154",
+          "source_id": "P108912",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071715,
+          "reference": "155",
+          "source_id": "P108913",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071716,
+          "reference": "156",
+          "source_id": "P108914",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071717,
+          "reference": "157",
+          "source_id": "P108915",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071718,
+          "reference": "158",
+          "source_id": "P108916",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071719,
+          "reference": "159",
+          "source_id": "P108917",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071720,
+          "reference": "161",
+          "source_id": "P108918",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071721,
+          "reference": "165",
+          "source_id": "P108919",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071722,
+          "reference": "166",
+          "source_id": "P108920",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071723,
+          "reference": "167",
+          "source_id": "P108921",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071724,
+          "reference": "168",
+          "source_id": "P108922",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071725,
+          "reference": "169",
+          "source_id": "P108923",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071726,
+          "reference": "170",
+          "source_id": "P108924",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071727,
+          "reference": "171",
+          "source_id": "P108925",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071728,
+          "reference": "172",
+          "source_id": "P108926",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071729,
+          "reference": "174",
+          "source_id": "P108927",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071730,
+          "reference": "175",
+          "source_id": "P108928",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071731,
+          "reference": "177",
+          "source_id": "P108929",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071732,
+          "reference": "178",
+          "source_id": "P108930",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071733,
+          "reference": "179",
+          "source_id": "P108931",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071734,
+          "reference": "180",
+          "source_id": "P108932",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071735,
+          "reference": "181",
+          "source_id": "P108933",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071736,
+          "reference": "182",
+          "source_id": "P108934",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071737,
+          "reference": "183",
+          "source_id": "P108935",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071738,
+          "reference": "184",
+          "source_id": "P108936",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071739,
+          "reference": "186",
+          "source_id": "P108937",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071740,
+          "reference": "187",
+          "source_id": "P108938",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071741,
+          "reference": "189",
+          "source_id": "P108939",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071742,
+          "reference": "191",
+          "source_id": "P108940",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071743,
+          "reference": "182",
+          "source_id": "P108941",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071744,
+          "reference": "194",
+          "source_id": "P108942",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071745,
+          "reference": "195",
+          "source_id": "P108943",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071746,
+          "reference": "196",
+          "source_id": "P108944",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071747,
+          "reference": "197",
+          "source_id": "P108945",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071748,
+          "reference": "199",
+          "source_id": "P108946",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071749,
+          "reference": "200",
+          "source_id": "P108947",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071750,
+          "reference": "201",
+          "source_id": "P108948",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071751,
+          "reference": "202",
+          "source_id": "P108949",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071752,
+          "reference": "203",
+          "source_id": "P108950",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071753,
+          "reference": "204",
+          "source_id": "P108951",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071754,
+          "reference": "205",
+          "source_id": "P108952",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071755,
+          "reference": "206",
+          "source_id": "P108953",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071756,
+          "reference": "208",
+          "source_id": "P108954",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071757,
+          "reference": "210",
+          "source_id": "P108955",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071758,
+          "reference": "211",
+          "source_id": "P108956",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071759,
+          "reference": "212",
+          "source_id": "P108957",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071760,
+          "reference": "214",
+          "source_id": "P108958",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071761,
+          "reference": "215",
+          "source_id": "P108959",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071762,
+          "reference": "216",
+          "source_id": "P108960",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071763,
+          "reference": "217",
+          "source_id": "P108961",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071764,
+          "reference": "218",
+          "source_id": "P108962",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071765,
+          "reference": "219",
+          "source_id": "P108963",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071766,
+          "reference": "221",
+          "source_id": "P108964",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071767,
+          "reference": "223",
+          "source_id": "P108965",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071768,
+          "reference": "224",
+          "source_id": "P108966",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071769,
+          "reference": "228",
+          "source_id": "P108967",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071770,
+          "reference": "230",
+          "source_id": "P108968",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071771,
+          "reference": "231",
+          "source_id": "P108969",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071772,
+          "reference": "232",
+          "source_id": "P108970",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071773,
+          "reference": "233",
+          "source_id": "P108971",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071774,
+          "reference": "234",
+          "source_id": "P108972",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071775,
+          "reference": "235",
+          "source_id": "P108973",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071776,
+          "reference": "237",
+          "source_id": "P108974",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071777,
+          "reference": "238",
+          "source_id": "P108975",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071778,
+          "reference": "240",
+          "source_id": "P108976",
+          "type": "primary"
+        },
+        {
+          "link_id": 276662451,
+          "reference": "242",
+          "source_id": "P108977",
+          "type": "primary"
+        },
+        {
+          "link_id": 276662453,
+          "reference": "243",
+          "source_id": "P108978",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071781,
+          "reference": "245",
+          "source_id": "P108979",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071782,
+          "reference": "246",
+          "source_id": "P108980",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071783,
+          "reference": "247",
+          "source_id": "P108981",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071784,
+          "reference": "248",
+          "source_id": "P108982",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071785,
+          "reference": "249",
+          "source_id": "P108983",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071786,
+          "reference": "250",
+          "source_id": "P108984",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071787,
+          "reference": "251",
+          "source_id": "P108985",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071788,
+          "reference": "254",
+          "source_id": "P108986",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071789,
+          "reference": "255",
+          "source_id": "P108987",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071790,
+          "reference": "256",
+          "source_id": "P108988",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071791,
+          "reference": "257",
+          "source_id": "P108989",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071792,
+          "reference": "258",
+          "source_id": "P108990",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071793,
+          "reference": "259",
+          "source_id": "P108991",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071794,
+          "reference": "260",
+          "source_id": "P108992",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071795,
+          "reference": "261",
+          "source_id": "P108993",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071796,
+          "reference": "263",
+          "source_id": "P108994",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071797,
+          "reference": "264",
+          "source_id": "P108995",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071798,
+          "reference": "265",
+          "source_id": "P108996",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071799,
+          "reference": "266",
+          "source_id": "P108997",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071800,
+          "reference": "267",
+          "source_id": "P108998",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071801,
+          "reference": "268",
+          "source_id": "P108999",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071802,
+          "reference": "269",
+          "source_id": "P109000",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071803,
+          "reference": "270",
+          "source_id": "P109001",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071804,
+          "reference": "271",
+          "source_id": "P109002",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071805,
+          "reference": "272",
+          "source_id": "P109003",
+          "type": "primary"
+        },
+        {
+          "link_id": 276978970,
+          "reference": "273",
+          "source_id": "P109004",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071808,
+          "reference": "275",
+          "source_id": "P109006",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071809,
+          "reference": "277",
+          "source_id": "P109007",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071810,
+          "reference": "278",
+          "source_id": "P109008",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071811,
+          "reference": "279",
+          "source_id": "P109009",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071812,
+          "reference": "280",
+          "source_id": "P109010",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071813,
+          "reference": "281",
+          "source_id": "P109011",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071814,
+          "reference": "282",
+          "source_id": "P109012",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071815,
+          "reference": "283",
+          "source_id": "P109013",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071816,
+          "reference": "284",
+          "source_id": "P109014",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071817,
+          "reference": "285",
+          "source_id": "P109015",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071818,
+          "reference": "287",
+          "source_id": "P109016",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071819,
+          "reference": "288",
+          "source_id": "P109017",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071820,
+          "reference": "290",
+          "source_id": "P109018",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071821,
+          "reference": "291",
+          "source_id": "P109019",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071822,
+          "reference": "292",
+          "source_id": "P109020",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071823,
+          "reference": "293",
+          "source_id": "P109021",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071824,
+          "reference": "294",
+          "source_id": "P109022",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071825,
+          "reference": "295",
+          "source_id": "P109023",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071826,
+          "reference": "296",
+          "source_id": "P109024",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071827,
+          "reference": "297",
+          "source_id": "P109025",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071828,
+          "reference": "298",
+          "source_id": "P109026",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071829,
+          "reference": "299",
+          "source_id": "P109027",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071830,
+          "reference": "300",
+          "source_id": "P109028",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071831,
+          "reference": "306",
+          "source_id": "P109029",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071832,
+          "reference": "309",
+          "source_id": "P109031",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071833,
+          "reference": "310",
+          "source_id": "P109032",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071834,
+          "reference": "311",
+          "source_id": "P109033",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071835,
+          "reference": "312",
+          "source_id": "P109034",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071836,
+          "reference": "313",
+          "source_id": "P109035",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071837,
+          "reference": "315",
+          "source_id": "P109036",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071838,
+          "reference": "316",
+          "source_id": "P109037",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071839,
+          "reference": "318",
+          "source_id": "P109038",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071840,
+          "reference": "320",
+          "source_id": "P109039",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071841,
+          "reference": "321",
+          "source_id": "P109040",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071842,
+          "reference": "322",
+          "source_id": "P109041",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071843,
+          "reference": "323",
+          "source_id": "P109042",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071844,
+          "reference": "324",
+          "source_id": "P109043",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071845,
+          "reference": "325",
+          "source_id": "P109044",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071846,
+          "reference": "326",
+          "source_id": "P109045",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071847,
+          "reference": "328",
+          "source_id": "P109046",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071848,
+          "reference": "332bis",
+          "source_id": "P109047",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071849,
+          "reference": "333",
+          "source_id": "P109048",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071850,
+          "reference": "334",
+          "source_id": "P109049",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071851,
+          "reference": "335",
+          "source_id": "P109050",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071852,
+          "reference": "336",
+          "source_id": "P109051",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071853,
+          "reference": "337",
+          "source_id": "P109052",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071854,
+          "reference": "338",
+          "source_id": "P109053",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071855,
+          "reference": "339",
+          "source_id": "P109054",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071856,
+          "reference": "340",
+          "source_id": "P109055",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071857,
+          "reference": "341",
+          "source_id": "P109056",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071858,
+          "reference": "342",
+          "source_id": "P109057",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071860,
+          "reference": "345",
+          "source_id": "P109059",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071861,
+          "reference": "346",
+          "source_id": "P109060",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071862,
+          "reference": "347",
+          "source_id": "P109061",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071863,
+          "reference": "348",
+          "source_id": "P109062",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071864,
+          "reference": "349",
+          "source_id": "P109063",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071865,
+          "reference": "350",
+          "source_id": "P109064",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071866,
+          "reference": "351",
+          "source_id": "P109065",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071867,
+          "reference": "352",
+          "source_id": "P109066",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071868,
+          "reference": "353",
+          "source_id": "P109067",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071870,
+          "reference": "355",
+          "source_id": "P109069",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071871,
+          "reference": "356",
+          "source_id": "P109070",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071872,
+          "reference": "357",
+          "source_id": "P109071",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071873,
+          "reference": "358",
+          "source_id": "P109072",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071874,
+          "reference": "359",
+          "source_id": "P109073",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071875,
+          "reference": "360",
+          "source_id": "P109074",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071876,
+          "reference": "361",
+          "source_id": "P109075",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071877,
+          "reference": "362",
+          "source_id": "P109076",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071878,
+          "reference": "363",
+          "source_id": "P109077",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071879,
+          "reference": "364",
+          "source_id": "P109078",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071880,
+          "reference": "365",
+          "source_id": "P109079",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071881,
+          "reference": "366",
+          "source_id": "P109080",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071882,
+          "reference": "367",
+          "source_id": "P109081",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071883,
+          "reference": "368",
+          "source_id": "P109082",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071884,
+          "reference": "369",
+          "source_id": "P109083",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071885,
+          "reference": "370",
+          "source_id": "P109084",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071886,
+          "reference": "371",
+          "source_id": "P109085",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071887,
+          "reference": "372",
+          "source_id": "P109086",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071888,
+          "reference": "375",
+          "source_id": "P109089",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071889,
+          "reference": "376",
+          "source_id": "P109090",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071890,
+          "reference": "378",
+          "source_id": "P109091",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071891,
+          "reference": "379",
+          "source_id": "P109092",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071892,
+          "reference": "380",
+          "source_id": "P109093",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071893,
+          "reference": "381",
+          "source_id": "P109094",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071894,
+          "reference": "382",
+          "source_id": "P109095",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071895,
+          "reference": "384",
+          "source_id": "P109096",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071896,
+          "reference": "385",
+          "source_id": "P109097",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071897,
+          "reference": "386",
+          "source_id": "P109098",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071898,
+          "reference": "388",
+          "source_id": "P109100",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071899,
+          "reference": "389",
+          "source_id": "P109101",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071900,
+          "reference": "390",
+          "source_id": "P109102",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071901,
+          "reference": "391",
+          "source_id": "P109103",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071902,
+          "reference": "392",
+          "source_id": "P109104",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071903,
+          "reference": "393",
+          "source_id": "P109105",
+          "type": "primary"
+        },
+        {
+          "link_id": 276948585,
+          "reference": "394",
+          "source_id": "P109106",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071905,
+          "reference": "395",
+          "source_id": "P109107",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071906,
+          "reference": "396",
+          "source_id": "P109108",
+          "type": "primary"
+        },
+        {
+          "link_id": 276976096,
+          "reference": "397",
+          "source_id": "P109109",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071908,
+          "reference": "398",
+          "source_id": "P109110",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071909,
+          "reference": "399",
+          "source_id": "P109111",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071910,
+          "reference": "400",
+          "source_id": "P109112",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071911,
+          "reference": "402",
+          "source_id": "P109113",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071912,
+          "reference": "403",
+          "source_id": "P109114",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071913,
+          "reference": "404",
+          "source_id": "P109115",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071914,
+          "reference": "405",
+          "source_id": "P109116",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071915,
+          "reference": "406",
+          "source_id": "P109117",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071916,
+          "reference": "407",
+          "source_id": "P109118",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071917,
+          "reference": "408",
+          "source_id": "P109119",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071918,
+          "reference": "409",
+          "source_id": "P109120",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071919,
+          "reference": "410",
+          "source_id": "P109121",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071920,
+          "reference": "411",
+          "source_id": "P109122",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071921,
+          "reference": "412",
+          "source_id": "P109123",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071922,
+          "reference": "413",
+          "source_id": "P109124",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071923,
+          "reference": "414",
+          "source_id": "P109125",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071924,
+          "reference": "415",
+          "source_id": "P109126",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071925,
+          "reference": "416",
+          "source_id": "P109127",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071926,
+          "reference": "417",
+          "source_id": "P109128",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071927,
+          "reference": "418",
+          "source_id": "P109129",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071928,
+          "reference": "419",
+          "source_id": "P109130",
+          "type": "primary"
+        },
+        {
+          "link_id": 275071929,
+          "reference": "420",
+          "source_id": "P109131",
+          "type": "primary"
+        },
+        {
+          "link_id": 276479077,
+          "reference": "91",
+          "source_id": "P112774",
+          "type": "history"
+        },
+        {
+          "link_id": 276479078,
+          "reference": "93",
+          "source_id": "P112775",
+          "type": "history"
+        },
+        {
+          "link_id": 276479079,
+          "reference": "94",
+          "source_id": "P112776",
+          "type": "history"
+        },
+        {
+          "link_id": 276479080,
+          "reference": "102",
+          "source_id": "P112777",
+          "type": "history"
+        },
+        {
+          "link_id": 276479081,
+          "reference": "120",
+          "source_id": "P112778",
+          "type": "history"
+        },
+        {
+          "link_id": 276479082,
+          "reference": "136",
+          "source_id": "P112779",
+          "type": "history"
+        },
+        {
+          "link_id": 276479083,
+          "reference": "139",
+          "source_id": "P112780",
+          "type": "history"
+        },
+        {
+          "link_id": 276479084,
+          "reference": "140",
+          "source_id": "P112781",
+          "type": "history"
+        },
+        {
+          "link_id": 276479085,
+          "reference": "147",
+          "source_id": "P112782",
+          "type": "history"
+        },
+        {
+          "link_id": 276479086,
+          "reference": "152",
+          "source_id": "P112783",
+          "type": "history"
+        },
+        {
+          "link_id": 276479087,
+          "reference": "160",
+          "source_id": "P112784",
+          "type": "history"
+        },
+        {
+          "link_id": 276479088,
+          "reference": "162",
+          "source_id": "P112785",
+          "type": "history"
+        },
+        {
+          "link_id": 276479090,
+          "reference": "163",
+          "source_id": "P112786",
+          "type": "history"
+        },
+        {
+          "link_id": 276479092,
+          "reference": "226",
+          "source_id": "P112789",
+          "type": "history"
+        },
+        {
+          "link_id": 276479093,
+          "reference": "229",
+          "source_id": "P112793",
+          "type": "history"
+        },
+        {
+          "link_id": 276479094,
+          "reference": "317",
+          "source_id": "P112795",
+          "type": "history"
+        },
+        {
+          "link_id": 276978973,
+          "reference": "377",
+          "source_id": "P112796",
+          "type": "history"
+        },
+        {
+          "link_id": 276479125,
+          "reference": "329",
+          "source_id": "P112823",
+          "type": "history"
+        },
+        {
+          "link_id": 276479158,
+          "reference": "344",
+          "source_id": "P112855",
+          "type": "history"
+        },
+        {
+          "link_id": 275075547,
+          "reference": "303",
+          "source_id": "P112863",
+          "type": "primary"
+        },
+        {
+          "link_id": 276479168,
+          "reference": "401",
+          "source_id": "P112881",
+          "type": "history"
+        },
+        {
+          "link_id": 276479169,
+          "reference": "262",
+          "source_id": "P112882",
+          "type": "history"
+        },
+        {
+          "link_id": 276479170,
+          "reference": "286",
+          "source_id": "P112883",
+          "type": "history"
+        },
+        {
+          "link_id": 276608232,
+          "reference": "27",
+          "source_id": "P112980",
+          "type": "history"
+        },
+        {
+          "link_id": 276479223,
+          "reference": "42",
+          "source_id": "P112981",
+          "type": "history"
+        },
+        {
+          "link_id": 276479225,
+          "reference": "14",
+          "source_id": "P112983",
+          "type": "history"
+        },
+        {
+          "link_id": 276479227,
+          "reference": "28",
+          "source_id": "P112984",
+          "type": "history"
+        },
+        {
+          "link_id": 276479229,
+          "reference": "373",
+          "source_id": "P112986",
+          "type": "history"
+        },
+        {
+          "link_id": 276608233,
+          "reference": "43",
+          "source_id": "P112987",
+          "type": "history"
+        },
+        {
+          "link_id": 276479231,
+          "reference": "15",
+          "source_id": "P112988",
+          "type": "history"
+        },
+        {
+          "link_id": 276479233,
+          "reference": "387",
+          "source_id": "P112989",
+          "type": "history"
+        },
+        {
+          "link_id": 276479235,
+          "reference": "307",
+          "source_id": "P112991",
+          "type": "history"
+        },
+        {
+          "link_id": 276479236,
+          "reference": "374",
+          "source_id": "P112995",
+          "type": "history"
+        },
+        {
+          "link_id": 276981730,
+          "reference": "62",
+          "source_id": "P115861",
+          "type": "history"
+        },
+        {
+          "link_id": 276981908,
+          "reference": "3",
+          "source_id": "P127283",
+          "type": "history"
+        },
+        {
+          "link_id": 276484689,
+          "reference": "330",
+          "source_id": "P128441",
+          "type": "history"
+        },
+        {
+          "link_id": 276484700,
+          "reference": "332",
+          "source_id": "P128445",
+          "type": "history"
+        },
+        {
+          "link_id": 276484703,
+          "reference": "331",
+          "source_id": "P128447",
+          "type": "history"
+        },
+        {
+          "link_id": 276484708,
+          "reference": "49",
+          "source_id": "P128449",
+          "type": "history"
+        },
+        {
+          "link_id": 276484709,
+          "reference": "276",
+          "source_id": "P128450",
+          "type": "history"
+        },
+        {
+          "link_id": 276484710,
+          "reference": "244",
+          "source_id": "P128453",
+          "type": "history"
+        },
+        {
+          "link_id": 276484712,
+          "reference": "56",
+          "source_id": "P128454",
+          "type": "history"
+        },
+        {
+          "link_id": 276484713,
+          "reference": "319",
+          "source_id": "P128455",
+          "type": "history"
+        },
+        {
+          "link_id": 276484714,
+          "reference": "314",
+          "source_id": "P128456",
+          "type": "history"
+        },
+        {
+          "link_id": 276981888,
+          "reference": "65",
+          "source_id": "P128458",
+          "type": "history"
+        },
+        {
+          "link_id": 276662469,
+          "reference": "66",
+          "source_id": "P128461",
+          "type": "history"
+        },
+        {
+          "link_id": 276484725,
+          "reference": "308",
+          "source_id": "P128462",
+          "type": "history"
+        },
+        {
+          "link_id": 276484726,
+          "reference": "327",
+          "source_id": "P128463",
+          "type": "history"
+        },
+        {
+          "link_id": 276484727,
+          "reference": "222",
+          "source_id": "P128464",
+          "type": "history"
+        },
+        {
+          "link_id": 276484728,
+          "reference": "220",
+          "source_id": "P128465",
+          "type": "history"
+        },
+        {
+          "link_id": 276484729,
+          "reference": "227",
+          "source_id": "P128466",
+          "type": "history"
+        },
+        {
+          "link_id": 276484730,
+          "reference": "236",
+          "source_id": "P128467",
+          "type": "history"
+        },
+        {
+          "link_id": 276484731,
+          "reference": "239",
+          "source_id": "P128468",
+          "type": "history"
+        },
+        {
+          "link_id": 276484732,
+          "reference": "225",
+          "source_id": "P128469",
+          "type": "history"
+        },
+        {
+          "link_id": 276484733,
+          "reference": "241",
+          "source_id": "P128470",
+          "type": "history"
+        },
+        {
+          "link_id": 276484735,
+          "reference": "213",
+          "source_id": "P128471",
+          "type": "history"
+        },
+        {
+          "link_id": 276484736,
+          "reference": "209",
+          "source_id": "P128472",
+          "type": "history"
+        },
+        {
+          "link_id": 276484737,
+          "reference": "207",
+          "source_id": "P128473",
+          "type": "history"
+        },
+        {
+          "link_id": 276484739,
+          "reference": "109",
+          "source_id": "P128531",
+          "type": "history"
+        },
+        {
+          "link_id": 276484740,
+          "reference": "92",
+          "source_id": "P128532",
+          "type": "history"
+        },
+        {
+          "link_id": 276484741,
+          "reference": "89",
+          "source_id": "P128533",
+          "type": "history"
+        },
+        {
+          "link_id": 276484742,
+          "reference": "123",
+          "source_id": "P128534",
+          "type": "history"
+        },
+        {
+          "link_id": 276484743,
+          "reference": "78",
+          "source_id": "P128535",
+          "type": "history"
+        },
+        {
+          "link_id": 276484744,
+          "reference": "164",
+          "source_id": "P128536",
+          "type": "history"
+        },
+        {
+          "link_id": 276484745,
+          "reference": "87",
+          "source_id": "P128537",
+          "type": "history"
+        },
+        {
+          "link_id": 276484746,
+          "reference": "73",
+          "source_id": "P128538",
+          "type": "history"
+        },
+        {
+          "link_id": 276484747,
+          "reference": "130",
+          "source_id": "P128539",
+          "type": "history"
+        },
+        {
+          "link_id": 276484748,
+          "reference": "173",
+          "source_id": "P128540",
+          "type": "history"
+        },
+        {
+          "link_id": 276484749,
+          "reference": "198",
+          "source_id": "P128541",
+          "type": "history"
+        },
+        {
+          "link_id": 276484750,
+          "reference": "80",
+          "source_id": "P128542",
+          "type": "history"
+        },
+        {
+          "link_id": 276978976,
+          "reference": "185",
+          "source_id": "P128543",
+          "type": "history"
+        },
+        {
+          "link_id": 276484754,
+          "reference": "97",
+          "source_id": "P128544",
+          "type": "history"
+        },
+        {
+          "link_id": 276484755,
+          "reference": "193",
+          "source_id": "P128545",
+          "type": "history"
+        },
+        {
+          "link_id": 276484756,
+          "reference": "188",
+          "source_id": "P128546",
+          "type": "history"
+        },
+        {
+          "link_id": 276484757,
+          "reference": "176",
+          "source_id": "P128547",
+          "type": "history"
+        },
+        {
+          "link_id": 276484758,
+          "reference": "84",
+          "source_id": "P128548",
+          "type": "history"
+        },
+        {
+          "link_id": 276484759,
+          "reference": "76",
+          "source_id": "P128549",
+          "type": "history"
+        },
+        {
+          "link_id": 276484760,
+          "reference": "190",
+          "source_id": "P128550",
+          "type": "history"
+        },
+        {
+          "link_id": 276972906,
+          "reference": "47",
+          "source_id": "P128552",
+          "type": "history"
+        },
+        {
+          "link_id": 276484769,
+          "reference": "48",
+          "source_id": "P128553",
+          "type": "history"
+        },
+        {
+          "link_id": 276484771,
+          "reference": "252",
+          "source_id": "P128557",
+          "type": "history"
+        },
+        {
+          "link_id": 276662472,
+          "reference": "253",
+          "source_id": "P128559",
+          "type": "history"
+        },
+        {
+          "link_id": 276981891,
+          "reference": "61",
+          "source_id": "P128561",
+          "type": "history"
+        },
+        {
+          "link_id": 276484779,
+          "reference": "301",
+          "source_id": "P128562",
+          "type": "history"
+        },
+        {
+          "link_id": 276484780,
+          "reference": "302",
+          "source_id": "P128563",
+          "type": "history"
+        },
+        {
+          "link_id": 276484781,
+          "reference": "67",
+          "source_id": "P128564",
+          "type": "history"
+        },
+        {
+          "link_id": 276484782,
+          "reference": "305",
+          "source_id": "P128565",
+          "type": "history"
+        },
+        {
+          "link_id": 276484783,
+          "reference": "304",
+          "source_id": "P128566",
+          "type": "history"
+        },
+        {
+          "link_id": 276484799,
+          "reference": "31",
+          "source_id": "P128578",
+          "type": "history"
+        },
+        {
+          "link_id": 276484800,
+          "reference": "32",
+          "source_id": "P128579",
+          "type": "history"
+        },
+        {
+          "link_id": 276981903,
+          "reference": "8",
+          "source_id": "P128580",
+          "type": "history"
+        },
+        {
+          "link_id": 276484803,
+          "reference": "21",
+          "source_id": "P128581",
+          "type": "history"
+        },
+        {
+          "link_id": 276793776,
+          "reference": "25",
+          "source_id": "P128582",
+          "type": "history"
+        },
+        {
+          "link_id": 276981912,
+          "reference": "11",
+          "source_id": "P128584",
+          "type": "history"
+        },
+        {
+          "link_id": 275112244,
+          "reference": "289",
+          "source_id": "P212357",
+          "type": "primary"
+        }
+      ],
+      "outside": [
+        "P108843",
+        "P108846",
+        "P108847",
+        "P108848",
+        "P108851",
+        "P109005",
+        "P109058",
+        "P109068",
+        "P112820",
+        "P128415",
+        "P128551",
+        "P491882"
+      ],
+      "receipt": {
+        "bytes": 1503207,
+        "date": "Sat, 26 Dec 2026 17:14:51 GMT",
+        "links": {},
+        "mime": "application/x-ndjson",
+        "rows": 1,
+        "sha256": "946aef96aa230b694477fa373fcfb7a2c708c76b0de07cdfb92bb3c57b67f350",
+        "url": "https://cdli.earth/publications/16269"
+      }
+    }
+  ]
+}

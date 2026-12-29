@@ -1,0 +1,157 @@
+{
+  "pages": [
+    {
+      "url": "https://cdli.earth/search?period=Ur%20III&provenience=Girsu&limit=10000",
+      "mime": "application/x-ndjson",
+      "date": "Sat, 26 Dec 2026 16:56:50 GMT",
+      "links": {
+        "first": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=1",
+        "current": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=1",
+        "last": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=4",
+        "next": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=2&search_after=WzMsMTQxODUxXQ%3D%3D"
+      },
+      "bytes": 68788777,
+      "sha256": "41840907770e1713d3da9a9b02ef17ce27dcb7bc1a2fd94d5fdbb045382838e4",
+      "rows": 10000
+    },
+    {
+      "url": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=2&search_after=WzMsMTQxODUxXQ%3D%3D",
+      "mime": "application/x-ndjson",
+      "date": "Sat, 26 Dec 2026 16:58:37 GMT",
+      "links": {
+        "first": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=1&search_after=WzMsMTQxODUxXQ%3D%3D",
+        "current": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=2&search_after=WzMsMTQxODUxXQ%3D%3D",
+        "last": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=4&search_after=WzMsMTQxODUxXQ%3D%3D",
+        "prev": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=1&search_after=WzMsMTQxODUxXQ%3D%3D",
+        "next": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=3&search_after=WzMsMzE4OTc0XQ%3D%3D"
+      },
+      "bytes": 45298215,
+      "sha256": "41794ca738de8767fd18e9950a7ec1fbdaac10d06842dc5547caf9ccfa09b014",
+      "rows": 10000
+    },
+    {
+      "url": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=3&search_after=WzMsMzE4OTc0XQ%3D%3D",
+      "mime": "application/x-ndjson",
+      "date": "Sat, 26 Dec 2026 16:59:38 GMT",
+      "links": {
+        "first": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=1&search_after=WzMsMzE4OTc0XQ%3D%3D",
+        "current": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=3&search_after=WzMsMzE4OTc0XQ%3D%3D",
+        "last": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=4&search_after=WzMsMzE4OTc0XQ%3D%3D",
+        "prev": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=2&search_after=WzMsMzE4OTc0XQ%3D%3D",
+        "next": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=4&search_after=WzMsNTIxOTkwXQ%3D%3D"
+      },
+      "bytes": 38258588,
+      "sha256": "f0b34c0cbdf05f9d467f103ee2ba3e5c82cbc6cec35f5c57f8dde22e092a8400",
+      "rows": 10000
+    },
+    {
+      "url": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=4&search_after=WzMsNTIxOTkwXQ%3D%3D",
+      "mime": "application/x-ndjson",
+      "date": "Sat, 26 Dec 2026 17:01:26 GMT",
+      "links": {
+        "first": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=1&search_after=WzMsNTIxOTkwXQ%3D%3D",
+        "current": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=4&search_after=WzMsNTIxOTkwXQ%3D%3D",
+        "last": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=4&search_after=WzMsNTIxOTkwXQ%3D%3D",
+        "prev": "https://cdli.earth/search?period=Ur+III&provenience=Girsu&limit=10000&page=3&search_after=WzMsNTIxOTkwXQ%3D%3D"
+      },
+      "bytes": 406501,
+      "sha256": "929786497a121096561c105a78c2fc9db95869b7138852b2b633bed64bf5a66a",
+      "rows": 227
+    }
+  ],
+  "direct": [
+    {
+      "url": "https://cdli.earth/artifacts/134572",
+      "mime": "application/x-ndjson",
+      "date": "Sat, 26 Dec 2026 17:20:01 GMT",
+      "links": {},
+      "bytes": 5108,
+      "sha256": "3ab721bbb9237adb35d618aec03ff294e8ee7a273cc994c7a16081bd5be4d09a",
+      "rows": 1
+    }
+  ],
+  "outside": [
+    {
+      "id": 500429,
+      "museum_no": "Ist L 09008",
+      "designation": "TCTI 3, 09008"
+    },
+    {
+      "id": 608969,
+      "museum_no": "Anonymous —",
+      "designation": "HAR 3, 114 007"
+    },
+    {
+      "id": 610395,
+      "designation": "RIME 3/1.01.x0.add1028 composite"
+    }
+  ],
+  "missing_from_search": [
+    "P134572",
+    "P501168",
+    "P501212",
+    "P501213",
+    "P501238",
+    "P501261",
+    "P501696",
+    "P501785",
+    "P501855",
+    "P501970",
+    "P501971",
+    "P502144",
+    "P502159",
+    "P502342",
+    "P502345",
+    "P502346",
+    "P502347",
+    "P502348",
+    "P502349",
+    "P502350",
+    "P502351",
+    "P502352",
+    "P502353",
+    "P502354",
+    "P502355",
+    "P502356",
+    "P502357",
+    "P502358",
+    "P502359",
+    "P502360",
+    "P502361",
+    "P502395"
+  ],
+  "unmatched": [
+    "P501168",
+    "P501212",
+    "P501213",
+    "P501238",
+    "P501261",
+    "P501696",
+    "P501785",
+    "P501855",
+    "P501970",
+    "P501971",
+    "P502144",
+    "P502159",
+    "P502342",
+    "P502345",
+    "P502346",
+    "P502347",
+    "P502348",
+    "P502349",
+    "P502350",
+    "P502351",
+    "P502352",
+    "P502353",
+    "P502354",
+    "P502355",
+    "P502356",
+    "P502357",
+    "P502358",
+    "P502359",
+    "P502360",
+    "P502361",
+    "P502395"
+  ],
+  "replacements": 1350
+}

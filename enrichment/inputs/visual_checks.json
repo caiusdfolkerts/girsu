@@ -1,0 +1,42 @@
+[
+  {
+    "source_id": "P333949",
+    "url": "https://cdli.earth/dl/photo/P333949.jpg",
+    "date": "2026-12-26",
+    "sha256": "d84bb09c437c4fd6cd93b741c9325406586de542800b66655278c99c0a9a799d",
+    "ink": "1909.5.141",
+    "position": "left edge view",
+    "object": "SM 1909.05.141",
+    "observation": "The reverse has a conspicuous blank band above the final rows, consistent with the registered blank-space marker. The physical object is distinct from the cracked tablet photographed as P102671. Their two historical ePSD2 editions agree on 34 of 35 normalized lines, also the extent of agreement in the earlier AST CDLI volumes. Review the historical text assignment."
+  },
+  {
+    "source_id": "P102671",
+    "url": "https://cdli.earth/dl/photo/P102671.jpg",
+    "date": "2026-12-26",
+    "sha256": "3444068287b4ae6ed863e75d7414753fc0e44e8093dd5a91d5eef1c2dc1e47fa",
+    "ink": "1909.5.261",
+    "position": "edge between the two main views",
+    "object": "SM 1909.05.261",
+    "observation": "The upper central view shows a missing piece on the right, with a long diagonal crack across the lower half. Compare the differently shaped tablet with the separate inventory mark photographed as P333949. Both historical editions have been retained under their published P numbers."
+  },
+  {
+    "source_id": "P110019",
+    "ink": "A31810 / 143",
+    "position": "left edge and edge between the two main views",
+    "object": "OIM A31810",
+    "observation": "The two marks on the same object independently support HLC no. 143 on plate 18. The short ruled faces differ from the lengthy legal edition associated with this P number in ePSD2. Compare HLC no. 381 on plate 143 under P110250.",
+    "url": "https://cdli.earth/dl/photo/P110019.jpg",
+    "date": "2026-12-26",
+    "sha256": "71d4525c52f4e579e49c9c6022eacfab7edb96fcd3270ab11c7112850d16e87d"
+  },
+  {
+    "source_id": "P110250",
+    "ink": "A32035",
+    "position": "upper right of the lower main view",
+    "object": "OIM A32035",
+    "observation": "The lower view has a large blank area, a crack across it and extensive damage on the right. The opposite face is long and densely inscribed. Compare HLC no. 381 on plate 143 with the separate tablet P110019 marked A31810 and 143. The ink establishes the object number independently of the text.",
+    "url": "https://cdli.earth/dl/photo/P110250.jpg",
+    "date": "2026-12-26",
+    "sha256": "66d2ef8ea4a6c5bdaa0a926fb922be46eb7b0f981710daa81f73042c3615c662"
+  }
+]

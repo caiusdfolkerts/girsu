@@ -1,0 +1,18 @@
+{
+  "bdt_bibliography_sha256": "56ca38e4be892a77349ad0d948e81ed9cfcf33c264a9822c19f6e202eb09fdeb",
+  "bdt_entries": 2408,
+  "bdtns_works": 906,
+  "mcs_locators": 185,
+  "mcs_tablets": 178,
+  "methods": {
+    "article_index": 21,
+    "cos_works.tsv": 4,
+    "kyoto_entries": 12,
+    "museum_works.tsv": 157,
+    "reviewed_works.tsv": 307,
+    "unique_title_author_year": 317,
+    "work_reviews.tsv": 42
+  },
+  "missing": [],
+  "reviewed_unseen": []
+}

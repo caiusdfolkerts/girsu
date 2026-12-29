@@ -1,0 +1,851 @@
+{
+  "browse": {
+    "both": 14,
+    "inside": 27826,
+    "no_p_label": 704,
+    "only_outside": 1838
+  },
+  "endpoint": "https://cdli.utoronto.ca/sparql",
+  "outside_numbers": 1855,
+  "redirects_to_corpus": {
+    "P113197": "P121373",
+    "P117639": "P113798",
+    "P127441": "P127598",
+    "P128253": "P111790",
+    "P128256": "P111792",
+    "P142523": "P332631",
+    "P143069": "P121373",
+    "P202457": "P142607",
+    "P203792": "P203791",
+    "P205343": "P207853",
+    "P235792": "P135746",
+    "P248919": "P117152",
+    "P256586": "P121373",
+    "P256589": "P121373",
+    "P318550": "P463986",
+    "P330624": "P100876",
+    "P368466": "P248986",
+    "P424285": "P113553"
+  },
+  "requests": [
+    {
+      "date": "Sat, 26 Dec 2026 22:09:19 GMT",
+      "first": "P100179",
+      "last": "P216990",
+      "query_sha256": "ff0de9afb7d3ced5e20532ba9d47d360328bf4d510605b43fab38171fb07c3a6",
+      "response_sha256": "3fb0599d9ecd3cd207ec03bac3314122bb6564a19fd9041f422e40261ed215ad",
+      "subjects": 500,
+      "triples": 6534,
+      "type": "targets"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:09:26 GMT",
+      "first": "P216991",
+      "last": "P315631",
+      "query_sha256": "12dee000be196960e8d2d87fa05573a3c3670d2e259b4882310d5e28b09eb2d5",
+      "response_sha256": "bdacd05dc33f43db09782da5b28668241e4c250e8599e790715111f31cdde52b",
+      "subjects": 500,
+      "triples": 6502,
+      "type": "targets"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:09:33 GMT",
+      "first": "P315632",
+      "last": "P491805",
+      "query_sha256": "c758ccc3aaf7eea001aa2ed1685a1a0d25e3e87c9daf197849689a85b0acf78e",
+      "response_sha256": "1fda4e23c3d0ca5737e0d6142937bb7975ecd2054932e2d130dfd2343e7fc942",
+      "subjects": 500,
+      "triples": 5877,
+      "type": "targets"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:09:38 GMT",
+      "first": "P491806",
+      "last": "P517532",
+      "query_sha256": "747292ba79771ae581dfb37040f286fd6559dbd41080fcff844f6ae80f9080cc",
+      "response_sha256": "b562c87d4469afe18951bc21257300cf0cbe1f751fb8350304212a36fe66af40",
+      "subjects": 339,
+      "triples": 3960,
+      "type": "targets"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:09:44 GMT",
+      "first": "P100179#identifier/cdli",
+      "last": "P128256#identifier/cdli",
+      "query_sha256": "0bd485711afd95411c60e527935d80fad3c0c7349ebded9300d415cdf030b64d",
+      "response_sha256": "a1684dd04296059679e56a20cace20fa118920567bf48352ddf6b3e9a0917cab",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:09:51 GMT",
+      "first": "P128410#identifier/accession/1",
+      "last": "P213028#identifier/designation",
+      "query_sha256": "1f6a12076cceb3c599bc7a5eef029983ad419f052e76fab2b3a3ca58e06fc9ad",
+      "response_sha256": "8ea406187ec1d5107a35edaccf9eb1abb559a78f535e2eff6e08c66d700ba397",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:09:57 GMT",
+      "first": "P213028#identifier/museum/1",
+      "last": "P217727#identifier/designation",
+      "query_sha256": "599af73d0f41aff1b3d3ddcb165fc34a3597f6bbdd734f7cd0cf35319e94fcc6",
+      "response_sha256": "764d308ab0eb0f32127718398012e8b11fc9e4b18077d57bde230cbfe7910fd2",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:10:02 GMT",
+      "first": "P217727#identifier/museum/1",
+      "last": "P217930#identifier/designation",
+      "query_sha256": "c23201f6d57dc3891d877fa2fe31054b69b386cf1a1b62c15bdc6ff56efc77dc",
+      "response_sha256": "6cc9ea8a532da6d9ae6a585330fded2c0c87389350547095ad2a5d787f3adfed",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:10:09 GMT",
+      "first": "P217930#identifier/museum/1",
+      "last": "P315577#identifier/museum/1",
+      "query_sha256": "2dfb383aff23fb623f69ca6a56e55160302c42a6b5494b34e79a4bea3edaae6e",
+      "response_sha256": "25985e6af7cbe350df7031fb19e7a6de9c177d5765005246884244def0e7549d",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:10:14 GMT",
+      "first": "P315579#identifier/accession/1",
+      "last": "P316179#identifier/designation",
+      "query_sha256": "c5479b1e6932d41f917a5caa18a3f97921490305de28fae7fa30e9db549dc88f",
+      "response_sha256": "1eb37ca0fbb4018cccb3deba5642283cf9eff0f6b9906ccbda456a92ecc6f887",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:10:19 GMT",
+      "first": "P316179#identifier/museum/1",
+      "last": "P380916#identifier/cdli",
+      "query_sha256": "6f6db1af5ed4dbbe998abb594d8c79ac3d319efdedbdaacec68d9e15baee5af1",
+      "response_sha256": "d3d39f4d0dbf7408d4701c2c79b69a500d196af554b0d4e4fa6a5b6df3d61433",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:10:27 GMT",
+      "first": "P380916#identifier/designation",
+      "last": "P469928#identifier/museum/1",
+      "query_sha256": "46413d133f0b3d8fa1f46a8b58b60914ca05ca82f340d5fba9989a90349594c7",
+      "response_sha256": "2257c79fbd464fd26cde65049e9cf3a376cb9771e6a74099fdd3062650d809da",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:10:32 GMT",
+      "first": "P469930#identifier/cdli",
+      "last": "P492727#identifier/designation",
+      "query_sha256": "3f4d148fda7e0ef6660e78fa31475dc04a3d4c9cb6d36ddb5a2ddffc91033699",
+      "response_sha256": "521b938bda17a7d613766d1e7d6f3dc9ef632bb8bb8371d67cf64f67d8b34407",
+      "subjects": 600,
+      "triples": 1800,
+      "type": "target_identifiers"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 22:10:37 GMT",
+      "first": "P492727#identifier/museum/1",
+      "last": "P517532#identifier/museum/1",
+      "query_sha256": "f38165dec98d985e6b0a7187c6a226ebf0a67aee495536c79c3f141633682a99",
+      "response_sha256": "4dc74bd33212d0713a95d44eb4b24115d26fb61e366c0f06f1ccca0ac32ba1c8",
+      "subjects": 466,
+      "triples": 1398,
+      "type": "target_identifiers"
+    }
+  ],
+  "retained": {
+    "P113197": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P113197"
+      },
+      "rdf_entity": "https://cdli.network/entity/P113197",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 21:28:32 GMT",
+        "location": "https://cdli.earth/artifacts/121373",
+        "source_id": "P113197",
+        "status": 302,
+        "target": "P121373",
+        "url": "https://cdli.earth/artifacts/113197"
+      },
+      "url": "https://cdli.earth/artifacts/113197"
+    },
+    "P117639": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P117639"
+      },
+      "rdf_entity": "https://cdli.network/entity/P117639",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 20:36:51 GMT",
+        "location": "https://cdli.earth/artifacts/113798",
+        "source_id": "P117639",
+        "status": 302,
+        "target": "P113798",
+        "url": "https://cdli.earth/artifacts/117639"
+      },
+      "url": "https://cdli.earth/artifacts/117639"
+    },
+    "P127441": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P127441"
+      },
+      "rdf_entity": "https://cdli.network/entity/P127441",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 21:33:42 GMT",
+        "location": "https://cdli.earth/artifacts/127598",
+        "source_id": "P127441",
+        "status": 302,
+        "target": "P127598",
+        "url": "https://cdli.earth/artifacts/127441"
+      },
+      "url": "https://cdli.earth/artifacts/127441"
+    },
+    "P128253": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P128253"
+      },
+      "rdf_entity": "https://cdli.network/entity/P128253",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 22:17:06 GMT",
+        "location": "https://cdli.earth/artifacts/111790",
+        "source_id": "P128253",
+        "status": 302,
+        "target": "P111790",
+        "url": "https://cdli.earth/artifacts/128253"
+      },
+      "url": "https://cdli.earth/artifacts/128253"
+    },
+    "P128256": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P128256"
+      },
+      "rdf_entity": "https://cdli.network/entity/P128256",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 22:23:18 GMT",
+        "location": "https://cdli.earth/artifacts/111792",
+        "source_id": "P128256",
+        "status": 302,
+        "target": "P111792",
+        "url": "https://cdli.earth/artifacts/128256"
+      },
+      "url": "https://cdli.earth/artifacts/128256"
+    },
+    "P142523": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P142523"
+      },
+      "rdf_entity": "https://cdli.network/entity/P142523",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 22:29:30 GMT",
+        "location": "https://cdli.earth/artifacts/332631",
+        "source_id": "P142523",
+        "status": 302,
+        "target": "P332631",
+        "url": "https://cdli.earth/artifacts/142523"
+      },
+      "url": "https://cdli.earth/artifacts/142523"
+    },
+    "P143069": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P143069"
+      },
+      "rdf_entity": "https://cdli.network/entity/P143069",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 21:54:22 GMT",
+        "location": "https://cdli.earth/artifacts/121373",
+        "source_id": "P143069",
+        "status": 302,
+        "target": "P121373",
+        "url": "https://cdli.earth/artifacts/143069"
+      },
+      "url": "https://cdli.earth/artifacts/143069"
+    },
+    "P202457": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P202457"
+      },
+      "rdf_entity": "https://cdli.network/entity/P202457",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 22:34:40 GMT",
+        "location": "https://cdli.earth/artifacts/142607",
+        "source_id": "P202457",
+        "status": 302,
+        "target": "P142607",
+        "url": "https://cdli.earth/artifacts/202457"
+      },
+      "url": "https://cdli.earth/artifacts/202457"
+    },
+    "P203792": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P203792"
+      },
+      "rdf_entity": "https://cdli.network/entity/P203792",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 22:39:50 GMT",
+        "location": "https://cdli.earth/artifacts/203791",
+        "source_id": "P203792",
+        "status": 302,
+        "target": "P203791",
+        "url": "https://cdli.earth/artifacts/203792"
+      },
+      "url": "https://cdli.earth/artifacts/203792"
+    },
+    "P205343": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P205343"
+      },
+      "rdf_entity": "https://cdli.network/entity/P205343",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 22:50:10 GMT",
+        "location": "https://cdli.earth/artifacts/207853",
+        "source_id": "P205343",
+        "status": 302,
+        "target": "P207853",
+        "url": "https://cdli.earth/artifacts/205343"
+      },
+      "url": "https://cdli.earth/artifacts/205343"
+    },
+    "P235792": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P235792"
+      },
+      "rdf_entity": "https://cdli.network/entity/P235792",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 23:25:08 GMT",
+        "location": "https://cdli.earth/artifacts/135746",
+        "source_id": "P235792",
+        "status": 302,
+        "target": "P135746",
+        "url": "https://cdli.earth/artifacts/235792"
+      },
+      "url": "https://cdli.earth/artifacts/235792"
+    },
+    "P248919": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P248919"
+      },
+      "rdf_entity": "https://cdli.network/entity/P248919",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 23:30:18 GMT",
+        "location": "https://cdli.earth/artifacts/117152",
+        "source_id": "P248919",
+        "status": 302,
+        "target": "P117152",
+        "url": "https://cdli.earth/artifacts/248919"
+      },
+      "url": "https://cdli.earth/artifacts/248919"
+    },
+    "P256586": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P256586"
+      },
+      "rdf_entity": "https://cdli.network/entity/P256586",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 23:35:28 GMT",
+        "location": "https://cdli.earth/artifacts/121373",
+        "source_id": "P256586",
+        "status": 302,
+        "target": "P121373",
+        "url": "https://cdli.earth/artifacts/256586"
+      },
+      "url": "https://cdli.earth/artifacts/256586"
+    },
+    "P256589": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P256589"
+      },
+      "rdf_entity": "https://cdli.network/entity/P256589",
+      "record_check": {
+        "date": "Sat, 26 Dec 2026 22:15:02 GMT",
+        "location": "https://cdli.earth/artifacts/121373",
+        "source_id": "P256589",
+        "status": 302,
+        "target": "P121373",
+        "url": "https://cdli.earth/artifacts/256589"
+      },
+      "url": "https://cdli.earth/artifacts/256589"
+    },
+    "P272763": {
+      "collection_ids": [
+        330
+      ],
+      "designation": "MRAH O.0345",
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P272763",
+        "designation": "MRAH O.0345",
+        "museum/1": "MRAH O.0345"
+      },
+      "rdf_entity": "https://cdli.network/entity/P272763",
+      "url": "https://cdli.earth/artifacts/272763"
+    },
+    "P273504": {
+      "designation": "Hebenstreit 028",
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P273504",
+        "designation": "Hebenstreit 028",
+        "museum/1": "Hebenstreit 028"
+      },
+      "rdf_entity": "https://cdli.network/entity/P273504",
+      "url": "https://cdli.earth/artifacts/273504"
+    },
+    "P315940": {
+      "collection_ids": [
+        868
+      ],
+      "designation": "BM 014377bis",
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "accession/1": "1896-04-06, 0075bis",
+        "cdli": "P315940",
+        "designation": "BM 014377bis",
+        "museum/1": "BM 014377bis"
+      },
+      "rdf_entity": "https://cdli.network/entity/P315940",
+      "url": "https://cdli.earth/artifacts/315940"
+    },
+    "P318550": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P318550"
+      },
+      "rdf_entity": "https://cdli.network/entity/P318550",
+      "record_check": {
+        "date": "Sun, 27 Dec 2026 00:37:29 GMT",
+        "location": "https://cdli.earth/artifacts/463986",
+        "source_id": "P318550",
+        "status": 302,
+        "target": "P463986",
+        "url": "https://cdli.earth/artifacts/318550"
+      },
+      "url": "https://cdli.earth/artifacts/318550"
+    },
+    "P330624": {
+      "rdf_entity": "https://cdli.network/entity/P330624",
+      "record_check": {
+        "date": "Sun, 27 Dec 2026 00:42:39 GMT",
+        "location": "https://cdli.earth/artifacts/100876",
+        "source_id": "P330624",
+        "status": 302,
+        "target": "P100876",
+        "url": "https://cdli.earth/artifacts/330624"
+      },
+      "url": "https://cdli.earth/artifacts/330624"
+    },
+    "P368466": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P368466"
+      },
+      "rdf_entity": "https://cdli.network/entity/P368466",
+      "record_check": {
+        "date": "Sun, 27 Dec 2026 00:47:49 GMT",
+        "location": "https://cdli.earth/artifacts/248986",
+        "source_id": "P368466",
+        "status": 302,
+        "target": "P248986",
+        "url": "https://cdli.earth/artifacts/368466"
+      },
+      "url": "https://cdli.earth/artifacts/368466"
+    },
+    "P424285": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P424285"
+      },
+      "rdf_entity": "https://cdli.network/entity/P424285",
+      "record_check": {
+        "date": "Sun, 27 Dec 2026 00:58:09 GMT",
+        "location": "https://cdli.earth/artifacts/113553",
+        "source_id": "P424285",
+        "status": 302,
+        "target": "P113553",
+        "url": "https://cdli.earth/artifacts/424285"
+      },
+      "url": "https://cdli.earth/artifacts/424285"
+    },
+    "P480068": {
+      "collection_ids": [
+        20
+      ],
+      "designation": "Akkadica 135/1, 080-082 04",
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P480068",
+        "designation": "Akkadica 135/1, 080-082 04",
+        "museum/1": "Objet-Mandel-99"
+      },
+      "impressions": [
+        "P480068#impression/623485"
+      ],
+      "rdf_entity": "https://cdli.network/entity/P480068",
+      "url": "https://cdli.earth/artifacts/480068"
+    },
+    "P491648": {
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P491648"
+      },
+      "rdf_entity": "https://cdli.network/entity/P491648",
+      "record_check": {
+        "date": "Sun, 27 Dec 2026 01:03:19 GMT",
+        "location": "https://cdli.earth/",
+        "source_id": "P491648",
+        "status": 302,
+        "url": "https://cdli.earth/artifacts/491648"
+      },
+      "url": "https://cdli.earth/artifacts/491648"
+    },
+    "P491804": {
+      "collection_ids": [
+        647
+      ],
+      "designation": "AO 00433 unpublished unassigned ?",
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P491804",
+        "designation": "AO 00433 unpublished unassigned ?",
+        "museum/1": "AO 00433"
+      },
+      "rdf_entity": "https://cdli.network/entity/P491804",
+      "url": "https://cdli.earth/artifacts/491804"
+    },
+    "P491805": {
+      "collection_ids": [
+        647
+      ],
+      "designation": "AO 00440 unpublished unassigned ?",
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P491805",
+        "designation": "AO 00440 unpublished unassigned ?",
+        "museum/1": "AO 00440"
+      },
+      "rdf_entity": "https://cdli.network/entity/P491805",
+      "url": "https://cdli.earth/artifacts/491805"
+    },
+    "P492075": {
+      "collection_ids": [
+        647
+      ],
+      "designation": "AO 03649 unpublished unassigned ?",
+      "entity_type": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+      "identifiers": {
+        "cdli": "P492075",
+        "designation": "AO 03649 unpublished unassigned ?",
+        "museum/1": "AO 03649"
+      },
+      "rdf_entity": "https://cdli.network/entity/P492075",
+      "url": "https://cdli.earth/artifacts/492075"
+    },
+    "P492213": {
+      "rdf_entity": "https://cdli.network/entity/P492213",
+      "record_check": {
+        "date": "Sun, 27 Dec 2026 01:08:29 GMT",
+        "source_id": "P492213",
+        "status": 404,
+        "url": "https://cdli.earth/artifacts/492213"
+      },
+      "url": "https://cdli.earth/artifacts/492213"
+    }
+  },
+  "with_label": 1819,
+  "without_label": {
+    "P113197": {
+      "date": "Sat, 26 Dec 2026 21:28:32 GMT",
+      "location": "https://cdli.earth/artifacts/121373",
+      "source_id": "P113197",
+      "status": 302,
+      "target": "P121373",
+      "url": "https://cdli.earth/artifacts/113197"
+    },
+    "P117639": {
+      "date": "Sat, 26 Dec 2026 20:36:51 GMT",
+      "location": "https://cdli.earth/artifacts/113798",
+      "source_id": "P117639",
+      "status": 302,
+      "target": "P113798",
+      "url": "https://cdli.earth/artifacts/117639"
+    },
+    "P127441": {
+      "date": "Sat, 26 Dec 2026 21:33:42 GMT",
+      "location": "https://cdli.earth/artifacts/127598",
+      "source_id": "P127441",
+      "status": 302,
+      "target": "P127598",
+      "url": "https://cdli.earth/artifacts/127441"
+    },
+    "P128253": {
+      "date": "Sat, 26 Dec 2026 22:17:06 GMT",
+      "location": "https://cdli.earth/artifacts/111790",
+      "source_id": "P128253",
+      "status": 302,
+      "target": "P111790",
+      "url": "https://cdli.earth/artifacts/128253"
+    },
+    "P128256": {
+      "date": "Sat, 26 Dec 2026 22:23:18 GMT",
+      "location": "https://cdli.earth/artifacts/111792",
+      "source_id": "P128256",
+      "status": 302,
+      "target": "P111792",
+      "url": "https://cdli.earth/artifacts/128256"
+    },
+    "P142523": {
+      "date": "Sat, 26 Dec 2026 22:29:30 GMT",
+      "location": "https://cdli.earth/artifacts/332631",
+      "source_id": "P142523",
+      "status": 302,
+      "target": "P332631",
+      "url": "https://cdli.earth/artifacts/142523"
+    },
+    "P143069": {
+      "date": "Sat, 26 Dec 2026 21:54:22 GMT",
+      "location": "https://cdli.earth/artifacts/121373",
+      "source_id": "P143069",
+      "status": 302,
+      "target": "P121373",
+      "url": "https://cdli.earth/artifacts/143069"
+    },
+    "P202457": {
+      "date": "Sat, 26 Dec 2026 22:34:40 GMT",
+      "location": "https://cdli.earth/artifacts/142607",
+      "source_id": "P202457",
+      "status": 302,
+      "target": "P142607",
+      "url": "https://cdli.earth/artifacts/202457"
+    },
+    "P203792": {
+      "date": "Sat, 26 Dec 2026 22:39:50 GMT",
+      "location": "https://cdli.earth/artifacts/203791",
+      "source_id": "P203792",
+      "status": 302,
+      "target": "P203791",
+      "url": "https://cdli.earth/artifacts/203792"
+    },
+    "P204714": {
+      "date": "Sat, 26 Dec 2026 22:45:00 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P204714",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/204714"
+    },
+    "P205343": {
+      "date": "Sat, 26 Dec 2026 22:50:10 GMT",
+      "location": "https://cdli.earth/artifacts/207853",
+      "source_id": "P205343",
+      "status": 302,
+      "target": "P207853",
+      "url": "https://cdli.earth/artifacts/205343"
+    },
+    "P206265": {
+      "date": "Sat, 26 Dec 2026 22:55:20 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P206265",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/206265"
+    },
+    "P209926": {
+      "date": "Sat, 26 Dec 2026 23:00:30 GMT",
+      "source_id": "P209926",
+      "status": 404,
+      "url": "https://cdli.earth/artifacts/209926"
+    },
+    "P209943": {
+      "date": "Sat, 26 Dec 2026 23:06:11 GMT",
+      "source_id": "P209943",
+      "status": 404,
+      "url": "https://cdli.earth/artifacts/209943"
+    },
+    "P235792": {
+      "date": "Sat, 26 Dec 2026 23:25:08 GMT",
+      "location": "https://cdli.earth/artifacts/135746",
+      "source_id": "P235792",
+      "status": 302,
+      "target": "P135746",
+      "url": "https://cdli.earth/artifacts/235792"
+    },
+    "P248919": {
+      "date": "Sat, 26 Dec 2026 23:30:18 GMT",
+      "location": "https://cdli.earth/artifacts/117152",
+      "source_id": "P248919",
+      "status": 302,
+      "target": "P117152",
+      "url": "https://cdli.earth/artifacts/248919"
+    },
+    "P256586": {
+      "date": "Sat, 26 Dec 2026 23:35:28 GMT",
+      "location": "https://cdli.earth/artifacts/121373",
+      "source_id": "P256586",
+      "status": 302,
+      "target": "P121373",
+      "url": "https://cdli.earth/artifacts/256586"
+    },
+    "P256589": {
+      "date": "Sat, 26 Dec 2026 22:15:02 GMT",
+      "location": "https://cdli.earth/artifacts/121373",
+      "source_id": "P256589",
+      "status": 302,
+      "target": "P121373",
+      "url": "https://cdli.earth/artifacts/256589"
+    },
+    "P315538": {
+      "date": "Sat, 26 Dec 2026 23:40:38 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P315538",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/315538"
+    },
+    "P315554": {
+      "date": "Sat, 26 Dec 2026 23:45:48 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P315554",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/315554"
+    },
+    "P315555": {
+      "date": "Sat, 26 Dec 2026 23:50:58 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P315555",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/315555"
+    },
+    "P315566": {
+      "date": "Sat, 26 Dec 2026 23:56:08 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P315566",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/315566"
+    },
+    "P315573": {
+      "date": "Sun, 27 Dec 2026 00:01:18 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P315573",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/315573"
+    },
+    "P315591": {
+      "date": "Sun, 27 Dec 2026 00:06:28 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P315591",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/315591"
+    },
+    "P315623": {
+      "date": "Sun, 27 Dec 2026 00:11:38 GMT",
+      "source_id": "P315623",
+      "status": 404,
+      "url": "https://cdli.earth/artifacts/315623"
+    },
+    "P315640": {
+      "date": "Sun, 27 Dec 2026 00:16:48 GMT",
+      "source_id": "P315640",
+      "status": 404,
+      "url": "https://cdli.earth/artifacts/315640"
+    },
+    "P316265": {
+      "date": "Sun, 27 Dec 2026 00:21:58 GMT",
+      "location": "https://cdli.earth/artifacts/316264",
+      "source_id": "P316265",
+      "status": 302,
+      "target": "P316264",
+      "url": "https://cdli.earth/artifacts/316265"
+    },
+    "P316798": {
+      "date": "Sun, 27 Dec 2026 00:27:08 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P316798",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/316798"
+    },
+    "P317435": {
+      "date": "Sun, 27 Dec 2026 00:32:19 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P317435",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/317435"
+    },
+    "P318550": {
+      "date": "Sun, 27 Dec 2026 00:37:29 GMT",
+      "location": "https://cdli.earth/artifacts/463986",
+      "source_id": "P318550",
+      "status": 302,
+      "target": "P463986",
+      "url": "https://cdli.earth/artifacts/318550"
+    },
+    "P330624": {
+      "date": "Sun, 27 Dec 2026 00:42:39 GMT",
+      "location": "https://cdli.earth/artifacts/100876",
+      "source_id": "P330624",
+      "status": 302,
+      "target": "P100876",
+      "url": "https://cdli.earth/artifacts/330624"
+    },
+    "P368466": {
+      "date": "Sun, 27 Dec 2026 00:47:49 GMT",
+      "location": "https://cdli.earth/artifacts/248986",
+      "source_id": "P368466",
+      "status": 302,
+      "target": "P248986",
+      "url": "https://cdli.earth/artifacts/368466"
+    },
+    "P381107": {
+      "date": "Sun, 27 Dec 2026 00:52:59 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P381107",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/381107"
+    },
+    "P424285": {
+      "date": "Sun, 27 Dec 2026 00:58:09 GMT",
+      "location": "https://cdli.earth/artifacts/113553",
+      "source_id": "P424285",
+      "status": 302,
+      "target": "P113553",
+      "url": "https://cdli.earth/artifacts/424285"
+    },
+    "P491648": {
+      "date": "Sun, 27 Dec 2026 01:03:19 GMT",
+      "location": "https://cdli.earth/",
+      "source_id": "P491648",
+      "status": 302,
+      "url": "https://cdli.earth/artifacts/491648"
+    },
+    "P492213": {
+      "date": "Sun, 27 Dec 2026 01:08:29 GMT",
+      "source_id": "P492213",
+      "status": 404,
+      "url": "https://cdli.earth/artifacts/492213"
+    }
+  }
+}

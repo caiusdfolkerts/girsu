@@ -1,0 +1,196 @@
+{
+  "receipts": [
+    {
+      "date": "2026-12-28",
+      "length": "3711806",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/CDLI_imagenes/CDLI_imagenes_001/U000349_3.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "415865",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/CDLI_imagenes/CDLI_imagenes_003/U044948_1.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "59799",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/CDLI_imagenes/CDLI_imagenes_007/U167890_2.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "665055",
+      "method": "HEAD",
+      "mime": "image/gif",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/CDLI_imagenes/CDLI_imagenes_010/U026745_1.gif"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "469585",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/CDLI_imagenes/CDLI_imagenes_040/U028614_2.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "2953223",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/CDLI_imagenes/CDLI_imagenes_041/U195293_2.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "146270",
+      "method": "HEAD",
+      "mime": "image/gif",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_001/U000023_1.gif"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "26696",
+      "method": "HEAD",
+      "mime": "image/gif",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_007/U022381_1.gif"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "100868",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_020/U013832_1.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "110384",
+      "method": "HEAD",
+      "mime": "image/gif",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_021/U029201_1.gif"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "708846",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_022/U000893_4.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "83092",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_022/U158686_1.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "42033",
+      "method": "HEAD",
+      "mime": "image/gif",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_027/U028614_1.gif"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "654518",
+      "method": "HEAD",
+      "mime": "image/gif",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_028/U167435_1.gif"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "886163",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_058/U063189_1.JPG"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "168376",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_062/U018341_1.jpeg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "18515",
+      "method": "HEAD",
+      "mime": "image/gif",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_070/U003986_3.gif"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "38486",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_077/U034618_2.jpeg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "455188",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_078/U195290_1.JPG"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "311575",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_097/U013880_3.JPG"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "1100756",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_098/U211019_1.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "100045",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_100/U028709_3.JPG"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "223091",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_201/U024608_3.jpg"
+    },
+    {
+      "date": "2026-12-28",
+      "length": "461108",
+      "method": "HEAD",
+      "mime": "image/jpeg",
+      "status": 200,
+      "url": "https://bdtns.cesga.es/UR3_imagenes/imagenes/imagenes_210/U043321_1.jpg"
+    }
+  ]
+}

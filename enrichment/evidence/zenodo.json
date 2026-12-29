@@ -1,0 +1,236 @@
+{
+  "18064759": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.18064758",
+    "date": "2025-12-29",
+    "doi": "10.5281/zenodo.18064759",
+    "file": "Number of Children per Conscripted or Enslaved Adult in Ur III Umma Inspections and Similar Texts.csv",
+    "file_url": "https://zenodo.org/api/records/18064759/files/Number%20of%20Children%20per%20Conscripted%20or%20Enslaved%20Adult%20in%20Ur%20III%20Umma%20Inspections%20and%20Similar%20Texts.csv/content",
+    "matches": 0,
+    "objects": 0,
+    "repository_checksum": "md5:45f182397c7f2ef7487e276c1eb21ce0",
+    "rights": "cc-by-4.0",
+    "rows": 1511,
+    "sha256": "54e143d753b89c0ef6256fcd8c969549f6bb923f9809a1db0f5c01d5e63026b9",
+    "title": "Number of Children per Conscripted or Enslaved Adult in Ur III Umma Inspections and Similar Texts",
+    "url": "https://zenodo.org/records/18064759"
+  },
+  "18166221": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.18166220",
+    "date": "2026-01-06",
+    "doi": "10.5281/zenodo.18166221",
+    "file": "Donated Male Individuals in Ur III Umma Texts according to Order.csv",
+    "file_url": "https://zenodo.org/api/records/18166221/files/Donated%20Male%20Individuals%20in%20Ur%20III%20Umma%20Texts%20according%20to%20Order.csv/content",
+    "matches": 0,
+    "objects": 0,
+    "repository_checksum": "md5:f1ef0625868bd0aa243c488594f20f6a",
+    "rights": "cc-by-4.0",
+    "rows": 178,
+    "sha256": "8ee1b31e5562a7701e49dbf356e1a9f8400cd804d666562ae4d1b039d3b7acf4",
+    "title": "Donated Male Individuals in Ur III Umma Texts according to Order",
+    "url": "https://zenodo.org/records/18166221"
+  },
+  "18281279": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.18281278",
+    "date": "2026-01-19",
+    "doi": "10.5281/zenodo.18281279",
+    "file": "Half-time (½c) and Full-time (AŠc) Conscription Rates of Citizen and UN-il2 Men according to Occupation in Ur III Umma Texts.csv",
+    "file_url": "https://zenodo.org/api/records/18281279/files/Half-time%20(%C2%BDc)%20and%20Full-time%20(AS%CC%8Cc)%20Conscription%20Rates%20of%20Citizen%20and%20UN-il2%20Men%20according%20to%20Occupation%20in%20Ur%20III%20Umma%20Texts.csv/content",
+    "matches": 0,
+    "objects": 0,
+    "repository_checksum": "md5:7c7d51ead10c019094ede0a8de93bfde",
+    "rights": "cc-by-4.0",
+    "rows": 643,
+    "sha256": "db39df201ca7f84b381e7c11d4b3df093a2060fe9753b99ab351933331c0a7eb",
+    "title": "Half-time (½c) and Full-time (AŠc) Conscription Rates of Citizen and UN-il2 Men according to Occupation in Ur III Umma Texts",
+    "url": "https://zenodo.org/records/18281279"
+  },
+  "18386403": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.18386402",
+    "date": "2026-01-27",
+    "doi": "10.5281/zenodo.18386403",
+    "file": "Selected Multiply Attested Male Citizens in Ur III Umma Texts.csv",
+    "file_url": "https://zenodo.org/api/records/18386403/files/Selected%20Multiply%20Attested%20Male%20Citizens%20in%20Ur%20III%20Umma%20Texts.csv/content",
+    "matches": 0,
+    "objects": 0,
+    "repository_checksum": "md5:a8a5154ce3f49959ad0824c127ba821b",
+    "rights": "cc-by-4.0",
+    "rows": 776,
+    "sha256": "e20c484c3d950adbf85b694d497cceb02eacb511f8b14d427c8e44c6e76d8c85",
+    "title": "Selected Multiply Attested Male Citizens in Ur III Umma Texts",
+    "url": "https://zenodo.org/records/18386403"
+  },
+  "21459229": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.21459228",
+    "date": "2026-07-20",
+    "doi": "10.5281/zenodo.21459229",
+    "file": "Pottorf, A (2026) Ur III Text Collations and Edits.csv",
+    "file_url": "https://zenodo.org/api/records/21459229/files/Pottorf,%20A%20(2026)%20Ur%20III%20Text%20Collations%20and%20Edits.csv/content",
+    "matches": 60,
+    "objects": 17,
+    "repository_checksum": "md5:d5d2246c85438a95b170a360d398945b",
+    "rights": "cc-by-4.0",
+    "rows": 353,
+    "sha256": "ef243e073b594a62763da86ca533c30c2a6ded1b13bdd0eadedc6ed159764554",
+    "title": "Ur III Text Collations and Edits",
+    "url": "https://zenodo.org/records/21459229"
+  },
+  "23112104": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.21459228",
+    "date": "2026-10-03",
+    "doi": "10.5281/zenodo.23112104",
+    "file": "Pottorf, A (2026) Ur III Text Collations and Edits (V2).csv",
+    "file_url": "https://zenodo.org/api/records/23112104/files/Pottorf,%20A%20(2026)%20Ur%20III%20Text%20Collations%20and%20Edits%20(V2).csv/content",
+    "matches": 241,
+    "objects": 55,
+    "repository_checksum": "md5:264160dd11923d1bc4c292b23788d0d4",
+    "rights": "cc-by-4.0",
+    "rows": 874,
+    "sha256": "0a1ef020d77849ab0f3e8d94efc9f986fb8cd0df025ec6795bd7da68de4439a2",
+    "title": "Ur III Text Collations and Edits",
+    "url": "https://zenodo.org/records/23112104"
+  },
+  "23160062": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.23160061",
+    "date": "2026-10-05",
+    "doi": "10.5281/zenodo.23160062",
+    "file": "Selected Multiply Attested Male UN-il2 in Ur III Umma Texts.csv",
+    "file_url": "https://zenodo.org/api/records/23160062/files/Selected%20Multiply%20Attested%20Male%20UN-il2%20in%20Ur%20III%20Umma%20Texts.csv/content",
+    "matches": 0,
+    "objects": 0,
+    "repository_checksum": "md5:7efbf5c919480b7544ac8a9d24d95d45",
+    "rights": "cc-by-4.0",
+    "rows": 1147,
+    "sha256": "ec40225810473ccb1eefa17ba770aac08925d7ada8be0ea4e863f81e9a6a549c",
+    "title": "Selected Multiply Attested Male UN-il2 in Ur III Umma Texts",
+    "url": "https://zenodo.org/records/23160062"
+  },
+  "23675084": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.21459228",
+    "date": "2026-10-26",
+    "doi": "10.5281/zenodo.23675084",
+    "file": "Pottorf, A (2026) Ur III Text Collations and Edits (V3).csv",
+    "file_url": "https://zenodo.org/api/records/23675084/files/Pottorf,%20A%20(2026)%20Ur%20III%20Text%20Collations%20and%20Edits%20(V3).csv/content",
+    "matches": 321,
+    "objects": 66,
+    "repository_checksum": "md5:c80719b59e1d3d9c8244a44a567af598",
+    "rights": "cc-by-4.0",
+    "rows": 962,
+    "sha256": "22d55ee3f925499d2d46c51e71c96036f7ebde23be5b3489d0968d6cd29759fc",
+    "title": "Ur III Text Collations and Edits",
+    "url": "https://zenodo.org/records/23675084"
+  },
+  "24505308": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.17822859",
+    "date": "2026-11-24",
+    "doi": "10.5281/zenodo.24505308",
+    "file": "Pottorf, A (2026) Data of Enslaved People in Ur III Texts (V6).csv",
+    "file_url": "https://zenodo.org/api/records/24505308/files/Pottorf,%20A%20(2026)%20Data%20of%20Enslaved%20People%20in%20Ur%20III%20Texts%20(V6).csv/content",
+    "matches": 70,
+    "objects": 46,
+    "repository_checksum": "md5:5bf2dbc9a08066f46f500957a69cca4e",
+    "rights": "cc-by-4.0",
+    "rows": 220,
+    "sha256": "b3268f5c9829cd24709d17e8b4a1c81557a44f57ed50045ce23e7abfac3be9a1",
+    "title": "Data of Enslaved People in Ur III Texts",
+    "url": "https://zenodo.org/records/24505308"
+  },
+  "24613401": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.21459228",
+    "date": "2026-11-28",
+    "doi": "10.5281/zenodo.24613401",
+    "file": "Pottorf, A (2026) Ur III Text Collations and Edits (V4).csv",
+    "file_url": "https://zenodo.org/api/records/24613401/files/Pottorf,%20A%20(2026)%20Ur%20III%20Text%20Collations%20and%20Edits%20(V4).csv/content",
+    "matches": 332,
+    "objects": 75,
+    "repository_checksum": "md5:b02eda7e14239afe2f80a351c483a741",
+    "rights": "cc-by-4.0",
+    "rows": 1003,
+    "sha256": "25b22e89058297118d9b5d43e16c14542507722bbaa3c25d5dba656897f39c03",
+    "title": "Ur III Text Collations and Edits",
+    "url": "https://zenodo.org/records/24613401"
+  },
+  "24662720": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.17563925",
+    "date": "2026-11-29",
+    "doi": "10.5281/zenodo.24662720",
+    "file": "Pottorf, A (2026) Housing Data in Ur III Texts (V2).csv",
+    "file_url": "https://zenodo.org/api/records/24662720/files/Pottorf,%20A%20(2026)%20Housing%20Data%20in%20Ur%20III%20Texts%20(V2).csv/content",
+    "matches": 19,
+    "objects": 10,
+    "repository_checksum": "md5:60376e62e2197ad41d6a79797463f252",
+    "rights": "cc-by-4.0",
+    "rows": 179,
+    "sha256": "2b8bdfce37c2a70c543f7407e56bb1aaf8ef997c7278fef32c9a3c14408babda",
+    "title": "Housing Data in Ur III Texts",
+    "url": "https://zenodo.org/records/24662720"
+  },
+  "24702380": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.17517680",
+    "date": "2026-12-01",
+    "doi": "10.5281/zenodo.24702380",
+    "file": "Subsistence- and Tenant-Land Data in Ur III Umma Texts (V3).csv",
+    "file_url": "https://zenodo.org/api/records/24702380/files/Subsistence-%20and%20Tenant-Land%20Data%20in%20Ur%20III%20Umma%20Texts%20(V3).csv/content",
+    "matches": 0,
+    "objects": 0,
+    "repository_checksum": "md5:a5c71806b8945a919c1fee07b674aca4",
+    "rights": "cc-by-4.0",
+    "rows": 1319,
+    "sha256": "9d2ff5f5a3a59b0d718a9d13f42b4356ad16ac4b68ef7bc0062d3abf46a07c41",
+    "title": "Subsistence- and Tenant-Land Data in Ur III Umma Texts",
+    "url": "https://zenodo.org/records/24702380"
+  },
+  "24763410": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "concept_doi": "10.5281/zenodo.18234355",
+    "date": "2026-12-02",
+    "doi": "10.5281/zenodo.24763410",
+    "file": "Allotments according to Age-Bracket Notations for Conscripted Male Citizens and UN-il2 in Ur III Umma Texts (V2).csv",
+    "file_url": "https://zenodo.org/api/records/24763410/files/Allotments%20according%20to%20Age-Bracket%20Notations%20for%20Conscripted%20Male%20Citizens%20and%20UN-il2%20in%20Ur%20III%20Umma%20Texts%20(V2).csv/content",
+    "matches": 0,
+    "objects": 0,
+    "repository_checksum": "md5:2ccb4c74257e5f498aa462751b99d35a",
+    "rights": "cc-by-4.0",
+    "rows": 1896,
+    "sha256": "86a69b6e7cffe0c2772379b1be55ac250339485f7bd4115a113901cc0a582db9",
+    "title": "Allotments according to Age-Bracket Notations for Conscripted Male Citizens and UN-il2 in Ur III Umma Texts",
+    "url": "https://zenodo.org/records/24763410"
+  }
+}

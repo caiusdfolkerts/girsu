@@ -1,0 +1,43 @@
+key	target	relation	basis
+bdtns:B000349	bdtns:B007653	reviews	Sollberger names Falkenstein’s Die neusumerischen Gerichtsurkunden I–III (1956–57). Part I is the 1956 introduction and systematic account.
+bdtns:B000349	bdtns:B000332	reviews	Sollberger names Falkenstein’s Die neusumerischen Gerichtsurkunden I–III (1956–57). Part II is the 1956 transliteration, translation and commentary.
+bdtns:B000349	badw:009605842	reviews	Sollberger names Falkenstein’s Die neusumerischen Gerichtsurkunden I–III (1956–57). BAdW 009605842 and CDLI 1788900 identify volume III as Nachträge und Berichtigungen, Indizes und Kopien (1957).
+bdtns:B000438	bdtns:B000421	reviews	Lambert names Pettinato’s Texte zur Verwaltung der Landwirtschaft in der Ur-III Zeit, Analecta Orientalia 45 (1969).
+bdtns:B001142	bdtns:B000893	reviews	Sallaberger names Ozaki’s Keilschrifttexte aus japanischen Sammlungen, Santag 7 (2002).
+bdtns:B001170	bdtns:B000814	reviews	Molina names Lafont and Yıldız’s Tablettes cunéiformes de Tello au Musée d’Istanbul, volume II (TCTI 2).
+bdtns:B001179	bdtns:B000773	reviews	Sallaberger names Watson’s Birmingham City Museum catalogue II, Neo-Sumerian Texts from Umma and Other Sites (1993). Horowitz contributed copies.
+bdtns:B001250	bdtns:B000678	reviews	Heimpel names Yıldız and Gomi’s Puzriš-Dagan texts II, nos. 726–1379, FAOS 16 (1988). The CDLI 1597859 note also identifies the book.
+bdtns:B005681	bdtns:B007653	reviews	Lambert lists parts I and II of Falkenstein’s Die neusumerischen Gerichtsurkunden (1956). Part I is Einleitung und systematische Darstellung.
+bdtns:B005681	bdtns:B000332	reviews	Lambert lists parts I and II of Falkenstein’s Die neusumerischen Gerichtsurkunden (1956). Part II is Umschrift, Übersetzung und Kommentar.
+bdtns:B005737	bdtns:B000593	reviews	Römer names Owen’s Selected Ur III Texts from the Harvard Semitic Museum, MVN 11 (1982).
+bdtns:B005738	bdtns:B000738	reviews	Gomi names Snell and Lager’s Economic Texts from Sumer, Yale Oriental Series 18 (1991).
+bdtns:B006056	bdtns:B000966	reviews	Sharlach lists Ozaki and Sigrist’s Ur III Administrative Tablets from the British Museum, Part One, BPOA 1 (2006).
+bdtns:B006056	bdtns:B000967	reviews	Sharlach separately lists Ozaki and Sigrist’s Ur III Administrative Tablets from the British Museum, Part Two, BPOA 2 (2006).
+bdtns:B006102	bdtns:B000976	reviews	Sallaberger names Lafont and Yıldız’s Tablettes cunéiformes de Tello au Musée d’Istanbul, volume I (1989). CDLI 1648546 also identifies volume I.
+bdtns:B006251	bdtns:B006187	reviews	Notizia’s review article names Garfinkle, Sauren and Van De Mieroop, CUSAS 16 (2010), the Ur III tablets in the Columbia University Library.
+bdtns:B006317	bdtns:B000623	reviews	Gomi names Sigrist’s Neo-Sumerian Account Texts in the Horn Archaeological Museum, Andrews University Cuneiform Texts 1 (1984).
+bdtns:B006475	bdtns:B005919	reviews	Liu names Ozaki and Sigrist’s Tablets in Jerusalem, Sainte-Anne and Saint-Étienne, PPAC 4 (2010).
+bdtns:B006582	bdtns:B000686	reviews	Römer names Yıldız, Waetzoldt and Renner’s Istanbul Umma texts, nos. 1–600, MVN 14 (1988).
+bdtns:B006593	bdtns:B000932	reviews	Molina names Widell’s The Administrative and Economic Ur III Texts from the City of Ur (Piscataway, 2003).
+bdtns:B006629	bdtns:B001026	reviews	Dahl’s Revisiting Bala explicitly reviews Sharlach’s Provincial Taxation and the Ur III State, Cuneiform Monographs 26 (2004).
+bdtns:B006666	bdtns:B005882	reviews	Lafont’s second listed book is Heimpel’s Workers and Construction Work at Garšana, CUSAS 5 (2009).
+bdtns:B006701	cdli:110334	reviews	Ozaki explicitly names Owen’s two volumes on Iri-Saĝrig/Āl-Šarrākī, Nisaba 15/1–2 (2013). CDLI lists both Commentary and Indexes and Catalogue and Texts.
+bdtns:B006702	bdtns:B005756	reviews	The BDTNS review citation lists Sigrist and Ozaki’s Neo-Sumerian Administrative Tablets from the Yale Babylonian Collection, Part One, BPOA 6 (2009).
+bdtns:B006702	bdtns:B005757	reviews	The BDTNS review citation separately lists Sigrist and Ozaki’s Neo-Sumerian Administrative Tablets from the Yale Babylonian Collection, Part Two, BPOA 7 (2009).
+bdtns:B006761	bdtns:B000737	reviews	Gomi names Sigrist’s Rochester tablet collections (Bethesda, 1991). CDLI 1656035 gives the corresponding title Documents from Tablet Collections in Rochester.
+bdtns:B006762	bdtns:B000771	reviews	Gomi names Sigrist’s Texts from the British Museum, SAT 1 (1993).
+bdtns:B006763	bdtns:B000880	reviews	Ozaki names Sigrist’s Texts from the Yale Babylonian Collections I–II, SAT 2–3 (2000). Part I is SAT 2.
+bdtns:B006763	bdtns:B000881	reviews	Ozaki names Sigrist’s Texts from the Yale Babylonian Collections I–II, SAT 2–3 (2000). Part II is SAT 3.
+bdtns:B006764	bdtns:B000903	reviews	Ozaki lists Milone, Spada and Capitani’s joint volume of Umma Messenger Texts II and Girsu Messenger Texts in the British Museum, Nisaba 3 (2003).
+bdtns:B006764	bdtns:B000936	reviews	Ozaki lists D’Agostino and Pomponio’s ša₃-bi-ta texts from Girsu in the British Museum, Nisaba 7 (2005).
+bdtns:B006764	bdtns:B000940	reviews	Ozaki lists Politi and Verderame’s The Drehem Texts in the British Museum, Nisaba 8 (2005).
+bdtns:B006764	bdtns:B000941	reviews	Ozaki lists Paoletti and Spada’s Testi še-ur₅-ra da Girsu conservati al British Museum, Nisaba 10 (2005).
+bdtns:B006766	bdtns:B005752	reviews	Ozaki lists Anastasi and Pomponio, Nisaba 18 (Messina, 2009), the volume of Girsu texts of various contents.
+bdtns:B007262	bdtns:B000653	reviews	Waetzoldt names Watson’s Birmingham City Museum catalogue I, Neo-Sumerian Texts from Drehem (1986).
+cdli:1596402	cdli:39298	reviews	Englund’s reviewed title names Tablettes cunéiformes de Tello au Musée d’Istanbul II with the three matching ITT II/1 ranges 2544–2819, 3158–4342 and 4708–4713.
+cdli:1648558	cdli:1648545	reviews	Englund’s review names Tablettes cunéiformes de Tello au Musée d’Istanbul, volume I, the Lafont and Yıldız volume designated TCTI 1.
+cdli:1788507	cdli:52983	reviews	Bauer’s compte rendu names Steinkeller’s Sale Documents of the Ur-III-Period, FAOS 17 (1989).
+cdli:1789825	bdtns:B005960	reviews	Steinkeller’s compte rendu names Foster’s Umma in the Sargonic Period (1982). BDTNS B005960 and CDLI 61713 agree.
+cdli:1790017	cdli:110387	reviews	Waetzoldt’s compte rendu names Hallo’s Sumerian Archival Texts, TLB 3 (1973). Both CDLI records give 1973, although BDTNS B000379 gives 1963.
+doi:10.2307/1359575	bdtns:B007505	reviews	Klíma’s review title lists B. J. Siegel’s Slavery during the Third Dynasty of Ur, the 1947 study.
+doi:10.2307/1359575	nsgu:1/XI/Mendelsohn-1949	reviews	Klíma’s review title also lists I. Mendelsohn’s Slavery in the Ancient Near East, identified in the NSGU bibliography as the New York 1949 book.

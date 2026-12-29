@@ -3,6 +3,13 @@
 I'm trying to reconstruct Ur III from cuneiform accounting tablets. 
 
 This project is work in progress. If you have ideas for how I can scale this project, email me at caiusdfolkerts@gmail.com!
+
+## Tablet catalogue
+
+The [catalogue](enrichment/README.md) connects all 30,256 Girsu records to museum inventories, publications, photographs, editions and related documents where evidence survives. It includes 11,048 records without a registered transliteration. You can start with a tablet or look up a museum number, a publication reference or an external identifier.
+
+Try [Louvre AO 27506](enrichment/examples/P109033.md), [follow the sources](enrichment/P109033.md) or [browse the bibliography](enrichment/reports/works.csv). The [coverage tables](enrichment/COVERAGE.md) and [source credits](enrichment/SOURCES.md) describe what is included and how to cite it.
+
 ## Some background
 
 First of all, here's some history:
@@ -83,10 +90,18 @@ The current canonical records contain 172,723 entries, 149,429 mentions, 171,251
 Clone this repo, and you're off to the races! Reader requires Python 3.11 or later and only the standard library. 
 
 ```sh
-git clone https://github.com/caiusdfolkerts/girsu.git
+git clone --single-branch --branch release/catalogue-v1 https://github.com/caiusdfolkerts/girsu.git
 cd girsu
 python girsu.py verify
 python girsu.py record P105740
+```
+
+To search the catalogue, build the local index once from the included data. This works offline.
+
+```sh
+python3 -m enrichment build
+python3 -m enrichment entry 'AO 27506'
+python3 -m enrichment work DAS --at 311 --tablets-only
 ```
 
 From Python, open a record or inspect a particular field with its evidence and qualifications:

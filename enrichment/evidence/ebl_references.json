@@ -1,0 +1,539 @@
+{
+  "requested": 43333,
+  "searched": 43333,
+  "labels": 808,
+  "receipts": [
+    {
+      "date": "Sat, 26 Dec 2026 21:07:53 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "00523a14ccdcab49939996129d12dcae29b47349edb5dc0e71656d468b645b03"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:12:38 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "058398120ba152ac209a171077a47838fccd73b3fd2c04ae58c8769ec3125985"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:14:19 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "0879a9864e760c1e70a22f70aea137a218eb46234ebef20adb44337eac6f9c12"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:14:30 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "0f9a1e55a41d83af83de3371664bd4e01d29b4ca08798f94a934b360418ec86d"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:12:08 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "1666abf74c19996ae4df2d7722f2f8485a86b51788d476edb85da62701c4c239"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:13:49 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "266510589790150db05b34f8cf6d85002936326ba346fe8b8b637f20e3e5fb3c"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:15:00 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "2bd31af87be85fc1c8e63717eae511858c5ecbfb8c915db87f5286688893372d"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:06:02 GMT",
+      "http": 200,
+      "sha256": "439bde39d9e7be63ad95a9e57c74ea9e05591875c1c039f1a2bfeb7790555b4a",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 19,
+      "queries_sha256": "2e2bd3cbcdc5af5cf72d3cfa131e6231355e0b0be9ef91f2c8f6a299082f6124"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:14:50 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "31b8921537cad1fc844ed571ad2e5e9f70a55e12bb6dd8c1cdbb301eb8216764"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:09:55 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "3b9a013e2e8a434b53636bdffe4922caac570d33d19f652fa572e0cd7ea7a0c9"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:09:24 GMT",
+      "http": 200,
+      "sha256": "34cb0f475f91aaae723b322980e9a2d7685c7216aceecc90601b2560ec8dd0b3",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 46,
+      "queries_sha256": "4185f17f48fee500f39ae7c46c250d34ff8e899a91fdad2e4a30c7586ec2d114"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:12:28 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "44de2685f641986ab218a0567151cff5b0f303e02ef9f92ceee258d3a44f0864"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:11:47 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "484bfe869fc007ca7adad0e3f5ce43e24591b53a372d046fc0ee503da95b6f12"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:09:04 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "53704e2d70283f03bc122fae750b4a4bac86ca6070056c6b00999af5eadd05bb"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:08:34 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "55b7054af90bafd41bebce5f64d294ec254cee1e5baf9dc918108143718ac7ca"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:07:43 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "586d39dffb36c80b47152b340a2681dd553a21e93b09c8bd85ee36c79882ac53"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:08:44 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "5a142e80a2a47d683c500b82c6c1e5a8338a3b74c9e3f193353251bf9da453d8"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:07:23 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "5a7d1870fde0101a8bb66d03825564b42ddff71b3dd2d30f7e3d32a6735b9ab6"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:13:18 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "5e2dfcb18a7a03b2cb183226e83fb5f69536069db46376b5b334eb24ae398ae4"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:12:18 GMT",
+      "http": 200,
+      "sha256": "938c4ba653514c6c5bf0ed5c4f0c49093b4827f0ad1024b6166c96d946ae0d1f",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 106,
+      "queries_sha256": "609ed3400da00bec7af2456b3f9bb4891711c87c171f3a5b84a323d7f471adb3"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:11:58 GMT",
+      "http": 200,
+      "sha256": "51389d440001ddfdc2d3bc826ed7af924f507a2552f90b05cfb48447ddd0ab38",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 12,
+      "queries_sha256": "6136a5b828e02cb81d09e5bf6418c3abe30c59eeaf41c931cc5011da605ffce3"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:13:29 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "6185a12911d921fe9ad93586cb1610f69bc97ab5ba9b3ecfb411085d86bb6f42"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:10:35 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "61cfe50022994940d0b360dd58212239df42a30e7f989e7fb07ad243d9816c90"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:06:53 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "6519b743b5e7784ed0be0734ce426a19946af81fd5c9ba4dc363c26d22ed01c7"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:14:09 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "66146a62c36135223e5363f8a879707cf716be6c70df84b8ea751609d1f0712c"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:07:33 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "722881e3018348d88bcf7aabf0ae16fa3a77aa8de508093925a940cbd5fb59e0"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:09:45 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "78948bf8f3f0ecaea6f04e7d685662a4409ed17621b25b35934a2bf437d7509e"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:13:39 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "80b4c1cc3562cf6cde6abce7c31d4b0e1b844d276266eb42121a70e2334b7974"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:10:46 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "8200e3fd5a56f516335d2b8396967382d88e9add7809bedda1a5e4d9f0f74d36"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:08:23 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "88ff8c38764bcd720590fce0fed69a15fc1ce8cc91eca2a01bbd14f5aaf78bc6"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:10:05 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "92f98e1418dcd4f57caf70f2203bc05fe16d6d656af94f5ac0253f9e295d6157"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:15:41 GMT",
+      "http": 200,
+      "sha256": "782f5ec12ccbda017f4d7aa4843833437af417bd77b23d8bf53815a0d84a79a4",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 246,
+      "returned": 6,
+      "queries_sha256": "934003c7dd945d36994f981530180e67f19296a0ef0e18c398e87b535b6fa3d2"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:06:22 GMT",
+      "http": 200,
+      "sha256": "b08db750b6792f7b0b10c0c1be27bd0436a8fbbe21688e43e312f52c5b4645c6",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 116,
+      "queries_sha256": "9ae18272b497ec3d4e63ac9097e6a6d8e3b801c402a88229c6e839518f2f6fee"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:15:31 GMT",
+      "http": 200,
+      "sha256": "93ec2373e465c9a17715f3dd9c47b42dea668cee7553fd6d77f9bbde958a7604",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 364,
+      "queries_sha256": "9bdfbd9fb4fd0d7420690ea2d90b43beba623d3957f7d98d8f938147dbbb14b1"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:15:10 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "9dc6a2cc12d873351e4b507ee2fb2da890a7f362bd546f3d510178fedacd4593"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:11:37 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "9fe123ee88a32d10b6d9c20dfe2da2ec1d7c8f9f999efb8183a749b27f533304"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:06:33 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "a51c4753163666c2d49028062dfacfd0773bb3ea6d274659d03b65029a89a15c"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:11:06 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "a67045758506b01ffe134d6fa890680f4a9ef1922a916e6cb1597aacfa467c42"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:09:35 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "aa085ddc058524259483b45a60fbb558c2a1df5ac5e565709b43ba37acf1cd35"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:12:48 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "af2d6b96f79759ceda048bb5ea7001c94833dc69f9140f80856a88d4da2b92c2"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:11:17 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "b1bb5b7c2b08a49a8781d4e47768844981aecf78a07e8b65449a1d18e07e712f"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:08:03 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "b3ca0f7379c771e5117fb68d98d3f98465f8afa33e0cbe3cc5c3bf3aa885b2df"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:08:54 GMT",
+      "http": 200,
+      "sha256": "58521996271f072b652b1d3554117fbd305850db3c35b05109281667bf5eac84",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 1,
+      "queries_sha256": "b714e6b5c1a91f19095200250131bd9dc817a64bd5394b9aa5eadc60aeeb9c4b"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:09:14 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "b7dcdce8c2c92f227df790a83b736e4ebbf64258611ad9a0ac0599676c839263"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:15:20 GMT",
+      "http": 200,
+      "sha256": "b43a9cb2ea48da78a1e23b69ba493eee5169f67380702226cb1b51194cfa3f68",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 74,
+      "queries_sha256": "c0a5995fa03c64fdb70558a7d1820e4a5c214b13b9633a3376d6e6f23bca477b"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:06:43 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "c5deb86695db2d3dfa2890d1d34d0679c36cf294374c9e366d3925edd26f461b"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:13:59 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "c613ca714bbdc831f25e5089f757294cdcf5074c4595a3098ddae750d33497e5"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:10:15 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "c6dd57c9ac65b5f1b6026abafd5c4f5d8019815bdd2b4986ec1486109fcc8f40"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:07:13 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "c92471b32cced743bad7aeca627ff1e8e12147765378f589aad9f4ff61eaf5b5"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:10:56 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "dc2b130cdcfc05c66b1f8c23d4c51aeb55721e2f10ecf891c515ddacf9acdaf1"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:07:03 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "de25d6dccebc99739a67f2e340a2e0fcf002b958eddb291405c49fb50b1d113f"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:14:40 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "e43bb49e600fc40c13c2ae6d89c9b0ac102aed0c959eba362dd49002f815e995"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:13:08 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "e5edeec49615f6178399c5b29830f59d3e0abdb6d621879f130767b2425a4003"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:12:58 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "ee54ba05aba128103970ec8db12d85d7ceafcde6e91a19e534f127b608b0d283"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:06:12 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "eeffcfa4ac4b8048cb381e7306f04a21db178e4bc8dbcecec69c9d2c5ee15394"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:08:13 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "ef71dd4e7505874eb2f218f888e03205a2d67ce85514c557b9737a740a6cb706"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:11:27 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "f1b94d70c92e2b417a787613adf2b568c0ae339ffe8ad2ef133a2c99f90efd8a"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 21:10:25 GMT",
+      "http": 200,
+      "sha256": "eeb85c2675888473ec64b7580aa0c76c6fd6b2bd51828870286ef202ad89dae2",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 750,
+      "returned": 0,
+      "queries_sha256": "f3ace693b3ff7094584fc4b9aa7295620a906e489b0117db1e1e121fab33235f"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 20:47:49 GMT",
+      "http": 200,
+      "sha256": "fd8bf17aff45c2fcf969d7a091a67b8158cb2c37e7e981183b857de38445f676",
+      "url": "https://www.ebl.lmu.de/api/fragments/query-by-traditional-references",
+      "count": 337,
+      "returned": 64,
+      "queries_sha256": "fb8a0bf2446956136cc319f06a2fdd6ed8df8b22e506b3eac5de3f95427b3051"
+    }
+  ],
+  "objects": 617
+}

@@ -1,0 +1,1938 @@
+{
+  "observations": [
+    {
+      "checked_url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/id/eprint/634",
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "archiv.ub.uni-heidelberg.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://archiv.ub.uni-heidelberg.de/propylaeumdok/id/eprint/634"
+    },
+    {
+      "checked_url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/id/eprint/743",
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "archiv.ub.uni-heidelberg.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://archiv.ub.uni-heidelberg.de/propylaeumdok/id/eprint/743"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "status": "skipped",
+      "url": "http://bibpurl.oclc.org/web/90719"
+    },
+    {
+      "checked_url": "https://digi.ub.uni-heidelberg.de/diglit/rectrav1895/0050",
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "http://digi.ub.uni-heidelberg.de/diglit/rectrav1895/0050"
+    },
+    {
+      "checked_url": "https://digi.ub.uni-heidelberg.de/diglit/rectrav1896/0077",
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "http://digi.ub.uni-heidelberg.de/diglit/rectrav1896/0077"
+    },
+    {
+      "checked_url": "https://digi.ub.uni-heidelberg.de/diglit/rectrav1897/0050",
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "http://digi.ub.uni-heidelberg.de/diglit/rectrav1897/0050"
+    },
+    {
+      "checked_url": "https://digi.ub.uni-heidelberg.de/diglit/rectrav1897/0195",
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "http://digi.ub.uni-heidelberg.de/diglit/rectrav1897/0195"
+    },
+    {
+      "checked_url": "https://digi.ub.uni-heidelberg.de/diglit/rectrav1900/0167",
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "http://digi.ub.uni-heidelberg.de/diglit/rectrav1900/0167"
+    },
+    {
+      "checked_url": "https://digi.ub.uni-heidelberg.de/diglit/rectrav1909/0135",
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "http://digi.ub.uni-heidelberg.de/diglit/rectrav1909/0135"
+    },
+    {
+      "checked_url": "https://digi.ub.uni-heidelberg.de/diglit/roczmuzwarsz1982/0095",
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "http://digi.ub.uni-heidelberg.de/diglit/roczmuzwarsz1982/0095"
+    },
+    {
+      "checked_url": "https://discovery.ucl.ac.uk/1317733/",
+      "date": "2026-12-26",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "discovery.ucl.ac.uk",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://discovery.ucl.ac.uk/1317733/"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "status": "skipped",
+      "url": "http://edoc.mpg.de/351798"
+    },
+    {
+      "checked_url": "https://epub.ub.uni-muenchen.de/id/eprint/105075",
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "epub.ub.uni-muenchen.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://epub.ub.uni-muenchen.de/id/eprint/105075"
+    },
+    {
+      "checked_url": "https://epub.ub.uni-muenchen.de/id/eprint/105076",
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "epub.ub.uni-muenchen.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://epub.ub.uni-muenchen.de/id/eprint/105076"
+    },
+    {
+      "checked_url": "https://hdl.handle.net/10261/377986",
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "digital.csic.es",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://hdl.handle.net/10261/377986"
+    },
+    {
+      "checked_url": "https://hdl.handle.net/11568/1035637",
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "arpi.unipi.it",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://hdl.handle.net/11568/1035637"
+    },
+    {
+      "checked_url": "https://hdl.handle.net/11570/1857337",
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "iris.unime.it",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://hdl.handle.net/11570/1857337"
+    },
+    {
+      "checked_url": "https://hdl.handle.net/11570/1866674",
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "iris.unime.it",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://hdl.handle.net/11570/1866674"
+    },
+    {
+      "checked_url": "https://hdl.handle.net/11570/1900503",
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "iris.unime.it",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://hdl.handle.net/11570/1900503"
+    },
+    {
+      "checked_url": "https://hdl.handle.net/2027/gri.ark:/13960/t6936vh9z",
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "babel.hathitrust.org",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://hdl.handle.net/2027/gri.ark:/13960/t6936vh9z"
+    },
+    {
+      "checked_url": "https://hdl.handle.net/2433/48783",
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "repository.kulib.kyoto-u.ac.jp",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://hdl.handle.net/2433/48783"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "status": "skipped",
+      "url": "http://id.nii.ac.jp/1410/00007478/"
+    },
+    {
+      "checked_url": "https://library.oapen.org/handle/20.500.12657/25259",
+      "date": "2026-12-26",
+      "http_status": 403,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "restricted",
+      "url": "http://library.oapen.org/handle/20.500.12657/25259"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_disallow",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00068899-1"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_disallow",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "http://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb12041732-5"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "http://nbn-resolving.de/urn:nbn:de:101:1-201707282079"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bsz:15-0011-128483"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bsz:15-0011-171319"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bsz:16-propylaeumdok-6349"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bsz:16-propylaeumdok-6796"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bsz:16-propylaeumdok-7437"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bvb:19-epub-6413-5"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "robots_unavailable",
+      "robots_http_status": 302,
+      "status": "skipped",
+      "url": "http://oi.uchicago.edu/pdf/saoc62.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_disallow",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "http://urn.kb.se/resolve?urn=urn:nbn:se:uu:diva-352886"
+    },
+    {
+      "checked_url": "https://www.degruyterbrill.com/isbn/9783110340297",
+      "date": "2026-12-26",
+      "http_status": 301,
+      "method": "HEAD",
+      "redirect_host": "www.degruyterbrill.com",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "http://www.degruyterbrill.com/isbn/9783110340297"
+    },
+    {
+      "checked_url": "https://www.jstor.org/stable/10.2307/j.ctt2250x31",
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "http://www.jstor.org/stable/10.2307/j.ctt2250x31"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "metadata_only",
+      "status": "skipped",
+      "url": "http://www.jstor.org/stable/23283560"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "http://www.rg.mpg.de/publications/gplh-9"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/634/1/Neumann_Die_Ur_III_Texte_1994.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "archiv.ub.uni-heidelberg.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/id/eprint/5708"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "archiv.ub.uni-heidelberg.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/id/eprint/6145"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "archiv.ub.uni-heidelberg.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/id/eprint/6155"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "archiv.ub.uni-heidelberg.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/id/eprint/6168"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 404,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "http_error",
+      "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/volltexte/2023/5708"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 404,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "http_error",
+      "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/volltexte/2024/6145"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 404,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "http_error",
+      "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/volltexte/2024/6155"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 403,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "restricted",
+      "url": "https://brill.com/view/journals/jesh/31/2/article-p121_1.xml"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "stopped_after_http_error",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://brill.com/view/journals/jesh/58/4/article-p576_5.xml"
+    },
+    {
+      "date": "2026-12-28",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2002-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2012-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2016-1.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2016-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2017-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2017-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2021-5.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2023-3.pdf"
+    },
+    {
+      "date": "2026-12-28",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlb/2024-4.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlj/2007-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlj/2008-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlj/2009-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlj/2012-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlj/2015-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlj/2017-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlj/2021-2.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdlj/2025-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdln/2005-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://cdli.earth/articles/cdln/2014-12.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA15788816"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA16401310"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA25072016"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA25111548"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA25146586"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA27133257"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA27145846"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA27573602"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA4599506X"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA5098314X"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA62696418"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA63743320"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA63989750"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA65795482"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA84591344"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BA85873818"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BB04177545"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BB06498572"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BB09088544"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BB09427297"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BB09429521"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BB09776944"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ci.nii.ac.jp/ncid/BB20355848"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "commons.library.stonybrook.edu",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://commons.library.stonybrook.edu/amar/8"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 403,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "restricted",
+      "url": "https://commons.ptsem.edu/id/miscellaneousins00clayuoft"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "stopped_after_http_error",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://commons.ptsem.edu/id/tempelurkundenau00reis"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "dergipark.org.tr",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://dergipark.org.tr/tr/pub/iuanadolu/issue/1161/13612"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=2429500"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=4548511"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=5958732"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=6151577"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://digital.csic.es/handle/10261/127447"
+    },
+    {
+      "date": "2026-12-28",
+      "http_status": 403,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "restricted",
+      "url": "https://directory.doabooks.org/handle/20.500.12854/134357"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 403,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "restricted",
+      "url": "https://directory.doabooks.org/handle/20.500.12854/29319"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 404,
+      "status": "responded",
+      "url": "https://edizionicafoscari.unive.it/libri/978-88-6969-413-4/"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://epub.ub.uni-muenchen.de/41605/"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://epub.ub.uni-muenchen.de/41626/index.html"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "epub.ub.uni-muenchen.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://epub.ub.uni-muenchen.de/id/eprint/27703"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "epub.ub.uni-muenchen.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://epub.ub.uni-muenchen.de/id/eprint/6382"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 303,
+      "method": "HEAD",
+      "redirect_host": "epub.ub.uni-muenchen.de",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://epub.ub.uni-muenchen.de/id/eprint/6413"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 404,
+      "status": "responded",
+      "url": "https://freidok.uni-freiburg.de/data/140464"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "repositorio.uam.es",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://hdl.handle.net/10486/781580"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "arpi.unipi.it",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://hdl.handle.net/11568/1035568"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "arpi.unipi.it",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://hdl.handle.net/11568/1378005"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "cris.unibo.it",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://hdl.handle.net/11585/796241"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "scholarlypublications.universiteitleiden.nl",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://hdl.handle.net/1887/16107"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "deepblue.lib.umich.edu",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://hdl.handle.net/2027.42/64591"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "flore.unifi.it",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://hdl.handle.net/2158/1492032"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "status": "skipped",
+      "url": "https://iiif.ub.uni-leipzig.de/0000003751/manifest.json"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "status": "skipped",
+      "url": "https://iiif.ub.uni-leipzig.de/0000007396/manifest.json"
+    },
+    {
+      "date": "2026-12-28",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "isac.uchicago.edu",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://isac.uchicago.edu/research/publications/oip/cuneiform-texts-ur-iii-period-oriental-institute-volume-2-drehem"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "isac.uchicago.edu",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://isac.uchicago.edu/research/publications/oip/oip-138-bismaya-recovering-lost-city-adab"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ixtheo.de/Record/153406124X"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ixtheo.de/Record/153472026X"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ixtheo.de/Record/1588655660"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://ixtheo.de/Record/1589191897"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://journal.fi/store/article/view/49865"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://journals.openedition.org/comptabilites/pdf/1980"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "stopped_after_http_error",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://library.oapen.org/bitstream/20.500.12657/25259/1/GPLH_9.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "stopped_after_http_error",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://library.oapen.org/bitstream/20.500.12657/42993/1/9789042937147.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "stopped_after_http_error",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://library.oapen.org/bitstream/id/893a8088-2f18-4e6a-bfd9-7205af7dd5d7/GPLH_9.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "stopped_after_http_error",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://library.oapen.org/bitstream/id/96e982f7-02b1-4dfb-b869-18c4bb1fbcac/9789042937147.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "stopped_after_http_error",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://library.oapen.org/handle/20.500.12657/25259"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "stopped_after_http_error",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://library.oapen.org/handle/20.500.12657/42993"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "https://nbn-resolving.de/urn:nbn:de:bsz:16-propylaeumdok-57081"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "https://nbn-resolving.de/urn:nbn:de:bsz:16-propylaeumdok-61459"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "robots_unavailable",
+      "robots_http_status": 301,
+      "status": "skipped",
+      "url": "https://nbn-resolving.de/urn:nbn:de:bsz:16-propylaeumdok-61550"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 403,
+      "status": "skipped",
+      "url": "https://nrs.harvard.edu/URN-3:HUL.INSTREPOS:37372244"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 302,
+      "status": "skipped",
+      "url": "https://oi.uchicago.edu/sites/oi.uchicago.edu/files/uploads/shared/docs/Publications/OIS/ois12.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "GET",
+      "observation": "Shared Academy PDF inspection",
+      "robots_http_status": 404,
+      "robots_redirects": 2,
+      "sha256": "7b15115d11d66d73fce369348b754a79b484b0f888062782a8fad41f5169d526",
+      "status": "responded",
+      "url": "https://publikationen.badw.de/de/009605840/009605840.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "GET",
+      "observation": "Shared Academy PDF inspection",
+      "robots_http_status": 404,
+      "robots_redirects": 2,
+      "sha256": "db03d50baac14f7eaa8329ad0958f708c5de5e6036572f363de82a8ada127367",
+      "status": "responded",
+      "url": "https://publikationen.badw.de/de/009605841/009605841.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://relbib.de/Record/1643046063/Description"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "repository.upenn.edu",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://repository.upenn.edu/dissertations/AAI3054948"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "repository.upenn.edu",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://repository.upenn.edu/dissertations/AAI7119254"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 403,
+      "status": "skipped",
+      "url": "https://researchportal.helsinki.fi/en/publications/word-studies-ur-iii-and-epsd2"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 403,
+      "status": "skipped",
+      "url": "https://researchprofiles.ku.dk/da/publications/866cafe5-4627-4b67-a7bf-d0c5610673ef"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 403,
+      "status": "skipped",
+      "url": "https://researchprofiles.ku.dk/da/publications/d52a560d-209c-4b52-9d4d-1f0751167910"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1987-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1991-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1992-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1994-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1994-4.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1995-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1997-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1997-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1997-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-1998-2.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2000-1.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2000-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2001-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2004-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2006-1.pdf"
+    },
+    {
+      "date": "2026-12-28",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2006-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2011-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2011-4.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2012-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2013-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2013-4.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2014-1.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2014-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2015-3.pdf"
+    },
+    {
+      "date": "2026-12-28",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2017-4.pdf"
+    },
+    {
+      "date": "2026-12-28",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2018-3.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2019-4.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2020-2.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2023/04/NABU-2022-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2024/04/NABU-2024-1.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://sepoa.fr/wp/wp-content/uploads/2026/10/NABU-2026-3.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://shs.cairn.info/journal-revue-d-assyriologie-2023-1-page-29?lang=en"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "separate_queue",
+      "status": "skipped",
+      "url": "https://theses.hal.science/tel-04836932"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/ZA.2006.006/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/ZA.2007.011/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/aofo-2025-2015/html?lang=de"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/za-1993-0104/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1897.12.1.258/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1905.18.3.245/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1959.53.1.51/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1959.53.1.93/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1962.55.1.68/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1970.60.1.70/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1988.78.1.1/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1992.82.1.60/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.2000.90.2.161/html"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "robots_disallow",
+      "robots_http_status": 200,
+      "status": "skipped",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.2001.91.1.22/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.2001.91.1.85/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.93.1.53/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1524/aofo.1980.7.jg.269/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1524/aofo.1996.23.2.254/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 202,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1524/aofo.1997.24.1.35/html"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "method": "HEAD",
+      "redirect_host": "www.degruyterbrill.com",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://www.degruyterbrill.com/isbn/9781501503696"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "method": "HEAD",
+      "redirect_host": "www.degruyterbrill.com",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://www.degruyterbrill.com/isbn/9781501520358"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "method": "HEAD",
+      "redirect_host": "www.degruyterbrill.com",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://www.degruyterbrill.com/isbn/9783110340297"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "method": "HEAD",
+      "redirect_host": "www.degruyterbrill.com",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://www.degruyterbrill.com/isbn/9783641219895"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "robots_unavailable",
+      "status": "skipped",
+      "url": "https://www.e-periodica.ch/digbib/view?pid=gen-001:1939:17::337"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "robots_unavailable",
+      "status": "skipped",
+      "url": "https://www.e-periodica.ch/digbib/view?pid=gen-001:1948:26::202"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "www.inlibra.com",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://www.inlibra.com/10.5771/9783963270116"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "www.inlibra.com",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://www.inlibra.com/10.5771/9783963271137"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "www.inlibra.com",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://www.inlibra.com/10.5771/9783963273056"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.jstor.org/stable/10.2307/j.ctt2250x31"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.jstor.org/stable/10.2307/j.ctv11sn482"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.jstor.org/stable/10.2307/j.ctvh1dvx0"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.jstor.org/stable/10.2307/jj.30625914"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.jstor.org/stable/10.2307/jj.30625915"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.jstor.org/stable/23506451"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "metadata_only",
+      "status": "skipped",
+      "url": "https://www.jstor.org/stable/43124413"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.ub.edu/ipoa/wp-content/uploads/2021/07/20171AuOrFeliu.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.ub.edu/ipoa/wp-content/uploads/2021/09/19982AuOrMander.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.ub.edu/ipoa/wp-content/uploads/2021/09/19992000AuOr2Molina.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "GET",
+      "observation": "Shared publisher PDF inspection",
+      "robots_http_status": 200,
+      "sha256": "159434fded2718ef03b23dcc8f7bc2034e2c907d2063a18edf576e170db80376",
+      "status": "responded",
+      "url": "https://www.ub.edu/ipoa/wp-content/uploads/2021/12/20211AuOrCivilOct19F.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.ub.edu/ipoa/wp-content/uploads/2022/11/20222AuOr03Notizia.pdf"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 200,
+      "media_type": "application/pdf",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.ub.edu/ipoa/wp-content/uploads/2024/06/20241AuOrSuch.pdf"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 200,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "robots_http_status": 200,
+      "status": "responded",
+      "url": "https://www.zora.uzh.ch/handle/20.500.14742/142045"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 403,
+      "status": "skipped",
+      "url": "https://zbmath.org/?q=an:0963.01001"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 403,
+      "status": "skipped",
+      "url": "https://zbmath.org/?q=an:1125.01001"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 403,
+      "status": "skipped",
+      "url": "https://zbmath.org/?q=an:1204.01004"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "robots_unavailable",
+      "robots_http_status": 403,
+      "status": "skipped",
+      "url": "https://zbmath.org/?q=an:1406.01006"
+    },
+    {
+      "date": "2026-12-27",
+      "http_status": 302,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "zenodo.org",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.21459229"
+    },
+    {
+      "date": "2026-12-26",
+      "http_status": 301,
+      "media_type": "text/html",
+      "method": "HEAD",
+      "redirect_host": "zenodo.org",
+      "robots_http_status": 200,
+      "status": "redirect",
+      "url": "https://zenodo.org/record/3739126"
+    }
+  ],
+  "summary": {
+    "http_error": 3,
+    "redirect": 42,
+    "responded": 113,
+    "restricted": 5,
+    "skipped": 62
+  }
+}

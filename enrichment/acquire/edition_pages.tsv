@@ -1,0 +1,22 @@
+source_id	link_id	cdli_key	cdli_reference	edition	pages	portion	translated	check	issue
+P110631	276795116	cdli:1648784	66 b	RT18	66	middle text		ITT II/1 no. 761 is associated with this passage in the 1992 concordance, but the CDLI transliteration on P110631 describes a barley payment.	different_text
+P110661	276795200	cdli:1648545	791	RT18	66	middle text	66	Sallaberger explicitly assigns this passage to TCTI 1 no. 791. Offerings, month and regnal year agree with P110661.	volume_numbers
+P110825	276795679	cdli:1648784	67 a	RT18	67	first complete text	67	The initial drink, flour amounts 6 and 4, and final month distinguish this entry.	
+P110827	276795686	cdli:1648784	69	RT18	69	offering list below the prose paragraph	69	Alternating entries for Gudea and Ur-Lama precede the final festival month.	
+P110829	276795695	cdli:1648784	65	RT18	65	offering list in the lower half	65	Thirteen lines of provisions end with the month name.	
+P110837	276795724	cdli:1648784	67 b (l. 6 missing)	RT18	67	second complete text	67	The two Gudea and Ur-Lama groups and the final month match.	missing_line
+P110843	276795739	cdli:1648784	67 c	RT18	67–68	text beginning at the foot of p. 67	67–68	The opening beer and ten units of oil lead into the festival and offering entries.	amount_five
+P110855	276795765	cdli:1648784	66 c	RT18	66–67	text at the foot of p. 66, ending at the head of p. 67	66–67	Damaged opening, Ur-Lama entry and the month on the following page identify the passage.	amount_four
+P128362	276655124	cdli:1648784	66 02	RT18	66	first text	66	Nine lines end with the festival month.	
+P128363	276655125	cdli:1648784	66 03	RT18	66	middle text	66	The two allocations of three and the year of Šu-Suen match this CDLI text.	same_passage
+P128368	276655126	cdli:1648784	68 08	RT18	68	first complete text	68	The festival offering and the last month name distinguish this list from the next.	
+P128369	276655127	cdli:1648784	68 09	RT18	68–69	text beginning near the foot of p. 68	68–69	The offerings to Ningishzida continue on the next page through the temple entry and final month.	
+P128371	276655128	cdli:1648784	70 11	RT18	70–71	sacrificial list beginning in the lower half of p. 70	70–71	Ox and sheep, followed by sheep for successive gates, then the day and year on p. 71.	
+P128372	276655129	cdli:1648784	72 12	RT18	71	first seal	71	The seal of Ur-Dumuzi, son of Mani, precedes that of Lu-Dumuzi.	page_71
+P128373	276655130	cdli:1648784	72 13	RT18	71	second seal	71	The seal of Lu-Dumuzi, son of Mani, follows that of Ur-Dumuzi.	page_71
+P128374	276655131	cdli:1648784	72 14	RT18	72	seal at the head of the page	72	The author calls this the third seal. The five lines include the office of scribe and the father Mani.	
+P128375	276655132	cdli:1648784	72 15	RT18	72	two seals in the middle of the page	72	The upper legend has three lines and names Ur-Enki. The lower has four and identifies a scribe.	two_seals
+P128377	276655133	cdli:1648784	73 17	RT18	73	two-column seal	73	The royal dedication occupies four lines and the servant inscription three.	seal
+P128378	276655134	cdli:1648784	73 18	RT18	73–74	contract at the foot of p. 73 and seals	74	The grain receipt, month and year precede two seal inscriptions. The second seal appears on p. 74.	
+P128379	276655135	cdli:1648784	73 19	RT18	70	note 1		The six month names are printed below the footnote rule, in the sequence transmitted by CDLI.	page_70
+P128387	276957674	cdli:1648784	72-73 17, Colonna d’Istria, RSO 92, 032	RT18	72–73	tablet at the foot of p. 72 continuing at the head of p. 73		The first five lines appear on p. 72 and the last three on p. 73 immediately before the associated seal.	tablet

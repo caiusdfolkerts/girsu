@@ -6,13 +6,13 @@
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 23,
-      "sha256": "6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b"
+      "bytes": 128,
+      "sha256": "427fbb07ef5859de71955be12ab80c83cd36da2699dc8d7721b55fc733ab4363"
     },
     {
       "path": "README.md",
-      "bytes": 13970,
-      "sha256": "ca34d40eb6a1ee19fa1d4b8759da4eec4a02734f492578c40b42b1a4e3f38aee"
+      "bytes": 14904,
+      "sha256": "fd55e8f882c66fb52f2b26270a294333ef6b2bc984cc711d43dbab87f1bd23c4"
     },
     {
       "path": "data/CONSUMER_VALIDATION.json",
@@ -2965,7 +2965,7 @@
       "sha256": "9897a0f473b7fdea4f7425404bc2e476169a380766523d4b504643312cb40ee6"
     }
   ],
-  "total_bytes_excluding_manifest": 266406827,
+  "total_bytes_excluding_manifest": 266407866,
   "max_file_bytes": 3076169,
   "identity_resolution_included": false,
   "build_tools_included": false,

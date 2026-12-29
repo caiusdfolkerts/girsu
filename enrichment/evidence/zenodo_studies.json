@@ -1,0 +1,36 @@
+{
+  "17896021": {
+    "authors": [
+      "Rauchhaus, Felix"
+    ],
+    "citations": 74,
+    "concept_doi": "10.5281/zenodo.17896020",
+    "date": "2025-12-11",
+    "doi": "10.5281/zenodo.17896021",
+    "file": "Ur_III_Prices_A_Revisited.csv",
+    "file_url": "https://zenodo.org/api/records/17896021/files/Ur_III_Prices_A_Revisited.csv/content",
+    "objects": 24,
+    "repository_checksum": "md5:2d16e65a7c0315ab16869d45a5196cdd",
+    "rights": "cc-by-nc-4.0",
+    "sha256": "b731333c17b51d1a6c5c0f9f86bc0879ab4a1d07c1ba464c422cec1c8384eded",
+    "title": "Ur III Prices A Revisited",
+    "url": "https://zenodo.org/records/17896021"
+  },
+  "24507860": {
+    "authors": [
+      "Pottorf, Andrew"
+    ],
+    "citations": 170,
+    "concept_doi": "10.5281/zenodo.18814281",
+    "date": "2026-11-24",
+    "doi": "10.5281/zenodo.24507860",
+    "file": "Pottorf, A (2026) Formatting and Fam. Comp. of Parent Supporters in Ur III Texts (V4).pdf",
+    "file_url": "https://zenodo.org/api/records/24507860/files/Pottorf,%20A%20(2026)%20Formatting%20and%20Fam.%20Comp.%20of%20Parent%20Supporters%20in%20Ur%20III%20Texts%20(V4).pdf/content",
+    "objects": 43,
+    "repository_checksum": "md5:33ea50d798f93d03cd1403a26729b04d",
+    "rights": "cc-by-4.0",
+    "sha256": "d1838f4f0acb94847836d262f538f1847b2c720fc667e7a6594597711012d932",
+    "title": "Formatting and Family Compositions of Parent Supporters in Ur III Texts",
+    "url": "https://zenodo.org/records/24507860"
+  }
+}

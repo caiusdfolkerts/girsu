@@ -1,0 +1,140 @@
+{
+  "source": "CDLI content-negotiated search API; official framework-api-client pagination protocol",
+  "query_period": "Ur III",
+  "pagination_complete": true,
+  "pages": [
+    {
+      "page": 1,
+      "url": "https://cdli.earth/search?period=Ur%20III&limit=10000",
+      "started_utc": "2026-10-07T12:27:17.390763+00:00",
+      "finished_utc": "2026-10-07T12:27:55.108466+00:00",
+      "rows": 10000,
+      "first_id": 100001,
+      "last_id": 110229,
+      "bytes": 72377365,
+      "sha256": "92c4ec1974396669e3f1e078058a3dfed61acb669e8e0f15beba5cb09bfa5a61"
+    },
+    {
+      "page": 2,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=2&search_after=WzEsMTEwMjI5XQ%3D%3D",
+      "started_utc": "2026-10-07T12:27:55.157705+00:00",
+      "finished_utc": "2026-10-07T12:28:45.087297+00:00",
+      "rows": 10000,
+      "first_id": 110230,
+      "last_id": 120526,
+      "bytes": 59829664,
+      "sha256": "19311dc904c345577f609513c6bea009f42d2b8e49841d0e93459dbbada81582"
+    },
+    {
+      "page": 3,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=3&search_after=WzEsMTIwNTI2XQ%3D%3D",
+      "started_utc": "2026-10-07T12:28:45.129724+00:00",
+      "finished_utc": "2026-10-07T12:29:20.060892+00:00",
+      "rows": 10000,
+      "first_id": 120527,
+      "last_id": 130905,
+      "bytes": 49454718,
+      "sha256": "a94c10500ad63fc44a3c6397aed2d0a1ab87248439878f3bd22196d124c4783f"
+    },
+    {
+      "page": 4,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=4&search_after=WzEsMTMwOTA1XQ%3D%3D",
+      "started_utc": "2026-10-07T12:29:20.094006+00:00",
+      "finished_utc": "2026-10-07T12:29:54.960058+00:00",
+      "rows": 10000,
+      "first_id": 130906,
+      "last_id": 141118,
+      "bytes": 100394245,
+      "sha256": "32d34e8a374fbde67933d55ebf05a1b2d5d5b135f791d7156191f12704dc1e09"
+    },
+    {
+      "page": 5,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=5&search_after=WzEsMTQxMTE4XQ%3D%3D",
+      "started_utc": "2026-10-07T12:29:55.054056+00:00",
+      "finished_utc": "2026-10-07T12:30:31.840935+00:00",
+      "rows": 10000,
+      "first_id": 141119,
+      "last_id": 205825,
+      "bytes": 61757926,
+      "sha256": "46ca9b93e87aa74a09b5654d0dbe58a6f1953bfbb775f06df579998c200c560a"
+    },
+    {
+      "page": 6,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=6&search_after=WzEsMjA1ODI1XQ%3D%3D",
+      "started_utc": "2026-10-07T12:30:31.882971+00:00",
+      "finished_utc": "2026-10-07T12:31:07.716686+00:00",
+      "rows": 10000,
+      "first_id": 205826,
+      "last_id": 274303,
+      "bytes": 70097685,
+      "sha256": "73827254a7df1744d5ea0fc2494d9dcdb6839191e2761cfb14ac987ce62234f6"
+    },
+    {
+      "page": 7,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=7&search_after=WzEsMjc0MzAzXQ%3D%3D",
+      "started_utc": "2026-10-07T12:31:07.761388+00:00",
+      "finished_utc": "2026-10-07T12:31:39.466741+00:00",
+      "rows": 10000,
+      "first_id": 274304,
+      "last_id": 319821,
+      "bytes": 40493978,
+      "sha256": "76867fcfe25baedaf7b322c482acb5f559f18407282ce3088409c54961d01ccc"
+    },
+    {
+      "page": 8,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=8&search_after=WzEsMzE5ODIxXQ%3D%3D",
+      "started_utc": "2026-10-07T12:31:39.491560+00:00",
+      "finished_utc": "2026-10-07T12:32:11.836278+00:00",
+      "rows": 10000,
+      "first_id": 319822,
+      "last_id": 362324,
+      "bytes": 77272535,
+      "sha256": "fd8162203ff42a8669dac196ce18ced28a54ca160d6f416ef96d369c1b2a6f9b"
+    },
+    {
+      "page": 9,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=9&search_after=WzEsMzYyMzI0XQ%3D%3D",
+      "started_utc": "2026-10-07T12:32:11.888930+00:00",
+      "finished_utc": "2026-10-07T12:32:48.806857+00:00",
+      "rows": 10000,
+      "first_id": 362325,
+      "last_id": 391012,
+      "bytes": 36396479,
+      "sha256": "482265880c5d33e136837c8ba3f03c32e9285931df9d34e481e615c3d1401fcc"
+    },
+    {
+      "page": 10,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=10&search_after=WzEsMzkxMDEyXQ%3D%3D",
+      "started_utc": "2026-10-07T12:32:48.838784+00:00",
+      "finished_utc": "2026-10-07T12:33:35.464253+00:00",
+      "rows": 10000,
+      "first_id": 391013,
+      "last_id": 458323,
+      "bytes": 36817023,
+      "sha256": "e61938089f12e033df7b2ec57c804da63ed0fd8a6f9805603dd9ede9466d371f"
+    },
+    {
+      "page": 11,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=11&search_after=WzEsNDU4MzIzXQ%3D%3D",
+      "started_utc": "2026-10-07T12:33:35.489289+00:00",
+      "finished_utc": "2026-10-07T12:34:05.179457+00:00",
+      "rows": 10000,
+      "first_id": 458325,
+      "last_id": 540389,
+      "bytes": 46001929,
+      "sha256": "f3c941c2b72a7d7ed6c249da2c2e99875749a2622b4d144699aa5e970838bbd1"
+    },
+    {
+      "page": 12,
+      "url": "https://cdli.earth/search?period=Ur+III&limit=10000&page=12&search_after=WzEsNTQwMzg5XQ%3D%3D",
+      "started_utc": "2026-10-07T12:34:05.209852+00:00",
+      "finished_utc": "2026-10-07T12:34:14.128930+00:00",
+      "rows": 686,
+      "first_id": 540390,
+      "last_id": 607187,
+      "bytes": 9442924,
+      "sha256": "e264a1b96afaef0c51e0dc309ef5339baaaa8659ac74f2140c2b0842f2aae297"
+    }
+  ],
+  "limits": "Multi-request acquisition window, not a database transaction snapshot; duplicate/missing IDs must be checked."
+}

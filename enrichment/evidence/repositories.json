@@ -1,0 +1,375 @@
+{
+  "pages": [
+    {
+      "date": "Sat, 26 Dec 2026 17:17:16 GMT",
+      "query": "hstablets",
+      "rows": 1000,
+      "sha256": "ee6b4ac853619c7684c93947a04b9c339f50faacca93a0c583240fc12e9a676f",
+      "total": 1941,
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22Cuneiform+Tablet+HS%22+AND+prefix%3A10.11588&page%5Bsize%5D=1000"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:24:42 GMT",
+      "query": "hstablets",
+      "rows": 941,
+      "sha256": "b37079ae7529a3cfd6387fe4ea8a21bb43801206209ed5036dd407869b58338a",
+      "total": 1941,
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22Cuneiform+Tablet+HS%22+AND+prefix%3A10.11588&page%5Bsize%5D=1000&page%5Bnumber%5D=2"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:16:28 GMT",
+      "query": "fdr3d",
+      "rows": 107,
+      "sha256": "02f18de59778a2100b50f1fa6e1606b0a0d53b5b870ceb6df40897b9449ff901",
+      "total": 107,
+      "url": "https://api.datacite.org/dois?query=%28tablets+OR+tablet+OR+cuneiform%29+AND+prefix%3A10.25592&page%5Bsize%5D=150"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:17:31 GMT",
+      "query": "allgirsu",
+      "rows": 800,
+      "sha256": "21d99797abb5f75670a77951ddea0d99ece25f9ec0afccf43659049b9838e373",
+      "total": 800,
+      "url": "https://api.datacite.org/dois?query=%28Girsu+OR+Tello%29+AND+%28Tablets+OR+cuneiform+OR+Hilprecht+OR+Keilschrift+OR+Tontafel%29&page%5Bsize%5D=1000"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:24:50 GMT",
+      "query": "ut23",
+      "rows": 377,
+      "sha256": "d2c82d764be0de934ea0c6bad47d6bc33e43e0e387ae566af630db89f6a3f965",
+      "total": 377,
+      "url": "https://api.datacite.org/dois?query=%28%221599-23%22+OR+%221599+23%22%29+AND+%28cuneiform+OR+Inscriptifact+OR+tablet+OR+Ur%29&page%5Bsize%5D=1000"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:45:29 GMT",
+      "query": "uscremaining",
+      "rows": 1000,
+      "sha256": "721881df599ab23826e630ebc85481bd302bbeec6a34127bf2afa9f1a8cb1cd5",
+      "total": 4942,
+      "url": "https://api.datacite.org/dois?query=prefix%3A10.25549+AND+%28%22Ur+III%22+OR+%22Girsu%22+OR+%22Drehem%22%29+AND+NOT+titles.title%3A%28%22UT+1599-23%22+OR+%22UT+1599-29%22+OR+%22UT+1599-3%22%29&page%5Bsize%5D=1000"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:46:05 GMT",
+      "query": "uscremaining",
+      "rows": 1000,
+      "sha256": "d6a4e0f56d40d43eb37a0fe00738f2248ad904b8f1c019f197b5c7249a53e7ca",
+      "total": 4942,
+      "url": "https://api.datacite.org/dois?page%5Bnumber%5D=2&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+%28%22Ur+III%22+OR+%22Girsu%22+OR+%22Drehem%22%29+AND+NOT+titles.title%3A%28%22UT+1599-23%22+OR+%22UT+1599-29%22+OR+%22UT+1599-3%22%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:46:30 GMT",
+      "query": "uscremaining",
+      "rows": 1000,
+      "sha256": "a3fdae1dc0cea633a707b31c93fdf9e53a1276fc70b7f048d2297d163ec0baf8",
+      "total": 4942,
+      "url": "https://api.datacite.org/dois?page%5Bnumber%5D=3&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+%28%22Ur+III%22+OR+%22Girsu%22+OR+%22Drehem%22%29+AND+NOT+titles.title%3A%28%22UT+1599-23%22+OR+%22UT+1599-29%22+OR+%22UT+1599-3%22%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:46:47 GMT",
+      "query": "uscremaining",
+      "rows": 1000,
+      "sha256": "e93946415610e18cd3a3e12fe618b1cb65c4257e376047f4bae764714699a74d",
+      "total": 4942,
+      "url": "https://api.datacite.org/dois?page%5Bnumber%5D=4&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+%28%22Ur+III%22+OR+%22Girsu%22+OR+%22Drehem%22%29+AND+NOT+titles.title%3A%28%22UT+1599-23%22+OR+%22UT+1599-29%22+OR+%22UT+1599-3%22%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:47:02 GMT",
+      "query": "uscremaining",
+      "rows": 942,
+      "sha256": "2fcae900fac374bb8b3f8f8a8da09903977ae97551a2211bea3a33599a84f238",
+      "total": 4942,
+      "url": "https://api.datacite.org/dois?page%5Bnumber%5D=5&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+%28%22Ur+III%22+OR+%22Girsu%22+OR+%22Drehem%22%29+AND+NOT+titles.title%3A%28%22UT+1599-23%22+OR+%22UT+1599-29%22+OR+%22UT+1599-3%22%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:17:57 GMT",
+      "query": "pmentions",
+      "rows": 59,
+      "sha256": "e817f1ac6b8bb1f75b5bb6ec8806f74baa377612376752289849009064bb494d",
+      "total": 59,
+      "url": "https://api.datacite.org/dois?query=%28descriptions.description%3ACDLI+OR+descriptions.description%3Abdtns%29+AND+%28descriptions.description%3A%22Ur+III%22+OR+descriptions.description%3A%22Ur+3%22+OR+descriptions.description%3A%22Girsu%22%29&page%5Bsize%5D=500"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:47:27 GMT",
+      "query": "ur3zen",
+      "rows": 202,
+      "sha256": "0bda7fec20192f6eb4a45fde08c62e540b806d9855aac2a680d5690553275f74",
+      "total": 202,
+      "url": "https://api.datacite.org/dois?query=prefix%3A10.5281+AND+%28%22Ur+III%22+OR+%22Girsu%22+OR+%22Lagash%22+OR+%22BDTNS%22%29&page%5Bsize%5D=1000"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:30:23 GMT",
+      "query": "othermodels",
+      "rows": 1000,
+      "sha256": "48d33960fffe429b9ce88d8f10bf3d740bba56f443c7449a9ea78ce4fba51f0e",
+      "total": 1501,
+      "url": "https://api.datacite.org/dois?query=%28%22cuneiform%22+OR+%22keilschrift%22%29+AND+%283D+OR+Model+OR+photogrammetry+OR+Sketchfab%29+AND+NOT+prefix%3A10.25549+AND+NOT+prefix%3A10.11588&page%5Bsize%5D=1000"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 18:00:23 GMT",
+      "query": "othermodels",
+      "rows": 501,
+      "sha256": "e83d21a070ea5048f79d2dbd6ca3d85d169febe925b60b81e069cacadce2b3c7",
+      "total": 1501,
+      "url": "https://api.datacite.org/dois?page%5Bnumber%5D=2&page%5Bsize%5D=1000&query=%28%22cuneiform%22+OR+%22keilschrift%22%29+AND+%283D+OR+Model+OR+photogrammetry+OR+Sketchfab%29+AND+NOT+prefix%3A10.25549+AND+NOT+prefix%3A10.11588"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:52:16 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "0ffed338df22e892958fb52203350251dd138946b9f4500541c1f81d43a1ca8f",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29&page%5Bsize%5D=1000&page%5Bcursor%5D=1"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:52:36 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "d052da56a783418fe3d4a0c875430cc2cc1c2fa5e54d0a9cd436eab5feadd8f4",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgwNDU1OTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAyNjc1NA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:52:58 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "cd56ba498f974b75275df972967b90edf507673f6da8ab1ab78a0e3328249de0",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgxMTIxMTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAzMDc5MQ&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:53:26 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "a84a6b410de54b555bd8dac8cf552ee6083e7fbb2cc25ab67125815b9e86b03d",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgxNTU3MTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAyNzczMA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:53:54 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "03fa6a3563b662fbec570ab1e1d7a300f283bbd45e07e88447b1b86bd8f660d7",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgxODgwMjAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAzMzYxNw&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:54:18 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "be0a8f9a89540f4a75d49ce3199b7eb61975f780bfe64829d9e286884af018a4",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgyMTY4MjAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAyOTc2NA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:54:33 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "7f8c22fa152cfa70957e47036d647d79e3c5a01338e2ace804adee074e10e08f",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgyNDcwNzAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAyOTk4OA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:54:52 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "b93313d6deeedf6a4d6f303fb1675163aaf15a4d608c037929ff984058c876b9",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgyNzY2OTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAzMjMyMg&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:55:10 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "655682bde19f05c77ee3c35f72c7038ba5fad9e0dc821434c2817df421bc12c2",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgzMDY0ODAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjA0MDAwOQ&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:55:42 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "08aa43173887528f46076f1014b2e2ee10a1f61e4f96cd899b47097a544b0efc",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgzMzc0NjAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjA0MDIwOA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:56:06 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "e574da1930b7c3a5bda953c6702787f4bea75f158418a6e77d945ed5b361fbe7",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgzNjc1ODAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAzOTgyMw&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:56:20 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "005bd8c9200514f6da3e7d13e29b9f606476d27aa5fb1d0ffa3ac5d5a0b9f44f",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzgzOTgwMDAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAzNzIzNQ&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:56:30 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "0f160da8c37e4b740d347a57a6fdc10d651590c4e2236278c625f94dff880965",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg0MjgzMTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAxOTIyOQ&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:56:47 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "68aef3da167a1c178826148de9929e0a88d9d2430606660adf48611aa6fcfae5",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg0Njg1NjAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAzODEzNQ&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:57:03 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "59679153182d3143a5ee4a519ce06af816776fd62aff227f8530c54f03414612",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg1MDE2MzAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAxOTI5MQ&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:57:18 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "e20753342634fe318a48d14fcc057d239e66c64e091a1b7aab4d488dd1404805",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg1MzM1NzAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAxNjE2Ng&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:57:36 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "f98ccc6751453f50b9101a79d81ad42be26d7404451a7c04950d7ffe3179a8f5",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg1NjI3MDAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjA0MTk0Mw&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:58:02 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "ad1549f1d314607ea7c6b43d8754bbb7dfef0332796f1838212ccdc329cc742a",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg1OTI1OTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAxNjU5MA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:58:19 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "e6a69b66afea685ea1a4854a3698f79786d54d7795e91264a8897af91f716e16",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg2MjI3MTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAxNzYxOA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:58:37 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "d6f75b9ffed4b530923a0d6557fc9b422222069060311c470c17c5f1880b11d8",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg2NTE5MTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjA0Nzc0NQ&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:58:56 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "4f60b1d9f1a12f5ce94f571e61b3ecf5ba55c684d1a1297211c3dbbdba007a80",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg2ODI0NDAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAxNzkxNA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:59:10 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "ace6b6b6dd6a0ef80a2146555075af50dbf6f36df0c1bfe9a35a0a7b02dab85b",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg3MTgzNDAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAyMTAzNw&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:59:29 GMT",
+      "query": "usccdli",
+      "rows": 1000,
+      "sha256": "ece82da02bb0ec6c3307844e7f05f5b3358d4bda04316ce1f34f41820eb7460e",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg3NjY2OTAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjAyMjIxMA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 17:59:44 GMT",
+      "query": "usccdli",
+      "rows": 51,
+      "sha256": "256788e42becee2150bc621119c724ed9a28bdd818b6c46945e233fe95c03871",
+      "total": 23051,
+      "url": "https://api.datacite.org/dois?page%5Bcursor%5D=MTcxNzg4NTg2NzAwMCwxMC4yNTU0OS9pbnNjcmlwdGlmYWN0LW91YzExMjA0OTQzNA&page%5Bsize%5D=1000&query=prefix%3A10.25549+AND+descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29"
+    },
+    {
+      "date": "Sat, 26 Dec 2026 18:00:05 GMT",
+      "query": "thirdparty",
+      "rows": 71,
+      "sha256": "54e3716ccfa546d3557fdb3f7ae11c410fb1c2fad08a4a84d2aff697e4250152",
+      "total": 71,
+      "url": "https://api.datacite.org/dois?query=descriptions.description%3ACDLI+AND+%28tablets+OR+tablet+OR+Cuneiform%29+AND+NOT+prefix%3A10.11588+AND+NOT+prefix%3A10.5281+AND+NOT+prefix%3A10.25549&page%5Bsize%5D=1000"
+    }
+  ],
+  "statistics": {
+    "allgirsu": {
+      "explicit_p_numbers": [
+        "P128566"
+      ],
+      "observed": 800
+    },
+    "fdr3d": {
+      "explicit_p_numbers": [
+        "P128566"
+      ],
+      "observed": 107
+    },
+    "hstablets": {
+      "explicit_p_numbers": [],
+      "observed": 1941
+    },
+    "othermodels": {
+      "explicit_p_numbers": [
+        "P128566"
+      ],
+      "observed": 1501
+    },
+    "pmentions": {
+      "explicit_p_numbers": [
+        "P128566",
+        "P423472"
+      ],
+      "observed": 59
+    },
+    "thirdparty": {
+      "explicit_p_numbers": [
+        "P128566"
+      ],
+      "observed": 71
+    },
+    "ur3zen": {
+      "explicit_p_numbers": [
+        "P423472"
+      ],
+      "observed": 202
+    },
+    "usccdli": {
+      "explicit_p_numbers": [],
+      "observed": 23051
+    },
+    "uscremaining": {
+      "explicit_p_numbers": [],
+      "observed": 4942
+    },
+    "ut23": {
+      "explicit_p_numbers": [],
+      "observed": 377
+    }
+  },
+  "usc_catalogue": {
+    "sha256": "d67455d9bc234a9b7eae6324baee22373d202c77cb3d5f8630512aebee077e9a",
+    "url": "https://dornsife.usc.edu/wsrp-temp/wp-content/uploads/sites/155/2023/05/Non-alphabetic-Cuneiform-Texts.pdf"
+  }
+}

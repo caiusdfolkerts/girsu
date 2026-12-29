@@ -1,0 +1,12 @@
+# Garcia Ventura 2012
+
+Agnès Garcia Ventura, *El trabajo y la producción textil en la Tercera Dinastía de Ur* (Universitat Pompeu Fabra, doctoral thesis, 2012). The [TDX handle](https://www.tdx.cat/handle/10803/97050) follows the [bibliographic notice](https://rephip.unr.edu.ar/items/05b04f8d-491c-47b6-85ef-12a27861358f). The evidence comes directly from the publicly indexed pages of the [CORE copy](https://fileserver-az.core.ac.uk/download/pdf/19932921.pdf). The repository endpoint was unavailable for a separate check. This selective index contains factual references and links only. It makes no claim to complete coverage of the dissertation.
+
+* [Printed pp. 131–132](https://fileserver-az.core.ac.uk/download/pdf/19932921.pdf#page=157) identify 16 examples under Girsu month names. MVN 22, 111 is under intercalary XI. TCTI 2, 2561 is under XI. CDLI gives these two records different literal dates while linking both to date table row 769. Its intercalation remark belongs to that shared row.
+* [Printed pp. 138–144](https://fileserver-az.core.ac.uk/download/pdf/19932921.pdf#page=164) list 24 year-name examples for 23 texts. Notes 123 and 132 give alternative dates for TCTI 2, 3308. An occurrence under a heading establishes a citation. It need not give the date of the transaction.
+* [Printed pp. 146–147](https://fileserver-az.core.ac.uk/download/pdf/19932921.pdf#page=172) give ten Spanish seal legend translations on eight of those records. Two texts have two seals each. One entry cites both BPOA 1, 1553 and TCTI 2, 3460. Their records remain separate.
+* [Printed pp. 167–168](https://fileserver-az.core.ac.uk/download/pdf/19932921.pdf#page=193) give no. 29, BPOA 1, 161, BM 98450, with separate transliterations and translations of envelope and tablet. The links distinguish both parts without assigning a museum suffix to either.
+
+The PDF page number exceeds the printed footer by 26 here. The adapter checks unique exact edition numbers in both scoped catalogues. For TCTI 2, 2547 + 2625, CDLI supplies the full citation and both inventories confirm the pair. BDTNS cites only 02547. For MVN 22, 111 the two inventories agree and the qualified CDLI cross-link to BDTNS remains qualified. The checks do not create new external identifiers.
+
+From the directory containing the enrichment package, run `python3 -B -m enrichment.acquire.textiles --output /path/to/textiles.jsonl.gz`. The two source evidence files suffice for offline replay of this reviewed index.

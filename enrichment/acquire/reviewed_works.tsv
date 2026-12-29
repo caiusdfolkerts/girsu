@@ -1,0 +1,308 @@
+cdli	bdtns	relation	basis
+4	B000950	same_work	Allred, Cooks and Kitchens dissertation, 2006
+99	B001039	same_work	Delaporte, Musée du Louvre, cylinder seals, volume I, 1920
+285	B000266	same_work	Oppenheim, Eames Collection, 1948. Also separately catalogued by CDLI at 1653846
+6621	B000392	same_work	Levy and Artzi, Atiqot English series 4, 1965
+8213	B000040	same_work	Pinches, The Amherst Tablets part I, 1908
+8249	B001249	same_work_year_conflict	Grégoire, AAICAB 1/4. CDLI gives 2002 and BDTNS 2004
+8332	B000302	same_work	Oberhuber, Ammann-Festgabe, 1953. First item on p. 19 within pp. 19–26
+8333	B000302	part_of	Oberhuber, Ammann-Festgabe, 1953. Page 24 within pp. 19–26
+9059	B000421	same_work	Pettinato, Landwirtschaft, Analecta Orientalia 45, 1969
+9088	B000489	same_work	Çığ, Istanbul date formulas, AOAT 25, 1976, pp. 75–82
+9102	B000498	same_work_pages_conflict	Sollberger, Some Legal Documents, AOAT 25, 1976. CDLI starts at p. 439 and BDTNS p. 435
+9171	B001013	same_work	Frame, Frayne and McEwan, McGill University, AR RIM 7, 1989, pp. 1–54
+9244	B000811	same_work	Grégoire, AAICAB 1/1, 1996. Historical publication record, explicit series, volume and BibTeX key
+9702	B000590	same_work	Maekawa, Agricultural Texts II, ASJ 4, 1982, pp. 85–127
+9774	B000647	same_work_year_conflict	Maekawa, Agricultural Texts III, ASJ 8, pp. 85–120. CDLI gives 1986 and BDTNS 1896
+9786	B000651	same_work_pages_conflict	Snell, The Rams of Lagash, ASJ 8, 1986. CDLI gives pp. 133–217 and BDTNS pp. 133–218
+9811	B000648	same_work	Maekawa, two Ur III texts, ASJ 8, 1986, pp. 345–347
+9951	B000679	same_work	Yoshikawa, Japanese private collections II, ASJ 10, 1988, pp. 243–263
+10056	B000728	same_work	Monaco, Two Notes on ASJ 10, ASJ 12, 1990, pp. 89–109
+10086	B000755	same_work	Uchitel, Erín-èš-didli, ASJ 14, 1992, pp. 317–338
+10201	B000818	same_work	Uchitel, Erín-èš-didli II, ASJ 18, 1996, pp. 217–228
+10303	B000851	same_work	Maekawa, Girsu labor forces I, ASJ 20, 1998, pp. 63–110
+11361	B000674	same_work	Sigrist, Horn Archaeological Museum, AUCT 2, 1988, distinguished from the third volume in the same year
+11774	B000675	same_work	Sigrist, Gavin, Stein and Menard, Horn Archaeological Museum, AUCT 3, 1988
+12267	B000750	same_work_pages_conflict	Molina, Santiago de Compostela, AuOr 10, 1992. CDLI gives pp. 87–94 and BDTNS pp. 71–80
+12330	B000164	same_work	Genouillac, Babyloniaca 8, 1924, plates III–XI
+12384	B000636	same_work	Mauer, BagM 16, 1985, pp. 211–220 and BDTNS adds plate 25
+12515	B000594	same_work	Owen, Neo-Sumerian Archival Texts Primarily from Nippur, 1982
+12623	B000653	same_work	Watson, Birmingham I, Drehem, 1986
+12762	B000773	same_work	Watson, Birmingham II, 1993
+13073	B000051	same_work	Myhrman, Nippur temple archives, BE 3/1, 1910
+15873	B000007	same_work	King, CT I, London 1896
+15906	B000018	same_work	King, CT III, London 1898
+15952	B000019	same_work	King, CT V, London 1898
+15969	B000020	same_work	King, CT VII, London 1899
+16045	B000023	same_work	King, CT IX, London 1900
+16084	B000024	same_work	King, CT X, London 1900
+16167	B007673	same_work	Sigrist, Ur III texts in the Metropolitan Museum, CTMMA 1, 1988, pp. 10–63
+16206	B000247	same_work	Jacobsen, Cuneiform Texts in the National Museum Copenhagen, 1939
+16269	B000633	same_work	Lafont, DAS title, Paris publisher and year 1985
+16767	B000772	part_of	Waetzoldt and Sigrist, Fs Hallo, 1993. Pages 279–280 within pp. 271–280
+16770	B000044	same_work	Genouillac, Tablettes d’Ur, Hilprecht Anniversary Volume, 1909, pp. 137–141
+17304	B005778	has_part	Barton, Haverford Library Collection, part I, 1905
+17304	B005779	has_part	Barton, Haverford Library Collection, part II, 1909
+17304	B005780	has_part	Barton, Haverford Library Collection, part III, 1914
+17696	B000103	same_work	Hussey, Harvard Semitic Museum II, HSS 4, 1915
+17906	B000050	same_work	Genouillac, ITT II, Agadé and Ur. BDTNS has 1910, CDLI spans 1910–1911
+18242	B000071	same_work	Genouillac, ITT III, 1912
+18567	B000143	same_work	Genouillac, ITT V, 1921
+19296	B000349	same_work	Sollberger on Falkenstein’s Die neusumerischen Gerichtsurkunden I–III, JCS 12, 1958. CDLI p. 106 lies within pp. 105–107
+19297	B000355	same_work	Von Schuler, Texts and Fragments, JCS 13, 1959, p. 104
+19377	B000436	same_work	Foxvog, Texts and Fragments, JCS 24, 1971–72, pp. 87–88
+19487	B000529	same_work	Foster, Texts and Fragments, JCS 31, 1979, pp. 232–246
+19521	B000602	same_work	Finkel, Texts and Fragments, JCS 35, 1983, pp. 183–188
+19630	B000673	same_work	Obermark, Texts and fragments, JCS 40, 1988, pp. 236–244
+19672	B000510	same_work	Parpola, Parpola and Brunswig, The Meluḫḫa Village, JESHO 20, 1977, pp. 129–165
+19727	B000732	same_work	Englund, Hard Work, JNES 50, 1991, pp. 255–280, with abbreviated last page in BDTNS
+19742	B000191	has_part	Mercer, JSOR 12, 1928, Some Babylonian Contracts. BDTNS gives pp. 35–41 while CDLI combines pp. 35–42 and 146–150
+19769	B000322	same_work	Fish, Uru, JSS 1, 1956, pp. 206–215
+19827	B000831	same_work	Pettinato, L’uomo cominciò a scrivere, Michail collection, 1997
+19883	B000765	same_work	Michalowski, Letters from Early Mesopotamia, 1993
+20262	B000042	same_work	Scheil, Textes Élamites-Sémitiques, fourth series, MDP 10, 1908
+20317	B000361	same_work	Limet, Le travail du métal au pays de Sumer, 1960
+20338	B000214	same_work	De Liagre Böhl, Leidsche Verzameling I, 1933
+20625	B000474	same_work_year_conflict	Sauren, Geneva, MVN 2. CDLI gives 1974 and BDTNS 1975
+21277	B000488	same_work	Cagni and Pettinato, Pontificio Istituto Biblico, MVN 4
+22257	B000520	same_work	Pettinato and Picchioni, MVN 7, part II of the Istanbul texts, 1978
+22709	B000525	same_work	Calvot et al., Louvre and Iraq Museum texts, MVN 8, 1979
+23176	B000567	same_work	Grégoire, Inscriptions et archives, MVN 10, 1981
+28148	B000657	same_work	Durand, NABU 1987/30
+28180	B000822	same_work	Farber, NABU 1997/57, distinct from her 1997 paper in AOAT 247
+29141	B000402	same_work	Forde, Nebraska texts, 1967
+29228	B000105	same_work	Nikol’skij, Nik 2 (1915), text 258. BDTNS gives the Cyrillic title and CDLI its transliteration
+31723	B000513	same_work	Sauren, two German museums, OLP 8, 1977, pp. 5–31
+31748	B000078	same_work	Weidner, OLZ 15 (1912), p. 392, DOI 10.1524/olzg.1912.15.16.196 in associated BDTNS and Böhl records
+31756	B001101	same_work_pages_conflict	Römer, Leiden II, OMRO 66, 1986. CDLI gives pp. 31–58 and BDTNS pp. 31–76
+32172	B000150	has_part	Deimel, Miszellen, OrSP 5, 1922. BDTNS specifies nos. 5–27 on pp. 47–63 in the wider range pp. 44–63
+32194	B000158	has_part	Deimel, Miszellen, OrSP 6, 1923. BDTNS specifies the Wengler texts on pp. 58–63 of pp. 51–64
+32204	B000166	same_work	Deimel, Umma texts, OrSP 17, 1925, pp. 47–64
+32252	B000205	same_work	Schneider, Drehem and Djoha texts in Berlin, OrSP 47–49, 1930
+33991	B000059	same_work	Genouillac, La trouvaille de Drehem, 1911
+34040	B000689	same_work	Sigrist, Princeton Theological Seminary, 1990
+34615	B001248	same_work	Grégoire, AAICAB 1/3, 2001. Historical publication record, explicit series, volume and BibTeX key
+34617	B000022	same_work_year_conflict	Dantinne, Quelques tablettes sumériennes d’Ur. CDLI gives 1900, BDTNS has l912?
+34622	B000065	same_work	Thureau-Dangin, Notes assyriologiques, RA 8, 1911, pp. 81–95
+34642	B000893	same_work	Ozaki, Keilschrifttexte aus japanischen Sammlungen, Santag 7, 2002
+34960	B000117	same_work	Scheil, Cylindres et légendes inédits, RA 13, 1916, pp. 5–25
+35043	B001247	same_work	Grégoire, AAICAB, second fascicle, 2000
+35045	B000270	same_work	Sollberger, Šulgi an 41, RA 44, 1950, pp. 89–90
+35159	B000410	same_work	Limet, Tablettes inédites du Musée du Louvre, RA 62, 1968, pp. 1–15
+35191	B000457	same_work	Lambert, Textes et documents, RA 67, 1973. CDLI p. 187 within pp. 186–190
+35194	B000504	same_work	Joannès, Texte administratif d’Ur III, RA 71, 1977, pp. 176–177
+35224	B000570	same_work	Lafont, A propos de la publication d’un ouvrage récent, RA 75, 1981, pp. 75–88
+35269	B000179	same_work	Bromski, Rocznik Orientalistyczny 5, 1927. Same four tablets
+35287	B000223	same_work	Szachno-Romanowicz, Rocznik Orientalistyczny 11, 1935
+35545	B000003	same_work	Scheil, Notes d’épigraphie, RT 17, 1895, pp. 27–41
+35565	B000026	has_part	Scheil, RT 22, 1900. BDTNS identifies note LI, pp. 151–154, within the CDLI span pp. 149–161
+37459	B000642	same_work_authorship_conflict	Forde, South Dakota University, Luther and Union Colleges, 1987. CDLI also names Flaugher
+39028	B000400	same_work	Sollberger, The Business and Administrative Correspondence, TCS 1, 1966
+39298	B000814	same_work	Lafont and Yıldız, TCTI II, 1996
+41360	B000235	same_work	Pohl, Hilprecht Collection NF 1–2, 1937
+42121	B000458	same_work	Limet, Textes sumériens de la IIIe dynastie d’Ur, 1976
+42566	B000028	same_work	Reisner, Tempelurkunden aus Telloh, TUT, 1901
+46481	B000759	part_of	Balke, Ugarit-Forschungen 25, 1993, p. 2 within pp. 1–8
+49494	B000010	same_work	Scheil, three archaic signs, ZA 12, 1897, pp. 258–264
+49508	B000350	same_work	Çiğ, Kızılyay and Falkenstein, ZA 53, pp. 51–92
+49534	B000375	same_work_year_conflict	Falkenstein, Ein ditilla-Fragment, ZA 55, p. 68. CDLI gives 1963 and BDTNS 1962
+49558	B000599	same_work_authorship_conflict	Animal and Human Castration in Sumer III, Zinbun 18, 1982, pp. 95–121. CDLI lists Maekawa alone and BDTNS names Yıldız as well
+49586	B000880	same_work	Sigrist, Yale Babylonian Collections part I, SAT 2, Bethesda 2000
+51578	B000881	same_work	Sigrist, Yale Babylonian Collections part II, SAT 3, Bethesda 2000
+51855	B000872	same_work_pages_conflict	Limet, Documents administratifs, Akkadica 114–115, 1999. CDLI gives pp. 59–108 and BDTNS pp. 59–107
+51903	B005654	part_of	Grawehr, NABU 2000/10. BDTNS combines nos. 10 and 30
+51918	B000874	same_work	Al-Rawi, John Rylands Library, Iraq 62, 2000, pp. 21–63
+52460	B006275	same_work_year_conflict	Alivernini and Foster, RSO 83, pp. 335–364. CDLI gives 2010 and BDTNS 2011
+52848	B006089	same_work	Gelb and Kienast, Die altakkadischen Königsinschriften des Dritten Jahrtausends v. Chr., FAOS 7, 1990.
+52936	B000733	same_work_pages_conflict	Lafont, Les Forgerons, DAA 1, 1991. CDLI ends at p. 130 and BDTNS p. 129
+52937	B001006	part_of	Reiter, AOAT 249, 1997, pp. 73* and 85*
+52940	B005704	same_work	Maeda, dumu-dab5-ba in Lagaš documents, Waseda 37, 1991
+52942	B000332	same_work	Falkenstein, Gerichtsurkunden, zweiter Teil, 1956
+52952	B000716	part_of	Waetzoldt, Baghdader Mitteilungen 19, 1988, p. 469 within pp. 469–470
+52957	B000700	same_work_year_conflict	Perlov, Mesopotamia 8, p. 77 within pp. 77–81. CDLI gives 1988 and BDTNS 1980
+52966	B006676	part_of	Phoenix 34, 1989, pp. 54–55 within Het schrift, pp. 46–57. CDLI includes editor van Loon alongside Meijer and Rossmeisl
+52967	B000691	same_work	Lambert, Objets inscrits du Musée du Louvre, RA 64, 1970, pp. 69–72
+52982	B000869	same_work	De Maaijer, identifying marks, Veenhof Anniversary Volume, 2001, pp. 301–324
+53212	B000701	part_of	Durand, Annuaire EPHE 1978–79, 1981, item 2 of Sumérien
+53213	B000701	part_of	Durand, Annuaire EPHE 1978–79, 1981, item 3 of Sumérien
+53214	B000701	part_of	Durand, Annuaire EPHE 1978–79, 1981, item 4 of Sumérien
+53470	B000903	part_of	Capitani, Girsu messenger texts, second division of Nisaba 3, 2003
+53560	B006870	same_work	Notizia, I prestiti, SEL 34–36, 2017–2019, pp. 269–285
+53944	B006641	same_work	Molina, Archives and bookkeeping, Comptabilités 8, 2016
+54456	B000936	same_work	D’Agostino and Pomponio, British Museum ša₃-bi-ta texts, Nisaba 7, 2005
+54460	B001095	part_of	Santagati, appendix to Pomponio and Verderame, British Museum barley and cereal texts, Nisaba 17, Messina 2007. Check the individual page locators separately.
+54753	B005911	part_of	D’Agostino, Studi Mayer, 2010, p. 62 within pp. 59–74
+55935	B000841	part_of	Maekawa, CRRAI 40, 1996, p. 172 within pp. 171–179
+55946	B001084	same_work	Koslova, Hermitage III, unpublished. Same volume and 65 catalogue records. CDLI undated, BDTNS 2009
+55947	B000878	same_work	Koslova, Ur III texts of the Hermitage, Santag 6, 2000
+56920	B000897	same_work	Farber and Farber, Munich collection, ZA 91, 2001, pp. 207–224
+56942	B000428	same_work	Grégoire, Archives administratives sumériennes, AAS, 1970
+57991	B001173	same_work	Thureau-Dangin, ITT I, Agadé texts, 1910
+62024	B000068	same_work	Delaporte, ITT IV, Ur tablets, 1912
+63601	B000002	same_work	Sarzec, Découvertes en Chaldée, second volume, epigraphic part and plates, 1884–1912
+78503	B006643	same_work	Brisch, Michigan Museums Bulletin 15, 2003–04, pp. 96–99
+78504	B005729	same_work_pages_conflict	Brisch, Kelsey messenger texts, Fs Sigrist, 2008. CDLI ends at p. 34 and BDTNS p. 33
+78507	B005771	part_of	Veldhuis, Fs Sigrist, 2008, p. 226 within pp. 223–229
+95113	B005741	same_work	Altavilla, CDLN 2005 no. 1. BDTNS titles the contribution An Account of Vegetable Oil from Girsu
+110334	B006403	has_part	Owen, Nisaba 15, 2013. BDTNS specifies volume 2, Catalogue and Texts
+110387	B000379	same_work_year_conflict	Hallo, Sumerian Archival Texts, TLB 3. CDLI gives 1973 and BDTNS 1963
+110425	B000966	same_work	Ozaki and Sigrist, British Museum texts, BPOA 1, 2006
+110505	B005848	same_work	Sigrist and Ozaki, PPAC 5, British Museum, both volumes, 2013
+110576	B005859	same_work	Notizia, messenger texts, Nisaba 22, 2009
+110829	B000991	part_of	Molina, BM III, BM 19254. BDTNS groups the four manuscript volumes
+110844	B006430	part_of	Notizia, From the 21st Century BC, 2013, p. 217 within pp. 207–220
+110862	B001006	part_of	Reiter, AOAT 249, 1997, pp. 73* and 84*–85*
+110863	B000573	same_work	Maekawa, Agricultural Texts I, ASJ 3, 1981, pp. 37–61
+110891	B005673	same_work_pages_conflict	Mander, Interrelazioni tra archivi, Fs Pettinato, 2004. CDLI ends at p. 128 and BDTNS p. 127
+111254	B005733	part_of	Pomponio, Sefarad 64, 2004, p. 405 within pp. 397–407
+117211	B005919	same_work	Ozaki and Sigrist, Jerusalem, PPAC 4
+117385	B005879	same_work	Ozaki and Yıldız, Istanbul texts, JCS 54, 2002, pp. 1–23
+117484	B000984	same_work	Yıldız, short letters, Anadolu Araştırmaları 15, 1999, pp. 257–267
+117519	B001062	same_work_year_conflict	Owen, The Nesbit Tablets, Nisaba 30. CDLI gives 2016 and BDTNS 2015
+117684	B005660	same_work	Dimenstein, NABU 2004/17
+117701	B000678	same_work	Gomi and Yıldız, Puzriš-Dagan II, numbers 726–1379, 1988
+117703	B000978	same_work	Sigrist, Princeton Theological Seminary, part 2, 2005
+117705	B000004	same_work	Thureau-Dangin, La comptabilité agricole en Chaldée, RA 3, 1895, pp. 118–146
+117742	B000879	same_work	Ozaki and Yıldız, Umma-Texte VI, 2001
+123683	B000967	same_work	Ozaki and Sigrist, British Museum texts, BPOA 2, 2006
+124428	B005664	same_work	Pomponio, NABU 2006/30
+137939	B005752	same_work	Anastasi and Pomponio, British Museum, Nisaba 18, 2009
+137944	B000141	part_of	Chiera, Princeton University Library catalogue, 1921. CDLI designates Ex 0472
+142864	B000526	same_work	Dalley, Royal Scottish Museum catalogue, Edinburgh 1979
+142875	B005680	same_work	Donbaz, cuneiform tablets at Sadberk Hanım Museum, Istanbul 1999
+153172	B001095	same_work	Pomponio and Verderame, British Museum barley and cereal texts, Nisaba 17, 2007
+153345	B005767	part_of	Pomponio, Fs Sigrist, 2008, p. 145 within pp. 145–151
+153366	B006627	same_work	Notizia and Verderame, RSO 89, 2017, same four tablets
+153809	B006832	part_of	Alivernini and Greco, Géjou texts, second part of Nisaba 31 with Foster, 2019
+154541	B006926	same_work	Maiocchi and Visicato, AGGT, Venice 2020
+167342	B006274	same_work	Di Ludovico and Notizia, CDLB 2012/3
+167407	B005775	part_of	Mander and Notizia, Harvard tablets, Studi Saporetti, 2009, p. 234 within pp. 233–251
+167408	B005775	part_of	Mander and Notizia, Harvard tablets, Studi Saporetti, 2009, p. 235 within pp. 233–251
+170507	B006930	same_work	Liu, Bridwell Library, NABU 2020 no. 47
+172553	B006187	same_work	Garfinkle, Sauren and Van De Mieroop, Columbia, CUSAS 16, 2010
+178349	B006574	same_work	Liu, Cuneiform Texts in Lithuania, Aula Orientalis 33, 2015, pp. 215–219
+196180	B007448	part_of	Reid, Fs Cathcart, 2019, pp. 165–166 within pp. 139–166
+196252	B006355	same_work_pages_conflict	Hameeuw, two tablets as a Christmas gift, Fs Van Lerberghe, 2012. CDLI ends at p. 280 and BDTNS p. 279
+207178	B006309	same_work	Neumann, Ur III-Texte, LAOS 1, 2011, pp. 9–34
+208060	B000559	same_work	Sollberger, Chester Beatty Library, RA 74, 1980, pp. 43–59
+216156	B006525	same_work_pages_conflict	Niederreiter, Fourteen Ur III texts, Akkadica 135, 2014. CDLI ends at p. 105 and BDTNS p. 106
+216171	B006553	same_work_pages_conflict	Robson and Zólyomi, Iraq 76, 2014. CDLI gives pp. 189–192 and BDTNS pp. 189–203
+218409	B006721	part_of	Colonna d’Istria, RSO 92, 2019, pp. 29–36. CDLI designates no. 2
+218410	B006721	part_of	Colonna d’Istria, RSO 92, 2019, pp. 29–36. CDLI designates no. 1
+218488	B006425	part_of	Grégoire, From the 21st Century BC, 2013, p. 292 within pp. 267–299
+220475	B006886	same_work	Ozaki, Sigrist and Tang, Rosen Collection texts, Nisaba 34, 2023
+220595	B006587	same_work	Perlov and Saveliev, Pushkin collection volume 1, Tello, 2014
+221768	B005714	same_work	Ozaki, Six Sumerian Cuneiform Texts in Japan, JAC 22, 2007, pp. 1–8
+221787	B005862	part_of	Farber, Fs Hunger, 2007, p. 183 within pp. 163–184
+221823	B006647	part_of	Vacín, Fs Součková-Siegelová, 2016, p. 412 within pp. 401–425
+223528	B007159	same_work	Lafont, Yıldız and Maekawa, TCTI III. The projected CDLI volume and 2018 BDTNS manuscript share the three authors, title, series number and numbered texts including 05493, 04811 and 05033. No claim of publication.
+224465	B006688	part_of	Feliu and Millet, Fs Civil, 2017. CDLI reverses author order and cites pp. 131–139 within pp. 110–144
+226242	B006714	same_work	Witzig, NABU 2017/92
+230887	B006775	same_work	Fiette, NABU 2018/60
+231444	B000049	same_work	Cros, Nouvelles fouilles de Tello, Paris, 1910–1914
+232547	B006788	has_part	Sigrist and Ozaki, CUSAS 40, 2019. BDTNS specifies part two
+234847	B006902	has_part	Ozaki, Nisaba 33. BDTNS specifies part 1, Messina 2020
+234847	B007697	has_part	Nisaba 33/2, plates by H. Sauren edited by T. Ozaki. K10plus part 1764595300, set 1764594657 shared with B006902
+238632	B006912	same_work_authorship_conflict	Al-Adab 125, 2018, p. 357 no. 1. CDLI credits Munther Ali alone. BDTNS gives Ali Hussein Mohsin and Munther Ali Abdul Malik
+1151667	B000058	same_work	Genouillac, Tablettes de Dréhem, TCL 2, 1911
+1596332	B007262	same_work	Waetzoldt on Watson’s Birmingham I, OLZ 83, 1988, pp. 28–31
+1597547	B001107	same_work	Cagni, collations to Schneider’s Montserrat texts, OrAnt 22, 1983, pp. 73–118
+1597583	B001179	same_work	Sallaberger on Watson’s Birmingham II, OLZ 89, 1994
+1597708	B005845	same_work	Gomi, Manchester Cuneiform Studies collations I, Orient 17, 1981, pp. 19–48
+1597758	B001102	same_work	Römer, Addenda, OMRO 68, 1988, pp. 7–11
+1597859	B001250	same_work	Heimpel, JAOS 111, 1991, pp. 380–381, review of Yıldız and Gomi
+1597885	B001209	same_work_authorship_conflict	Rosicrucian Museum texts in SET, ASJ 8, 1986, pp. 309–344. Both list Cooper. CDLI lists Jones and BDTNS lists Snyder
+1597943	B000632	same_work	Lafont, Legrain’s tablets, ASJ 7, 1985, pp. 165–188
+1639979	B006560	same_work	Finkel and Taylor, Cuneiform, London 2015
+1641252	B000173	same_work	Speleers, Recueil, Brussels 1925
+1642753	B000479	same_work	Gelb, Homo ludens in Early Mesopotamia, StOr 46, 1975, pp. 43–76
+1644419	B007251	same_work_pages_conflict	Reid, The Birth of the Prison, JANEH, 2017. CDLI gives pp. 1–35 and BDTNS pp. 81–115
+1645046	B000438	same_work_pages_conflict	Lambert on Pettinato, RA 65, 1971. CDLI gives pp. 177–178 and BDTNS pp. 177–179
+1645075	B000844	same_work	Fischer, seal impressions, BagM 28, 1997, pp. 97–183
+1645166	B001237	same_work	Heimpel, Chariot Teams, NABU 1997 no. 61
+1647863	B006490	same_work	Wilcke, The verb si — sa₂, ASJ 22, pp. 279–301. BDTNS distinguishes 2000 and 2005 publication
+1647918	B005744	same_work	Maekawa, Animal and Human Castration in Sumer II, Zinbun 16, 1980, pp. 1–55
+1648044	B000060	same_work	Janneau, Une dynastie chaldéenne, 1911
+1648058	B000607	same_work	Lafont, Deux notes, RA 77, 1983, pp. 69–71
+1648061	B000333	same_work	Fish, Archiv Orientální 28, pp. 172–173
+1648071	B007151	same_work_pages_conflict	Verderame, statues in three unpublished texts, Fs Pomponio, 2021. CDLI ends at p. 356 and BDTNS at p. 355
+1648499	B006703	same_work	Gelb, Household and family in early Mesopotamia, State and Temple Economy I, OLA 5, 1979, 1–97.
+1648545	B000976	same_work	Lafont and Yıldız, TCTI I, 1989. Verify the printed inventory range separately
+1648546	B006102	same_work	Sallaberger on Lafont and Yıldız’s TCTI I, ZA 82, 1992, pp. 137–141
+1648732	B000030	same_work	Thureau-Dangin, RTC, Paris 1903
+1648977	B006842	same_work	Veldhuis, Word studies, Fs Charpin, 2019, pp. 1113–1124
+1649143	B006354	same_work_pages_conflict	Bauer, TCTI 1 950, Fs Attinger, 2012. CDLI ends at p. 38 and BDTNS p. 37
+1649311	B006591	same_work	Steinkeller, Girsu irrigation texts, NABU 2015 no. 61
+1649390	B000033	same_work	Virolleaud, Di-tilla in Revue Sémitique 11, 1903, pp. 180–186
+1649494	B000369	part_of	Lambert, RA 55, 1961, pp. 135–146 only. BDTNS also cites pp. 77–90
+1649633	B007653	same_work	Falkenstein, Die neusumerischen Gerichtsurkunden I, 1956
+1649743	B000031	same_work	Virolleaud, Comptabilité chaldéenne, date printed as l903 in BDTNS
+1649989	B001201	same_work	Sumerian Words for Foundation, RA 80, 1986, pp. 31–64
+1650144	B005846	same_work	Gomi, Manchester Cuneiform Studies collations III, Orient 21, 1985, pp. 1–9
+1650941	B001202	same_work	Lambert, silver in Lagash, RA 57, 1963, pp. 79–92
+1652051	B000918	same_work	Steinkeller, The Ur III Period in Security for Debt, 2001
+1652058	B000025	same_work	Radau, Early Babylonian History, 1900
+1652099	B000016	same_work	Thureau-Dangin, Tablettes chaldéennes inédites, RA 4, 1897, pp. 69–86
+1652279	B005737	same_work_pages_conflict	Römer on Owen’s MVN 11, BiOr 41, 1984. CDLI gives 412–420 and BDTNS 411–419
+1652451	B001019	same_work_pages_conflict	Gomi, Berichtigungen zu MVN 12, ASJ 6, 1984. CDLI gives pp. 139–140 and BDTNS pp. 140–141
+1652454	B001100	same_work	Fischer, seal impressions, ZA 82, 1992, pp. 60–91
+1652550	B000442	same_work	Owen, American collections I, JCS 24, 1971–72, pp. 137–173
+1652739	B000846	same_work	Molina, Montserrat, AuOr supplement 11, 1996
+1653164	B001059	same_work_pages_conflict	Uchitel, Women at Work, RAI 47, 2002. CDLI page field ends at p. 632 and BDTNS p. 631. CDLI designation refers to pp. 625–628
+1653172	B000821	same_work	Farber, Von Lagaš nach Tübingen, AOAT 247, 1997. CDLI pp. 110–111 fall within pp. 109–114
+1653174	B001156	same_work	De Maaijer, Land tenure, Landless and Hungry, 1998, pp. 50–73
+1653846	B000266	same_work	Oppenheim, Eames Collection, AOS 32, 1948
+1654421	B000009	same_work	Lau, Two Old Babylonian Tablets, JAOS 18, 1897, pp. 363–365
+1654554	B000979	same_work	Waetzoldt, collations to Schneider’s Berlin texts, OrAnt 17, 1978, pp. 35–59
+1655920	B006919	same_work	Powers and García Recio, Textos cuneiformes de Texas, San Antonio Museum of Art, 2021
+1655996	B000754	same_work_pages_conflict	Stępień, RMT 9, 1992. CDLI ends at p. 99 and BDTNS p. 98
+1656035	B006761	same_work	Gomi on Sigrist’s Rochester tablets, AfO 42–43, 1995–96. CDLI p. 229 within pp. 228–229
+1656068	B000029	same_work	Thureau-Dangin, third collection from Sarzec at Tello, RA 5, 1902, pp. 67–102
+1656406	B001214	same_work_authorship_conflict	Corrections and additions to collations of the SET tablets, ASJ 16, 1994, pp. 308–319. CDLI attributes it to Hillard and BDTNS to Hussain
+1657644	B000813	same_work	Lafont, extraction of copper, Fs Limet, 1996, pp. 87–93
+1657689	B000360	part_of	Lambert, RA 54, 1960, p. 128 within pp. 113–130
+1657835	B006216	same_work	Waetzoldt, Miscellanea neo-sumerica VI, OrAnt 15, 1976, pp. 329–332
+1658221	B005698	part_of	Krecher, AOAT 240, p. 154 within pp. 141–200
+1658801	B000421	part_of	Pettinato, Analecta Orientalia 45, p. 268 no. 41
+1658984	B000973	part_of	Pettinato and Waetzoldt, SVS I/1, p. 147
+1659865	B000059	part_of	Genouillac, La trouvaille de Drehem, no. 63
+1659887	B000909	same_work	Koslova, five Hermitage letters, Fs Kienast, 2003, pp. 239–250
+1660114	B006254	same_work_pages_conflict	Heimpel, Left to themselves, Fs Owen, 2010. CDLI ends at p. 166 and BDTNS p. 165
+1660433	B001121	same_work	A propos de la ville de Suse et d’un fragment d’enveloppe, RA 80, 1986. CDLI p. 76 within pp. 75–76
+1660552	B000141	part_of	Chiera, Princeton University Library catalogue. CDLI designates Ex 0250
+1660553	B000840	part_of	Sallaberger, Ur III-Zeit in OBO 160/3 with Westenholz, 1999
+1660857	B000958	same_work	Sigrist, Zadok and Walker, British Museum catalogue III, 2006
+1660995	B000817	same_work	Figulla, Sigrist and Walker, British Museum catalogue II, 1996
+1661338	B001170	same_work	Molina on Lafont and Yıldız, JAOS 121, 2001. CDLI p. 144 within pp. 143–144
+1662824	B006569	same_work	Collon, Cylinder Seals II, 1982
+1664529	B000515	same_work_pages_conflict	Steinkeller, Seal Practice, BiMes 6, 1977. CDLI ends at p. 54 and BDTNS p. 53
+1664850	B000228	same_work	Genouillac, Fouilles de Telloh II, 1936
+1666251	B001120	same_work	Thureau-Dangin, Die sumerischen und akkadischen Königsinschriften, 1907
+1674365	B000729	same_work_year_conflict	Nissen, Damerow and Englund, Frühe Schrift. CDLI gives 1991 and BDTNS 1990. Exact edition not established
+1715396	B005890	same_work	Zimmermann, Sacred Foods exhibition catalogue, 2001
+1737338	B006274	same_work	Notizia and di Ludovico, CDLB 2012/3. CDLI secondary citation reverses author order
+1739164	B005765	part_of	Lafont, Fs Sigrist, 2008, p. 93 within pp. 93–98
+1741846	B000365	same_work	Figulla, Catalogue of the Babylonian Tablets in the British Museum I, 1961
+1747109	B006199	same_work	Altavilla, Neo-Sumerian Sealing Impressions, QNAR 1, 2005
+1748689	B006618	same_work	Sarzec, Découvertes en Chaldée, first volume, text, 1884–1912
+1749484	B006184	same_work	Civil, The Law Collection of Ur-Namma in CUSAS 17, 2011, pp. 221–286
+1751593	B007207	same_work	Al-Taee and Feliu, Barcino Monographica Orientalia 18, 2021
+1755021	B006397	part_of	Biga, Documenta Asiana 9, pp. 127–128 within pp. 115–131
+1766783	B000141	same_work	Chiera, CBCT. All four cited records also name Chiera’s Princeton University Library catalogue
+1769528	B000713	same_work	Christie’s London, Erlenmeyer sale, 13 December 1988, lots 1–135
+1775742	B001158	same_work	Wilcke, NABU 1991/16
+1775744	B000829	same_work	Westbrook, zíz-da, Fs Hirsch, WZKM 86, 1996, pp. 449–459
+1775775	B006580	same_work_year_conflict	Eine neusumerische Beschwörung, OrAnt 26, pp. 291–298. CDLI gives 1986 and names Waetzoldt and Yıldız. BDTNS gives 1987 and names Waetzoldt
+1776079	B007324	same_work	Földi and Molina, Identification of the Cuneiform Tablets Published in Nisaba 33, CDLB 2023/3. CDLI reverses author order
+1776318	B007248	same_work	De Ridder and Zomer, Vernadsky National Library, RA 115, 2021, pp. 33–40
+1777284	B005865	same_work	Ozaki, St Paul Public Library, JAC 23, 2008, pp. 65–70
+1777285	B005906	same_work	Ozaki, Cuneiform Texts in Japanese Collections, JAC 24, 2009, pp. 55–76
+1785906	B001248	same_work_year_conflict	Grégoire, AAICAB 1/3. CDLI gives 2003 and BDTNS 2001
+1786331	B000811	same_work	Grégoire, AAICAB, first fascicle, 1996
+1786646	B000988	same_work	The Royal Gift Seal in the Ur III Period, HSAO 9, 2004, pp. 145–174
+1789080	B007307	same_work_volume_conflict	Heimpel, Plow animal inspection records from Ur III Girsu and Umma, Domestic Animals of Mesopotamia part 2, 1995, 71–171. BDTNS gives BSA 7, CDLI and the AfO-Register give 8.
+1790617	B007463	same_work	Lafont, Sumerian Judicial Decisions, WAW 43, 2023
+103586	B000988	same_work_pages_conflict	Mayr and Owen, The Royal Gift Seal in the Ur III Period, 2004. CDLI 103586 gives pp. 146–174 and BDTNS and CDLI 1786646 give pp. 145–174
+1652053	B001085	same_work	Hilgert, Akkadisch in der Ur III-Zeit, IMGULA 5, 2002.
+1657152	B001222	same_work	Liverani and Heimpel, Observations on Livestock Management in Babylonia, ASJ 17 (1995), 127–144. Both authorities give that order.
+1775122	B006576	same_work	Sallaberger, Der babylonische Töpfer und seine Gefässe, MHEM 3, 1996. BDTNS names the appendix by Civil in its description of the volume.

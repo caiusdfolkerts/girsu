@@ -1,0 +1,49 @@
+P	key	reference	link_id	article	as_cited	page	locator	kind	passage	status	note
+P108496	cdli:15969	pl. 08, BM 012926	275071313	Jones, AS 20	CT VII pl. 8	58	pp. 58–60 and nn. 76–77	discussion	col. 1, ll. 1–3, 5, 8–9 and col. 2, ll. 2–4	confirmed	
+P108514	cdli:15969	pl. 21, BM 013165	276978919	Jones, AS 20	CT VII pl. 21b	58	p. 58 and n. 74	discussion		asserted	Plate positions verified against CT 7. Letters denote upper and lower items.
+P108533	cdli:15969	pl. 31, BM 018390	276961418	Jones, AS 20	CT VII pl. 31a	58	p. 58 n. 74	citation		candidate	Plate positions verified against CT 7. Letters denote upper and lower items. Jones names 31b in the body but lists 31a in n. 74. Whether both were intended is uncertain.
+P108534	cdli:15969	pl. 31, BM 018391	275071351	Jones, AS 20	CT VII pl. 31b	58	p. 58	discussion		asserted	Plate positions verified against CT 7. Letters denote upper and lower items. Jones names 31b in the body but lists 31a in n. 74. Whether both were intended is uncertain.
+P108537	cdli:15969	pl. 33, BM 018397	275071354	Jones, AS 20	CT VII pl. 33a	58	p. 58 and n. 74	discussion		asserted	Plate positions verified against CT 7. Letters denote upper and lower items.
+P108592	cdli:16045	pl. 38, BM 013657	275071409	Jones, AS 20	CT IX pl. 38	58	p. 58 n. 74	citation		confirmed	
+P108595	cdli:16045	pl. 41, BM 018367	275071412	Jones, AS 20	CT IX pl. 41	58	p. 58 nn. 73–74	citation		confirmed	
+P108614	cdli:16084	pl. 18-19, BM 012922	276872510	Jones, AS 20	CT X pls. 18–19	58	p. 58	discussion	col. v, ll. 19–21	confirmed	
+P110277	cdli:17696	4	275073039	Jones, AS 20	HSS IV 4	59	pp. 59–60	discussion		confirmed	
+P110498	cdli:17906	629	276794772	Jones, AS 20	ITT II 629	60	p. 60 n. 77	citation		confirmed	
+P110735	cdli:17906	865	276795403	Jones, AS 20	ITT II 865	59	p. 59 n. 75	citation		confirmed	
+P110777	cdli:17906	907	276937519	Jones, AS 20	ITT II 907	59	p. 59 n. 75	citation		confirmed	
+P110960	cdli:17906	3536	276796373	Jones, AS 20	ITT II 3536	59	p. 59 n. 75	citation		confirmed	
+P111014	cdli:17906	4192	276796511	Jones, AS 20	ITT II 4192	59	p. 59 n. 75	citation		confirmed	
+P111230	cdli:18242	6021	276800541	Diakonoff, AS 20	ITT III 6021	107	p. 107 § F	edition	obv. 1–4, rev. 1–3	confirmed	
+P111230	cdli:18242	6021	276800541	Diakonoff, AS 20	ITT III 6021	108	p. 108 § F	edition	seal impression, cols. i 1–4 and ii 1–4	confirmed	
+P114535	cdli:62024	7039	276479563	Jones, AS 20	ITT IV 7039	58	p. 58, n. 74	citation		confirmed	
+P114556	cdli:62024	7073	276479590	Jones, AS 20	ITT IV 7073	58	p. 58, nn. 73–74	citation		confirmed	
+P114563	cdli:62024	7088	276479598	Jones, AS 20	ITT IV 7088	58	p. 58, nn. 73–74	citation		confirmed	
+P114603	cdli:62024	7151	276479644	Jones, AS 20	ITT IV 7151	58	p. 58, n. 74	discussion	prose and note	confirmed	
+P114629	cdli:62024	7177	276479685	Jones, AS 20	ITT IV 7177	58	p. 58, nn. 73–74	citation		confirmed	
+P114634	cdli:62024	7182	276479693	Jones, AS 20	ITT IV 7182	58	p. 58, n. 74	citation		confirmed	
+P114645	cdli:62024	7194	276479712	Jones, AS 20	ITT IV 7194	58	p. 58, n. 74	citation		confirmed	
+P114666	cdli:62024	7215	276479747	Jones, AS 20	ITT IV 7215	58	p. 58, n. 74	citation		confirmed	
+P114677	cdli:62024	7226	276479764	Jones, AS 20	ITT IV 7226	58	p. 58, n. 74	citation		confirmed	
+P114703	cdli:62024	7261	276479792	Jones, AS 20	ITT IV 7261	58	p. 58, n. 74	citation		confirmed	
+P114863	cdli:62024	7497	276479972	Jones, AS 20	ITT IV 7497	58	p. 58	discussion		confirmed	
+P114866	cdli:62024	7500	276479975	Jones, AS 20	ITT IV 7500	58	p. 58, nn. 73–74	citation		confirmed	
+P114869	cdli:62024	7503	276479978	Jones, AS 20	ITT IV 7503	58	p. 58, nn. 73–74	citation		confirmed	
+P114876	cdli:62024	7510	276479986	Jones, AS 20	ITT IV 7510	58	p. 58, n. 74	citation		confirmed	
+P114983	cdli:62024	7652	276480110	Jones, AS 20	ITT IV 7652	58	p. 58, n. 74	citation		confirmed	
+P115003	cdli:62024	7678	276480134	Jones, AS 20	ITT IV 7678	58	p. 58, n. 74	citation		confirmed	
+P115032	cdli:62024	7715	276480166	Jones, AS 20	ITT IV 7715	58	p. 58, n. 74	citation		confirmed	
+P115037	cdli:62024	7728	276480173	Jones, AS 20	ITT IV 7728	58	p. 58, n. 74	citation		confirmed	
+P115051	cdli:62024	7749	276480193	Jones, AS 20	ITT IV 7749	58	p. 58, n. 74	citation		confirmed	
+P115070	cdli:62024	7773	276480213	Jones, AS 20	ITT IV 7773	58	p. 58, n. 74	citation		confirmed	
+P115088	cdli:62024	7799	276480232	Jones, AS 20	ITT IV 7799	58	p. 58, n. 74	citation		confirmed	
+P115137	cdli:62024	7858	276480281	Jones, AS 20	ITT IV 7858	58	p. 58, n. 74	citation		confirmed	
+P115160	cdli:62024	7882	276480305	Jones, AS 20	ITT IV 7882	58	p. 58, n. 74	citation		confirmed	
+P115266	cdli:22257	420	275077923	Vermaak, JSem 17	MVN 7 420 = ITT 4 8024	462	p. 462	edition	ll. 1–9	confirmed	The article identifies both editions. AfO cites p. 561, outside the article.
+P115269	cdli:62024	8028	276480424	Jones, AS 20	ITT IV 8028	58	p. 58, n. 74	citation		confirmed	
+P115331	cdli:62024	8122	276480491	Jones, AS 20	ITT IV 8122	58	p. 58, n. 74	citation		confirmed	
+P123177	cdli:30383	242	276789502	Jones, AS 20	OBTR 242	58	p. 58 n. 74	citation		confirmed	AS 20, p. xii identifies OBTR as Lau, Old Babylonian Temple Records, 1906.
+P123187	cdli:30383	252	276789525	Jones, AS 20	OBTR 252	58	p. 58 and nn. 73–74	discussion		confirmed	AS 20, p. xii identifies OBTR as Lau, Old Babylonian Temple Records, 1906.
+P128560	cdli:1648732	407	276870017	Jones, AS 20	RTC 407	60	p. 60 and n. 77	discussion		confirmed	
+P128576	cdli:1648732	423	276948119	Jones, AS 20	RTC 423	58	p. 58 and n. 74	discussion		confirmed	
+P135576	cdli:42566	005	276872525	Jones, AS 20	TUT 5	60	p. 60 and n. 77	discussion		confirmed	
+P136196	cdli:43123	064	275098520	Jones, AS 20	UDT 64	58	p. 58 n. 74	citation		confirmed	

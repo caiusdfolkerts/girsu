@@ -21,7 +21,7 @@ The [release verifier](../maintenance/release.py) recalculates the reports and c
 
 ## Rebuilding and maintaining a copy
 
-Build into a new directory outside the checkout. The command carries forward the evidence, historical versions and decisions, recomputes the derived tables, runs the checks and creates a new manifest. An unchanged build should reproduce the original manifest byte for byte.
+Build into a new directory outside the checkout. The command carries forward the evidence, historical versions and decisions, recomputes the derived tables, runs the checks and creates a new manifest. An unchanged build with the same compression behavior should reproduce the original manifest byte for byte. The candidate was built with CPython 3.12.6 and zlib 1.2.12. Different DEFLATE implementations can encode the same uncompressed data differently.
 
 ```sh
 python3 -m maintenance.release rebuild --output ../girsu-rebuilt --jobs 3
@@ -59,5 +59,7 @@ The upstream 1.1 export reported 13 encoding defects in eight qualification sets
 ## Reviews and limits
 
 [Review evidence](REVIEW.md) documents the model assessments. The verifier checks their version and witness bindings, reviewer attribution, recorded findings and scope. It distinguishes a directly reviewed head from a later technical successor. An assessed draft can remain blocked by missing evidence. The [coverage inventory](COVERAGE.md) identifies these boundaries.
+
+The [additional inspection evidence](../maintenance/evidence/closeout/README.md#reproduction) has a separate replay against an earlier checkout in the same Git history. It recovers the draws, cited fields, prior defaults and correction decisions for the versions actually read. The release verifier itself needs only the supplied files.
 
 Tests exercise specific reader and maintenance rules, including held fields, repeated witnesses, source-local links and integrity failures. The counts in the validation report describe checks and records. They give no estimate of the scientific error rate. The release makes no claim of new human review, global identity resolution, normalized chronology or a cross-document economic total.

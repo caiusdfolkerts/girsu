@@ -14,14 +14,14 @@ The [assessment checker](../maintenance/assessments.py) reconciles the overlappi
 
 | Evidence supporting the disposition | Five original queues | All cases including these queues |
 | --- | ---: | ---: |
-| New whole-source review | 2,434 | 4,483 |
-| Retained historical acceptance | 751 | 751 |
+| New whole-source review | 2,455 | 5,117 |
+| Retained historical acceptance | 730 | 730 |
 | Blocked on missing evidence | 66 | 96 |
-| **Distinct current sources** | **3,251** | **5,330** |
+| **Distinct current sources** | **3,251** | **5,943** |
 
-Of the 5,330 cases, 3,424 have an assessment on the selected version itself. For the other 1,906, a reproducible encoding revision intervened. The checker identifies the exact assessed predecessor. A change to the scope of a missing passage prevents automatic reliance on the earlier gap finding. The 96 blocks concern existing partial interpretations. The [175 drafts without current selections](COVERAGE.md) are counted separately.
+Of the 5,943 cases, 1,553 have an assessment on the selected version itself. For the other 4,390, a reproducible encoding revision intervened. The checker identifies the exact assessed predecessor. A change to the scope of a missing passage prevents automatic reliance on the earlier gap finding. The 96 blocks concern existing partial interpretations. The [175 drafts without current selections](COVERAGE.md) are counted separately.
 
-Across all versions, 8,633 new AI decisions comprise 4,777 sound assessments, 3,499 requests for correction and 357 blocks. A returned proposal and its successor have separate histories. These counts therefore differ from the source counts. The original delivery, audit and review flags remain in the ledger.
+Across all versions, 9,845 new AI decisions comprise 5,757 sound assessments, 3,728 requests for correction and 360 blocks. A returned proposal and its successor have separate histories. These counts therefore differ from the source counts. The original delivery, audit and review flags remain in the ledger.
 
 ## Recovering the local partition
 

@@ -53,15 +53,15 @@ The [comparison code](../maintenance/comparisons.py) finds cues in the ATF befor
 
 | Source cue and measured representation | Cues | Before | After | Mean gap between production routes, percentage points |
 | --- | ---: | ---: | ---: | ---: |
-| `ki …-ta`, source role | 6,077 | 6,018 | 6,054 | 0.42 → 0.24 |
-| Same construction, person search key ending in `-ta` | 6,077 | 749 | 17 | 22.24 → 0.32 |
+| `ki …-ta`, source role | 6,077 | 6,018 | 6,061 | 0.42 → 0.34 |
+| Same construction, person search key ending in `-ta` | 6,077 | 749 | 15 | 22.24 → 0.29 |
 | Two-word `engar` line, general document party | 1,103 | 262 | 7 | 35.32 → 2.28 |
 | Count and name-shaped word, general document party | 3,276 | 740 | 122 | 12.97 → 3.02 |
-| Two-word `kiszib3` line, seal attribution | 3,043 | 2,454 | 2,908 | 10.88 → 4.09 |
+| Two-word `kiszib3` line, seal attribution | 3,043 | 2,454 | 2,900 | 10.88 → 4.14 |
 | `szu ba-ti`, completed receipt | 3,817 | 3,589 | 3,802 | 5.53 → 1.04 |
-| `zi-ga` or `zi-ga-am3`, multiple completed issues on the same cue | 2,996 | 876 | 156 | 18.62 → 7.50 |
+| `zi-ga` or `zi-ga-am3`, multiple completed issues on the same cue | 2,996 | 876 | 141 | 18.62 → 6.49 |
 | `sze-bi` document, completed grain receipt and receipt on a personnel rate entry | 1,295 | 43 | 1 | 3.47 → 0.14 |
-| Numbered `gu4`, unclassified item | 2,077 | 242 | 356 | 2.79 → 4.41 |
+| Numbered `gu4`, unclassified item | 2,077 | 242 | 355 | 2.79 → 4.39 |
 
 Compare like document types and lengths (up to 8, 9–20 and over 20 numbered lines). Average each document's hit fraction within its group. For each pair of groups with at least five documents each, weight the absolute gap by the size of the smaller group. Comparisons by day, period before or from 25 October 2026 UTC, author and reviewer also match on production route. Baseline labels exist for 3,584 authorship assignments and 16,610 review assignments. A missing comparison means insufficient matched coverage. The results are descriptive and depend on the mixture of texts within each group.
 

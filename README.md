@@ -83,7 +83,7 @@ The original six weeks of work produced 18,409 current interpretations and three
 | Registered sources without a current interpretation | 461 |
 | Archival selections, included in the 461 | 3 |
 
-The current canonical records contain 182,623 entries, 156,780 mentions, 179,994 relations and 175,399 measurements. They carry 274,984 qualifications and 270,676 reasoning objects. A measurement can be a rate, a subtotal or part of a damaged expression. A mention identifies an occurrence within a text. Neither count measures independent historical transactions or people.
+The current canonical records contain 182,758 entries, 159,848 mentions, 183,582 relations and 176,123 measurements. They carry 291,682 qualifications and 284,148 reasoning objects. A measurement can be a rate, a subtotal or part of a damaged expression. A mention identifies an occurrence within a text. Neither count measures independent historical transactions or people.
 
 The [coverage inventory](docs/COVERAGE.md) accounts for all 799 initial gaps. [Review evidence](docs/REVIEW.md) explains the original queues and the new AI assessments. The [consistency study](docs/CONSISTENCY.md) compares equivalent constructions across production groups and reports the separate checks of readings and large-scale corrections. These checks do not constitute independent human collation.
 

@@ -8,14 +8,14 @@
       "option_pointer": "/qualifications/11/alternatives/options/1",
       "qualification_id": "q12",
       "source_id": "P133012",
-      "version_hash": "7ef7744592aa89ce5a11546e084b9fe05f3a4a6eef3f8e5f7bd707be37e0e92f"
+      "version_hash": "a6b85b3876b4037fb89a68b2a1e50d48856809e71e4f172ea923d0e82dbeff07"
     },
     {
       "option_id": "nearest_six_gur",
       "option_pointer": "/qualifications/13/alternatives/options/0",
       "qualification_id": "q14",
       "source_id": "P201235",
-      "version_hash": "cb8f6e5a7200704aae36ab2edc6d3d6fe5d671b094ec9d12841df48cb44710e2"
+      "version_hash": "476b4870d40e02991d2a2c79f2786d64eb45ef213bb0fefaf52c0efea2287258"
     },
     {
       "option_id": "opt_inscription_near_8",
@@ -36,63 +36,63 @@
       "option_pointer": "/qualifications/87/alternatives/options/0",
       "qualification_id": "q88",
       "source_id": "P315663",
-      "version_hash": "8ed80f1cc2a999178d49c55f2bb822d21bc76cfce8db4dff72d50f994dafe284"
+      "version_hash": "0c0e7dfdfa186642b2f3dc392528f561337b00b7fbbc37ecf22e46dcc2c52178"
     },
     {
       "option_id": "option3",
       "option_pointer": "/qualifications/87/alternatives/options/1",
       "qualification_id": "q88",
       "source_id": "P315663",
-      "version_hash": "8ed80f1cc2a999178d49c55f2bb822d21bc76cfce8db4dff72d50f994dafe284"
+      "version_hash": "0c0e7dfdfa186642b2f3dc392528f561337b00b7fbbc37ecf22e46dcc2c52178"
     },
     {
       "option_id": "option4",
       "option_pointer": "/qualifications/87/alternatives/options/2",
       "qualification_id": "q88",
       "source_id": "P315663",
-      "version_hash": "8ed80f1cc2a999178d49c55f2bb822d21bc76cfce8db4dff72d50f994dafe284"
+      "version_hash": "0c0e7dfdfa186642b2f3dc392528f561337b00b7fbbc37ecf22e46dcc2c52178"
     },
     {
       "option_id": "option5",
       "option_pointer": "/qualifications/87/alternatives/options/3",
       "qualification_id": "q88",
       "source_id": "P315663",
-      "version_hash": "8ed80f1cc2a999178d49c55f2bb822d21bc76cfce8db4dff72d50f994dafe284"
+      "version_hash": "0c0e7dfdfa186642b2f3dc392528f561337b00b7fbbc37ecf22e46dcc2c52178"
     },
     {
       "option_id": "option1",
       "option_pointer": "/qualifications/95/alternatives/options/0",
       "qualification_id": "q97",
       "source_id": "P416112",
-      "version_hash": "6159861980fef118df878b595a274124aae5b53a0c41f1f54cb02e8a3ac95306"
+      "version_hash": "e6328cd48f4e622224d3e7241818f6dcc2036cc73e7d1d76ddfe078f501ba28a"
     },
     {
       "option_id": "option2",
       "option_pointer": "/qualifications/95/alternatives/options/1",
       "qualification_id": "q97",
       "source_id": "P416112",
-      "version_hash": "6159861980fef118df878b595a274124aae5b53a0c41f1f54cb02e8a3ac95306"
+      "version_hash": "e6328cd48f4e622224d3e7241818f6dcc2036cc73e7d1d76ddfe078f501ba28a"
     },
     {
       "option_id": "option6",
       "option_pointer": "/qualifications/6/alternatives/options/0",
       "qualification_id": "q7",
       "source_id": "P207133",
-      "version_hash": "ebc0d005a0f6196fa95d953b9315e5fd7973e0921c6d15a013c3d873ece09ca5"
+      "version_hash": "12e78b7257fa676dce2d0d5102a03aac5773e60ec177c70233b5f8b144f59146"
     },
     {
       "option_id": "option7",
       "option_pointer": "/qualifications/6/alternatives/options/1",
       "qualification_id": "q7",
       "source_id": "P207133",
-      "version_hash": "ebc0d005a0f6196fa95d953b9315e5fd7973e0921c6d15a013c3d873ece09ca5"
+      "version_hash": "12e78b7257fa676dce2d0d5102a03aac5773e60ec177c70233b5f8b144f59146"
     },
     {
       "option_id": "option2",
       "option_pointer": "/qualifications/1/alternatives/options/1",
       "qualification_id": "q2",
       "source_id": "P100153",
-      "version_hash": "df90514f453cf2c48c6e4937929745ff3f08adc5016d0f8b9b30ef15c1ddf2b3"
+      "version_hash": "470672608181faa972938c56581dca709516b64304f42b54d9302ddd3fba692b"
     }
   ],
   "sets": 0

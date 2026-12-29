@@ -8,45 +8,45 @@
       "attribution": {
         "author": [
           19.467,
-          3.575
+          4.666
         ],
         "day": [
           19.985,
-          3.802
+          4.234
         ],
         "period": [
           17.2,
-          2.167
+          2.253
         ],
         "reviewer": [
           19.004,
-          3.54
+          3.569
         ],
         "route": [
           10.876,
-          4.087
+          4.142
         ]
       },
       "completed_issue": {
         "author": [
           39.802,
-          21.587
+          4.653
         ],
         "day": [
           23.488,
-          8.848
+          8.086
         ],
         "period": [
           27.364,
-          7.908
+          5.512
         ],
         "reviewer": [
           25.834,
-          10.339
+          8.277
         ],
         "route": [
           17.829,
-          7.462
+          0.977
         ]
       },
       "completed_receipt": {
@@ -162,67 +162,67 @@
       "grain_receipt_with_rate": {
         "author": [
           4.323,
-          3.373
+          3.834
         ],
         "day": [
           6.524,
-          5.762
+          5.72
         ],
         "period": [
           6.526,
-          4.743
+          5.064
         ],
         "reviewer": [
           7.087,
-          5.665
+          5.417
         ],
         "route": [
           2.777,
-          2.667
+          2.281
         ]
       },
       "intermediary": {
         "author": [
           4.61,
-          3.184
+          0.0
         ],
         "day": [
           1.324,
-          1.06
+          0.909
         ],
         "period": [
           1.395,
-          0.92
+          0.506
         ],
         "reviewer": [
           1.822,
-          0.822
+          0.537
         ],
         "route": [
           1.358,
-          1.032
+          0.654
         ]
       },
       "issue_link": {
         "author": [
           17.094,
-          13.323
+          13.317
         ],
         "day": [
           12.215,
-          11.506
+          11.45
         ],
         "period": [
           9.617,
-          8.872
+          8.471
         ],
         "reviewer": [
           11.219,
-          10.452
+          9.961
         ],
         "route": [
           10.545,
-          8.907
+          9.315
         ]
       },
       "month": {
@@ -232,19 +232,19 @@
         ],
         "day": [
           0.458,
-          0.411
+          0.397
         ],
         "period": [
           0.319,
-          0.261
+          0.255
         ],
         "reviewer": [
           0.404,
-          0.352
+          0.34
         ],
         "route": [
           0.344,
-          0.274
+          0.262
         ]
       },
       "occasion": {
@@ -294,23 +294,23 @@
       "oil_gin2": {
         "author": [
           24.738,
-          4.076
+          3.882
         ],
         "day": [
           34.561,
-          20.61
+          19.946
         ],
         "period": [
           25.308,
-          9.914
+          10.571
         ],
         "reviewer": [
           30.052,
-          19.551
+          19.839
         ],
         "route": [
           14.011,
-          5.843
+          4.937
         ]
       },
       "oil_id-gur2": {
@@ -342,19 +342,19 @@
         ],
         "day": [
           8.614,
-          6.653
+          6.497
         ],
         "period": [
           5.992,
-          3.647
+          3.367
         ],
         "reviewer": [
           6.269,
-          5.156
+          5.093
         ],
         "route": [
           2.485,
-          2.209
+          1.991
         ]
       },
       "receipt_on_rate": {
@@ -382,45 +382,45 @@
       "shared_issue": {
         "author": [
           25.476,
-          12.069
+          10.065
         ],
         "day": [
           24.248,
-          6.306
+          6.351
         ],
         "period": [
           7.859,
-          3.387
+          3.489
         ],
         "reviewer": [
           23.381,
-          10.173
+          9.872
         ],
         "route": [
           18.615,
-          7.502
+          6.494
         ]
       },
       "source": {
         "author": [
           1.886,
-          0.128
+          0.0
         ],
         "day": [
           0.676,
-          0.422
+          0.329
         ],
         "period": [
           0.496,
-          0.333
+          0.208
         ],
         "reviewer": [
           0.369,
-          0.327
+          0.27
         ],
         "route": [
           0.419,
-          0.243
+          0.338
         ]
       },
       "source_suffix": {
@@ -430,19 +430,19 @@
         ],
         "day": [
           8.246,
-          0.417
+          0.393
         ],
         "period": [
           11.413,
-          0.377
+          0.349
         ],
         "reviewer": [
           10.688,
-          0.5
+          0.46
         ],
         "route": [
           22.237,
-          0.32
+          0.287
         ]
       },
       "supervisor": {
@@ -452,19 +452,19 @@
         ],
         "day": [
           17.422,
-          11.994
+          10.172
         ],
         "period": [
           12.461,
-          11.782
+          9.862
         ],
         "reviewer": [
           11.804,
-          10.947
+          10.034
         ],
         "route": [
           14.135,
-          9.361
+          7.746
         ]
       },
       "travel": {
@@ -518,19 +518,19 @@
         ],
         "day": [
           10.244,
-          11.504
+          11.501
         ],
         "period": [
           11.385,
-          13.76
+          13.749
         ],
         "reviewer": [
           11.82,
-          12.732
+          12.718
         ],
         "route": [
           2.792,
-          4.409
+          4.393
         ]
       },
       "unclassified_kasz": {
@@ -540,19 +540,19 @@
         ],
         "day": [
           1.726,
-          1.765
+          1.725
         ],
         "period": [
           1.689,
-          1.747
+          1.758
         ],
         "reviewer": [
           2.357,
-          2.176
+          2.051
         ],
         "route": [
           1.66,
-          1.363
+          1.47
         ]
       },
       "unclassified_ninda": {
@@ -562,19 +562,19 @@
         ],
         "day": [
           0.894,
-          0.409
+          0.494
         ],
         "period": [
           0.405,
-          0.26
+          0.315
         ],
         "reviewer": [
           1.019,
-          0.522
+          0.636
         ],
         "route": [
           1.119,
-          0.243
+          0.288
         ]
       },
       "unclassified_sze": {
@@ -606,19 +606,19 @@
         ],
         "day": [
           4.228,
-          4.719
+          4.584
         ],
         "period": [
           3.859,
-          4.089
+          4.026
         ],
         "reviewer": [
           3.364,
-          3.476
+          3.486
         ],
         "route": [
           3.901,
-          3.609
+          3.478
         ]
       }
     },
@@ -626,24 +626,24 @@
       "attribution": {
         "added": 98,
         "added_hits": 92,
-        "after": 2908,
+        "after": 2900,
         "before": 2454,
-        "changed_documents": 320,
+        "changed_documents": 331,
         "documents": 2386,
-        "gained": 455,
-        "lost": 1,
+        "gained": 457,
+        "lost": 11,
         "paired": 3043,
         "unselected": 42
       },
       "completed_issue": {
         "added": 3,
         "added_hits": 0,
-        "after": 51,
+        "after": 37,
         "before": 216,
-        "changed_documents": 134,
+        "changed_documents": 145,
         "documents": 435,
         "gained": 3,
-        "lost": 168,
+        "lost": 182,
         "paired": 543
       },
       "completed_receipt": {
@@ -707,23 +707,23 @@
       "grain_receipt_with_rate": {
         "added": 29,
         "added_hits": 0,
-        "after": 133,
+        "after": 130,
         "before": 140,
-        "changed_documents": 15,
+        "changed_documents": 18,
         "documents": 1295,
         "gained": 4,
-        "lost": 11,
+        "lost": 14,
         "paired": 1295,
         "unselected": 15
       },
       "intermediary": {
         "added": 144,
         "added_hits": 144,
-        "after": 2940,
+        "after": 2945,
         "before": 2900,
-        "changed_documents": 19,
+        "changed_documents": 22,
         "documents": 2315,
-        "gained": 43,
+        "gained": 48,
         "lost": 3,
         "paired": 2957,
         "unselected": 36
@@ -731,11 +731,11 @@
       "issue_link": {
         "added": 66,
         "added_hits": 56,
-        "after": 2360,
+        "after": 2364,
         "before": 2316,
-        "changed_documents": 79,
+        "changed_documents": 83,
         "documents": 2284,
-        "gained": 75,
+        "gained": 79,
         "lost": 31,
         "paired": 2996,
         "unselected": 3
@@ -743,11 +743,11 @@
       "month": {
         "added": 189,
         "added_hits": 188,
-        "after": 10074,
+        "after": 10078,
         "before": 10066,
-        "changed_documents": 11,
+        "changed_documents": 13,
         "documents": 8735,
-        "gained": 12,
+        "gained": 16,
         "lost": 4,
         "paired": 10147,
         "unselected": 92
@@ -778,12 +778,12 @@
       },
       "oil_gin2": {
         "added": 104,
-        "added_hits": 0,
-        "after": 419,
+        "added_hits": 1,
+        "after": 425,
         "before": 991,
-        "changed_documents": 190,
+        "changed_documents": 195,
         "documents": 830,
-        "gained": 0,
+        "gained": 6,
         "lost": 572,
         "paired": 2875,
         "unselected": 1
@@ -801,11 +801,11 @@
       "recap": {
         "added": 449,
         "added_hits": 446,
-        "after": 7041,
+        "after": 7045,
         "before": 6715,
-        "changed_documents": 58,
+        "changed_documents": 60,
         "documents": 1727,
-        "gained": 326,
+        "gained": 330,
         "lost": 0,
         "paired": 7294,
         "unselected": 17
@@ -825,47 +825,47 @@
       "shared_issue": {
         "added": 66,
         "added_hits": 0,
-        "after": 156,
+        "after": 141,
         "before": 876,
-        "changed_documents": 693,
+        "changed_documents": 710,
         "documents": 2284,
-        "gained": 1,
-        "lost": 721,
+        "gained": 3,
+        "lost": 738,
         "paired": 2996,
         "unselected": 3
       },
       "source": {
         "added": 141,
         "added_hits": 138,
-        "after": 6054,
+        "after": 6061,
         "before": 6018,
-        "changed_documents": 16,
+        "changed_documents": 21,
         "documents": 5186,
-        "gained": 37,
-        "lost": 1,
+        "gained": 45,
+        "lost": 2,
         "paired": 6077,
         "unselected": 78
       },
       "source_suffix": {
         "added": 141,
         "added_hits": 0,
-        "after": 17,
+        "after": 15,
         "before": 749,
-        "changed_documents": 588,
+        "changed_documents": 590,
         "documents": 5186,
         "gained": 0,
-        "lost": 732,
+        "lost": 734,
         "paired": 6077,
         "unselected": 78
       },
       "supervisor": {
         "added": 140,
         "added_hits": 136,
-        "after": 1780,
+        "after": 1829,
         "before": 1651,
-        "changed_documents": 65,
+        "changed_documents": 79,
         "documents": 1078,
-        "gained": 131,
+        "gained": 180,
         "lost": 2,
         "paired": 2090,
         "unselected": 15
@@ -894,34 +894,34 @@
       "unclassified_gu4": {
         "added": 141,
         "added_hits": 30,
-        "after": 356,
+        "after": 355,
         "before": 242,
-        "changed_documents": 53,
+        "changed_documents": 54,
         "documents": 501,
         "gained": 116,
-        "lost": 2,
+        "lost": 3,
         "paired": 2077
       },
       "unclassified_kasz": {
         "added": 289,
         "added_hits": 5,
-        "after": 113,
+        "after": 106,
         "before": 118,
-        "changed_documents": 3,
+        "changed_documents": 7,
         "documents": 1995,
         "gained": 1,
-        "lost": 6,
+        "lost": 13,
         "paired": 8590,
         "unselected": 14
       },
       "unclassified_ninda": {
         "added": 258,
         "added_hits": 2,
-        "after": 15,
+        "after": 16,
         "before": 47,
-        "changed_documents": 6,
+        "changed_documents": 7,
         "documents": 1698,
-        "gained": 0,
+        "gained": 1,
         "lost": 32,
         "paired": 6726,
         "unselected": 12
@@ -941,12 +941,12 @@
       "unclassified_udu": {
         "added": 53,
         "added_hits": 8,
-        "after": 193,
+        "after": 188,
         "before": 190,
-        "changed_documents": 7,
+        "changed_documents": 9,
         "documents": 889,
-        "gained": 6,
-        "lost": 3,
+        "gained": 7,
+        "lost": 9,
         "paired": 3207,
         "unselected": 5
       }
@@ -959,11 +959,11 @@
   },
   "defaults": 18750,
   "dispositions": {
-    "all_cases": 5330,
+    "all_cases": 5943,
     "all_dispositions": {
       "blocked_missing_evidence": 96,
-      "historical_acceptance": 751,
-      "reviewed": 4483
+      "historical_acceptance": 730,
+      "reviewed": 5117
     },
     "baseline_queues": {
       "awaiting_review": 1135,
@@ -975,10 +975,10 @@
     "baseline_union": 3251,
     "dispositions": {
       "blocked_missing_evidence": 66,
-      "historical_acceptance": 751,
-      "reviewed": 2434
+      "historical_acceptance": 730,
+      "reviewed": 2455
     },
-    "exact_heads": 3424
+    "exact_heads": 1553
   },
   "drafts": {
     "extraction_coverage": {
@@ -990,17 +990,17 @@
   },
   "graphs": {
     "accounting_accounts": 18750,
-    "accounting_conclusions": 120,
-    "accounting_linear_systems": 340,
-    "alternative_connections": 14,
-    "alternatives": 10493,
+    "accounting_conclusions": 129,
+    "accounting_linear_systems": 368,
+    "alternative_connections": 13,
+    "alternatives": 11122,
     "connected": 18750,
-    "count_bounds": 12,
-    "cross_record_citations": 257,
-    "documentary_bridges": 522,
-    "shared_hubs": 12321,
+    "count_bounds": 13,
+    "cross_record_citations": 845,
+    "documentary_bridges": 916,
+    "shared_hubs": 12215,
     "shared_incidences": 18750,
-    "temporal": 14737,
+    "temporal": 14744,
     "unresolved_documentary_citations": 10
   },
   "inspections": {
@@ -1029,11 +1029,11 @@
     "replacements": 14
   },
   "mechanical": {
-    "jsonl_bytes": 23606756,
-    "jsonl_sha256": "70173d3e40df529f9edaa6b6e596b93d2014ad621beca1aed9803052dab0301b",
+    "jsonl_bytes": 38472644,
+    "jsonl_sha256": "ab4c2ffc72e212e74e099158aa942bbc40527281d999480c489ebcbea7e83950",
     "reports": {
-      "historical_with_diagnostics": 203,
-      "history": 25070,
+      "historical_with_diagnostics": 204,
+      "history": 51431,
       "records": 18750
     },
     "runtime": {
@@ -1050,79 +1050,79 @@
         "docs/schema/SPECIFICATION_INDEX_V1.md": "9d61c1fe771141765e53417d37634260f2628fe67b58cc4bb064509efabcd28e",
         "docs/schema/TEMPORAL_PURPOSE_CONVENTIONS_V1.md": "85b29d9ca0e957c83e615a6694d7cf65baf37d087650b3a3a22319f2079fc4ce",
         "maintenance/__init__.py": "f7e35ea5da8dba1c0107afb52fa47d6f2fc9b1986f2060fe2d12b54517daafbd",
-        "maintenance/accounts.py": "0fcd96b0d315196643caecae72e658a986c9b72b37fc59ecfb80b65d5116113e",
-        "maintenance/alternatives.py": "4578f1a2fcfcbeeb24c599027905c94279af09ce378e837e14075418916684ff",
+        "maintenance/accounts.py": "20ae7beae01ee201e56527b77ad1bcb1b846b41c43b85ddad61a0d5d58c77a03",
+        "maintenance/alternatives.py": "ad5518f541077eacaf5fa99115a34246af36e04d4710f94a754876bfc7f6c715",
         "maintenance/receipts.py": "f5f331a0d3053df31cc2915ccda169279121b43d02b6a35753845bafb7f38f6b",
-        "maintenance/storage.py": "7e69d770c08efb08e50da1b3f20f5deb43bb3d1a25f2d0a204b991de977216ef",
-        "maintenance/validator/__init__.py": "6f1d57ad3329ed039fa9c2b005732d261c04363e2cb6970b96ac142fba124d90",
-        "maintenance/validator/common.py": "dd7de12264e5b27ae928db1740d8f255cd40b1d383fd135d588655734ec3f477",
+        "maintenance/storage.py": "6c75c41c4590187da281de6ab47c9dca85f4ac405c57cec08521c6c55a4f4c74",
+        "maintenance/validator/__init__.py": "f8ee89daf000617ea1e0a91a9081ffe5a8752a19e37498239c5456562dfe9b03",
+        "maintenance/validator/common.py": "5a9b6bedab5bc75eea018ac0f4c862a5cf8a8645e18fcb74f7d02b15ade48206",
         "maintenance/validator/correspondence.py": "e3e309b769185da297153c7d765ea4892a986d2f328754d2939e7eeef1b2959d",
         "maintenance/validator/endpoints.py": "4818017127adc838dc719f906e384e37d5adf03caaed3737be1cf9a72124f297",
         "maintenance/validator/item_words.py": "0ce707d32a8affaf4f2a764bec7ce6620896537e825527f979417cb022c19583",
         "maintenance/validator/labels.py": "c16727373e9fdc0e9842f76faf6e5833404c46df59c7f4f74f9ec9143385f5bd",
         "maintenance/validator/native.py": "c1dc4e9a46c15b3e813ad00ce057679da256cf0dad471b007066a74550f35d78",
-        "maintenance/validator/publication.py": "c498371e3687c5966d95fca8e5ef3457afdcb6055cb555b05ac0cac1338cb475",
+        "maintenance/validator/publication.py": "e965d3b0ca302f58f4f36ceb2930fbd7c3bb8de43e5ee7daeef4f2fd52140700",
         "maintenance/validator/search.py": "23dda890057f6d89e5acc5a039eabc28a5701e3700d99f78081c5ee94f89cad1",
-        "maintenance/validator/temporal.py": "8d1337ce2f8bcbc91bfc40bea24ba062b556ecd539daecf15d5b590ccd82e8d4",
+        "maintenance/validator/temporal.py": "72ee265548c7e431cfc5acac6fc3f86e9406180aea2fdcf52aa8a67db2dffc2d",
         "maintenance/validator/titles.py": "d76eba0526e7cf3846ffb152fe7259ea42b3a255aba42bb06d8e63348088cb65",
         "requirements.txt": "3414e0bd2cd0975c64c9ead0ee0aed160bc7e12b51efcfde871caf24f78f2fe4"
       },
       "jsonschema_rs": "0.67.0"
     },
-    "runtime_sha256": "5a83c95df36f4906473a5d37e460efa5032c94577bebb812bf5b568bfe00c846"
+    "runtime_sha256": "6d4d2aa4abe0fe049e2e95f97133bbd7c91ee561fcdbd76f14b4d6dbfcd26d08"
   },
   "pointers": {
-    "accounting_proof_references": 207,
+    "accounting_proof_references": 224,
     "connected": {
-      "candidate_nodes": 63373,
-      "convention_edges": 6497,
-      "incidences": 9428113,
-      "nodes": 5468541,
+      "candidate_nodes": 70825,
+      "convention_edges": 7440,
+      "incidences": 9843034,
+      "nodes": 5671183,
       "records": 18750,
-      "references": 5043731
+      "references": 5293559
     },
-    "connected_assignments": 172,
+    "connected_assignments": 150,
     "derived": {
-      "options": 14823,
-      "resolved": 1707452,
-      "sets": 10493,
-      "temporal": 674311
+      "options": 15695,
+      "resolved": 1897715,
+      "sets": 11122,
+      "temporal": 699055
     },
     "documentary": {
-      "bridges": 522,
-      "exact": 247,
+      "bridges": 916,
+      "exact": 835,
       "unresolved": 10
     },
     "shared": {
-      "hubs": 12321,
-      "incidences": 1685001
+      "hubs": 12215,
+      "incidences": 1698959
     }
   },
   "policy": {
     "current": {
-      "affiliation": 2669,
-      "balance_of": 239,
-      "child_of": 18991,
+      "affiliation": 3078,
+      "balance_of": 392,
+      "child_of": 18995,
       "discharges": 3,
-      "local_coreference": 4213,
-      "nominal_association": 1307,
-      "on_behalf_of": 125,
-      "person_status": 1462,
+      "local_coreference": 4518,
+      "nominal_association": 1455,
+      "on_behalf_of": 133,
+      "person_status": 1471,
       "records": 18747,
-      "repeated_representation": 1328,
+      "repeated_representation": 1499,
       "seal_owner": 5363,
-      "sibling_of": 469,
-      "spouse_of": 311,
-      "summarizes": 304,
-      "title": 37925,
-      "unclassified": 105285,
-      "with_ambiguity": 12358,
-      "with_branches": 4334
+      "sibling_of": 470,
+      "spouse_of": 312,
+      "summarizes": 303,
+      "title": 38838,
+      "unclassified": 106752,
+      "with_ambiguity": 12317,
+      "with_branches": 4630
     },
     "decisions": {
-      "held_targets": 16397,
-      "qualification_annotations": 7419,
-      "typed_held": 10467,
+      "held_targets": 18482,
+      "qualification_annotations": 6907,
+      "typed_held": 11096,
       "typed_selected": 26
     },
     "unassigned_holds": [
@@ -1161,12 +1161,6 @@
         "q56",
         "link83",
         "/role"
-      ],
-      [
-        "P128491",
-        "q2",
-        "date2",
-        "/kind"
       ],
       [
         "P129955",
@@ -1227,18 +1221,6 @@
         "q2",
         "term1",
         "/number"
-      ],
-      [
-        "P135735",
-        "q61",
-        "rel5",
-        "/value"
-      ],
-      [
-        "P135735",
-        "q82",
-        "rel24",
-        "/value"
       ],
       [
         "P142606",
@@ -1421,12 +1403,6 @@
         "/unit"
       ],
       [
-        "P205928",
-        "q17",
-        "m7",
-        "/search_form"
-      ],
-      [
         "P206195",
         "q17",
         "term16",
@@ -1449,12 +1425,6 @@
         "q23",
         "term20",
         "/number"
-      ],
-      [
-        "P206195",
-        "q26",
-        "item21",
-        "/type_id"
       ],
       [
         "P206195",
@@ -1508,12 +1478,6 @@
         "P316066",
         "q5",
         "rel6",
-        "/value/code"
-      ],
-      [
-        "P332636",
-        "q17",
-        "rel14",
         "/value/code"
       ],
       [
@@ -1647,7 +1611,7 @@
       "P111282"
     ],
     "availability": 282,
-    "canonical_bytes": 411663382,
+    "canonical_bytes": 428400404,
     "catalogue_only": 11048,
     "current": 18747,
     "current_coverage": {
@@ -1655,84 +1619,83 @@
       "partial": 96
     },
     "current_document_types": {
-      "account": 9177,
+      "account": 9191,
       "expenditure": 1123,
       "inventory": 237,
-      "legal_record": 333,
-      "letter": 264,
-      "null": 1266,
-      "other": 2495,
-      "personnel_list": 344,
-      "receipt": 3508
+      "legal_record": 336,
+      "letter": 277,
+      "null": 1190,
+      "other": 2507,
+      "personnel_list": 347,
+      "receipt": 3539
     },
     "current_mention_kinds": {
-      "collective": 8456,
-      "deity": 3906,
-      "institution": 6145,
-      "null": 3188,
-      "person": 112869,
-      "place": 16560,
-      "unnamed_role_holder": 5656
+      "collective": 8464,
+      "deity": 3927,
+      "institution": 6149,
+      "null": 3253,
+      "person": 113559,
+      "place": 18712,
+      "unnamed_role_holder": 5784
     },
     "current_objects": {
-      "alternative_sets": 10493,
-      "assignments": 22497,
-      "dates": 23129,
-      "derivations": 1171,
-      "entries": 182623,
-      "evidence": 923243,
-      "geometric_axes": 718,
-      "items": 176059,
-      "measurements": 175399,
-      "memberships": 6497,
-      "mentions": 156780,
-      "options": 14823,
+      "alternative_sets": 11122,
+      "assignments": 25435,
+      "dates": 23225,
+      "derivations": 1172,
+      "entries": 182758,
+      "evidence": 960676,
+      "geometric_axes": 726,
+      "items": 176647,
+      "measurements": 176123,
+      "memberships": 7440,
+      "mentions": 159848,
+      "options": 15695,
       "parts": 23550,
-      "purposes": 12969,
-      "qualifications": 274984,
-      "reasoning": 270676,
-      "relations": 179994,
-      "supporting_sources": 257
+      "purposes": 12992,
+      "qualifications": 291682,
+      "reasoning": 284148,
+      "relations": 183582,
+      "supporting_sources": 845
     },
     "current_sources_with": {
-      "alternative_sets": 4334,
-      "assignments": 4334,
-      "dates": 14737,
-      "derivations": 315,
+      "alternative_sets": 4630,
+      "assignments": 4630,
+      "dates": 14744,
+      "derivations": 316,
       "entries": 18096,
       "evidence": 18747,
-      "geometric_axes": 70,
+      "geometric_axes": 71,
       "items": 16638,
       "measurements": 16111,
-      "memberships": 1850,
-      "mentions": 18483,
-      "options": 4334,
+      "memberships": 2063,
+      "mentions": 18492,
+      "options": 4630,
       "parts": 18747,
-      "purposes": 6748,
-      "qualifications": 18505,
-      "reasoning": 18505,
-      "relations": 17501,
-      "supporting_sources": 184
+      "purposes": 6765,
+      "qualifications": 18580,
+      "reasoning": 18580,
+      "relations": 17621,
+      "supporting_sources": 467
     },
-    "history": 25070,
-    "missing_predecessors": 5,
+    "history": 51431,
     "original_bytes": 23010299,
     "originals": 38046,
     "records": 18750,
-    "resolved_predecessors": 13878,
+    "resolved_predecessors": 16876,
     "sources": 19208,
     "unavailable_across_all_versions": 11
   },
   "reviews": {
     "fresh_current_verdicts": {
-      "blocked": 59,
-      "sound": 2985
+      "blocked": 30,
+      "sound": 1330
     },
-    "fresh_decisions": 8633,
+    "fresh_decisions": 9845,
     "fresh_verdicts": {
-      "blocked": 357,
-      "correction": 3499,
-      "sound": 4777
+      "blocked": 360,
+      "correction": 3728,
+      "sound": 5757
     },
     "historical_decisions": 1460,
     "historical_versions": 1452,
@@ -1745,35 +1708,35 @@
   },
   "selection": {
     "added": 338,
-    "directly_reviewed": 3030,
-    "encoding": 13110,
+    "directly_reviewed": 1355,
+    "encoding": 38259,
     "recovery": 131,
-    "research": 4321,
-    "revised": 12509
+    "research": 5242,
+    "revised": 16287
   },
   "tables": {
     "accounting_accounts": 18750,
-    "accounting_conclusions": 120,
-    "accounting_linear_systems": 340,
+    "accounting_conclusions": 129,
+    "accounting_linear_systems": 368,
     "admission": 2553,
     "aliases": 1,
-    "alternative_connections": 14,
-    "alternatives": 10493,
+    "alternative_connections": 13,
+    "alternatives": 11122,
     "availability": 282,
     "catalogue": 11048,
     "connected": 18750,
-    "count_bounds": 12,
-    "cross_record_citations": 257,
+    "count_bounds": 13,
+    "cross_record_citations": 845,
     "default_records": 18750,
-    "documentary_bridges": 522,
-    "history": 25070,
+    "documentary_bridges": 916,
+    "history": 51431,
     "originals": 38046,
     "records": 18750,
-    "reviews": 8633,
-    "shared_hubs": 12321,
+    "reviews": 9845,
+    "shared_hubs": 12215,
     "shared_incidences": 18750,
     "sources": 19208,
-    "temporal": 14737,
+    "temporal": 14744,
     "unresolved_documentary_citations": 10
   },
   "version": "1.2.0"

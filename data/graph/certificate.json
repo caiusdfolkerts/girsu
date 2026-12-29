@@ -1,44 +1,44 @@
 {
   "checks": {
-    "accounting_proof_references": 207,
+    "accounting_proof_references": 224,
     "connected": {
-      "candidate_nodes": 63373,
-      "convention_edges": 6497,
-      "incidences": 9428113,
-      "nodes": 5468541,
+      "candidate_nodes": 70825,
+      "convention_edges": 7440,
+      "incidences": 9843034,
+      "nodes": 5671183,
       "records": 18750,
-      "references": 5043731
+      "references": 5293559
     },
-    "connected_assignments": 172,
+    "connected_assignments": 150,
     "derived": {
-      "options": 14823,
-      "resolved": 1707452,
-      "sets": 10493,
-      "temporal": 674311
+      "options": 15695,
+      "resolved": 1897715,
+      "sets": 11122,
+      "temporal": 699055
     },
     "documentary": {
-      "bridges": 522,
-      "exact": 247,
+      "bridges": 916,
+      "exact": 835,
       "unresolved": 10
     },
     "shared": {
-      "hubs": 12321,
-      "incidences": 1685001
+      "hubs": 12215,
+      "incidences": 1698959
     }
   },
   "rows": {
     "accounting_accounts": 18750,
-    "accounting_conclusions": 120,
-    "accounting_linear_systems": 340,
-    "alternative_connections": 14,
-    "alternatives": 10493,
+    "accounting_conclusions": 129,
+    "accounting_linear_systems": 368,
+    "alternative_connections": 13,
+    "alternatives": 11122,
     "connected": 18750,
-    "count_bounds": 12,
-    "cross_record_citations": 257,
-    "documentary_bridges": 522,
-    "shared_hubs": 12321,
+    "count_bounds": 13,
+    "cross_record_citations": 845,
+    "documentary_bridges": 916,
+    "shared_hubs": 12215,
     "shared_incidences": 18750,
-    "temporal": 14737,
+    "temporal": 14744,
     "unresolved_documentary_citations": 10
   },
   "source_database_sha256": "b02f70a3c3c01bfe96428e04ce674f19e21dbb620a463dd699034915c644205c",

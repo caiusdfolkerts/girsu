@@ -47,8 +47,8 @@ from . import (
     recap_counterparts, recap_types, recaps, receipt_clauses, receipt_layers, receipt_scopes,
     reciprocal_roles, reference_years, register_heads, registered_balances, repayment_clauses,
     repayment_parties, repeat_use, repeated_parties, restatements, restored_kinds, restored_materials,
-    return_days, return_scopes, reused_occurrences, reverse_fragment, reviewed_premises, role_nulls,
-    role_scope, roleanchors, roster_classes, roster_links, roster_predicates, roster_spellings,
+    return_days, return_scopes, reused_occurrences, reverse_fragment, reviewed_premises, role_designations,
+    role_nulls, role_scope, roleanchors, roster_classes, roster_links, roster_predicates, roster_spellings,
     route_occurrences, royal_contexts, royal_years, schedules, scope_companions, seal_claims,
     seal_correspondence, seal_pairs, sealing, sex_attributes, shared_choices, shared_food, shared_heading,
     silver_rates, silver_words, source_runs, stage_contexts, standard_claims, standing_order,
@@ -179,7 +179,7 @@ def plans():
         corrected_subtractions, group_associations, caption_contacts, fragment_parties, closing_roles,
         measured_contexts, survey_actors, witness_pair, duty_parties, lost_beneficiaries, held_standards,
         partitive_amounts, queried_names, supporting_dates, journey_panels, direction_signs,
-        recap_counterparts, field_classes,
+        recap_counterparts, field_classes, role_designations,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

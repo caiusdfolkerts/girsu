@@ -1,5 +1,6 @@
 """Reproduce the source-specific encoding decisions made on the reconciled records."""
 
+from copy import deepcopy
 from functools import cache
 from pathlib import Path
 
@@ -246,7 +247,8 @@ def successor(raw, original):
     _witness(doc, original)
     edits = {}
     for kind, (repair, plan) in actions.items():
-        edits[kind] = repair(record, plan, original)
+        # A handler may retain parts of its input in the returned edit log.
+        edits[kind] = repair(record, deepcopy(plan), original)
         require(edits[kind], f"{sid}: empty {kind} amendment")
     doc = record["document"]
     documentary.check_dependencies(record, version, edits.get("attribution"))

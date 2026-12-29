@@ -141,7 +141,20 @@ class AuthorTests(unittest.TestCase):
         b.qualify([{"record_id": "item1", "field": "/type_id"}], "well_supported",
                   ["evidence_dependence"], "The parallel writes the same designation.",
                   [b.anchor(5, 3, 4)], supporting_evidence_refs=[external])
-        b.build()
+        record = b.build()
+        editor = RecordBuilder._for_edit(record, SOURCE, namespace="later")
+        repeated = editor.supporting_anchor("P999998", view["source_version"], view["matches"],
+                                            original=other)
+        self.assertEqual(repeated, external)
+        self.assertEqual(editor.build(), b.build())
+
+    def test_comparison_header_mismatch_rejected_before_edit(self):
+        b = example()
+        other = b"&P999998 = Parallel\n1. udu\n"
+        view = original_view("P999997", other, "udu")
+        with self.assertRaisesRegex(ValueError, "header mismatch"):
+            b.supporting_anchor("P999997", view["source_version"], view["matches"], original=other)
+        self.assertNotIn("supporting_sources", b.record)
 
     def test_successor_requires_exact_predecessor_bytes(self):
         b = example()

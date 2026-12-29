@@ -8,7 +8,7 @@ from hashlib import sha256
 import re
 
 from . import accounts, subtractions, validator
-from .storage import decisions_for
+from .storage import check_header, decisions_for
 from .validator.common import walk
 
 
@@ -131,15 +131,18 @@ class RecordBuilder:
         if not spans:
             raise ValueError("Empty supporting evidence selection")
         evidence = {"spans": deepcopy(spans)}
-        validator.extract_evidence(evidence, validator.source_lines(original))
+        lines = validator.source_lines(original)
+        check_header(lines, source_id)
+        validator.extract_evidence(evidence, lines)
         sources = self.record.setdefault("supporting_sources", [])
-        key = (source_id, source_version["sha256"])
-        if key not in self._witnesses:
-            sources.append({"id": self.new_id("support"), "source_id": source_id,
-                            "source_version": deepcopy(source_version), "evidence": []})
-            self._witnesses[key] = original
-        source = next(s for s in sources if s["source_id"] == source_id
-                      and s["source_version"] == source_version)
+        # An editor may inherit a comparison before it receives the witness bytes.
+        source = next((s for s in sources if s["source_id"] == source_id
+                       and s["source_version"] == source_version), None)
+        if source is None:
+            source = {"id": self.new_id("support"), "source_id": source_id,
+                      "source_version": deepcopy(source_version), "evidence": []}
+            sources.append(source)
+        self._witnesses[source_id, source_version["sha256"]] = original
         for prior in source["evidence"]:
             if prior["spans"] == spans:
                 return prior["id"]

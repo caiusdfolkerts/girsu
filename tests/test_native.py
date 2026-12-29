@@ -14,6 +14,8 @@ class NativeTests(unittest.TestCase):
         self.next = dict(line=3, token_start=0, token_end=2)
         doc = dict(source_id="P123456", source_version=dict(
             bytes=len(self.original), sha256=digest(self.original)),
+            coverage=dict(status="complete", gaps=[]),
+            parts=[dict(id="part", parent_id=None, kind="tablet", line_ranges=[dict(start=2, end=4)])],
             purposes=[], evidence=[dict(id="name", spans=[self.next])])
         self.obj = dict(id="p", role="unclassified", native_label="kiszib3",
                         ref="m", evidence=["name"])

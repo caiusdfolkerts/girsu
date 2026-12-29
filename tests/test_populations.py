@@ -15,7 +15,8 @@ class PopulationTests(TestCase):
         source = dict(bytes=len(self.text), sha256=digest(self.text))
         span = dict(line=2, token_start=0, token_end=1)
         doc = dict(source_id="P123456", source_version=source, revision=1,
-                   parts=[dict(id="part", parent_id=None, kind="tablet")],
+                   coverage=dict(status="complete", gaps=[]),
+                   parts=[dict(id="part", parent_id=None, kind="tablet", line_ranges=[dict(start=2, end=3)])],
                    evidence=[dict(id="ev", spans=[span])], dates=[], purposes=[])
         person = dict(id="m", part_id="part", kind="person", literal="a-tu",
                       search_form="a-tu", evidence=["ev"])

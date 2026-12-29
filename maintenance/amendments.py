@@ -55,7 +55,7 @@ from . import (
     silver_rates, silver_words, source_runs, stage_contexts, standard_claims, standing_order,
     stated_conditions, stock_panels, stock_status, store_sites, subtractions, suckling_classes, supplied,
     supplied_parties, support_paths, supporting_dates, survey_actors, takings, temporal_options, territories,
-    textile_grades, travel_contexts, unit_readings, unnamed_bearers, value_pairs, vessel_counts, wage_fields,
+    textile_grades, travel_contexts, unit_citations, unit_readings, unnamed_bearers, value_pairs, vessel_counts, wage_fields,
     witness_absence, witness_pair, witness_use, work_amounts, work_counterparts, work_equivalents,
     work_grades, worker_days, worker_facets, worker_scopes, year_extensions, year_introductions,
 )
@@ -147,7 +147,7 @@ def plans():
         counterpart_offices, common_acts, purpose_scope, worker_days, repayment_clauses, year_extensions,
         paired_weights, register_heads, place_phrases, scope_companions, period_introductions,
         parallel_offices, body_markers, amount_restrictions, contextual_units, feeding_exposures,
-        unit_readings, personal_keys,
+        unit_citations, unit_readings, personal_keys,
         option_accounts, class_rates, cancelled_allowances, witness_absence, posting_attributions,
         kimash_year, marginal_scope, reciprocal_roles, counterpart_use, future_actions, worker_facets,
         calf_facets, panel_designations, royal_contexts, travel_contexts, labor_basis, witness_use,

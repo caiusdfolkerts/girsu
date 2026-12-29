@@ -3,7 +3,7 @@
 from . import endpoints, item_words, native, search, temporal
 from .. import (absence, account_repeats, cattle, citations, determinatives, documentary,
                 fragments, operator_context, operator_links, option_accounts, physical,
-                populations, recaps, relationships, subtractions)
+                populations, recaps, relationships, subtractions, unit_citations)
 from ..attachments import redundant_items, redundant_mentions, redundant_purposes, redundant_relations
 
 
@@ -31,6 +31,8 @@ def errors(record, original):
                    for s in module.candidates(record, original)}
         for term in sorted(missing):
             yield f"{term}: retain the written la2 in the subtrahend evidence"
+    for term, _, line, pos, _ in unit_citations.candidates(record, original):
+        yield f"{term}: cite the written unit at line {line}, token {pos}"
     yield from temporal.errors(record, original)
     yield from cattle.errors(record, original)
     yield from documentary.errors(record, original)

@@ -35,7 +35,12 @@ class GrainScope(TestCase):
         self.assertEqual(validator.validate(record, self.original, predecessor=self.raw), [])
         self.assertEqual(alternatives.validate_alternatives(record), [])
         selected = selection.envelope(raw, number=1)
-        selection.check_publication(selected, self.original)
+        with self.assertRaisesRegex(ValueError, "term2: cite the written unit"):
+            selection.check_publication(selected, self.original)
+        final, logged = amendments.successor(raw, self.original)
+        self.assertEqual([e["id"] for e in logged["unit_citations"]], ["term2", "term4"])
+        selection.check_publication(selection.envelope(final, number=1), self.original)
+        self.assertEqual(validator.validate(canonical(final), self.original, predecessor=raw), [])
         result = defaults.materialize(selected, self.original)
         self.assertEqual(result["coverage"]["typed_sets"], 6)
         self.assertEqual(result["coverage"]["selected"], 0)

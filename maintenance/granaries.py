@@ -1,11 +1,10 @@
 """Bind storehouse clauses to their reviewed postings."""
 from copy import deepcopy
 from functools import cache
-from pathlib import Path
 import re
 
-from . import registry
 from .author import RecordBuilder
+from .registry import comparison_witnesses as witnesses
 from .storage import decisions_for, digest, encode, require
 from .validator import _witness, extract_evidence, line_tokens, local_index, source_lines
 
@@ -13,11 +12,6 @@ from .validator import _witness, extract_evidence, line_tokens, local_index, sou
 @cache
 def decisions():
     return decisions_for("granaries")
-
-
-@cache
-def witnesses():
-    return registry.originals(Path(registry.__file__).resolve().parents[1])[0]
 
 
 def plain(text):

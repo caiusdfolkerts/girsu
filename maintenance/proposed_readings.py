@@ -1,7 +1,7 @@
 """Reassess specific printed readings and limit proposed extensions of local captions."""
 
 from .author import RecordBuilder
-from .calendar_adoptions import _sources
+from .registry import comparison_witnesses as _sources
 from .storage import decisions_for, digest, encode, require
 from .validator import _witness, extract_evidence, line_tokens, local_index, resolve_target, source_lines
 

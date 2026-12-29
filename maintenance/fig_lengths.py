@@ -1,7 +1,7 @@
 """Preserve the counted designation and native length without forcing timber."""
 from .accounts import expression_components
 from .author import RecordBuilder
-from .calendar_adoptions import _sources
+from .registry import comparison_witnesses as _sources
 from .storage import decisions_for, digest, encode, require
 from .validator import _witness, extract_evidence, line_tokens, local_index, source_lines
 

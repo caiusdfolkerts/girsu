@@ -7,8 +7,8 @@ the posting links. The same spelling never joins bearers across texts.
 from copy import deepcopy
 
 from .author import RecordBuilder
-from .calendar_adoptions import _sources
 from .key_conditions import _conditioned
+from .registry import comparison_witnesses as _sources
 from .storage import decisions_for, digest, encode, require
 from .validator import _witness, conservative_search_form, line_tokens, local_index, source_lines
 

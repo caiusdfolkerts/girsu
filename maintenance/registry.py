@@ -2,8 +2,10 @@
 
 from base64 import b64decode, b64encode
 from collections import Counter
+from functools import cache
 from pathlib import Path
 import re
+from types import MappingProxyType
 
 from .storage import canonical, check_header, decode, digest, encode, require, rows
 
@@ -30,6 +32,12 @@ def originals(root):
         witnesses[sid, h] = raw
         kinds[sid, kind] = h
     return witnesses, kinds
+
+
+@cache
+def comparison_witnesses():
+    """Share the bundled originals for version-bound comparisons during replay."""
+    return MappingProxyType(originals(Path(__file__).resolve().parents[1])[0])
 
 
 def check_source(row, witnesses, kinds):

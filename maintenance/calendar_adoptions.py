@@ -4,22 +4,15 @@ The version dispatcher selects the exact record. This step only changes the
 assessment of fields already adopted there. A comparison is an independent
 witness to wording, never a source of numeric values or endpoint links.
 """
-from functools import cache
-from pathlib import Path
 
 from .author import RecordBuilder
+from .registry import comparison_witnesses as _sources
 from .storage import decisions_for, digest, encode, require
 from .validator import _witness, extract_evidence, local_index, resolve_target, source_lines
 
 
 def decisions():
     return decisions_for("calendar_adoptions", key="claim")
-
-
-@cache
-def _sources():
-    from . import registry
-    return registry.originals(Path(registry.__file__).resolve().parents[1])[0]
 
 
 def _binding(index, step):

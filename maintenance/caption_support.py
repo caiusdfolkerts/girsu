@@ -1,7 +1,7 @@
 """Expose editorial dependence of retained coarse links separately from exact readings."""
 
 from .author import RecordBuilder
-from .calendar_adoptions import _sources
+from .registry import comparison_witnesses as _sources
 from .storage import decisions_for, digest, encode, require
 from .validator import _witness, line_tokens, local_index, source_lines
 

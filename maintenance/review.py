@@ -475,6 +475,23 @@ def check_selections(expected, sources):
     require(not pending, f"missing selection sources: {sorted(pending)[:3]}")
 
 
+def load_intake(root):
+    """Verify the same immutable inventory in either independent release check."""
+    path = Path(root) / "maintenance/evidence/reviews/intake.json.gz"
+    intake = json.loads(gzip.decompress(path.read_bytes()))
+    require(digest(encode(intake)) == INTAKE, "altered review intake")
+    return intake
+
+
+def submitted_fields(row):
+    return {k: row[k] for k in ("source_id", "version_hash", "verdict", "checks",
+                                "assessment", "findings")}
+
+
+def decision_hash(row):
+    return digest(encode([row["reviewer"], submitted_fields(row)]))
+
+
 def check_intake(expected, versions, decisions, withdrawn):
     """Keep the original intake even when a proposal and its only vote are superseded."""
     actual = dict(versions=versions, decisions=decisions,
@@ -527,16 +544,14 @@ def validate(root):
         identity = sid, v, actor(r["reviewer"])
         require(identity not in decisions, f"{sid} duplicate fresh review")
         decisions[identity] = r
-        fields = {k: r[k] for k in ("source_id", "version_hash", "verdict", "checks",
-                                     "assessment", "findings")}
+        fields = submitted_fields(r)
         expected = fresh(r["reviewer"], fields, records[sid, v], originals[sid, r["original_hash"]])
         require(encode(r) == encode(expected), f"{sid} fresh review binding")
-        fingerprints.add(digest(encode([r["reviewer"], fields])))
+        fingerprints.add(decision_hash(r))
     folder = root / "maintenance/evidence/reviews"
     prior = list(map(json.loads, (folder / "withdrawn.jsonl").read_bytes().splitlines()))
     withdrawn = check_withdrawals(prior, decisions, records, originals, current)
-    intake = json.loads(gzip.decompress((folder / "intake.json.gz").read_bytes()))
-    require(digest(encode(intake)) == INTAKE, "altered review intake")
+    intake = load_intake(root)
     check_intake(intake, versions, fingerprints, prior)
     check_selections(intake["selections"], rows(root, "sources"))
     return dict(historical_decisions=len(archived), historical_versions=len(

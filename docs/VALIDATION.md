@@ -38,6 +38,8 @@ For a reviewed correction, add `--changes /path/to/changes` to the rebuild comma
 
 The [selection rules](../maintenance/selection.py) require a separate assessment and validate the predecessor. A returned or blocked draft cannot replace a current record by numerical version order. The original source population, exclusions and evidence minima are pinned. A future change to that population requires an explicit revision to the inventories and tests. Inspect both evidence and default, rerun the tests on the new tree and review its changes before adoption.
 
+A new reviewer can return an earlier research version for correction. Keep its original approvals and the later finding in the review table. Replay requires the original selection and its approving decisions in the fixed intake, followed by a separately assessed research replacement on the same chain. An encoding change alone leaves the finding open. Each new selection still requires agreement among its independent reviewers.
+
 ## Evidence and mechanical reports
 
 The [source certificate](../data/SOURCE_CERTIFICATE.json) records the source counts and changes since the baseline. Each selected canonical version resolves to the exact original by source ID, hash and byte length. The same source can have more than one saved witness. [Provenance](PROVENANCE.md) explains how to retrieve the one used for an interpretation.

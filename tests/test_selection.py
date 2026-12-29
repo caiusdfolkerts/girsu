@@ -1,7 +1,7 @@
 from copy import deepcopy
 import unittest
 
-from maintenance import encoding, selection
+from maintenance import encoding, review, selection
 from maintenance.provenance import baseline_source
 from maintenance.storage import canonical, digest, encode
 
@@ -82,6 +82,47 @@ class SelectionTests(unittest.TestCase):
         other['current_version_hash'] = 'c' * 64
         with self.assertRaisesRegex(ValueError, 'skipped'):
             selection.check_steps(other, [change], versions, self.atf, {v: [sound]}, {})
+
+    def test_later_correction_requires_the_original_approval_and_research_replacement(self):
+        source = dict(self.base, current_version_hash=None)
+        first = selection.revision(self.prior, "writer", "First reading")
+        raw, edits = encoding.successor(self.raw, self.atf)
+        technical = selection.envelope(raw)
+        repair = selection.revision(technical, "maintenance.encoding", "Repair links",
+                                    kind="encoding", edits=edits)
+        record = canonical(raw)
+        record["document"].update(revision=3, edition="Updated", supersedes=dict(
+            source_id=self.sid, revision=2, bytes=len(raw), sha256=digest(raw)))
+        last = selection.envelope(encode(record))
+        replacement = selection.revision(last, "writer", "Correct citation")
+        versions = {r["version_hash"]: r for r in (self.prior, technical, last)}
+        steps = [first, repair, replacement]
+        pin = review.selection_pin(self.sid, [first])
+        original = dict(source_id=self.sid, version_hash=self.version, reviewer="reader",
+                        checks=["original", "meaning", "qualifications"], verdict="sound",
+                        assessment="Reviewed", findings=[])
+        finding = dict(original, reviewer="critic", verdict="correction", findings=[dict(family="edition")])
+        approval = dict(original, version_hash=last["version_hash"])
+        saved = {review.decision_hash(original)}
+
+        def replay(old=(original, finding), new=(approval,), chain=steps, hashes=saved, prefix=pin):
+            votes = {self.version: old, last["version_hash"]: new}
+            return selection.check_steps(source, chain, versions, self.atf, votes, {},
+                                         pin=prefix, fingerprints=hashes)
+
+        self.assertEqual(replay(), last["version_hash"])
+        self.assertEqual(replay(prefix=review.selection_pin(self.sid, steps[:2])), last["version_hash"])
+        for kwargs in (dict(chain=steps[:2]), dict(prefix=None), dict(hashes=set()),
+                       dict(chain=[dict(first, reason="Other"), repair, replacement]),
+                       dict(hashes=saved | {review.decision_hash(finding)}),
+                       dict(old=[finding]), dict(old=[dict(original, assessment="Other"), finding]),
+                       dict(old=[original, dict(finding, reviewer="Writer")]),
+                       dict(old=[original, dict(finding, reviewer="Reader")]),
+                       dict(old=[original, dict(finding, verdict="blocked")]),
+                       dict(new=[]), dict(new=[dict(approval, reviewer="Writer")]),
+                       dict(new=[approval, dict(finding, version_hash=last["version_hash"])])):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(ValueError, "independent check"):
+                replay(**kwargs)
 
     def test_keep_written_gur_and_the_local_standard(self):
         for phrase in ('gur lugal', 'gur# lugal#', 'lugal', 'gur lugal2'):

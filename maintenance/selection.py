@@ -84,11 +84,35 @@ _HISTORICAL_ID_RETURNS = {
 }
 
 
-def check_steps(source, steps, versions, original, decisions, recovery):
+def replaced_choice(sid, steps, index, votes, pin, fingerprints):
+    """Replay the intake approval only if a later research step replaces it."""
+    if not pin or index >= pin[0] or review.selection_pin(sid, steps[:pin[0]]) != pin:
+        return False
+    # Encoding alone never resolves a finding. The loop in check_steps will
+    # independently check the replacement and every intervening predecessor.
+    successor = next((s for s in steps[index + 1:] if s["kind"] != "encoding"), None)
+    if not successor or successor["kind"] != "research":
+        return False
+    step = steps[index]
+    seen = {review.actor(step["author"])}
+    original = []
+    for vote in votes:
+        actor = review.actor(vote["reviewer"])
+        if actor in seen or (vote["source_id"], vote["version_hash"]) != (sid, step["version_hash"]):
+            return False
+        seen.add(actor)
+        if review.decision_hash(vote) in fingerprints:
+            original.append(vote)
+        elif vote["verdict"] != "correction" and not review.assessed(vote):
+            return False
+    return reviewed(original, step["author"])
+
+
+def check_steps(source, steps, versions, original, decisions, recovery, *, pin=None, fingerprints=()):
     """Walk the declared chain and replay every purely mechanical transformation."""
     sid = source["source_id"]
     previous = source["current_version_hash"]
-    for step in steps:
+    for index, step in enumerate(steps):
         v = step["version_hash"]
         row = versions[v]
         require(sid == row["source_id"] and source["ledger"]["canonical"]["original_hash"]
@@ -117,7 +141,9 @@ def check_steps(source, steps, versions, original, decisions, recovery):
             require(chain[0] == v and chain[-1] == previous and prior == chain[1]
                     and all(x in versions for x in chain), f"{sid}: broken recovery chain")
         else:
-            require(reviewed(decisions[v], author), f"{sid}: missing independent check of {v}")
+            require(reviewed(decisions[v], author) or
+                    replaced_choice(sid, steps, index, decisions[v], pin, fingerprints),
+                    f"{sid}: missing independent check of {v}")
         if previous is not None and kind != "recovery":
             occurrence_ids.check_additions(
                 versions[previous], row, versions,
@@ -137,9 +163,14 @@ def validate(root):
     archived, recovery = review._recovery(root)
     approved = {r["version_hash"]: r for r in archived if r["relation"] == "successor"
                 and r["verdict"] == "accepted"}
+    intake = review.load_intake(root)
+    fingerprints = set(intake["decisions"])
+    missing = fingerprints.copy()
     decisions = defaultdict(list)
     for r in rows(root, "reviews"):
+        missing.discard(review.decision_hash(r))
         decisions[r["version_hash"]].append(r)
+    require(not missing, f"lost decisions from the review intake: {sorted(missing)[:3]}")
     witnesses, _ = registry.originals(root)
     sources = registry.unique(rows(root, "sources"), "source_id")
     observations = coverage.baseline()
@@ -180,7 +211,8 @@ def validate(root):
                     require(approved[step["version_hash"]]["author"] == step["author"],
                             f"{sid}: recovery author")
         require(check_steps(baseline, steps, versions, witnesses[sid, row["original_hash"]],
-                            decisions, recovery) == v, f"{sid}: undeclared change")
+                            decisions, recovery, pin=intake["selections"].get(sid),
+                            fingerprints=fingerprints) == v, f"{sid}: undeclared change")
         expected = update(baseline, steps, reviewers(decisions[v]))
         require(encode(source) == encode(expected), f"{sid}: release ledger mismatch")
         if decisions[v]:

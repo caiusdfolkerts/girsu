@@ -72,6 +72,7 @@ The [publication checks](../maintenance/validator/publication.py) add requiremen
 | `incompatible ... endpoints` | Check the entity kinds on both ends of a typed relation, including options that change a kind, relation type or endpoint. A withheld kind remains open. |
 | `no readable lexical component`, `attested determinative omitted` | Compare the search key with the selected literal. A loss-only string supplies no name. Preserve the supported determinative in a complete key. |
 | `unbound native term`, `unbound caption or code` | Check the actual signs in the assertion's own evidence and the evidence of any affected option. |
+| `cite the written unit` | Check the [separate unit sign](../maintenance/unit_citations.py) for an unambiguous numeral in an adopted amount. This covers adjacent `gur`, `sila3`, `gu2`, `ma-na` and `gin2`, and a single delayed `gur` after supported smaller terms or a named commodity. The repair adds a citation and leaves the quantity intact. |
 | `detail on written szunigin amount` | An amount beginning immediately after intact line-initial `szunigin` requires assessment as a summary. The check does not choose the members or reconcile the figures. |
 | `cattle_class` | Compare an ox classification with the written cow or calf designation, including in proposed readings. |
 | `kiszib3 ... lacks scoped attribution` | Check the native attribution for the particular documentary party and its entry. An edited CDLI composite seal calls for `composite_seal_legend`. A source's own legend cannot serve as a citation of another document. |

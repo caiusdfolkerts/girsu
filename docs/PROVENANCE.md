@@ -16,7 +16,7 @@ The `data/history` table retains superseded records, recovered versions and subm
 
 ## Baseline evidence
 
-At `f22104f`, the selected export contained 18,412 records, including 18,409 current and three archival. The current population comprised 15,934 canonical non-graph selections and 2,475 scientific admissions. The 2,553 historical admission versions include 78 then inactive. The [provenance checker](../maintenance/provenance.py) reconstructs the baseline selections and ledger fields and compares their logical digests with the [saved baseline evidence](../maintenance/evidence/baseline/).
+At `f22104f`, the selected export contained 18,412 records, including 18,409 current and three archival. The current population comprised 15,934 canonical non-graph selections and 2,475 scientific admissions. The 2,553 historical admission rows cover 2,552 distinct versions. Of the 78 rows inactive at baseline, two cite the same version of P203432 under different bindings. The [provenance checker](../maintenance/provenance.py) reconstructs the baseline selections and ledger fields and compares their logical digests with the [saved baseline evidence](../maintenance/evidence/baseline/).
 
 The original export projected out specified workflow fields such as leases, tokens and physical capture locations. [The projection log](../data/PROJECTION_CHANGES.jsonl.gz) records paths and hashes. The original ledger digest refers to the bytes before projection. Duplicate transport payloads are represented by their hashes and byte counts where omitted. The maintenance check also verifies saved finalization data and the omission of duplicated local receipt bytes containing a workflow token.
 
@@ -32,7 +32,7 @@ The [review history](REVIEW.md) distinguishes earlier decisions, fresh model ass
 
 The following counts describe the upstream snapshot. It recorded 16,610 current accepted decisions and the same number of deliveries, of which 11,512 were handed off, 5,021 ready and 77 revoked. The separate authorization for 623 author self-checks applied only to that cohort. The audit inventory recorded 2,532 paused-unverified, 47 cleared and six unverified sources. These categories overlap. Their historical counts do not measure present review coverage.
 
-Thirteen recovery-hold entries retain their histories. Ten have explicit resolution records bound to the current accepted version and decision. The other three—`P112859`, `P112877`, and `P116040`—retain older held hashes that differ from their current accepted scientific heads, without a separate recovery-hold-resolution entry in those ledger fields. They should not be described either as automatically excluded or as explicitly cleared.
+Thirteen recovery-hold entries retain their histories. Ten have explicit resolution records bound to the current accepted version and decision. The other three—`P112859`, `P112877`, and `P116040`—retain older held hashes that differ from their accepted scientific heads at baseline, without a separate recovery-hold-resolution entry in those ledger fields. They should not be described either as automatically excluded or as explicitly cleared.
 
 The 91 reconstruction-origin records retain missing-history and recovery lineage. Their current canonical payloads and exact saved originals are present. They are not 91 missing records, and their history must not be recast as an independently reviewed original extraction. Broader recovery-link entries likewise record provenance rather than additional documents.
 

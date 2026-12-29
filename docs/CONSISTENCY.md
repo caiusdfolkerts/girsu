@@ -37,9 +37,15 @@ The 360 targeted inspections yielded 180 supported readings, 148 qualified readi
 
 Four successive groups of 40 provided fresh checks. Before each draw, [previous readings](../maintenance/evidence/inspections/prior_readings.csv) removed known overlaps from the remaining population. Fourteen of the original 40 reserved positions needed replacements. The [actual draw](../maintenance/evidence/inspections/holdout.csv) preserves all 160 positions. These checks yielded 50 supported, 56 qualified, nine divergent and 45 defective readings. Across the 520 inspections, the recorded follow-ups include 63 corrections, one clarification and three reconsiderations. Different selection and inspection procedures preclude an error-rate trend from these totals.
 
-### Independent checks of corrections
+### Independent checks of the initial corrections
 
 The [correction draw](../maintenance/interventions.py) excludes those 520 sources. It samples four different sources for each of 21 families, giving smaller families first choice and allowing each source only once. The four draws cover the family generally, a single change, the upper quarter by change count and another cohort where available. Positions are ranked by a family-specific SHA-256 seed. Each [assessment](../maintenance/evidence/interventions.jsonl) cites the transcription, a field before and after the change, and the effective default. The checker excludes the identified authors and reviewers of the sampled revision chain. AI readers found 68 supported and 16 qualified results. The draw tests for overcorrection, including loss of distinctions. It does not certify every change.
+
+### Later source and correction samples
+
+The [additional readings and checks](../maintenance/evidence/closeout/README.md) retain a separate checkpoint and the exact versions inspected. They include a restricted draw of 40 and 19 successive blocks of 40. Four different sources in each of 136 correction families were then checked for loss of distinctions against the original text, the prior field and the effective default. The 544 focused checks yielded 367 supported and 177 qualified readings. Five findings about surrounding fields led to two substantive and three minor corrections.
+
+In a final draw of 40 from 4,568 sources outside documented earlier inspections and reviews, adjudication led to seven substantive revisions. Twelve more received citations to separately written units. A separate 36-source check covered all five units, including cases with a delayed `gur`. These observations refer to the specific versions and decisions in the inspection files. The [reproduction commands](../maintenance/evidence/closeout/README.md#reproduction) recover those versions from history.
 
 ## Matched comparisons
 
@@ -69,7 +75,9 @@ Compare like document types and lengths (up to 8, 9–20 and over 20 numbered li
 
 ### Reading cautions
 
-Some explanations use compressed wording. In the two composite seal records P464104 and P464106, `reason1` lists both damaged forms together. Read the first as `lugal-{d}[...]` and the second as `lu2-{d}nin-[...]` following line 7 of each witness. Neither is an alternative spelling for the other. In P120212, the second silver posting is contextual. Its reason cites line 7. The explicit `ku3-babbar` is anchored to the first posting on line 5.
+In P464104 and P464106 the paternal names at line 7 survive as `lugal-{d}[...]` and `lu2-{d}nin-[...]` respectively. The two fragments belong to separate legends. In P120212 line 7 repeats the amount and unit of the first silver posting. The second silver reading depends on the explicit `ku3-babbar` on line 5.
+
+P202272 and P320170 give eleven matching numbered lines under SEL 34-36, 265 no. 05. The first is marked as an envelope, the second as a tablet. Both report 48 gur of barley on the royal standard. They are separate source records. Whether they document independent amounts remains open. Check the original witnesses and the scope of any calculation before combining matching records.
 
 ## Baseline corpus screens
 

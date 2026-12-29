@@ -14,7 +14,7 @@ from . import (
     caption_assessments, caption_candidates, caption_contacts, caption_mentions, caption_only,
     caption_places, caption_support, caption_values, captions, carried_materials, carried_standards,
     case_endings, child_captions, citations, class_rates, classifications, clauses, closing_dates,
-    coefficient_words, collective_places, column_parties, commodity_occurrences, common_acts,
+    closing_roles, coefficient_words, collective_places, column_parties, commodity_occurrences, common_acts,
     companion_repeats, competing_keys, component_support, composite_keys, conditional_dates,
     conditional_endpoints, conditional_parties, conditional_scope, contextual_units, continuations,
     contract_dates, copper_weights, corrected_subtractions, correspondence, counterpart_offices,
@@ -174,7 +174,7 @@ def plans():
         seal_claims, grain_lists, wage_fields, office_edges, restored_kinds, named_facilities,
         caption_support, rate_endings,
         repayment_parties, bringing_roles, bala_pairs, personnel_positions, group_status,
-        corrected_subtractions, group_associations, caption_contacts, fragment_parties,
+        corrected_subtractions, group_associations, caption_contacts, fragment_parties, closing_roles,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

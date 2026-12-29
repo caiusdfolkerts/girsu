@@ -32,7 +32,8 @@ from . import (
     livestock_limits, local_basis, local_designations, local_durations, local_wording, lost_beneficiaries,
     marginal_scope, marker_scope, mass_captions, measured_contexts, mention_classes, menu_parties,
     mixed_day_roles, mixed_stock, month_boundaries, movement_contexts, movement_direction, named_facilities,
-    named_objects, native_terms, nominal_links, oaths, office_affiliations, office_codes, office_edges,
+    named_objects, native_terms, nominal_links, oaths, occurrence_ids, office_affiliations,
+    office_codes, office_edges,
     office_holders, oil, oil_choices, oil_denominations, oil_limits, oil_portions, open_classes,
     opening_grain, operator_context, operator_links, option_accounts, option_rules, ordinals, outer_cases,
     overseer_panels, paired_applications, paired_weights, panel_applications, panel_days, panel_designations,
@@ -179,7 +180,7 @@ def plans():
         corrected_subtractions, group_associations, caption_contacts, fragment_parties, closing_roles,
         measured_contexts, survey_actors, witness_pair, duty_parties, lost_beneficiaries, held_standards,
         partitive_amounts, queried_names, supporting_dates, journey_panels, direction_signs,
-        recap_counterparts, field_classes, role_designations, implicit_rates, elided_gur,
+        recap_counterparts, field_classes, role_designations, implicit_rates, elided_gur, occurrence_ids,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

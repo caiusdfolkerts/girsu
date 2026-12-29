@@ -29,10 +29,10 @@ from . import (
     joint_allocations, jurisdictions, key_conditions, kimash_year, kin_contexts, labor_basis,
     layered_members, legend_parents, lexical, linen_material, listed_totals, livestock_ages,
     livestock_limits, local_basis, local_designations, local_durations, local_wording, marginal_scope,
-    marker_scope, mass_captions, mention_classes, menu_parties, mixed_day_roles, mixed_stock,
-    month_boundaries, movement_contexts, movement_direction, named_facilities, named_objects, native_terms,
-    nominal_links, oaths, office_affiliations, office_codes, office_edges, office_holders, oil, oil_choices,
-    oil_denominations, oil_limits, oil_portions, open_classes, opening_grain, operator_context,
+    marker_scope, mass_captions, measured_contexts, mention_classes, menu_parties, mixed_day_roles,
+    mixed_stock, month_boundaries, movement_contexts, movement_direction, named_facilities, named_objects,
+    native_terms, nominal_links, oaths, office_affiliations, office_codes, office_edges, office_holders, oil,
+    oil_choices, oil_denominations, oil_limits, oil_portions, open_classes, opening_grain, operator_context,
     operator_links, option_accounts, option_rules, ordinals, outer_cases, overseer_panels,
     paired_applications, paired_weights, panel_applications, panel_days, panel_designations, panel_limits,
     panel_losses, panel_minima, panel_parties, panel_roles, parallel_offices, parallel_spellings,
@@ -51,10 +51,10 @@ from . import (
     seal_claims, seal_correspondence, seal_pairs, sealing, sex_attributes, shared_choices, shared_food,
     shared_heading, silver_rates, silver_words, source_runs, stage_contexts, standard_claims, standing_order,
     stated_conditions, stock_panels, stock_status, store_sites, subtractions, suckling_classes, supplied,
-    supplied_parties, support_paths, takings, temporal_options, territories, textile_grades, travel_contexts,
-    unit_readings, unnamed_bearers, value_pairs, vessel_counts, wage_fields, witness_absence, witness_use,
-    work_amounts, work_counterparts, work_equivalents, work_grades, worker_days, worker_facets,
-    worker_scopes, year_extensions, year_introductions,
+    supplied_parties, support_paths, survey_actors, takings, temporal_options, territories, textile_grades,
+    travel_contexts, unit_readings, unnamed_bearers, value_pairs, vessel_counts, wage_fields,
+    witness_absence, witness_pair, witness_use, work_amounts, work_counterparts, work_equivalents,
+    work_grades, worker_days, worker_facets, worker_scopes, year_extensions, year_introductions,
 )
 from .storage import canonical, decisions_for, digest, encode, require
 from .validator import _witness, local_index
@@ -175,6 +175,7 @@ def plans():
         caption_support, rate_endings,
         repayment_parties, bringing_roles, bala_pairs, personnel_positions, group_status,
         corrected_subtractions, group_associations, caption_contacts, fragment_parties, closing_roles,
+        measured_contexts, survey_actors, witness_pair,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

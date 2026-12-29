@@ -46,7 +46,7 @@ def _check(record, step, ix, lines, words, prior):
                 and line_tokens(lines[_position(ix, first) - 1])[-1] == "ugula",
                 "missing repeated supervisor")
     else:
-        require(len(cuts) == 2 and "@reverse" in [l.strip() for l in lines[cuts[0]:cuts[1] - 1]]
+        require(len(cuts) == 2 and "@reverse" in [source_line.strip() for source_line in lines[cuts[0]:cuts[1] - 1]]
                 and all("tug2" in line_tokens(lines[_position(ix, ix[k]) - 1])
                         for k in step["before"] + step["after"]), "changed textile sequence")
 

@@ -51,7 +51,7 @@ def repair(record, plan, original):
                 m = ix[obj["ref"]]
                 require(obj in entry["participants"] and obj["role"] == role
                         and min(points(m, ix)) == (n, i + 1) and points(m, ix) <= points(obj, ix)
-                        and all(l == n and j > i for l, j in points(obj, ix)),
+                        and all(source_line == n and j > i for source_line, j in points(obj, ix)),
                         f"{key}: changed role or referent")
             else:
                 m = None
@@ -59,9 +59,9 @@ def repair(record, plan, original):
                         ((cue == "mu-kux(DU)" and obj["type"] == "receipt"
                           and obj["state"] == "referenced" and entry["kind"] == "subtotal"
                           and dict(record_id=key, field="/type") in q["targets"]
-                          and n - 8 <= min(l for l, j in points(entry, ix)) < n)
+                          and n - 8 <= min(source_line for source_line, j in points(entry, ix)) < n)
                          or (cue == "zi-ga" and obj["type"] == "issue"
-                          and max(l for l, j in points(entry, ix)) < n)
+                          and max(source_line for source_line, j in points(entry, ix)) < n)
                          or (cue == "ba-usz2" and obj["type"] == "other"
                              and obj["native_label"] == cue and (n, i) in points(entry, ix))),
                         f"{key}: changed action")

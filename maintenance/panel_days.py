@@ -12,12 +12,12 @@ def binding(record, index, step):
     q = index[step["claim"]]
     date = index[step["date"]]
     note = index[q["reasoning_ref"]]
-    hosts = [e for e in record["entries"] if any(l["ref"] == date["id"] for l in e.get("dates") or ())]
+    hosts = [e for e in record["entries"] if any(date_link["ref"] == date["id"] for date_link in e.get("dates") or ())]
     refs = set(date["evidence"] + note["evidence_refs"])
     for e in hosts:
         refs.update(e["evidence"])
-        for l in e["dates"]:
-            refs.update(l["evidence"])
+        for date_link in e["dates"]:
+            refs.update(date_link["evidence"])
     context = []
     if "context" in step:
         obj = index[step["context"]]
@@ -34,12 +34,12 @@ def _check(record, index, lines, step):
     date = index[step["date"]]
     day = dict(record_id=date["id"], field="/day")
     n = step["number"]
-    links = [l for e in record["entries"] for l in e.get("dates") or () if l["ref"] == date["id"]]
+    links = [date_link for e in record["entries"] for date_link in e.get("dates") or () if date_link["ref"] == date["id"]]
     require(q["support"] in {"ambiguous", "unresolved"} and q["null_reason"] == "unresolved"
             and date["kind"] == "calendar" and date["day"] is None and date in record["document"]["dates"]
             and step["pin"] == binding(record, index, step)
-            and links and [l["id"] for l in links] == step["links"]
-            and all(l["role"] == ("entry_date" if sid == "P117014" else "reference_date") for l in links)
+            and links and [date_link["id"] for date_link in links] == step["links"]
+            and all(date_link["role"] == ("entry_date" if sid == "P117014" else "reference_date") for date_link in links)
             and all(t["record_id"] not in {date["id"], *step["links"]}
                     for c in record["qualifications"] if c != q and c["id"] != step.get("context")
                     for t in c["targets"]), "changed calendar scope")

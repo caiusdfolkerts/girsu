@@ -21,8 +21,8 @@ class StoreSiteTests(unittest.TestCase):
         self.entry = dict(id="e1", kind="detail", part_id="p1", evidence=[ref],
                           places=[self.link], items=[dict(id="item1", type_id="barley")])
         r["entries"].extend([self.entry, dict(id="e2", kind="detail", part_id="p1", evidence=[ref])])
-        self.step = dict(line=2, words=[l.split() for l in lines], literal="\n".join(lines),
-                         segments=[[n, 0, len(l.split())] for n, l in enumerate(lines, 2)],
+        self.step = dict(line=2, words=[source_line.split() for source_line in lines], literal="\n".join(lines),
+                         segments=[[n, 0, len(source_line.split())] for n, source_line in enumerate(lines, 2)],
                          inner=self.place, part="p1", search="i3-dub " + name,
                          rows=[["e1", self.link["id"], role]], basis=[], reason="Local granary.")
 

@@ -68,13 +68,13 @@ class RepeatedPartyTest(unittest.TestCase):
         b = self.b
         p = b.mention("person", [b.anchor(5, 3, 4)], "p1", "lu2-kal-la")
         ev = b.anchor(5, 0, 4)
-        l = b.link(p, "unclassified", [b.anchor(5, 2, 4)], native_label="ugula lu2-kal-la")
-        e = b.add("entries", dict(kind="detail", evidence=[ev], part_id="p1", participants=[l]), "e")
+        participant = b.link(p, "unclassified", [b.anchor(5, 2, 4)], native_label="ugula lu2-kal-la")
+        e = b.add("entries", dict(kind="detail", evidence=[ev], part_id="p1", participants=[participant]), "e")
         title = b.add("relations", dict(type="title", subject_id=p, evidence=[b.anchor(5, 2, 3)],
                                         value=dict(code="overseer", native_term="ugula")), "rel")
         q = b.qualify([dict(record_id=title, field="/value/code")], "well_supported", ["meaning"],
                       "The supervising person over the counted personnel is named.", [ev])
-        s = dict(entry=e, person=p, title=title, claim=q, link=l["id"], mode="supervision",
+        s = dict(entry=e, person=p, title=title, claim=q, link=participant["id"], mode="supervision",
                  line=5, name="lu2-kal-la", cue=ev, words="3(disz) gurusz ugula lu2-kal-la".split(), basis={})
         self.r["qualifications"][0]["support"] = "unresolved"
         self.reject(self.plan(s))
@@ -82,4 +82,4 @@ class RepeatedPartyTest(unittest.TestCase):
         mod.repair(self.r, self.plan(s), self.raw)
         self.assertEqual(self.r["entries"][-1]["participants"][0]["role"], "supervisor")
         self.assertNotIn("native_label", self.r["entries"][-1]["participants"][0])
-        self.assertEqual(self.r["qualifications"][0]["targets"][-1], dict(record_id=l["id"], field="/role"))
+        self.assertEqual(self.r["qualifications"][0]["targets"][-1], dict(record_id=participant["id"], field="/role"))

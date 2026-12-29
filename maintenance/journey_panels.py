@@ -95,13 +95,13 @@ def _check(r, x, lines, step):
         require(e["part_id"] == site["part_id"] and "places" not in e and e.get("measurements")
                 and e.get("items") and all(0 <= name_line - v["line"] <= 11
                 for m in e["measurements"] for v in _spans(x, m)), "different provision")
-        p, = [l for l in e["purposes"] if l["ref"] == purpose["id"]]
+        p, = [purpose_link for purpose_link in e["purposes"] if purpose_link["ref"] == purpose["id"]]
         require(p["role"] == "purpose", "changed purpose link")
         refs.extend(p["evidence"])
         for m in e["measurements"]:
             refs.extend(m["evidence"])
         if len(e["purposes"]) == 2:
-            extra, = [l for l in e["purposes"] if l != p]
+            extra, = [purpose_link for purpose_link in e["purposes"] if purpose_link != p]
             food = x[extra["ref"]]
             require(not feed and purpose["entity_refs"] == [who["id"]] and food["category"] == "animal_feed"
                     and food["native_term"] == "ansze gu7" and len(e["items"]) == 1

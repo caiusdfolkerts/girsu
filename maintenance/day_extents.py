@@ -36,7 +36,7 @@ def _check(record, index, lines, step):
                  (record["document"]["source_id"] == "P108498" and link["evidence"] == ["ev259"]
                   and date["evidence"] == ["ev260"] and index["ev259"]["spans"]
                   == [dict(line=76, token_start=0, token_end=4)]))
-            and [l for e in record["entries"] for l in e.get("dates") or () if l["ref"] == date["id"]] == [link]
+            and [date_link for e in record["entries"] for date_link in e.get("dates") or () if date_link["ref"] == date["id"]] == [link]
             and not any(t["record_id"] in {date["id"], link["id"]}
                         for other in record["qualifications"] if other != q for t in other["targets"])
             and step["pin"] == binding(record, index, step), "changed local timing assessment")

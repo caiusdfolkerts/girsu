@@ -42,7 +42,7 @@ class CaptionPlaceTest(unittest.TestCase):
         self.assertEqual(self.r["qualifications"][0], claim)
         self.assertEqual([m["search_form"] for m in self.r["mentions"]],
                          ["ki-nu-nir{ki}", "nigin6{ki}", "uri5{ki}"])
-        self.assertEqual([l["role"] for e in self.r["entries"] for l in e["places"]],
+        self.assertEqual([place_link["role"] for e in self.r["entries"] for place_link in e["places"]],
                          ["reference_location", "reference_location", "origin"])
         self.reject()
 

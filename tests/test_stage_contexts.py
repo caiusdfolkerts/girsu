@@ -13,11 +13,11 @@ class StageContextTests(TestCase):
                  'iti mu-szu-du7', '1(disz) engar', 'u4 3(u)-sze3',
                  'a2-bi 1(u) gurusz u4 1(disz)-sze3', 'ab-ba', 'u3 du-du engar']
         self.raw = ('&P123456 = test\n#atf: lang sux\n@tablet\n@obverse\n'
-                    + ''.join(f'{i}. {l}\n' for i, l in enumerate(lines, 1))).encode()
+                    + ''.join(f'{i}. {source_line}\n' for i, source_line in enumerate(lines, 1))).encode()
         b = RecordBuilder('P123456', self.raw, document_type='account')
         b.coverage('complete')
         self.r = r = b.record
-        self.refs = refs = [b.anchor(i, 0, len(l.split())) for i, l in enumerate(lines, 5)]
+        self.refs = refs = [b.anchor(i, 0, len(source_line.split())) for i, source_line in enumerate(lines, 5)]
 
         def entry(key, line, function=None):
             e = dict(id=key, evidence=[refs[line - 1]], kind='detail', part_id='part1')

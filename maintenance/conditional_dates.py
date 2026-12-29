@@ -13,8 +13,8 @@ def binding(record, index, step):
     note = index[q["reasoning_ref"]]
     date = index[step["date"]]
     m = index[step["measure"]]
-    hosts = [e for e in record["entries"] if any(l["ref"] in step["dates"]
-                                               for l in e.get("dates") or ())]
+    hosts = [e for e in record["entries"] if any(date_link["ref"] in step["dates"]
+                                               for date_link in e.get("dates") or ())]
     refs = set(date["evidence"] + note["evidence_refs"] + m["evidence"])
     refs.update(r for z in m["expression"]["terms"] for r in z["evidence"])
     return digest(encode([record["document"]["source_id"], record["document"]["source_version"],
@@ -31,14 +31,14 @@ def repair(record, plan, original):
         dates = step["dates"]
         shared = len(dates) == 2
         role_held = record["document"]["source_id"] == "P100899"
-        links = [l for e in record["entries"] for l in e.get("dates") or () if l["ref"] in dates]
+        links = [date_link for e in record["entries"] for date_link in e.get("dates") or () if date_link["ref"] in dates]
         require(q["support"] == "ambiguous" and q["null_reason"] == "unresolved"
                 and date["kind"] == "calendar" and date["day"] is None
                 and dates[0] == date["id"] and date in record["document"]["dates"]
                 and len(dates) in (1, 2) and len(links) == (16 if shared else 1)
-                and all(l["role"] == (None if role_held else "reference_date")
-                        and l["evidence"] == m["evidence"] for l in links)
-                and not any(t["record_id"] in set(dates) | {m["id"]} | {l["id"] for l in links}
+                and all(date_link["role"] == (None if role_held else "reference_date")
+                        and date_link["evidence"] == m["evidence"] for date_link in links)
+                and not any(t["record_id"] in set(dates) | {m["id"]} | {date_link["id"] for date_link in links}
                             for other in record["qualifications"] if other != q for t in other["targets"])
                 and step["pin"] == binding(record, ix, step), "changed interpretation or link scope")
         if shared:
@@ -47,9 +47,9 @@ def repair(record, plan, original):
                     and ix[dates[1]]["measurement_ref"] == m["id"] and m["function"] == "duration",
                     "different shared caption")
             for entry in record["entries"]:
-                pair = [l for l in entry.get("dates") or () if l["ref"] in dates]
-                require(len(pair) == 2 and {l["ref"] for l in pair} == set(dates)
-                        and all(encode(record).count(encode(l["id"]).rstrip()) == 1 for l in pair),
+                pair = [date_link for date_link in entry.get("dates") or () if date_link["ref"] in dates]
+                require(len(pair) == 2 and {date_link["ref"] for date_link in pair} == set(dates)
+                        and all(encode(record).count(encode(date_link["id"]).rstrip()) == 1 for date_link in pair),
                         "changed shared temporal attachment")
         else:
             require(m["function"] is None, "changed alternative function")
@@ -98,7 +98,7 @@ def repair(record, plan, original):
                     if link["ref"] == step["dates"][1]:
                         retired.append(link["id"])
                         entry["dates"].remove(link)
-            links = [l for l in links if l["id"] not in retired]
+            links = [date_link for date_link in links if date_link["id"] not in retired]
         for link in links:
             for field in ("role", "ref"):
                 target = dict(record_id=link["id"], field="/" + field)
@@ -119,5 +119,5 @@ def repair(record, plan, original):
             "belongs to the duration reading. The same u4 expression gives neither two independent "
             "dates nor a separate daily rate.",
             ix[q["reasoning_ref"]]["evidence_refs"].copy())
-        edits.append(dict(id=q["id"], carrier=carrier, links=[l["id"] for l in links], retired=retired))
+        edits.append(dict(id=q["id"], carrier=carrier, links=[date_link["id"] for date_link in links], retired=retired))
     return edits

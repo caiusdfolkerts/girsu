@@ -79,7 +79,7 @@ def check(ix, owners, claims, literal, lines, step):
     n = step["line"]
     panel = step["panel"]
     require(1 <= len(panel) <= 3 and n >= 1 and n + len(panel) - 1 <= len(lines)
-            and [line_tokens(l) for l in lines[n - 1:n - 1 + len(panel)]] == panel,
+            and [line_tokens(source_line) for source_line in lines[n - 1:n - 1 + len(panel)]] == panel,
             f"{a}: changed wording")
     positions = []
     for key, entry, word, row, pos, mid in zip(

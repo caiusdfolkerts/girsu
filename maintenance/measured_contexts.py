@@ -157,7 +157,7 @@ def _plan(record, original):
                           links=[d["id"] for d in links], premises=premises, reason=reason,
                           lines=[[n, line_tokens(lines[n - 1])] for n in sorted(rows_and_close)]))
     require(used == {k for k, e in entries.items() if e.get("measurements") and e["kind"] != "calculation"
-                     and not any(l["role"] == "document_date" for l in e.get("dates") or ())},
+                     and not any(date_link["role"] == "document_date" for date_link in e.get("dates") or ())},
             "incomplete measured class")
     pin = digest(encode(record))
     return [dict(step, pin=pin) for step in steps]

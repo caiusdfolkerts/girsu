@@ -55,7 +55,7 @@ def _land(ix, step, editor, words):
             and place["role"] == "reference_location" and people[0]["role"] == "beneficiary"
             and ix[place["ref"]]["literal"].startswith("a-sza3")
             and ix[people[0]["ref"]]["literal"] == "ur-AN-[...]"
-            and [_position(ix, l) for l in [place, *people]] == list(range(start, start + 1 + len(people)))
+            and [_position(ix, mention) for mention in [place, *people]] == list(range(start, start + 1 + len(people)))
             and len(people) == 1 + bool(step["house"]), "changed allotment fragment")
     refs = [ev for link in [place, *people] for ev in link["evidence"]]
     action = dict(id=editor.new_id("action"), type="reference", state="stated", evidence=refs)

@@ -1188,9 +1188,11 @@ def main():
     elif args.command == 'source':
         result = g.source(args.source_id)
     elif args.command == 'original':
-        sys.stdout.buffer.write(g.original(args.source_id, args.kind)); return
+        sys.stdout.buffer.write(g.original(args.source_id, args.kind))
+        return
     elif args.command == 'evidence-record':
-        sys.stdout.buffer.write(g.evidence_record_bytes(args.source_id, not args.archival)); return
+        sys.stdout.buffer.write(g.evidence_record_bytes(args.source_id, not args.archival))
+        return
     elif args.command in ('pointer', 'neighbours', 'search'):
         if args.value is None:
             parser.error('pointer or search text required')

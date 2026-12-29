@@ -58,7 +58,7 @@ def _check(index, owners, lines, literals, q, cited, row):
             f"{key}: changed basis")
     terms = expr["terms"]
     coords = _points(index, [ref for t in terms for ref in t["evidence"]])
-    require(n >= 1 and coords and {l for l, _ in coords} == {n}
+    require(n >= 1 and coords and {source_line for source_line, _ in coords} == {n}
             and coords <= cited and coords <= _points(index, m["evidence"])
             and all(not t.get("deleted") and written_coefficient(
                 " ".join(literals[ref] for ref in t["evidence"]), t["unit"]) == Fraction(t["number"])
@@ -79,7 +79,7 @@ def _check(index, owners, lines, literals, q, cited, row):
     else:
         require(pop and (_plain(marker).endswith("-ta") or _plain(marker) == "ta"),
                 f"{key}: missing distributive")
-        local = {_plain(line_tokens(lines[n - 1])[i]) for l, i in cited if l == n}
+        local = {_plain(line_tokens(lines[n - 1])[i]) for source_line, i in cited if source_line == n}
         if unit in {"sar", "bur3"}:
             require(item.get("type_id") == "land" and ("GAN2" if unit == "bur3" else "sar") in local,
                     f"{key}: missing area basis")
@@ -89,9 +89,9 @@ def _check(index, owners, lines, literals, q, cited, row):
             require(item.get("type_id") in {"personnel", "textile", "sheep", "goat", "lamb", "ox", "unclassified"}
                     and item in (owners[key].get("items") or [])
                     and (any(b["subject_ref"] == pop and b["function"] == "amount"
-                             and any(l == n for l, i in _points(index, b["evidence"]))
+                             and any(source_line == n for source_line, i in _points(index, b["evidence"]))
                              for b in owners[key]["measurements"])
-                         or any(l == n for l, i in _points(index, item.get("designation") or ()) & cited)),
+                         or any(source_line == n for source_line, i in _points(index, item.get("designation") or ()) & cited)),
                     f"{key}: unbound population")
     return dict(record_id=key, field="/adopted/denominator/components/" + unit)
 

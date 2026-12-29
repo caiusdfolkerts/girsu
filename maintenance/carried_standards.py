@@ -54,7 +54,7 @@ def _check(record, index, lines, literals, q, cited, control, row):
     coords = _points(index, [ref for t in terms for ref in t["evidence"]])
     measured = _points(index, m["evidence"])
     require(expression_components(expr) == v["components"] and coords <= measured
-            and {l for l, _ in coords} == {n} and n > a >= 1
+            and {source_line for source_line, _ in coords} == {n} and n > a >= 1
             and all(not t.get("deleted") and written_coefficient(
                 " ".join(literals[ref] for ref in t["evidence"]), t["unit"]) == Fraction(t["number"])
                 for t in terms), f"{key}: changed written operands")
@@ -108,7 +108,7 @@ def _check(record, index, lines, literals, q, cited, control, row):
                 f"{key}: unsupported royal heading")
         kind = item["type_id"]
         material = {"barley": "sze", "bread": "ninda", "flour": "nig2-ar3-ra", "unclassified": "ku6"}
-        require(kind in material and any(l == a and i < j and head[i] == material[kind] for l, i in cited)
+        require(kind in material and any(source_line == a and i < j and head[i] == material[kind] for source_line, i in cited)
                 and (kind != "unclassified" or item["native_term_id"] == "atf:ku6-bi"),
                 f"{key}: changed heading material")
     related = {key, expr["id"], item["id"], *(t["id"] for t in terms)}

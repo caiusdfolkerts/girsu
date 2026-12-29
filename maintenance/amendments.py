@@ -22,7 +22,7 @@ from . import (
     editorial_words, epithets, equid_classes, family_panels, farmer_sources, feed_replay, feeding_exposures,
     feeding_panels, field_counterparts, field_losses, field_parties, field_rate_notes, fig_lengths,
     flock_captions, flock_pairs, fodder_panels, food_qualities, future_actions, giri_scope, grain_lists,
-    grain_panels, grain_scope, granaries, hearings, held_recaps, held_spellings, held_targets,
+    grain_panels, grain_scope, granaries, group_status, hearings, held_recaps, held_spellings, held_targets,
     identity_limits, identity_options, identity_targets, intermediaries, interval_occurrences, item_codes,
     item_context, item_holds, item_support, joint_allocations, jurisdictions, key_conditions, kimash_year,
     kin_contexts, labor_basis, layered_members, legend_parents, lexical, linen_material, listed_totals,
@@ -171,7 +171,7 @@ def plans():
         archival_tags, overseer_panels, field_losses, kin_contexts, child_captions, stage_contexts,
         seal_claims, grain_lists, wage_fields, office_edges, restored_kinds, named_facilities,
         caption_support, rate_endings,
-        repayment_parties, bringing_roles, bala_pairs, personnel_positions,
+        repayment_parties, bringing_roles, bala_pairs, personnel_positions, group_status,
     )
     passes = [
         ("legend_context", citations.context, decisions_for("legend_context", key=0).items()),

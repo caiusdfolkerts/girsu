@@ -22,7 +22,7 @@ OUT = ROOT / "maintenance/evidence/reviews"
 BASE = "f22104f3deb148b2a05964afe0cff5b50e683e0d"
 # Logical digests independent of the regenerated file manifest.
 PARTITION = "276ec49c7fb0fb82b5ac3699d1d0b80ae8da888773ce1aa53ea5d02344d64734"
-INTAKE = "ff042cfd58efe5c01830eb7c27fd64166bc4014782d152be96690a476b16f2ed"
+INTAKE = "3d64f2f7b513844db7fc381f22b4ec9c6cfbaf4ec2bfec20908c949469b8eb03"
 RECOVERY = {
     "cf_partition_review_evidence.jsonl.gz":
         "f348c6594e5dac4c10b95db6c413188cb77ba3744f73f7604601b7c019b8948d",
@@ -456,6 +456,25 @@ def check_withdrawals(withdrawn, decisions, records, originals, current):
     return len(seen)
 
 
+def selection_pin(sid, steps):
+    """Bind the complete ordered ledger through a particular selection."""
+    return [len(steps), digest(encode([sid, steps]))]
+
+
+def check_selections(expected, sources):
+    """A retained proposal and its review cannot substitute for its selection."""
+    pending = dict(expected)
+    for source in sources:
+        sid = source["source_id"]
+        if sid in pending:
+            pin = pending.pop(sid)
+            steps = source["ledger"].get("maintenance", {}).get("steps", [])
+            require(steps and selection_pin(sid, steps[:pin[0]]) == pin and
+                    steps[-1]["version_hash"] == source["current_version_hash"],
+                    f"{sid}: missing or changed selection in review intake")
+    require(not pending, f"missing selection sources: {sorted(pending)[:3]}")
+
+
 def check_intake(expected, versions, decisions, withdrawn):
     """Keep the original intake even when a proposal and its only vote are superseded."""
     actual = dict(versions=versions, decisions=decisions,
@@ -519,6 +538,7 @@ def validate(root):
     intake = json.loads(gzip.decompress((folder / "intake.json.gz").read_bytes()))
     require(digest(encode(intake)) == INTAKE, "altered review intake")
     check_intake(intake, versions, fingerprints, prior)
+    check_selections(intake["selections"], rows(root, "sources"))
     return dict(historical_decisions=len(archived), historical_versions=len(
         {x["version_hash"] for x in archived}), successor_chains=len(chains),
         latest_partition=dict(Counter(x["verdict"] for x in archived if x["latest"])),
